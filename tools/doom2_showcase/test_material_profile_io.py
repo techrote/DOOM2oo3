@@ -1,6 +1,7 @@
 """Compile and exercise the production saved-material row parser."""
 
 from pathlib import Path
+import re
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
@@ -43,23 +44,60 @@ int main()
 
 
 class MaterialProfileIOTests(unittest.TestCase):
-    def test_legacy_new_invalid_and_round_trip_rows(self):
+    def compile_and_run(self, text, includes):
         compiler = shutil.which("c++") or shutil.which("g++") or shutil.which("clang++")
         msvc = shutil.which("cl") if compiler is None else None
         if compiler is None and msvc is None:
             self.skipTest("C++ compiler not available for production parser check")
-        include = Path(__file__).resolve().parents[2] / "src/common/textures"
         with TemporaryDirectory() as temporary:
             root = Path(temporary)
             source = root / "profile.cpp"
-            source.write_text(SOURCE, encoding="utf-8")
+            source.write_text(text, encoding="utf-8")
             binary = root / ("profile.exe" if msvc else "profile")
-            command = ([msvc, "/nologo", "/EHsc", "/std:c++17", "/I" + str(include),
+            command = ([msvc, "/nologo", "/EHsc", "/std:c++17", *["/I" + str(path) for path in includes],
                         str(source), "/Fe:" + str(binary)] if msvc else
-                       [compiler, "-std=c++17", "-O0", "-I", str(include), str(source),
+                       [compiler, "-std=c++17", "-O0", *["-I" + str(path) for path in includes], str(source),
                         "-o", str(binary)])
-            subprocess.run(command, cwd=root, check=True, capture_output=True, text=True)
+            result = subprocess.run(command, cwd=root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             subprocess.run([str(binary)], cwd=root, check=True, capture_output=True, text=True)
+
+    def test_legacy_new_invalid_and_round_trip_rows(self):
+        root = Path(__file__).resolve().parents[2]
+        self.compile_and_run(SOURCE, [root / "src/common/textures"])
+
+    def test_production_surface_layout_matches_every_glsl_member(self):
+        root = Path(__file__).resolve().parents[2]
+        shader = (root / "wadsrc/static/shaders/binding_struct_definitions.glsl").read_text()
+        body = re.search(r"struct SurfaceUniforms\s*\{(.*?)\};", shader, re.S).group(1)
+        body = re.sub(r"/\*.*?\*/|//[^\n]*", "", body, flags=re.S)
+        fields = re.findall(r"(\w+)\s+(\w+)\s*;", body)
+        # Standard scalar/vector storage-buffer layout. Fail on a new type;
+        # do not guess a matrix/array layout from a hand-copied CPU struct.
+        layout = {"float": (4, 4), "int": (4, 4), "uint": (4, 4),
+                  "vec2": (8, 8), "vec3": (16, 12), "vec4": (16, 16)}
+        offset = 0
+        assertions = []
+        for kind, name in fields:
+            alignment, size = layout[kind]
+            offset = (offset + alignment - 1) // alignment * alignment
+            assertions.append(f'static_assert(offsetof(SurfaceUniforms, {name}) == {offset}, "{name}");')
+            offset += size
+        extent = (offset + 15) // 16 * 16
+        self.assertEqual(extent, 560)
+        self.assertGreater(len(fields), 40)
+        text = ('#include <cstdint>\n#include "palentry.h"\n#include "hw_surfaceuniforms.h"\n'
+                '#include "pbr_material_tuning.h"\n#include <cassert>\n' +
+                "\n".join(assertions) + f'\nstatic_assert(sizeof(SurfaceUniforms) == {extent});\n' +
+                'int main() { SurfaceUniforms surface; PBRMaterialTuning tuning;\n'
+                'assert(surface.uPBRAdditionalFactors.X == 1.f);\n'
+                'tuning.Values[5] = 0.f; surface.SetPBRMaterialTuning(tuning.Values);\n'
+                'assert(surface.uPBRAdditionalFactors.X == 0.f);\n'
+                'tuning.Values[5] = 1.f; surface.SetPBRMaterialTuning(tuning.Values);\n'
+                'assert(surface.uPBRAdditionalFactors.X == 1.f); }\n')
+        self.compile_and_run(text, [root / "src/common/textures", root / "src/common/utility",
+                                    root / "src/common/thirdparty",
+                                    root / "src/common/rendering/hwrenderer/data"])
 
 
 if __name__ == "__main__":

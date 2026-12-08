@@ -8,11 +8,13 @@ retained report contains counts, hashes and any differing member names.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+import time
 from zipfile import ZipFile
 
 
@@ -57,35 +59,9 @@ def main():
     source_args = ["--doom2", str(args.doom2.resolve())]
     if args.dbp50:
         source_args += ["--dbp50", str(args.dbp50.resolve())]
-    with TemporaryDirectory(prefix="original-material-comparison-", dir=args.out) as temporary:
-        scratch = Path(temporary)
-        baseline = scratch / "baseline-source"
-        for name in names:
-            relative = Path(name).relative_to("tools/doom2_showcase")
-            destination = baseline / relative
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            destination.write_bytes(subprocess.check_output(
-                ["git", "show", f"{args.baseline_ref}:{name}"], cwd=root,
-            ))
-        for label, builder, options in (
-            ("baseline", baseline / "build.py", []),
-            ("candidate", Path(__file__).with_name("build.py"), ["--material-profile", "original"]),
-        ):
-            result = subprocess.run(
-                [sys.executable, "-B", str(builder), *source_args, *options,
-                 "--out", str(scratch / label)], capture_output=True, text=True,
-            )
-            (args.out / f"{label}.log").write_text(result.stdout + result.stderr, encoding="utf-8")
-            if result.returncode:
-                raise RuntimeError(f"{label} material generation failed; see {label}.log")
-        games = ("DoomII", "DBP50") if args.dbp50 else ("DoomII",)
-        packages = {
-            name: compare_packages(scratch / "baseline" / name, scratch / "candidate" / name)
-            for game in games for name in (f"{game}-NormalPBR.pk3", f"{game}-SpritePBR.pk3")
-        }
     report = {
         "schema": 1,
-        "status": "PASS" if all(item["status"] == "PASS" for item in packages.values()) else "FAIL",
+        "status": "INCOMPLETE",
         "baseline_source": args.baseline_ref,
         "candidate_source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
         "candidate_dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True).strip()),
@@ -94,9 +70,49 @@ def main():
             "dbp50_sha256": hashlib.sha256(args.dbp50.read_bytes()).hexdigest() if args.dbp50 else None,
         },
         "comparison": "Every decompressed PNG and GLDEFS payload; ZIP timestamps are excluded",
-        "packages": packages,
+        "stages": {},
     }
-    (args.out / "original-profile-comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    # Keep numerical libraries bounded identically for both pipelines. This
+    # comparison does not need one BLAS worker per host CPU.
+    environment = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+    try:
+        with TemporaryDirectory(prefix="original-material-comparison-", dir=args.out) as temporary:
+            scratch = Path(temporary)
+            baseline = scratch / "baseline-source"
+            for name in names:
+                relative = Path(name).relative_to("tools/doom2_showcase")
+                destination = baseline / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                destination.write_bytes(subprocess.check_output(
+                    ["git", "show", f"{args.baseline_ref}:{name}"], cwd=root,
+                ))
+            for label, builder, options in (
+                ("baseline", baseline / "build.py", []),
+                ("candidate", Path(__file__).with_name("build.py"), ["--material-profile", "original"]),
+            ):
+                command = [sys.executable, "-u", "-B", str(builder), *source_args, *options,
+                           "--out", str(scratch / label)]
+                started = time.monotonic()
+                with (args.out / f"{label}.log").open("wb") as log:
+                    result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, env=environment)
+                report["stages"][label] = {"returncode": result.returncode,
+                                            "wall_seconds": time.monotonic() - started,
+                                            "argv": command}
+                if result.returncode:
+                    raise RuntimeError(f"{label} material generation exited {result.returncode}; see {label}.log")
+            games = ("DoomII", "DBP50") if args.dbp50 else ("DoomII",)
+            packages = {
+                name: compare_packages(scratch / "baseline" / name, scratch / "candidate" / name)
+                for game in games for name in (f"{game}-NormalPBR.pk3", f"{game}-SpritePBR.pk3")
+            }
+            report["packages"] = packages
+            report["status"] = "PASS" if all(item["status"] == "PASS" for item in packages.values()) else "FAIL"
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        report["status"] = "ERROR"
+        report["error"] = str(error)
+        raise
+    finally:
+        (args.out / "original-profile-comparison.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
     return 0 if report["status"] == "PASS" else 1
 

@@ -70,19 +70,45 @@ The console exposes the same preview and save operations as the menu:
 
 Run `python -m unittest discover -s tools/doom2_showcase -p 'test_material*.py'`
 for source-mask, preserved-profile and compiled saved-row parser controls.
-The parser test reports a skip if no C++ compiler is installed.
+The C++ check also parses every GLSL surface field and compiles offset assertions
+against the production CPU structure. It exercises default, zero and restored
+emission setters. It reports a skip if no C++ compiler is installed.
 
 With the baseline Git commit available and the supported WADs locally,
 `verify_original_materials.py --doom2 C:/doom2.wad --dbp50 C:/DBP50.wad --out build/original-check`
 rebuilds both versions of the original pipeline and compares every
 decompressed PNG and GLDEFS member. It retains a compact hash/count report and
 deletes generated artwork used in the comparison. ZIP timestamps are excluded.
+Both builders run with one numerical-library worker. A failed generator retains
+its return code, duration and log in an ERROR report; it is not a payload match.
 
 The new emission factor occupies an appended 16-byte surface-uniform block.
 Earlier field offsets, including flashlight receiver identity, remain fixed;
 C++ offset/size assertions and the GLSL structure change together. The default
 factor takes the inherited shader path without multiplying values. Qualification
 must include native default/zero/restore comparisons and normal shader variants.
+
+For a bounded software-renderer pixel check, select one Lavapipe or SwiftShader
+ICD using `VK_DRIVER_FILES` or `VK_ICD_FILENAMES`, then run:
+
+```text
+python tools/doom2_showcase/capture_material_emission.py --engine /path/to/vkdoom --source-sha FULL_BUILD_COMMIT --iwad /path/to/doom2.wad --addons /path/to/renaissance --out /path/to/new-emission-check
+```
+
+The source-only fixture references the owner's COMPSTA1 display and surrounds
+it with constant synthetic materials. It captures the default presentation and
+a native 1 → 0 → 1 console sequence in one renderer process, within the observer's
+128-frame PNG limit. The oracle requires a clean build of the requested commit,
+a CPU Vulkan device, submitted emission factors, a fixed camera, no active lights, a visible bounded
+OFF difference, unchanged unrelated floor pixels and exact default/restored
+image equality. All frame PNGs, renderer observations, command lines, logs and
+input hashes are retained, including failures. The generated comparison sheet
+is a fixture qualification, not a substitute for original-map gameplay.
+
+For original-map emission comparisons, the Entryway corridor's TEKGREN5 lamp
+stripe and Underhalls' FLAT2 lamp are reviewed source fixtures. Keep nearby room
+lighting fixed while selecting the corresponding wall or flat material and
+changing only its emission factor.
 
 These controls do not establish physical-GPU flashlight correction. PR #215's
 adverse Windows evidence and the physical test stop remain in force.
