@@ -30,9 +30,10 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
                 if frames:
                     selected.update(frames[index] for index in {0, len(frames) // 2, len(frames) - 1})
     selected.update((source / "logs").glob("*.log"))
-    comparison = source / "timings" / "original-profile-comparison.json"
-    if comparison.is_file():
-        selected.add(comparison)
+    for receipt in ("original-profile-comparison.json", "material-build.json"):
+        comparison = source / "timings" / receipt
+        if comparison.is_file():
+            selected.add(comparison)
     omitted = []
     for path in sorted(selected):
         if not path.is_file() or path.is_symlink() or not path.resolve().is_relative_to(source.resolve()):

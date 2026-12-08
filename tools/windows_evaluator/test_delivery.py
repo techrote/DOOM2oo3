@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 import package as delivery
+from qualify_frozen_materials import compare_archives
 
 
 def pe64():
@@ -21,6 +22,21 @@ def pe64():
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_frozen_comparison_checks_decompressed_members_and_member_set(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            source, frozen = Path(temporary) / "source.pk3", Path(temporary) / "frozen.pk3"
+            with ZipFile(source, "w") as archive:
+                archive.writestr("material.txt", b"source-derived fixture")
+            with ZipFile(frozen, "w") as archive:
+                archive.writestr("material.txt", b"source-derived fixture")
+            self.assertEqual(compare_archives(source, frozen)["members"], 1)
+            for replacement in ({"material.txt": b"changed"}, {"different.txt": b"source-derived fixture"}):
+                with ZipFile(frozen, "w") as archive:
+                    for name, content in replacement.items():
+                        archive.writestr(name, content)
+                with self.assertRaisesRegex(ValueError, "Frozen payload differs"):
+                    compare_archives(source, frozen)
+
     def test_native_identity_rejects_other_source_or_dirty_tree(self):
         sha = "1" * 40
         good = f"ShadeDoomVK\nCommit: {sha}\nWorking tree: clean\n"

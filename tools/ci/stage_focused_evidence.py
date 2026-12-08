@@ -34,7 +34,8 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
     status = {}
-    for label, report in (("flashlight", "manifest.json"), ("materials", "emission-qualification.json")):
+    for label, report in (("flashlight", "manifest.json"), ("materials", "emission-qualification.json"),
+                          ("validation", "validation-qualification.json")):
         path = source / label / report
         status[label] = json.loads(path.read_text()).get("status", "INCOMPLETE") if path.is_file() else "MISSING"
     files = {path.relative_to(output).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()

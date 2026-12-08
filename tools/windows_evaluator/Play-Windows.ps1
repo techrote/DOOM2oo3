@@ -218,7 +218,7 @@ if ($Presentation -in @('ClassicPBR', 'Enhanced')) {
 if (!$PlanOnly) {
     New-Item -ItemType Directory -Force -Path $saves | Out-Null
     if (!(Test-Path -LiteralPath $config)) {
-        @('[GlobalSettings]', 'vk_rayquery=false', 'gl_levelmesh=false', 'gl_shadow_puppets=0') |
+        @('[GlobalSettings]', 'vk_rayquery=false', 'gl_levelmesh=false', 'gl_shadow_puppets=0', 'gl_texture_filter=0') |
             Set-Content -LiteralPath $config -Encoding ascii
     }
 }

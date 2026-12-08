@@ -96,6 +96,7 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
     # A leading negative console value is parsed as a command-line switch by
     # the inherited argument parser; save the lateral mount in the fresh INI.
     ini.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n"
+                   f"vk_debug={str(getattr(args, 'validation', False)).lower()}\n"
                    "\n[Doom.Player.Mod]\nsdvk_fl_offset_y=-16\n", encoding="ascii")
     samples = args.motion_frames if motion else 1
     argv = [
