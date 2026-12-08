@@ -12,17 +12,16 @@ import numpy as np
 
 
 # Native source extents and display windows, reviewed against the stock art.
-# COMPWERD/TEKWALL circuit boards, GRNLITE1 plastic and generic blue paint are
-# deliberately absent. Black bezels and grey housings remain ordinary material.
+# COMPWERD/TEKWALL circuit boards, GRNLITE1 plastic, SPACEW3's inactive dark
+# panels and generic blue paint are absent. Black bezels and grey housings
+# remain ordinary material.
 DISPLAYS = {
     "COMPSTA1": ((128, 128), ((3, 3, 61, 46), (65, 3, 124, 46))),
     "COMPSTA2": ((128, 128), ((3, 3, 61, 46), (65, 3, 124, 46))),
-    "COMPTALL": ((256, 128), ((134, 5, 182, 42), (194, 5, 247, 42),
-                             (134, 72, 182, 109), (194, 72, 247, 109))),
-    "SPACEW3": ((64, 128), ((3, 3, 27, 22), (36, 3, 60, 22),
-                            (3, 27, 27, 46), (36, 27, 60, 46),
-                            (3, 68, 27, 87), (36, 68, 60, 87),
-                            (3, 92, 27, 111), (36, 92, 60, 111))),
+    # The upper CRT and blue indicator windows only. The yellow hazard stripe
+    # at x112..145/y10..23 and the orange/grey keys are reflective source paint.
+    "COMPTALL": ((256, 128), ((208, 8, 244, 33), (209, 67, 228, 73),
+                             (160, 96, 177, 110))),
 }
 
 # These are electrical buttons in the original art. Carved faces, skulls,

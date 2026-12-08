@@ -28,12 +28,19 @@ interpretation. Loading no material packs provides original presentation.
 ## Self-emission and nearby light
 
 `--emissive-surfaces` adds native-resolution lighting masks for reviewed lamps,
-four display textures and the currently illuminated actuator in reviewed
+three display textures and the currently illuminated actuator in reviewed
 electrical switches. It uses the source palette, source device patch and paired
 switch state. Grey housings, inactive buttons, bright metal, plastic lamps,
 unreviewed replacement art and carved/organic switches do not gain arbitrary
 emission. The material build report records each selected surface and mask
 coverage. Masks are embedded in the normal/PBR pack; no extra archive is needed.
+
+The reviewed display textures are COMPSTA1, COMPSTA2 and COMPTALL. COMPTALL's
+yellow hazard stripe and keyboard paint remain reflective. SPACEW3's inactive
+dark panels receive neither a display mask nor inferred room-light emitters.
+The source-mask review receipt in `docs/evidence/material-emission-source-review-003.json`
+retains the adverse and corrected mask counts, coordinates and input hashes;
+these are source-image checks, not native-rendering acceptance.
 
 **Self emission** in **Options → PBR materials** controls the selected material's
 brightness from its emission maps. The range is 0–2, with 1 preserving the

@@ -3,6 +3,7 @@
 import hashlib
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 
 import numpy as np
@@ -47,6 +48,39 @@ class MaterialRenaissanceTests(unittest.TestCase):
         mask, _ = build_mask(source)
         self.assertFalse(mask[8:15, 8:20].any())
         self.assertTrue(mask[15:20, 8:20].any())
+
+    def test_comptall_hazard_paint_and_keys_do_not_emit(self):
+        source = row("COMPTALL", shape=(128, 256))
+        source["pixels"][10:24, 112:146, :3] = (224, 160, 16)
+        source["pixels"][97:104, 146:158, :3] = (196, 128, 32)
+        self.assertIsNone(build_mask(source)[0])
+        source["pixels"][12:20, 212:220, :3] = (24, 196, 32)
+        source["pixels"][98:106, 164:172, :3] = (16, 24, 196)
+        mask, _ = build_mask(source)
+        self.assertFalse(mask[10:24, 112:146].any())
+        self.assertFalse(mask[97:104, 146:158].any())
+        self.assertEqual(int(mask[14, 214]), 112)
+        self.assertEqual(int(mask[100, 166]), 112)
+
+    def test_inactive_spacew3_stray_pixel_and_room_emission_are_rejected(self):
+        from stageb_layout import Sector, wall_emitters
+
+        source = row("SPACEW3", shape=(128, 64))
+        source["pixels"][8, 8, :3] = (24, 196, 32)
+        self.assertIsNone(build_mask(source)[0])
+
+        def inferred(name):
+            side = (0, 0, b"-", b"-", name.encode(), 0)
+            geometry = SimpleNamespace(
+                vertices=((0, 0), (64, 0)), lines=((0, 1, 0, 0, 0, 0, 65535),),
+                sectors=(Sector(0, 128, "FLOOR0_1", "CEIL1_1", 128),),
+                line_sides=lambda front, back: [(side, None, False)],
+                contains=lambda sector, x, y: True,
+            )
+            return list(wall_emitters(geometry, {name: (64, 128)}))
+
+        self.assertFalse(inferred("SPACEW3"))
+        self.assertTrue(inferred("TEKGREN5"))
 
     def test_replacement_art_does_not_inherit_stock_emission(self):
         source = row()
