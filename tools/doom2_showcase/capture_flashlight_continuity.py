@@ -266,14 +266,23 @@ def verify_motion(args, capture_result):
     frames = [row for row in raw["records"] if row["kind"] == "frame"]
     by_tic = defaultdict(set)
     all_poses = set()
+    actor_frames = defaultdict(set)
+    for row in raw["records"]:
+        if row["kind"] == "light-query" and row["data"].get("actor_tid") == 101 \
+                and row["data"].get("actor_class") == "SDVKContinuityBlocker":
+            actor_frames[row["frame"]].add(tuple(round(float(v), 6) for v in row["data"]["query_position"]))
     for row in frames:
         frame = row["data"]
         pose = tuple(round(float(v), 6) for v in (*frame["camera"]["position"], *frame["camera"]["angles"]))
         all_poses.add(pose)
         by_tic[frame["level_tic"]].add(pose)
+        require(actor_frames[row["frame"]], f"No actual presented actor lighting query for motion frame {row['frame']}")
     require(len(all_poses) > 1, "The uncapped native camera did not actually move")
-    actor_poses = set(re.findall(r"FLC_MOTION tic=\d+ actor=\(([^)]+)\)", messages))
-    require(len(actor_poses) > 1, "The native actor did not actually move")
+    actor_poses = set().union(*actor_frames.values())
+    require(len(actor_poses) > 1, "The native presented actor did not actually move during captured frames")
+    observed_tics = {row["data"]["level_tic"] for row in frames}
+    actor_tick_poses = {pose for tic, pose in re.findall(r"FLC_MOTION tic=(\d+) actor=\(([^)]+)\)", messages)
+                       if int(tic) + 1 in observed_tics}
     pngs = sorted((args.out / "motion").glob("frame.frame-*.png"),
                   key=lambda path: int(path.stem.rsplit("-", 1)[1]))
     require(len(pngs) == args.motion_frames, "Missing completed-frame motion images")
@@ -285,7 +294,8 @@ def verify_motion(args, capture_result):
         for picture in with_images:
             picture.close()
     same_tic = sum(len(group) > 1 for group in by_tic.values())
-    return {**poses, "distinct_camera_poses": len(all_poses), "distinct_actor_tick_poses": len(actor_poses),
+    return {**poses, "distinct_camera_poses": len(all_poses), "distinct_presented_actor_poses": len(actor_poses),
+            "frames_with_presented_actor_query": len(actor_frames), "distinct_actor_tick_poses": len(actor_tick_poses),
             "game_tics_with_multiple_presented_poses": same_tic,
             "between_tic_coverage": "PASS" if same_tic else "UNAVAILABLE_SOFTWARE_CADENCE",
             "preview": "motion/motion-preview.gif", "preview_frame_duration_ms": 100,
