@@ -919,9 +919,14 @@ void HWDrawInfo::RenderScene(FRenderState &state)
 				gl_shadow_puppets_active = puppetMode;
 				if (SdvkDiagnostics::StateEnabled())
 					SdvkDiagnostics::Emit("flashlight-shadow", SdvkObservation::Object()
-						.Int("mode", puppetMode).Int("casters", puppet.Casters.size()).Json());
+						.Int("mode", puppetMode).Int("casters", puppet.Casters.size())
+						.Int("offscreen_casters", puppet.OffscreenCasters).Int("mask_pieces", puppet.Budget.Used).Json());
 			}
 		}
+		if (puppet.Budget.Exhausted && SdvkDiagnostics::StateEnabled())
+			SdvkDiagnostics::Emit("flashlight-shadow", SdvkObservation::Object()
+				.Int("mode", 0).Int("requested_mode", puppetMode).Str("fallback", "geometry-budget")
+				.Int("mask_pieces", puppet.Budget.Used).Int("mask_piece_limit", HWShadowPuppetBudget::Limit).Json());
 	}
 
 	// To do: replace this with classic light lists

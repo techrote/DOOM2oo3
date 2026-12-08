@@ -42,6 +42,27 @@ between adjacent candidate up vectors in the 0.01-degree pitch sweep was
 `-0.724450097297`, so the negative control still distinguishes its discontinuity.
 These are optical-frame calculations, not gameplay captures or GPU timings.
 
+## Off-screen continuity and whole-scene limits
+
+The optional **Keep off-screen shadows** control in the flashlight's **O** menu
+supplements the submitted sprite list with eligible ordinary upright actors.
+Their frame, mirror, interpolation, floor clipping and source-alpha geometry use
+the same resolver as visible casters. Range/cone rejection happens before alpha
+extraction and line-of-sight tracing. Player pawns, pickups, missiles, models,
+invisible actors, portal sources and special camera-dependent transforms do not
+enter this supplemental path. It starts **off** while native qualification is
+incomplete; `gl_shadow_puppet_offscreen` provides a direct A/B control.
+
+A complete frame now permits at most 65,536 rectangular mask caps and contour
+segments across all casters, as well as the existing 8,192-piece per-mask bound.
+If the scene exceeds that total, the whole flashlight returns to ordinary
+lighting for that frame. It never uploads a silently truncated set of casters.
+The `flashlight-shadow` diagnostic reports off-screen caster count and mask-piece
+usage, or a `geometry-budget` fallback. The CPU fixture includes the exact bound,
+an overfull next mask, independent next-frame ownership and `SIZE_MAX` negative
+inputs. This new extension still requires the cumulative native build and
+gameplay captures; the earlier 68,521-check result does not qualify it.
+
 ## Physical acceptance remains open
 
 The existing physical-GPU stop remains in force. This work performs no physical

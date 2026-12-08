@@ -1,4 +1,5 @@
 #include "hw_flashlightframe.h"
+#include "hw_shadowpuppetbudget.h"
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>
@@ -85,6 +86,30 @@ void invalidCases()
 	require(!HWFlashlightProjectionUp({1, 0, 0}, {0, inf, 1}, up), "nonfinite up rejected");
 }
 
+void budgetCases()
+{
+	HWShadowPuppetBudget budget;
+	require(budget.Reserve(0, 0) && budget.Used == 0 && !budget.Exhausted, "empty scene budget");
+	// A full 256-caster stencil regression with moderate masks must fit.
+	for (int actor = 0; actor < 256; ++actor)
+		require(budget.Reserve(96, 160), "256 complete masks fit exactly");
+	require(budget.Used == HWShadowPuppetBudget::Limit && !budget.Exhausted, "exact bound is usable");
+	require(!budget.Reserve(1, 0) && budget.Exhausted, "next whole mask falls back");
+	require(budget.Used == HWShadowPuppetBudget::Limit, "overflow never partially appends");
+	require(!budget.Reserve(0, 0), "overflowed scene cannot resume partial shadows");
+	HWShadowPuppetBudget nextFrame;
+	require(nextFrame.Reserve(128, 256) && nextFrame.Used == 384, "next frame owns independent budget");
+	const auto maximum = std::numeric_limits<std::size_t>::max();
+	for (const auto pair : {std::pair<std::size_t, std::size_t>(maximum, 1),
+		std::pair<std::size_t, std::size_t>(1, maximum),
+		std::pair<std::size_t, std::size_t>(maximum, maximum)})
+	{
+		HWShadowPuppetBudget malformed;
+		require(!malformed.Reserve(pair.first, pair.second) && malformed.Exhausted && malformed.Used == 0,
+			"malformed mask sizes cannot wrap capacity arithmetic");
+	}
+}
+
 std::pair<double, double> poleSweep()
 {
 	double candidateMinimum = 1, donorMinimum = 1;
@@ -122,6 +147,7 @@ int main()
 {
 	frameCases();
 	invalidCases();
+	budgetCases();
 	const auto pole = poleSweep();
 	std::cout.precision(12);
 	std::cout << "{\"status\":\"PASS\",\"checks\":" << checks

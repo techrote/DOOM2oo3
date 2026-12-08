@@ -2,6 +2,7 @@
 
 #include "matrix.h"
 #include "hw_shadowpuppetmesh.h"
+#include "hw_shadowpuppetbudget.h"
 #include <array>
 #include <unordered_set>
 
@@ -30,6 +31,8 @@ struct HWShadowPuppetScene
 	FVector3 Origin;
 	VSMatrix LightProjection = VSMatrix::identity();
 	HWShadowPuppetMesh Mesh;
+	HWShadowPuppetBudget Budget;
+	unsigned OffscreenCasters = 0;
 	std::unordered_set<const AActor*> Casters;
 };
 
