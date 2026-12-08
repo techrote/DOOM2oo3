@@ -17,11 +17,27 @@ $manifest = Get-Content -LiteralPath (Join-Path $root 'PACKAGE-SHA256.json') -Ra
 # Execute the extracted payload with only Windows' directories on PATH. The PE
 # audit separately rejects redistributables from the build worker's System32.
 $originalPath = $env:PATH
+function Read-NativeVersion([string]$File) {
+    $process = New-Object System.Diagnostics.Process
+    try {
+        $process.StartInfo.FileName = $File
+        $process.StartInfo.Arguments = '--version'
+        $process.StartInfo.UseShellExecute = $false
+        $process.StartInfo.RedirectStandardOutput = $true
+        $process.StartInfo.RedirectStandardError = $true
+        [void]$process.Start()
+        if (!$process.WaitForExit(20000)) { $process.Kill(); throw "Native identity timed out: $File" }
+        $output = $process.StandardOutput.ReadToEnd()
+        $errors = $process.StandardError.ReadToEnd()
+        if ($process.ExitCode -ne 0) { throw "Native identity exited $($process.ExitCode): $File $errors" }
+        return $output
+    } finally { $process.Dispose() }
+}
 try {
     $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
     foreach ($binary in @('vkdoom.exe', 'vktool.exe')) {
-        $version = (& (Join-Path $root "runtime/$binary") --version) -join [Environment]::NewLine
-        if ($LASTEXITCODE -ne 0 -or $version -notmatch "(?m)^Commit: $($manifest.source.commit)\r?$" -or
+        $version = Read-NativeVersion (Join-Path $root "runtime/$binary")
+        if ($version -notmatch "(?m)^Commit: $($manifest.source.commit)\r?$" -or
             $version -notmatch '(?m)^Working tree: clean\r?$') { throw "Extracted native identity failed: $binary" }
     }
 } finally { $env:PATH = $originalPath }

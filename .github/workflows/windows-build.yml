@@ -48,10 +48,8 @@ jobs:
       - name: Verify runnable binary identity
         shell: pwsh
         run: |
-          & "./build/windows/RelWithDebInfo/vkdoom.exe" --version
-          if ($LASTEXITCODE -ne 0) { throw "Engine identity failed" }
-          & "./build/windows/RelWithDebInfo/vktool.exe" --version
-          if ($LASTEXITCODE -ne 0) { throw "Tool identity failed" }
+          python tools/windows_evaluator/verify_native.py --runtime build/windows/RelWithDebInfo --source-sha "$env:SOURCE_SHA" --out build/native-identity
+          if ($LASTEXITCODE -ne 0) { throw "Native process identity failed; actual exit codes and logs were retained" }
           $observed = git rev-parse HEAD
           if ($observed -ne $env:SOURCE_SHA) { throw "Checkout does not match the requested source" }
           Set-Content build/windows/RelWithDebInfo/source-sha $observed -Encoding ascii
@@ -122,6 +120,7 @@ jobs:
           path: |
             build/freeze-materials/work/Build-Materials/warn-Build-Materials.txt
             build/windows/CMakeFiles/CMakeConfigureLog.yaml
+            build/native-identity/
             build/frozen-material-checks/qualification.json
             build/frozen-material-checks/*.log
           if-no-files-found: ignore
