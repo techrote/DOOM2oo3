@@ -88,7 +88,7 @@ def bounded_run(command, cwd, log, environment):
     return time.monotonic() - start
 
 
-def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=True, motion=False):
+def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=True, motion=False, sequence_frames=0):
     folder = args.out / label
     folder.mkdir()
     prefix = folder / "frame"
@@ -97,7 +97,7 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
     # the inherited argument parser; save the lateral mount in the fresh INI.
     ini.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n"
                    "\n[Doom.Player.Mod]\nsdvk_fl_offset_y=-16\n", encoding="ascii")
-    samples = args.motion_frames if motion else 1
+    samples = sequence_frames or (args.motion_frames if motion else 1)
     argv = [
         str(args.engine), "-iwad", str(args.iwad), "-file", str(args.flashlight), str(args.fixture),
         "-stdout", "-nostartup", "-noautoload", "-noautoexec", "-nosound", "-nojoy", "-rngseed", "2002",
@@ -121,7 +121,7 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
         "+vid_maxfps", "0", "+gl_precache", "true", "+screenshot_type", "png",
         "+screenshot_quiet", "true", "+map", map_name,
     ]
-    if motion:
+    if motion or sequence_frames:
         argv.insert(argv.index("+vid_rendermode"), "-sdvkobservepngs")
     log = folder / "engine.log"
     elapsed = bounded_run(argv, args.engine.parent, log, args.environment)
@@ -292,6 +292,84 @@ def verify_motion(args, capture_result):
             "preview_is_realtime": False}
 
 
+def verify_lifecycle(args, capture_result, unshadowed, shadowed):
+    _, state, raw, messages = capture_result
+    poses = verify_presented_poses(raw)
+    pattern = (r"FLC_LIFE render_tic=(\d+) phase=(\d+) generation=(\d+) tid=(\d+) "
+               r"exists=(\d+) solid=(\d+) health=(\d+)")
+    tick_states = {}
+    for match in re.finditer(pattern, messages):
+        tic, phase, generation, tid, exists, solid, health = map(int, match.groups())
+        require(tic not in tick_states, f"Duplicate lifecycle state for completed tic {tic}")
+        tick_states[tic] = dict(phase=phase, generation=generation, tid=tid,
+                                exists=exists, solid=solid, health=health)
+    shadow_rows = defaultdict(list)
+    png_rows = {}
+    for row in raw["records"]:
+        if row["kind"] == "flashlight-shadow":
+            shadow_rows[row["frame"]].append(row["data"])
+        elif row["kind"] == "frame-sequence":
+            require(row["frame"] not in png_rows, "Duplicate lifecycle completed-frame image")
+            png_rows[row["frame"]] = row["data"]
+    frames = [row for row in raw["records"] if row["kind"] == "frame"]
+    require(len(png_rows) == len(frames), "Missing lifecycle completed-frame images")
+    phases = defaultdict(int)
+    generations = set()
+    rows = []
+    for row in frames:
+        index, frame = row["frame"], row["data"]
+        tic = frame["level_tic"]
+        require(tic in tick_states, f"No actual lifecycle state for rendered tic {tic}")
+        actor = tick_states[tic]
+        phase, generation = actor["phase"], actor["generation"]
+        require(generation >= 1 and phase in (0, 1, 2, 3), "Malformed lifecycle phase")
+        casts = phase in (0, 3)
+        require(bool(actor["exists"]) == (phase != 2) and bool(actor["solid"]) == casts
+                and actor["health"] == (1000000 if casts else 0)
+                and actor["tid"] == (1000 + generation if phase != 2 else 0),
+                f"Fixture did not enter its declared lifecycle phase at tic {tic}")
+        require(frame["shadow_puppets"]["active"] == (2 if casts else 0),
+                f"Stale or missing native shadow ownership at lifecycle tic {tic}")
+        actual = [record for record in shadow_rows[index] if record.get("mode", 0) > 0]
+        if casts:
+            require(len(actual) == 1 and actual[0]["casters"] == 1 and actual[0]["offscreen_casters"] == 1,
+                    f"Wrong native caster set at lifecycle tic {tic}")
+            sample = actual[0]
+            require(sample["caster_snapshot_complete"] and len(sample["caster_snapshot"]) == 1,
+                    f"Missing semantic caster snapshot at lifecycle tic {tic}")
+            caster = sample["caster_snapshot"][0]
+            require(caster["tid"] == actor["tid"] and caster["class"] == "SDVKContinuityBlocker"
+                    and caster["solid"] and caster["health"] == actor["health"],
+                    f"Wrong actor generation owns the native shadow at lifecycle tic {tic}")
+            generations.add(generation)
+        else:
+            require(not actual, f"Retired actor still submitted native shadow geometry at tic {tic}")
+        png = png_rows[index]
+        require(png["level_tic"] == tic and png["map"] == "FLCLIFE",
+                f"Lifecycle image did not belong to completed frame {index}")
+        path = args.out / "lifecycle" / png["image"]
+        with Image.open(path) as image:
+            metric = unchanged(image.convert("RGB"), shadowed if casts else unshadowed,
+                               f"Lifecycle phase {phase} tic {tic}")
+        phases[phase] += 1
+        rows.append({"frame": index, "level_tic": tic, **actor, "native_mode": 2 if casts else 0,
+                     "image": path.relative_to(args.out).as_posix(), **metric})
+    # Require a real sampled destruction followed by a later new generation.
+    retired = None
+    recreated = 0
+    for row in rows:
+        if row["phase"] == 2:
+            retired = row["generation"]
+        if row["phase"] == 3 and retired is not None and row["generation"] > retired:
+            recreated += 1
+            retired = None
+    require(set(phases) == {0, 1, 2, 3} and recreated > 0,
+            f"Lifecycle coverage unavailable: phase samples={dict(phases)}, sampled recreations={recreated}")
+    return {**poses, "status": "PASS", "phase_samples": dict(phases), "actor_generations": sorted(generations),
+            "sampled_destroy_recreate_transitions": recreated, "frames": rows,
+            "identity_basis": "fixture generation and actual submitted caster TID; no pointer reuse assumption"}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", type=Path, required=True)
@@ -352,6 +430,9 @@ def main():
         require(results["wide-on"][1]["active_modes"] == [2], "Wide control never projected the visible caster")
         require(results["door-on"][1]["active_modes"] == [0], "Closed door did not reject the caster")
         require(results["beam-off-depth"][1]["active_modes"] == [0], "A disabled flashlight retained shadow ownership")
+        result = capture(args, "lifecycle", 2, True, map_name="FLCLIFE", sequence_frames=48)
+        report["captures"]["lifecycle"] = result[1]
+        report["lifecycle"] = verify_lifecycle(args, result, results["narrow-off"][0], results["narrow-depth"][0])
         result = capture(args, "motion", 2, True, map_name="FLCMOVE", fov=90, motion=True)
         report["captures"]["motion"] = result[1]
         report["motion"] = verify_motion(args, result)

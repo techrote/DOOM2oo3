@@ -116,5 +116,13 @@ preview GIF uses a declared fixed playback delay and is not a realtime speed
 claim. Raw PNGs, observer JSON, logs, command lines and hashes are retained,
 including failures.
 
+A separate 48-frame capped sequence follows one actual caster through solid,
+nonsolid corpse, destroyed and recreated phases in the same process. Phase logs
+are joined to completed frame tics; bounded state observations record each
+submitted caster's semantic TID, class, solidity and health. Shadowed and
+unshadowed pixels are compared with their static controls after every phase.
+The test requires a sampled destruction followed by a new actor generation;
+it makes no claim about allocator pointer reuse.
+
 The fixture and verifier are prepared native tests; their existence does not
 assert that any capture or image comparison has been executed.

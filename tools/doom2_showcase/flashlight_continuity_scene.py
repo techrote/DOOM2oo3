@@ -92,14 +92,65 @@ class SDVKContinuityFill : PointLightAttenuated
 }
 class SDVKContinuityHandler : EventHandler
 {
+    SDVKContinuityBlocker LifeActor;
+    int LifeGeneration;
+
+    void LifecycleTick()
+    {
+        int phase = (level.time / 8) % 4;
+        if (LifeGeneration == 0)
+        {
+            let actors = level.CreateActorIterator(101, "SDVKContinuityBlocker");
+            LifeActor = SDVKContinuityBlocker(actors.Next());
+            LifeGeneration = 1;
+            if (LifeActor != null) LifeActor.ChangeTid(1000 + LifeGeneration);
+        }
+        if (phase == 0 || phase == 3)
+        {
+            if (LifeActor == null)
+            {
+                LifeGeneration++;
+                LifeActor = SDVKContinuityBlocker(Actor.Spawn("SDVKContinuityBlocker", (-20,-32,0), NO_REPLACE));
+                if (LifeActor != null) LifeActor.ChangeTid(1000 + LifeGeneration);
+            }
+            if (LifeActor != null)
+            {
+                LifeActor.Health = 1000000;
+                LifeActor.bSolid = true;
+                LifeActor.bShootable = true;
+            }
+        }
+        else if (phase == 1 && LifeActor != null)
+        {
+            LifeActor.Health = 0;
+            LifeActor.bSolid = false;
+            LifeActor.bShootable = false;
+        }
+        else if (phase == 2 && LifeActor != null)
+        {
+            LifeActor.Destroy();
+            LifeActor = null;
+        }
+        // WorldTick runs before Level->time++ in P_Ticker. Tag the completed
+        // tic explicitly so the verifier joins real state to rendered frames.
+        Console.Printf("FLC_LIFE render_tic=%d phase=%d generation=%d tid=%d exists=%d solid=%d health=%d",
+            level.time + 1, phase, LifeGeneration, LifeActor != null ? LifeActor.tid : 0,
+            LifeActor != null, LifeActor != null && LifeActor.bSolid, LifeActor != null ? LifeActor.Health : 0);
+    }
+
     override void WorldTick()
     {
-        if (level.MapName != "FLCSTILL" && level.MapName != "FLCDOOR" && level.MapName != "FLCMOVE") return;
+        if (level.MapName != "FLCSTILL" && level.MapName != "FLCDOOR" && level.MapName != "FLCMOVE" && level.MapName != "FLCLIFE") return;
         if (level.time == 1)
         {
             let lamp = SDVKLocalFlashlightHandler(EventHandler.Find("SDVKLocalFlashlightHandler"));
             let setting = CVar.FindCVar('flc_beam');
             if (lamp != null) lamp.Enabled[0] = setting != null && setting.GetBool();
+        }
+        if (level.MapName == "FLCLIFE")
+        {
+            LifecycleTick();
+            return;
         }
         if (level.MapName != "FLCMOVE")
         {
@@ -143,6 +194,7 @@ def build(path):
         "maps/FLCSTILL.wad": wad("FLCSTILL", room(False).text()),
         "maps/FLCDOOR.wad": wad("FLCDOOR", room(True).text()),
         "maps/FLCMOVE.wad": wad("FLCMOVE", room(False).text()),
+        "maps/FLCLIFE.wad": wad("FLCLIFE", room(False).text()),
         "sprites/FCLBA0.png": blocker(),
         "textures/FCLWALL.png": png(Image.new("RGB", (64, 64), (100, 100, 100))),
         "textures/FCLFLOOR.png": png(Image.new("RGB", (64, 64), (88, 88, 88))),
@@ -154,6 +206,7 @@ DoomEdNums {{ {BLOCKER} = SDVKContinuityBlocker {FILL} = SDVKContinuityFill }}
 map FLCSTILL "Off-screen caster continuity" {{ next = "FLCDOOR" nointermission }}
 map FLCDOOR "Closed door negative" {{ next = "FLCSTILL" nointermission }}
 map FLCMOVE "Uncapped moving flashlight" {{ next = "FLCSTILL" nointermission }}
+map FLCLIFE "Caster lifetime continuity" {{ next = "FLCSTILL" nointermission }}
 ''',
     }
     path.parent.mkdir(parents=True, exist_ok=True)

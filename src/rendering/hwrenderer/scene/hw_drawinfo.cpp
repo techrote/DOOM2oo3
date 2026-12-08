@@ -918,9 +918,26 @@ void HWDrawInfo::RenderScene(FRenderState &state)
 				state.SetShadowPuppetReceiver(true);
 				gl_shadow_puppets_active = puppetMode;
 				if (SdvkDiagnostics::StateEnabled())
+				{
+					// Semantic identities qualify retirement/recreation without
+					// treating an allocator address as a durable actor identity.
+					std::string observedCasters = "[";
+					unsigned observedCount = 0;
+					for (const auto* actor : puppet.Casters)
+					{
+						if (observedCount == 64) break;
+						if (observedCount++) observedCasters += ',';
+						observedCasters += SdvkObservation::Object().Int("tid", actor->tid)
+							.Str("class", actor->GetClass()->TypeName.GetChars()).Int("health", actor->health)
+							.Bool("solid", !!(actor->flags & MF_SOLID)).Json();
+					}
+					observedCasters += ']';
 					SdvkDiagnostics::Emit("flashlight-shadow", SdvkObservation::Object()
 						.Int("mode", puppetMode).Int("casters", puppet.Casters.size())
-						.Int("offscreen_casters", puppet.OffscreenCasters).Int("mask_pieces", puppet.Budget.Used).Json());
+						.Int("offscreen_casters", puppet.OffscreenCasters).Int("mask_pieces", puppet.Budget.Used)
+						.Raw("caster_snapshot", observedCasters)
+						.Bool("caster_snapshot_complete", observedCount == puppet.Casters.size()).Json());
+				}
 			}
 		}
 		if (puppet.Budget.Exhausted && SdvkDiagnostics::StateEnabled())
