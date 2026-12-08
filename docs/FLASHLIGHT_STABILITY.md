@@ -1,0 +1,53 @@
+# Moving flashlight: investigation and current boundary
+
+PR [#215](https://github.com/techrote/DOOM2oo3/pull/215) failed the owner's
+15 November 2026 physical Windows playtest: the moving flashlight flickered,
+tore and appeared to reorient. Its software-Vulkan passes remain adverse-context
+evidence, not evidence of physical correction. The staged repair
+`ebda4235b21abaf8f94dafe7a7bff9136ddd5460` excluded player pawns from the old
+actor-silhouette selector; that repair was never established by another owner
+playtest in #215. Neither that PR nor issue #204 is closed by this work.
+
+## Causal findings
+
+- #215's source light is a separate `SpotLight` actor. Excluding only the light's
+  actor does not exclude the player's interpolated pawn. A near-eye pawn can
+  become a moving occluder. This is a source-level causal hypothesis for the
+  reported failure, not a retrospective measurement of the owner's GPU.
+- The later [fork #7](https://github.com/techronomicon-labs/Doom2OO3/pull/7),
+  merge `7c4a717dc9541beb1b72bf3c7c76dfa8165da634`, excludes all player pawns
+  from flashlight casters and ties the beam, mount and shadow projection to the
+  displayed view. The cumulative candidate uses that implementation, not a
+  second competing copy of #215's four-caster SSBO path. The donor's reported
+  Windows tests remain donor evidence; they do not qualify this candidate.
+- The donor still switched its depth-projection up axis at
+  `abs(forward.y) = 0.98`. A smoothly pitching lamp could abruptly rotate the
+  depth texel grid. The candidate carries the presented head-up vector through
+  the same optical frame and projects it perpendicular to the beam. The basis
+  remains continuous at steep pitches and through vertical. No simulation
+  position, actor angle, collision or demo state is modified.
+- Invalid/nonfinite optical-frame data falls back to ordinary lighting. Older
+  flashlight packages without head-local vectors retain their actor pose.
+
+## Focused CPU check
+
+Run `python tools/doom2_showcase/test_flashlight_frame.py` with a C++17 compiler.
+The fixture compiles the production optical-frame helper and compares it with
+an independent Euler-matrix oracle. It exercises moving/settled eye poses,
+mount offsets, roll, steep pitch, both vertical poles and malformed data.
+
+The initial execution passed 68,521 assertions. The minimum dot product
+between adjacent candidate up vectors in the 0.01-degree pitch sweep was
+`0.999999984769`. The retained donor implementation reached
+`-0.724450097297`, so the negative control still distinguishes its discontinuity.
+These are optical-frame calculations, not gameplay captures or GPU timings.
+
+## Physical acceptance remains open
+
+The existing physical-GPU stop remains in force. This work performs no physical
+GPU stress or driver changes and does not claim physical flashlight correction
+or owner acceptance. The portable evaluator starts with flashlight shadows off;
+the owner can compare Off, Stencil and Depth using **J** or the **O** settings.
+The current source must still be judged in an authorized Windows playtest,
+including walking/turning, close enemies, steep aim, doors, actor animation,
+wide/tall beams, save/load, and map transitions.

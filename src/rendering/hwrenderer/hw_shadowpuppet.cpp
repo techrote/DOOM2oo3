@@ -5,6 +5,7 @@
 #include "g_levellocals.h"
 #include "hw_cvars.h"
 #include "hw_flashlight.h"
+#include "hw_flashlightframe.h"
 #include "hw_shadowpuppet.h"
 #include "hwrenderer/scene/hw_drawcontext.h"
 #include "hwrenderer/scene/hw_drawinfo.h"
@@ -412,7 +413,10 @@ bool BuildShadowPuppetScene(HWDrawInfo& di, HWShadowPuppetScene& scene, bool ste
 	if (!scene.Mesh.Triangles.Size())
 		return false;
 	const FVector3 aim = origin + forward;
-	const FVector3 up = std::abs(forward.Y) < 0.98f ? FVector3(0, 1, 0) : FVector3(0, 0, 1);
+	DVector3 worldUp;
+	if (!HWFlashlightProjectionUp(DVector3(forward.X, forward.Z, forward.Y), HWSpotUp(beam), worldUp))
+		return false;
+	const FVector3 up = RenderPosition(worldUp);
 	VSMatrix lightView = VSMatrix::identity(), projection = VSMatrix::identity();
 	lightView.lookAt(origin.X, origin.Y, origin.Z, aim.X, aim.Y, aim.Z, up.X, up.Y, up.Z);
 	projection.perspective(float(2.0 * halfAngle), 1.f, 1.f, radius + 32.f);

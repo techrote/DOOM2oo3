@@ -9,7 +9,7 @@ struct FRenderViewpoint;
 struct HWFlashlightPose
 {
 	const FDynamicLight* Light;
-	DVector3 Position, Direction;
+	DVector3 Position, Direction, Up;
 };
 
 // One head transform for all spotlight lobes and both eyes. Render workers
@@ -34,3 +34,4 @@ const HWFlashlightPose* HWPresentedFlashlight(const FDynamicLight* light);
 DVector3 HWLightPosition(const FDynamicLight* light);
 DVector3 HWLightPositionRelative(const FDynamicLight* light, int portalGroup);
 DVector3 HWSpotDirection(const FDynamicLight* light);
+DVector3 HWSpotUp(const FDynamicLight* light);
