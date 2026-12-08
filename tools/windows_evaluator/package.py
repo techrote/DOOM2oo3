@@ -76,7 +76,7 @@ def copy_source_tree(source: Path, output: Path) -> None:
         if not path.is_file() or "__pycache__" in path.parts:
             continue
         relative = path.relative_to(source)
-        if path.suffix not in (".py", ".ps1") and relative.parts[0] != "flashlight":
+        if path.suffix not in (".py", ".ps1") and relative.parts[0] != "flashlight" and relative.as_posix() != "original-profile.json":
             continue
         if path.suffix.lower() in (".wad", ".pk3", ".zip", ".png", ".lmp"):
             raise ValueError(f"Generated or game content in source input: {relative}")
