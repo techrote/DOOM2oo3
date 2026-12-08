@@ -32,8 +32,13 @@ foreach ($entry in $manifest.files.PSObject.Properties) {
     ++$count
 }
 foreach ($required in @('runtime/vkdoom.exe', 'runtime/vktool.exe', 'runtime/game_support.pk3',
-                        'Local-Flashlight.pk3', 'tools/material-generator/Build-Materials.exe', 'Play-Windows.ps1')) {
+                        'Local-Flashlight.pk3', 'tools/material-generator/Build-Materials.exe', 'Play-Windows.ps1', 'WINDOWS-IMPORTS.json')) {
     if ($null -eq $manifest.files.PSObject.Properties[$required]) { throw "Required file is not listed: $required" }
+}
+$imports = Get-Content -LiteralPath (Join-Path $packageRoot 'WINDOWS-IMPORTS.json') -Raw | ConvertFrom-Json
+if ($imports.status -ne 'PASS' -or $imports.source.commit -ne $manifest.source.commit -or
+    $imports.host_PATH_used -ne $false -or $imports.generator_internal_used -ne $false) {
+    throw 'Native dependency audit is missing or does not match the package source.'
 }
 if (-not $Quiet) { Write-Host "Verified $count files from source $($manifest.source.commit). Physical GPU acceptance: pending." }
 return $manifest

@@ -340,7 +340,7 @@ def run(args):
         "iwad_sha256": IWAD_SHA256, "software_vulkan": args.require_software,
         "physical_gpu_acceptance": False, "status": "RUNNING", "cases": {}, "failures": [],
         "performance_scope": "Matched frozen-view CPU RenderView samples, not display FPS or hardware-GPU performance.",
-        "motion_scope": "Native rendered game frames in order at a fixed preview rate; original gameplay remains live.",
+        "motion_scope": "Native frames in order at a fixed preview rate; live original gameplay. Tic-capped input replay does not qualify between-tic flashlight interpolation.",
     }
 
     def save():
@@ -398,7 +398,7 @@ def run(args):
         for name in ("entryway", "underhalls"):
             map_name, pose = VIEWS[name]
             # Reverse the order on the second repeat to expose warm-cache/order effects.
-            for repeat, order in enumerate((("off", "stencil", "depth"), ("depth", "stencil", "off")), 1):
+            for repeat, order in enumerate((("original", "off", "stencil", "depth"), ("depth", "stencil", "off", "original")), 1):
                 for mode in order:
                     attempt(f"timing-{name}-{repeat}-{mode}", map_name, pose, mode, timing=True)
     report["status"] = "FAIL" if report["failures"] else "PASS"

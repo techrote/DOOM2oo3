@@ -19,6 +19,18 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ env.SOURCE_SHA }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          architecture: x64
+      - name: Install portable material-tool dependencies
+        run: python -m pip install --disable-pip-version-check -r tools/windows_evaluator/requirements.txt
+      - name: Check source generator and delivery guards
+        run: |
+          python -m unittest discover -s tools/windows_evaluator -p "test_*.py" -v
+          if ($LASTEXITCODE -ne 0) { throw "Delivery unit tests failed" }
+          python tools/doom2_showcase/test_showcase.py
+          if ($LASTEXITCODE -ne 0) { throw "Showcase unit tests failed" }
       - name: Configure Vulkan Doom engine
         run: cmake -S . -B build/windows -G "Visual Studio 17 2022" -A x64 -DPK3_QUIET_ZIPDIR=ON
       - name: Compile engine and resources
@@ -27,26 +39,53 @@ jobs:
         shell: pwsh
         run: |
           & "./build/windows/RelWithDebInfo/vkdoom.exe" --version
+          if ($LASTEXITCODE -ne 0) { throw "Engine identity failed" }
           & "./build/windows/RelWithDebInfo/vktool.exe" --version
-      - name: Build unprivileged standalone flashlight
-        run: python tools/doom2_showcase/build.py --out build/flashlight-ci
-      - name: Check add-on package
-        shell: pwsh
-        run: |
-          if (-not (Test-Path "build/flashlight-ci/Local-Flashlight.pk3")) { throw "Flashlight package missing" }
+          if ($LASTEXITCODE -ne 0) { throw "Tool identity failed" }
           $observed = git rev-parse HEAD
           if ($observed -ne $env:SOURCE_SHA) { throw "Checkout does not match the requested source" }
           Set-Content build/windows/RelWithDebInfo/source-sha $observed -Encoding ascii
-      - name: Retain the compiled Windows runtime
+      - name: Build standalone source flashlight and material tool
+        run: |
+          python tools/doom2_showcase/build.py --out build/flashlight-ci
+          if ($LASTEXITCODE -ne 0) { throw "Flashlight build failed" }
+          python tools/windows_evaluator/freeze_generator.py --out build/material-generator
+          if ($LASTEXITCODE -ne 0) { throw "Frozen material tool build failed" }
+      - name: Package the exact-source Windows evaluator
+        run: |
+          python tools/windows_evaluator/package.py --build build/windows/RelWithDebInfo --generator build/material-generator --flashlight build/flashlight-ci/Local-Flashlight.pk3 --out build/portable/Doom2OO3 --expected-commit "$env:SOURCE_SHA"
+          if ($LASTEXITCODE -ne 0) { throw "Evaluator package failed source or payload verification" }
+      - name: Archive verified portable evaluator
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path build/windows-evaluator | Out-Null
+          $zip = "build/windows-evaluator/Doom2OO3-Windows-$($env:SOURCE_SHA.Substring(0, 12)).zip"
+          Compress-Archive -Path build/portable/Doom2OO3/* -DestinationPath $zip -CompressionLevel Optimal
+          $hash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $([IO.Path]::GetFileName($zip))" | Set-Content "$zip.sha256" -Encoding ascii
+          "Portable evaluator source: $env:SOURCE_SHA" >> $env:GITHUB_STEP_SUMMARY
+          "Archive SHA-256: $hash" >> $env:GITHUB_STEP_SUMMARY
+          "Physical GPU moving-flashlight acceptance: PENDING" >> $env:GITHUB_STEP_SUMMARY
+      - name: Exercise the extracted ZIP, Windows launcher and frozen generator
+        run: |
+          $zip = "build/windows-evaluator/Doom2OO3-Windows-$($env:SOURCE_SHA.Substring(0, 12)).zip"
+          Expand-Archive -LiteralPath $zip -DestinationPath 'build/extracted payload/Doom2OO3'
+          ./tools/windows_evaluator/Test-Evaluator.ps1 -Package 'build/extracted payload/Doom2OO3'
+      - name: Deliver portable Windows evaluator
         uses: actions/upload-artifact@v4
         with:
-          name: windows-runtime-${{ github.run_attempt }}
-          path: |
-            build/windows/RelWithDebInfo/
-            !build/windows/RelWithDebInfo/*.pdb
-            !build/windows/RelWithDebInfo/*.ilk
-            !build/windows/RelWithDebInfo/*.exp
-            !build/windows/RelWithDebInfo/*.lib
-            build/flashlight-ci/Local-Flashlight.pk3
+          name: Doom2OO3-Windows-${{ env.SOURCE_SHA }}
+          path: build/windows-evaluator/
           if-no-files-found: error
+          compression-level: 0
+          retention-days: 14
+      - name: Retain packaging diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-packaging-failure-${{ github.run_attempt }}
+          path: |
+            build/freeze-materials/work/Build-Materials/warn-Build-Materials.txt
+            build/windows/CMakeFiles/CMakeConfigureLog.yaml
+          if-no-files-found: ignore
           retention-days: 7

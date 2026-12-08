@@ -29,8 +29,15 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y libsdl2-dev libvpx-dev libgtk-3-dev libwebp-dev libdbus-1-dev libbz2-dev libx11-dev
+          sudo apt-get install -y libsdl2-dev libvpx-dev libgtk-3-dev libwebp-dev libdbus-1-dev libbz2-dev libx11-dev python3-numpy python3-pil
           python3 tools/fetch_build_deps.py --platform linux --output build/deps
+      - name: Run focused material, flashlight and delivery checks
+        env:
+          CXX: g++
+        run: |
+          /usr/bin/python3 -m unittest discover -s tools/doom2_showcase -p 'test_*.py' -v
+          /usr/bin/python3 -m unittest discover -s tools/windows_evaluator -p 'test_*.py' -v
+          /usr/bin/python3 -m unittest discover -s tools/ci -p 'test_*.py' -v
       - name: Build once and package the source-matched runtime
         run: |
           cmake -S . -B build/linux -DCMAKE_BUILD_TYPE=RelWithDebInfo -DCMAKE_PREFIX_PATH="$PWD/build/deps/zmusic" -DPK3_QUIET_ZIPDIR=ON
@@ -110,9 +117,251 @@ jobs:
           path: evidence/
           retention-days: 5
 
+
+  renaissance:
+    name: Original-map captures and matched CPU measurements
+    needs: build
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'renaissance/dynamic-lighting-003') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref_name == 'renaissance/dynamic-lighting-003')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: build/runtime-artifacts
+          merge-multiple: true
+      - name: Verify the source-bound runtime
+        id: runtime
+        run: |
+          (cd build/runtime-artifacts && sha256sum --check linux-runtime.tar.sha256)
+          mkdir -p build/runtime
+          tar -xf build/runtime-artifacts/linux-runtime.tar -C build/runtime
+          test "$(cat build/runtime/source-sha)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+      - name: Install bounded software-rendering tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y mesa-vulkan-drivers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy ffmpeg
+      - name: Prepare owner-provided private map inputs
+        id: inputs
+        run: |
+          mkdir -p build/input
+          curl --fail --location --connect-timeout 20 --max-time 90 --retry 2 -o build/input/doom2.wad https://raw.githubusercontent.com/techronomicon-labs/Doom2OO3/7c4a717dc9541beb1b72bf3c7c76dfa8165da634/assets/wads/doom2.wad
+          curl --fail --location --connect-timeout 20 --max-time 90 --retry 2 -o build/input/DBP50.wad https://raw.githubusercontent.com/techronomicon-labs/Doom2OO3/7c4a717dc9541beb1b72bf3c7c76dfa8165da634/assets/wads/DBP50.wad
+          printf '%s\n' '31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab  build/input/doom2.wad' 'da722cb243d39e2c3736742df4b69fa9d5c3b4d5e0de53f4a5404dae770e0fd2  build/input/DBP50.wad' | sha256sum --check
+          git fetch --no-tags --depth=1 origin 844b06b7a63f105a0b7bb6f98b57fcb636256149
+      - name: Compare all original Doom II and DBP50 material payloads
+        id: original
+        continue-on-error: true
+        run: |
+          /usr/bin/python3 tools/doom2_showcase/verify_original_materials.py --doom2 build/input/doom2.wad --dbp50 build/input/DBP50.wad --baseline-ref 844b06b7a63f105a0b7bb6f98b57fcb636256149 --out build/original-materials
+      - name: Generate local enhanced materials
+        run: |
+          /usr/bin/python3 tools/doom2_showcase/build.py --doom2 build/input/doom2.wad --out build/capture-addons --material-profile renaissance --relief --sprite-relief --emitter-lighting --emissive-surfaces > build/material-generation.log 2>&1
+      - name: Capture original maps, moving actors and interactions
+        id: capture
+        continue-on-error: true
+        run: |
+          doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
+          test -n "$doom_lvp_icd"
+          test "$(printf '%s\n' "$doom_lvp_icd" | wc -l)" -eq 1
+          export VK_DRIVER_FILES="$doom_lvp_icd"
+          export LD_LIBRARY_PATH="$PWD/build/runtime/lib"
+          xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' timeout --kill-after=10s 1200s \
+            /usr/bin/python3 tools/doom2_showcase/capture_renaissance.py \
+            --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
+            --addons build/capture-addons --out build/evidence-renaissance \
+            --source-sha "$SOURCE_SHA" --require-software
+      - name: Retain input-generation and comparison receipts
+        if: always()
+        run: |
+          mkdir -p build/evidence-renaissance/logs build/evidence-renaissance/timings
+          if test -f build/material-generation.log; then cp build/material-generation.log build/evidence-renaissance/logs/; fi
+          if test -d build/original-materials; then
+            cp build/original-materials/*.log build/evidence-renaissance/logs/ 2>/dev/null || true
+            if test -f build/original-materials/original-profile-comparison.json; then
+              cp build/original-materials/original-profile-comparison.json build/evidence-renaissance/timings/
+            fi
+          fi
+      - name: Retain complete successful and adverse capture evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renaissance-captures-${{ env.SOURCE_SHA }}-${{ github.run_attempt }}
+          path: |
+            build/evidence-renaissance/report.json
+            build/evidence-renaissance/stills/
+            build/evidence-renaissance/motion/
+            build/evidence-renaissance/timings/
+            build/evidence-renaissance/logs/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
+      - name: Publish selected native captures for review
+        if: always() && steps.runtime.outcome == 'success' && steps.inputs.outcome == 'success'
+        env:
+          EVIDENCE_BRANCH: evidence/dynamic-lighting-003/${{ env.SOURCE_SHA }}
+          ATTEMPT: run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+        run: |
+          /usr/bin/python3 tools/ci/stage_capture_evidence.py --source build/evidence-renaissance --out build/evidence-stage --source-sha "$SOURCE_SHA"
+          if git ls-remote --exit-code --heads origin "$EVIDENCE_BRANCH" >/dev/null; then
+            git fetch --depth=1 origin "$EVIDENCE_BRANCH"
+            git worktree add --detach build/evidence-publish FETCH_HEAD
+          else
+            git worktree add --detach build/evidence-publish HEAD
+            git -C build/evidence-publish checkout --orphan "$EVIDENCE_BRANCH"
+            git -C build/evidence-publish rm -rf --quiet .
+          fi
+          test ! -e "build/evidence-publish/$ATTEMPT"
+          cp -r build/evidence-stage "build/evidence-publish/$ATTEMPT"
+          printf '# Native capture attempts\n\nLatest retained attempt: [%s](%s/README.md).\n\nSource: %s. Physical GPU acceptance remains pending.\n' "$ATTEMPT" "$ATTEMPT" "$SOURCE_SHA" > build/evidence-publish/README.md
+          git -C build/evidence-publish config user.name 'Doom2OO3 capture workflow'
+          git -C build/evidence-publish config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C build/evidence-publish add README.md "$ATTEMPT"
+          git -C build/evidence-publish commit -m "Retain native evidence for $SOURCE_SHA ($ATTEMPT)"
+          git -C build/evidence-publish push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
+          printf 'Review captures: https://github.com/%s/tree/%s/%s\n\nPhysical GPU acceptance: PENDING\n' "$GITHUB_REPOSITORY" "$EVIDENCE_BRANCH" "$ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Require material equivalence and all requested captures
+        if: always()
+        env:
+          ORIGINAL: ${{ steps.original.outcome }}
+          CAPTURE: ${{ steps.capture.outcome }}
+        run: |
+          test "$ORIGINAL" = success
+          test "$CAPTURE" = success
+
+
+  focused-native:
+    name: Native flashlight continuity and material emission
+    needs: build
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'renaissance/dynamic-lighting-003') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref_name == 'renaissance/dynamic-lighting-003')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.build.outputs.artifact-id }}
+          path: build/runtime-artifacts
+          merge-multiple: true
+      - name: Verify same-run source and runtime
+        id: runtime
+        run: |
+          (cd build/runtime-artifacts && sha256sum --check linux-runtime.tar.sha256)
+          mkdir -p build/runtime
+          tar -xf build/runtime-artifacts/linux-runtime.tar -C build/runtime
+          test "$(cat build/runtime/source-sha)" = "$SOURCE_SHA"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+      - name: Install software Vulkan and image tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y mesa-vulkan-drivers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy
+      - name: Prepare source-pinned private original input
+        id: inputs
+        run: |
+          mkdir -p build/input build/evidence-focused
+          curl --fail --location --connect-timeout 20 --max-time 90 --retry 2 -o build/input/doom2.wad https://raw.githubusercontent.com/techronomicon-labs/Doom2OO3/7c4a717dc9541beb1b72bf3c7c76dfa8165da634/assets/wads/doom2.wad
+          printf '%s\n' '31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab  build/input/doom2.wad' | sha256sum --check
+      - name: Generate enhanced source materials
+        run: |
+          timeout --kill-after=10s 300s /usr/bin/python3 tools/doom2_showcase/build.py --doom2 build/input/doom2.wad --out build/capture-addons --material-profile renaissance --relief --sprite-relief --emitter-lighting --emissive-surfaces > build/evidence-focused/material-generation.log 2>&1
+      - name: Qualify native flashlight ownership and uncapped continuity
+        id: flashlight
+        continue-on-error: true
+        run: |
+          doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
+          test -n "$doom_lvp_icd"
+          test "$(printf '%s\n' "$doom_lvp_icd" | wc -l)" -eq 1
+          export VK_DRIVER_FILES="$doom_lvp_icd"
+          export LD_LIBRARY_PATH="$PWD/build/runtime/lib"
+          xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' timeout --kill-after=10s 600s \
+            /usr/bin/python3 tools/doom2_showcase/capture_flashlight_continuity.py \
+            --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
+            --addons build/capture-addons --out build/evidence-focused/flashlight \
+            --source-sha "$SOURCE_SHA" --require-software \
+            > build/evidence-focused/flashlight-driver.log 2>&1
+      - name: Qualify native self emission and material restoration
+        id: materials
+        continue-on-error: true
+        run: |
+          doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
+          test -n "$doom_lvp_icd"
+          test "$(printf '%s\n' "$doom_lvp_icd" | wc -l)" -eq 1
+          export VK_DRIVER_FILES="$doom_lvp_icd"
+          export LD_LIBRARY_PATH="$PWD/build/runtime/lib"
+          xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' timeout --kill-after=10s 600s \
+            /usr/bin/python3 tools/doom2_showcase/capture_material_emission.py \
+            --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
+            --addons build/capture-addons --out build/evidence-focused/materials \
+            --source-sha "$SOURCE_SHA" > build/evidence-focused/material-driver.log 2>&1
+      - name: Retain all successful and adverse focused evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: focused-native-${{ env.SOURCE_SHA }}-${{ github.run_attempt }}
+          path: |
+            build/evidence-focused/**/*.png
+            build/evidence-focused/**/*.gif
+            build/evidence-focused/**/*.json
+            build/evidence-focused/**/*.log
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 14
+      - name: Publish sparse focused evidence without fixture packages
+        if: always() && steps.runtime.outcome == 'success' && steps.inputs.outcome == 'success'
+        env:
+          EVIDENCE_BRANCH: evidence/dynamic-lighting-003-focused/${{ env.SOURCE_SHA }}
+          ATTEMPT: run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+        run: |
+          /usr/bin/python3 tools/ci/stage_focused_evidence.py --source build/evidence-focused --out build/focused-stage --source-sha "$SOURCE_SHA"
+          if git ls-remote --exit-code --heads origin "$EVIDENCE_BRANCH" >/dev/null; then
+            git fetch --depth=1 origin "$EVIDENCE_BRANCH"
+            git worktree add --detach build/focused-publish FETCH_HEAD
+          else
+            git worktree add --detach build/focused-publish HEAD
+            git -C build/focused-publish checkout --orphan "$EVIDENCE_BRANCH"
+            git -C build/focused-publish rm -rf --quiet .
+          fi
+          test ! -e "build/focused-publish/$ATTEMPT"
+          cp -r build/focused-stage "build/focused-publish/$ATTEMPT"
+          printf '# Focused native capture attempts\n\nLatest retained attempt: [%s](%s/README.md).\n\nSource: %s. Physical GPU acceptance remains pending.\n' "$ATTEMPT" "$ATTEMPT" "$SOURCE_SHA" > build/focused-publish/README.md
+          git -C build/focused-publish config user.name 'Doom2OO3 capture workflow'
+          git -C build/focused-publish config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C build/focused-publish add README.md "$ATTEMPT"
+          git -C build/focused-publish commit -m "Retain focused native evidence for $SOURCE_SHA ($ATTEMPT)"
+          git -C build/focused-publish push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
+          printf 'Focused evidence: https://github.com/%s/tree/%s/%s\n\nPhysical GPU acceptance: PENDING\n' "$GITHUB_REPOSITORY" "$EVIDENCE_BRANCH" "$ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Require both independent native harnesses
+        if: always()
+        env:
+          FLASHLIGHT: ${{ steps.flashlight.outcome }}
+          MATERIALS: ${{ steps.materials.outcome }}
+        run: |
+          test "$FLASHLIGHT" = success
+          test "$MATERIALS" = success
+
   result:
     name: Linux Vulkan result
-    needs: [build, vulkan]
+    needs: [build, vulkan, renaissance, focused-native]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -120,6 +369,10 @@ jobs:
         env:
           BUILD: ${{ needs.build.result }}
           VULKAN: ${{ needs.vulkan.result }}
+          RENAISSANCE: ${{ needs.renaissance.result }}
+          FOCUSED: ${{ needs.focused-native.result }}
         run: |
           printf 'Linux build: %s\n\nVulkan matrix: %s\n' "$BUILD" "$VULKAN" >> "$GITHUB_STEP_SUMMARY"
           test "$BUILD" = success && test "$VULKAN" = success
+          test "$RENAISSANCE" = success || test "$RENAISSANCE" = skipped
+          test "$FOCUSED" = success || test "$FOCUSED" = skipped

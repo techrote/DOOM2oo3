@@ -61,7 +61,7 @@ def room(closed):
                 a, b = (xs[col], ys[row]), (xs[col + 1], ys[row])
             level.line(a, b, front, back, texture="FCLWALL")
     level.thing(1, 0, -64, angle=90)
-    level.thing(BLOCKER, -20, -32, angle=270)
+    level.thing(BLOCKER, -20, -32, angle=270, id=101)
     level.thing(FILL, 96, 160, z=64)
     return level
 
@@ -94,9 +94,31 @@ class SDVKContinuityHandler : EventHandler
 {
     override void WorldTick()
     {
-        if (level.time != 1) return;
-        let lamp = SDVKLocalFlashlightHandler(EventHandler.Find("SDVKLocalFlashlightHandler"));
-        if (lamp != null) lamp.Enabled[0] = true;
+        if (level.MapName != "FLCSTILL" && level.MapName != "FLCDOOR" && level.MapName != "FLCMOVE") return;
+        if (level.time == 1)
+        {
+            let lamp = SDVKLocalFlashlightHandler(EventHandler.Find("SDVKLocalFlashlightHandler"));
+            let setting = CVar.FindCVar('flc_beam');
+            if (lamp != null) lamp.Enabled[0] = setting != null && setting.GetBool();
+        }
+        if (level.MapName != "FLCMOVE")
+        {
+            if (level.time == 3) level.SetFrozen(true);
+            return;
+        }
+        let pawn = players[0].mo;
+        if (pawn == null) return;
+        pawn.Vel = (0.12*cos(level.time*6), 0.12*sin(level.time*6), 0);
+        pawn.A_SetAngle(90 + 6*sin(level.time*3), SPF_INTERPOLATE);
+        pawn.A_SetPitch(5*sin(level.time*5), SPF_INTERPOLATE);
+        let actors = level.CreateActorIterator(101, "SDVKContinuityBlocker");
+        let blocker = Actor(actors.Next());
+        if (blocker != null)
+        {
+            blocker.Vel = (0.10*cos(level.time*7), 0.10*sin(level.time*7), 0);
+            Console.Printf("FLC_MOTION tic=%d actor=(%.5f,%.5f,%.5f) pawn=(%.5f,%.5f,%.5f)",
+                level.time, blocker.Pos.X, blocker.Pos.Y, blocker.Pos.Z, pawn.Pos.X, pawn.Pos.Y, pawn.Pos.Z);
+        }
     }
 }
 '''
@@ -106,7 +128,9 @@ def blocker():
     image = Image.new("RGBA", (8, 64))
     draw = ImageDraw.Draw(image)
     draw.rectangle((1, 0, 6, 63), fill=(205, 205, 205, 255))
-    draw.rectangle((3, 24, 4, 39), fill=(0, 0, 0, 0))
+    # Put the opening near the lamp's eye height so its projected light reaches
+    # the visible rear wall instead of falling below the fixture's floor.
+    draw.rectangle((3, 8, 4, 20), fill=(0, 0, 0, 0))
     metadata = PngInfo()
     metadata.add(b"grAb", struct.pack(">ii", 4, 64))
     buffer = io.BytesIO()
@@ -118,15 +142,18 @@ def build(path):
     members = {
         "maps/FLCSTILL.wad": wad("FLCSTILL", room(False).text()),
         "maps/FLCDOOR.wad": wad("FLCDOOR", room(True).text()),
+        "maps/FLCMOVE.wad": wad("FLCMOVE", room(False).text()),
         "sprites/FCLBA0.png": blocker(),
         "textures/FCLWALL.png": png(Image.new("RGB", (64, 64), (100, 100, 100))),
         "textures/FCLFLOOR.png": png(Image.new("RGB", (64, 64), (88, 88, 88))),
         "textures/FCLCEIL.png": png(Image.new("RGB", (64, 64), (80, 80, 80))),
         "ZSCRIPT": ZSCRIPT,
+        "CVARINFO": "server bool flc_beam = true;\n",
         "MAPINFO": f'''GameInfo {{ AddEventHandlers = "SDVKContinuityHandler" }}
 DoomEdNums {{ {BLOCKER} = SDVKContinuityBlocker {FILL} = SDVKContinuityFill }}
 map FLCSTILL "Off-screen caster continuity" {{ next = "FLCDOOR" nointermission }}
 map FLCDOOR "Closed door negative" {{ next = "FLCSTILL" nointermission }}
+map FLCMOVE "Uncapped moving flashlight" {{ next = "FLCSTILL" nointermission }}
 ''',
     }
     path.parent.mkdir(parents=True, exist_ok=True)

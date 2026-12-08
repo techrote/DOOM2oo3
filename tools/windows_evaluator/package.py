@@ -15,6 +15,7 @@ import struct
 import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
+from windows_imports import audit_native_runtime
 
 ROOT = Path(__file__).resolve().parents[2]
 ENGINE_PK3 = (
@@ -76,7 +77,7 @@ def copy_source_tree(source: Path, output: Path) -> None:
         if not path.is_file() or "__pycache__" in path.parts:
             continue
         relative = path.relative_to(source)
-        if path.suffix not in (".py", ".ps1") and relative.parts[0] != "flashlight":
+        if path.suffix not in (".py", ".ps1") and relative.parts[0] != "flashlight" and relative.as_posix() != "original-profile.json":
             continue
         if path.suffix.lower() in (".wad", ".pk3", ".zip", ".png", ".lmp"):
             raise ValueError(f"Generated or game content in source input: {relative}")
@@ -111,6 +112,10 @@ def package(build: Path, generator: Path, flashlight: Path, output: Path,
             raise ValueError("Invalid generator source path")
         if sha256(root / relative) != expected:
             raise ValueError(f"Material generator source changed after freezing: {relative}")
+    # Inspect the linked binary imports, not the worker's installed DLLs. All
+    # packaged DLLs are audited, so an indirect dependency cannot be hidden by
+    # Visual Studio or by the frozen Python tool's separate DLL directory.
+    import_audit = audit_native_runtime(inputs)
     versions = {}
     for name in ("vkdoom.exe", "vktool.exe"):
         result = subprocess.run([str(inputs[name]), "--version"], check=True,
@@ -138,6 +143,8 @@ def package(build: Path, generator: Path, flashlight: Path, output: Path,
         )
         (staged / "build-version.txt").write_text(
             "\n".join(f"{name}\n{text}" for name, text in versions.items()), encoding="utf-8")
+        (staged / "WINDOWS-IMPORTS.json").write_text(
+            json.dumps({"source": identity, **import_audit}, indent=2) + "\n", encoding="utf-8")
         files = {p.relative_to(staged).as_posix(): sha256(p)
                  for p in sorted(staged.rglob("*")) if p.is_file()}
         if any(Path(name).suffix.lower() == ".wad" for name in files):
