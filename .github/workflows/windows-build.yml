@@ -55,8 +55,6 @@ jobs:
         run: |
           python tools/windows_evaluator/package.py --build build/windows/RelWithDebInfo --generator build/material-generator --flashlight build/flashlight-ci/Local-Flashlight.pk3 --out build/portable/Doom2OO3 --expected-commit "$env:SOURCE_SHA"
           if ($LASTEXITCODE -ne 0) { throw "Evaluator package failed source or payload verification" }
-      - name: Exercise Windows launcher and frozen generator
-        run: ./tools/windows_evaluator/Test-Evaluator.ps1 -Package build/portable/Doom2OO3
       - name: Archive verified portable evaluator
         shell: pwsh
         run: |
@@ -68,6 +66,11 @@ jobs:
           "Portable evaluator source: $env:SOURCE_SHA" >> $env:GITHUB_STEP_SUMMARY
           "Archive SHA-256: $hash" >> $env:GITHUB_STEP_SUMMARY
           "Physical GPU moving-flashlight acceptance: PENDING" >> $env:GITHUB_STEP_SUMMARY
+      - name: Exercise the extracted ZIP, Windows launcher and frozen generator
+        run: |
+          $zip = "build/windows-evaluator/Doom2OO3-Windows-$($env:SOURCE_SHA.Substring(0, 12)).zip"
+          Expand-Archive -LiteralPath $zip -DestinationPath 'build/extracted payload/Doom2OO3'
+          ./tools/windows_evaluator/Test-Evaluator.ps1 -Package 'build/extracted payload/Doom2OO3'
       - name: Deliver portable Windows evaluator
         uses: actions/upload-artifact@v4
         with:

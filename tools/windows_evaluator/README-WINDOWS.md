@@ -57,6 +57,11 @@ Physical visual acceptance and matched hardware performance are separate decisio
 
 The launcher verifies the packaged SHA-256 manifest before launching. Source commit
 and tree are recorded in PACKAGE-SHA256.json, SOURCE.txt and build-version.txt.
+WINDOWS-IMPORTS.json records normal and delay DLL imports for the engine, tool and
+every native runtime DLL. Packaging rejects missing app-local dependencies without
+using the build worker's PATH or the material generator's private DLL directory.
+The engine is configured with the static MSVC runtime; the generated import audit
+checks the actual linked binaries. A working Windows Vulkan driver is still required.
 Generated materials, isolated settings and saves are under user/ inside the extracted
 folder. Each presentation has its own settings and save directory. Existing data is
 never deleted to repair a failed generation. Keep the whole folder when moving it.
