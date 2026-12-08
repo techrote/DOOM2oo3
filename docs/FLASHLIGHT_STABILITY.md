@@ -60,8 +60,9 @@ lighting for that frame. It never uploads a silently truncated set of casters.
 The `flashlight-shadow` diagnostic reports off-screen caster count and mask-piece
 usage, or a `geometry-budget` fallback. The CPU fixture includes the exact bound,
 an overfull next mask, independent next-frame ownership and `SIZE_MAX` negative
-inputs. This new extension still requires the cumulative native build and
-gameplay captures; the earlier 68,521-check result does not qualify it.
+inputs. Recompiling the current helper and budget fixture passed 68,786 checks,
+including the retained donor discontinuity. These calculations still do not
+qualify the cumulative native renderer or gameplay.
 
 ## Physical acceptance remains open
 
@@ -88,5 +89,32 @@ the supplemental caster. A wide `fov 90` control submits the caster normally;
 the setting should then make no difference. In `FLCDOOR`, a closed sector
 between the lamp and blocker should prevent the new caster. Turning the
 flashlight off should leave the independent blue fill unchanged across modes.
-The fixture is a planned native test; its existence does not assert that any
-capture or image comparison has been executed.
+The automated verifier is:
+
+```sh
+python tools/doom2_showcase/capture_flashlight_continuity.py \
+  --engine /path/to/vkdoom --iwad /path/to/doom2.wad \
+  --addons /path/to/addons --out /path/to/fresh-output \
+  --source-sha FULL_BUILD_COMMIT --require-software
+```
+
+It selects one explicit lavapipe ICD before launching, verifies the actual
+device and build identity afterwards, and bounds every native subprocess to
+less than 120 seconds. Ten matched static captures check disabled/visible
+caster controls, both shadow backends, a closed door and an independent blue
+light. Receiver rays through the generated source alpha provide the reference
+silhouette; no expected result image is substituted for a rendered frame.
+
+An additional 320-by-240 sequence runs uncapped with both camera and actor
+motion. The state observer records the accepted production flashlight pose
+even when there is no visible actor lighting query. Every completed frame is
+checked against that frame's camera position and orientation. The verifier
+reports whether distinct presented poses were actually observed within one
+game tic. If software rendering never achieves that cadence, between-tic
+coverage is explicitly unavailable and the overall result is partial. The
+preview GIF uses a declared fixed playback delay and is not a realtime speed
+claim. Raw PNGs, observer JSON, logs, command lines and hashes are retained,
+including failures.
+
+The fixture and verifier are prepared native tests; their existence does not
+assert that any capture or image comparison has been executed.

@@ -33,6 +33,8 @@
 #include "hw_lightcompat.h"
 #include "hw_shadowselection.h"
 #include "hw_shadowpuppet.h"
+#include "hwrenderer/diagnostics/hw_sdvkdiagnostics.h"
+#include "hwrenderer/diagnostics/hw_sdvkdiagnosticcore.h"
 #include"hw_cvars.h"
 #include "v_video.h"
 #include "hwrenderer/scene/hw_drawstructs.h"
@@ -79,6 +81,20 @@ HWFlashlightView::HWFlashlightView(const FRenderViewpoint* view) : Previous(Curr
 			view->ViewLevel->PointInRenderSubsector(frame.Position)->sector->PortalGroup != light->Sector->PortalGroup)
 			continue;
 		Poses[Count++] = { light, frame.Position, frame.Direction, frame.Up };
+		// Observe the accepted optical frame even when every eligible actor is
+		// outside the camera frustum and no sprite-light query is submitted.
+		if (SdvkDiagnostics::StateEnabled())
+		{
+			const auto vector = [](const DVector3& value) {
+				return '[' + SdvkObservation::Number(value.X) + ',' + SdvkObservation::Number(value.Y) + ',' +
+					SdvkObservation::Number(value.Z) + ']';
+			};
+			SdvkDiagnostics::Emit("flashlight-pose", SdvkObservation::Object()
+				.Int("beam_ordinal", Count - 1).Int("owner_tid", view->camera->tid)
+				.Raw("position", vector(frame.Position)).Raw("direction", vector(frame.Direction))
+				.Raw("up", vector(frame.Up)).Raw("head_offset", vector(localPos))
+				.Raw("head_direction", vector(localDir)).Num("view_fraction", view->TicFrac).Json());
+		}
 		if (Count == Poses.size()) break;
 	}
 	if (Count) Current = this;
