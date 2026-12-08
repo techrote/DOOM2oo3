@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -80,6 +81,12 @@ def main() -> None:
             raise ValueError("Source generator checkout differs")
         report["source"] = identity["source"]
         report["frozen_executable_sha256"] = digest(args.frozen)
+        frozen_environment = os.environ.copy()
+        windows = Path(frozen_environment["SystemRoot"])
+        frozen_environment["PATH"] = os.pathsep.join((str(windows / "System32"), str(windows)))
+        for variable in ("PYTHONHOME", "PYTHONPATH"):
+            frozen_environment.pop(variable, None)
+        report["frozen_environment"] = {"PATH": "Windows/System32 and Windows only", "external_python_paths_cleared": True}
         for profile in ("original", "renaissance"):
             flags = ["--material-profile", profile]
             if profile == "renaissance":
@@ -100,7 +107,8 @@ def main() -> None:
                 try:
                     with (args.out / entry["log"]).open("wb") as log:
                         result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT,
-                                                timeout=remaining, cwd=root)
+                                                timeout=remaining, cwd=root,
+                                                env=frozen_environment if implementation == "frozen" else None)
                     entry["returncode"] = result.returncode
                     if result.returncode:
                         raise ValueError(f"{implementation} {profile} generator failed; see {entry['log']}")

@@ -3,7 +3,7 @@ from pathlib import Path
 import struct
 import tempfile
 import unittest
-from windows_imports import audit_native_runtime, pe_imports
+from windows_imports import audit_frozen_msvc, audit_native_runtime, pe_imports
 
 
 def imported_pe(normal=(), delay=()):
@@ -36,6 +36,31 @@ def imported_pe(normal=(), delay=()):
 
 
 class ImportTests(unittest.TestCase):
+    def test_frozen_extensions_require_module_local_or_internal_runtime(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "_internal/numpy").mkdir(parents=True)
+            (root / "Build-Materials.exe").write_bytes(imported_pe(("kernel32.dll",)))
+            (root / "_internal/numpy/module.pyd").write_bytes(imported_pe(("vcruntime140.dll",)))
+            with self.assertRaisesRegex(ValueError, "Missing bundled"):
+                audit_frozen_msvc(root)
+            (root / "_internal/vcruntime140.dll").write_bytes(imported_pe(("kernel32.dll",)))
+            result = audit_frozen_msvc(root)
+            self.assertEqual(result["dependencies"]["_internal/numpy/module.pyd"]["vcruntime140.dll"],
+                             "_internal/vcruntime140.dll")
+            self.assertFalse(result["worker_System32_or_PATH_used"])
+
+    def test_bootloader_cannot_use_internal_runtime_before_starting(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            (root / "_internal").mkdir()
+            (root / "Build-Materials.exe").write_bytes(imported_pe(("vcruntime140.dll",)))
+            (root / "_internal/vcruntime140.dll").write_bytes(imported_pe())
+            with self.assertRaisesRegex(ValueError, "Build-Materials.exe -> vcruntime140.dll"):
+                audit_frozen_msvc(root)
+            (root / "vcruntime140.dll").write_bytes(imported_pe())
+            self.assertEqual(audit_frozen_msvc(root)["status"], "PASS")
+
     def test_normal_and_delay_imports_and_transitive_local_runtime(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
