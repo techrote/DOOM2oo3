@@ -77,16 +77,21 @@ struct SurfaceUniforms
 	FVector4 uWorldReliefParams = {};
 	FVector4 uPBRMaterialFactors = { 0.f, 0.f, 1.f, 1.f }; // roughness, metallic, normal, AO
 
-	void SetPBRMaterialTuning(const std::array<float, 5>& values)
+	// Appended without moving any existing field or shadow receiver identity.
+	FVector4 uPBRAdditionalFactors = { 1.f, 0.f, 0.f, 0.f }; // self-emission, reserved
+
+	void SetPBRMaterialTuning(const std::array<float, 6>& values)
 	{
 		uPBRMaterialFactors = { values[0], values[1], values[2], values[3] };
 		uPBRReliefDepth = values[4];
+		uPBRAdditionalFactors = { values[5], 0.f, 0.f, 0.f };
 	}
 };
 
 static_assert(offsetof(SurfaceUniforms, uPBRReliefDepth) == 408);
 static_assert(offsetof(SurfaceUniforms, uPBRMaterialFactors) == 528);
-static_assert(sizeof(SurfaceUniforms) == 544);
+static_assert(offsetof(SurfaceUniforms, uPBRAdditionalFactors) == 544);
+static_assert(sizeof(SurfaceUniforms) == 560);
 
 struct SurfaceLightUniforms
 {

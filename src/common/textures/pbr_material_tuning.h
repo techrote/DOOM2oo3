@@ -7,7 +7,8 @@ class FMaterial;
 
 struct PBRMaterialTuning
 {
-	std::array<float, 5> Values = { 0.f, 0.f, 1.f, 1.f, 1.f };
+	// Roughness, metallic, normal, AO, relief depth, self-emission.
+	std::array<float, 6> Values = { 0.f, 0.f, 1.f, 1.f, 1.f, 1.f };
 };
 
 bool CanTunePBRMaterial(FGameTexture* texture);
