@@ -106,6 +106,15 @@ Material CreateMaterial()
 			}
 			
 			#ifdef PBR
+				// Unit strength takes the inherited path exactly. Zero restores
+				// ordinary reflective shading; it does not dim ambient or lights.
+				float emissionStrength = uPBRAdditionalFactors.x;
+				if (emissionStrength != 1.0)
+				{
+					material.Bright.rgb *= emissionStrength;
+					material.Glow.a *= min(emissionStrength, 1.0);
+					material.Glow.rgb *= max(emissionStrength, 1.0);
+				}
 				material.Metallic = texture(metallictexture, texCoord.st).r;
 				material.Roughness = texture(roughnesstexture, texCoord.st).r;
 				material.AO = texture(aotexture, texCoord.st).r;

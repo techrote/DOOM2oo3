@@ -1,0 +1,88 @@
+# Material controls and source emission
+
+The renderer keeps the original WAD albedo and alpha. Generated normal,
+roughness, metallic, occlusion, height and emission channels describe lighting
+over that art; they do not replace the art, collision or animation.
+
+## Select the material interpretation
+
+Running the builder without enhancement options retains the original PR #190
+material interpretation. Its world profile and composite-switch context are
+frozen in two modules named in `tools/doom2_showcase/original-profile.json`.
+The sprite auxiliary-map algorithm is unchanged.
+
+For the original material pack:
+
+`python tools/doom2_showcase/build.py --doom2 C:/doom2.wad --material-profile original --out build/original`
+
+For calibrated finishes, structural relief, source lamps and displays:
+
+`python tools/doom2_showcase/build.py --doom2 C:/doom2.wad --material-profile renaissance --relief --sprite-relief --emitter-lighting --emissive-surfaces --out build/renaissance`
+
+Use a new output directory. Add `--dbp50 C:/DBP50.wad` for the supported
+replacement WAD. Omitting `--material-profile` selects `renaissance` when an
+enhancement option is requested; an explicit profile always wins. Height,
+emission and room-light options remain separate from the normal/roughness
+interpretation. Loading no material packs provides original presentation.
+
+## Self-emission and nearby light
+
+`--emissive-surfaces` adds native-resolution lighting masks for reviewed lamps,
+four display textures and the currently illuminated actuator in reviewed
+electrical switches. It uses the source palette, source device patch and paired
+switch state. Grey housings, inactive buttons, bright metal, plastic lamps,
+unreviewed replacement art and carved/organic switches do not gain arbitrary
+emission. The material build report records each selected surface and mask
+coverage. Masks are embedded in the normal/PBR pack; no extra archive is needed.
+
+**Self emission** in **Options → PBR materials** controls the selected material's
+brightness from its emission maps. The range is 0–2, with 1 preserving the
+authored result. Zero restores its ordinary reflective shading. It does not
+alter an adjacent room's lighting. Existing `gl_brightmaps` provides a global
+map toggle; the per-material slider is disabled when the material has no
+brightmap or glow map.
+
+The independent emitter-lighting add-on places real point/directional sources.
+Those sources, the flashlight and projectile lights retain their own controls.
+A brighter monitor mask alone does not cast light or shadows onto other objects.
+
+The five existing saved material controls remain available: roughness,
+metallicity, normal strength, ambient occlusion and relief depth. Existing
+five-value `.materials` files load with unit self-emission. New saves use a
+sixth value. Selecting another material or closing the editor discards unsaved
+changes, as before.
+
+## Repeatable material editing
+
+The console exposes the same preview and save operations as the menu:
+
+- `pbr_material select wall:COMPSTA1`
+- `pbr_material set emission 0`
+- `pbr_material show`
+- `pbr_material save`
+- `pbr_material defaults`
+- `pbr_material discard`
+
+`pick` selects the aimed surface. Other parameter names are `roughness`,
+`metallic`, `normal`, `ao` and `depth`. Preview changes are unsaved until `save`.
+
+## Verification
+
+Run `python -m unittest discover -s tools/doom2_showcase -p 'test_material*.py'`
+for source-mask, preserved-profile and compiled saved-row parser controls.
+The parser test reports a skip if no C++ compiler is installed.
+
+With the baseline Git commit available and the supported WADs locally,
+`verify_original_materials.py --doom2 C:/doom2.wad --dbp50 C:/DBP50.wad --out build/original-check`
+rebuilds both versions of the original pipeline and compares every
+decompressed PNG and GLDEFS member. It retains a compact hash/count report and
+deletes generated artwork used in the comparison. ZIP timestamps are excluded.
+
+The new emission factor occupies an appended 16-byte surface-uniform block.
+Earlier field offsets, including flashlight receiver identity, remain fixed;
+C++ offset/size assertions and the GLSL structure change together. The default
+factor takes the inherited shader path without multiplying values. Qualification
+must include native default/zero/restore comparisons and normal shader variants.
+
+These controls do not establish physical-GPU flashlight correction. PR #215's
+adverse Windows evidence and the physical test stop remain in force.

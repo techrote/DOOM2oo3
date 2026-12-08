@@ -1,0 +1,64 @@
+"""Focused rejection tests for the capture reader and input transport."""
+import json
+import struct
+import tempfile
+import unittest
+from pathlib import Path
+from capture_renaissance import wad_directory, input_demo, validate_observation
+
+
+class EvidenceInputTests(unittest.TestCase):
+    def test_wad_bounds_rejected_before_native_execution(self):
+        for data in (b"", b"IWAD" + struct.pack("<II", 1, 12),
+                     b"IWAD" + struct.pack("<II", 100001, 12),
+                     b"IWAD" + struct.pack("<II", 1, 12) + struct.pack("<II8s", 200, 1, b"TEST")):
+            with self.assertRaises(RuntimeError):
+                wad_directory(data)
+
+    def test_valid_empty_lump_and_duplicate_names_retained(self):
+        data = b"IWAD" + struct.pack("<II", 2, 12)
+        data += struct.pack("<II8s", 12, 0, b"TEST") * 2
+        self.assertEqual(wad_directory(data), [("TEST", b""), ("TEST", b"")])
+
+    def test_input_transport_is_deterministic_and_bounded(self):
+        with tempfile.TemporaryDirectory() as folder:
+            a, b = Path(folder) / "a.lmp", Path(folder) / "b.lmp"
+            input_demo(a, "MAP02", "door", 96)
+            input_demo(b, "MAP02", "door", 96)
+            raw = a.read_bytes()
+            self.assertEqual(raw, b.read_bytes())
+            self.assertEqual(len(raw), 13 + 96 * 4 + 1)
+            self.assertEqual(raw[:4], bytes((109, 2, 1, 2)))
+            self.assertEqual(raw[-1], 0x80)
+            self.assertEqual([i for i in range(96) if raw[13 + 4 * i + 3] == 2], [24, 60])
+
+    def observation(self):
+        return {"build": {"commit": "a" * 40, "working_tree": "clean", "backend": "vulkan",
+                          "device": "llvmpipe", "vulkan": {"device_type": 4, "ray_query_enabled": False}},
+                "status": "COLLECTED_PENDING_VALIDATION", "observed_frames": 1,
+                "dropped_records": 0, "records": [{"kind": "frame", "data": {"map": "MAP01"}}]}
+
+    def test_source_and_physical_substitutions_rejected(self):
+        for change in ("source", "dirty", "gpu", "dropped", "map", "incomplete"):
+            data = self.observation()
+            if change == "source":
+                data["build"]["commit"] = "b" * 40
+            elif change == "dirty":
+                data["build"]["working_tree"] = "dirty"
+            elif change == "gpu":
+                data["build"]["vulkan"]["device_type"] = 2
+            elif change == "dropped":
+                data["dropped_records"] = 1
+            elif change == "map":
+                data["records"][0]["data"]["map"] = "MAP02"
+            else:
+                data["status"] = "FAIL"
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                validate_observation(data, "a" * 40, "MAP01", 1, True)
+
+    def test_exact_cpu_observation_is_accepted(self):
+        self.assertEqual(len(validate_observation(self.observation(), "a" * 40, "MAP01", 1, True)), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

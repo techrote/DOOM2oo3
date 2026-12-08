@@ -5,12 +5,14 @@
 #include "g_levellocals.h"
 #include "hw_cvars.h"
 #include "hw_flashlight.h"
+#include "hw_flashlightframe.h"
 #include "hw_shadowpuppet.h"
 #include "hwrenderer/scene/hw_drawcontext.h"
 #include "hwrenderer/scene/hw_drawinfo.h"
 #include "hwrenderer/scene/hw_drawstructs.h"
 #include "hwrenderer/scene/hw_visualtime.h"
 #include "p_local.h"
+#include "models.h"
 #include "r_state.h"
 #include "r_visualtime.h"
 #include "texturemanager.h"
@@ -24,6 +26,11 @@
 CVAR(Int, gl_shadow_puppets, 0, CVAR_ARCHIVE | CVAR_GLOBALCONFIG);
 CVAR(Int, gl_shadow_puppets_active, 0, 0);
 EXTERN_CVAR(Int, gl_spriteclip);
+EXTERN_CVAR(Bool, gl_render_things);
+EXTERN_CVAR(Bool, r_debug_disable_vis_filter);
+// Independently selectable while the new off-screen path is qualified.
+CVAR(Bool, gl_shadow_puppet_offscreen, false, CVAR_ARCHIVE | CVAR_GLOBALCONFIG);
+extern uint32_t r_renderercaps;
 
 thread_local HWShadowPuppetLightSet HWShadowPuppetFlashlight;
 
@@ -226,7 +233,7 @@ namespace
 			scale.X *= stretch;
 			scale.Y /= stretch;
 		}
-		if (!scale.X || !scale.Y) return false;
+		if (!scale.X || !scale.Y || !std::isfinite(scale.X) || !std::isfinite(scale.Y)) return false;
 		const auto& positioning = texture->GetSpritePositioning(1);
 		HWSprite clip{};
 		const auto rect = positioning.GetSpriteRect();
@@ -258,8 +265,64 @@ namespace
 		return true;
 	}
 
+	// Reuse the exact upright light-card placement for ordinary actors that the
+	// camera's BSP/frustum did not submit. Do not call HWSprite::Process: it
+	// changes drawlists and has intentionally camera-dependent visibility tests.
+	bool PrepareOffscreenSprite(HWDrawInfo& di, AActor& actor, const FVector3& light, HWSprite& sprite)
+	{
+		if (!IsFlashlightBlocker(actor) || !actor.Sector || actor.Sector->PortalGroup != 0 ||
+			(actor.flags & MF_NOSECTOR) || actor.picnum.isValid() ||
+			actor.sprite <= 0 || actor.sprite >= int(sprites.Size()) ||
+			(actor.renderflags & (RF_SPRITETYPEMASK | RF_ROLLSPRITE | RF_FORCEXYBILLBOARD |
+				RF_INVISIBLE | RF_MASKROTATION | RF_MAYBEINVISIBLE)) != RF_FACESPRITE ||
+			(actor.renderflags2 & (RF2_ISOMETRICSPRITES | RF2_ONLYVISIBLEINMIRRORS)) ||
+			!actor.IsVisibleToPlayer() ||
+			(!r_debug_disable_vis_filter && (actor.RenderRequired & ~r_renderercaps)) ||
+			(actor.RenderHidden & r_renderercaps) ||
+			((actor.flags8 & MF8_MASTERNOSEE) && actor.master == di.Viewpoint.camera))
+			return false;
+		const double fraction = HWVisualInterpolationFraction(di.drawctx->portalState.RenderContext, di.Viewpoint.TicFrac);
+		const double alpha = actor.InterpolatedAlpha(fraction);
+		if (!std::isfinite(alpha) || !actor.RenderStyle.IsVisible(alpha) ||
+			FindModelFrame(&actor, actor.sprite, actor.frame, !!(actor.flags & MF_DROPPED)))
+			return false;
+		const auto position = actor.InterpolatedPosition(di.Viewpoint.TicFrac) + actor.WorldOffset;
+		if (!HWFiniteFlashlightVector(position)) return false;
+		auto* distanceCheck = actor.GetInfo()->distancecheck;
+		if (distanceCheck && *distanceCheck >= 0)
+		{
+			const double limit = double(**distanceCheck);
+			if ((position - di.Viewpoint.Pos).LengthSquared() >= limit * limit) return false;
+		}
+		sprite.actor = &actor;
+		sprite.x = float(position.X);
+		sprite.y = float(position.Y);
+		sprite.z = float(position.Z - actor.Floorclip + actor.GetBobOffset(di.Viewpoint.TicFrac));
+		sprite.offx = float(actor.GetSpriteOffset(false));
+		sprite.offy = float(actor.GetSpriteOffset(true));
+		// A camera-facing offset is not an upright world-space source transform.
+		if ((actor.renderflags2 & RF2_BILLBOARDFACECAMERA) && (sprite.offx != 0 || sprite.offy != 0))
+			return false;
+		const DVector2 toActor(sprite.x - light.X, sprite.y - light.Z);
+		if (toActor.LengthSquared() < 1e-6) return false;
+		bool mirror = false;
+		const auto angle = actor.GetSpriteAngle(toActor.Angle(), di.Viewpoint.TicFrac);
+		const auto patch = sprites[actor.sprite].GetSpriteFrame(actor.frame, -1, angle, &mirror,
+			!!(actor.renderflags & RF_SPRITEFLIP));
+		if (!patch.isValid()) return false;
+		sprite.texture = TexMan.GetGameTexture(patch, false);
+		if (!sprite.texture || !sprite.texture->isValid() || !sprite.texture->GetTexture()) return false;
+		sprite.RenderSurface.frameMirrored = mirror;
+		sprite.RenderSurface.uvMirrorX = mirror ^ !!(actor.renderflags & RF_XFLIP) ^ !!(actor.renderflags & RF_SPRITEFLIP);
+		sprite.RenderSurface.uvMirrorY = !!(actor.renderflags & RF_YFLIP);
+		return true;
+	}
+
 	void AddSpriteMask(const LightSprite& card, const FVector3& light, HWShadowPuppetScene& scene, bool stencil)
 	{
+		if (!std::isfinite(float(gl_mask_sprite_threshold))) return;
+		const auto finite = [](const FVector3& p) { return std::isfinite(p.X) && std::isfinite(p.Y) && std::isfinite(p.Z); };
+		if (!finite(card.TopLeft) || !finite(card.Across) || !finite(card.Down)) return;
 		const float threshold = std::clamp(float(gl_mask_sprite_threshold), 0.f, 1.f);
 		const int cutoff = std::max(1, int(std::ceil(255.f * threshold)));
 		const auto& mask = CachedMask(*card.Texture->GetTexture(), cutoff);
@@ -267,7 +330,8 @@ namespace
 		const FVector3 dx = card.Across / float(mask.Width), dy = card.Down / float(mask.Height);
 		const FVector3 origin = card.TopLeft;
 		const float facing = (dx ^ dy) | (light - origin);
-		if (std::abs(facing) < 1e-8f) return;
+		if (!std::isfinite(facing) || std::abs(facing) < 1e-8f) return;
+		if (!scene.Budget.Reserve(mask.Rectangles.size(), mask.Edges.size())) return;
 		const bool reverse = facing < 0;
 		const auto position = [&](int x, int y) { return origin + dx * float(x) + dy * float(y); };
 
@@ -381,38 +445,61 @@ bool BuildShadowPuppetScene(HWDrawInfo& di, HWShadowPuppetScene& scene, bool ste
 
 	const FVector3 origin = RenderPosition(HWLightPosition(beam));
 	const auto* presented = HWPresentedFlashlight(beam);
-	// The submitted sprite is authoritative. A cosmetic floor shadow has
-	// index -1. Opaque wall sprites share the models list with actual models.
+	const auto addCaster = [&](HWSprite& sprite) {
+		LightSprite card;
+		if (!ResolveLightSprite(di, sprite, origin, card)) return;
+		const FVector3 span = card.Across + card.Down;
+		const float extent = span.Length() * 0.5f;
+		const FVector3 relative = card.TopLeft + span * 0.5f - origin;
+		const float distance = relative.Length();
+		// Range/cone rejection precedes source-alpha extraction and sight tracing.
+		if (std::none_of(cones.begin(), cones.begin() + lights.Count,
+			[&](const FlashlightCone& cone) { return cone.Reaches(relative, distance, extent); }))
+			return;
+		const bool visible = presented
+			? P_CheckSightFromRenderPoint(presented->Position, sprite.actor, {sprite.x, sprite.y, sprite.z})
+			: P_CheckSight(beam->target.Get(), sprite.actor, SF_IGNOREVISIBILITY);
+		if (visible) AddSpriteMask(card, origin, scene, stencil);
+	};
+	// Explicitly submitted special transforms remain authoritative. A cosmetic
+	// floor shadow has index -1; wall sprites share a list with actual models.
+	std::unordered_set<const AActor*> submitted;
 	for (auto list : {GLDL_TRANSLUCENT, GLDL_MODELS})
 	{
 		for (auto* sprite : di.drawlists[list].sprites)
 		{
 			auto* actor = sprite->actor;
+			if (gl_shadow_puppet_offscreen && actor && sprite->index != -1) submitted.insert(actor);
 			if (!actor || sprite->index == -1 || !IsFlashlightBlocker(*actor) ||
 				sprite->modelframe || !sprite->texture || !sprite->texture->GetTexture() ||
 				sprite->RenderSurface.throughPortalMode || !actor->Sector || actor->Sector->PortalGroup != 0 ||
 				scene.Casters.count(actor))
 				continue;
-			LightSprite card;
-			if (!ResolveLightSprite(di, *sprite, origin, card)) continue;
-			const FVector3 span = card.Across + card.Down;
-			const float extent = span.Length() * 0.5f;
-			const FVector3 relative = card.TopLeft + span * 0.5f - origin;
-			const float distance = relative.Length();
-			if (std::none_of(cones.begin(), cones.begin() + lights.Count,
-				[&](const FlashlightCone& cone) { return cone.Reaches(relative, distance, extent); }))
-				continue;
-			const bool visible = presented
-				? P_CheckSightFromRenderPoint(presented->Position, actor, {sprite->x, sprite->y, sprite->z})
-				: P_CheckSight(beam->target.Get(), actor, SF_IGNOREVISIBILITY);
-			if (!visible) continue;
-			AddSpriteMask(card, origin, scene, stencil);
+			addCaster(*sprite);
+			if (scene.Budget.Exhausted) return false;
+		}
+	}
+	if (gl_shadow_puppet_offscreen && gl_render_things)
+	{
+		auto actors = level.GetThinkerIterator<AActor>();
+		for (auto* actor = actors.Next(); actor; actor = actors.Next())
+		{
+			if (submitted.count(actor) || scene.Casters.count(actor)) continue;
+			HWSprite sprite{};
+			if (!PrepareOffscreenSprite(di, *actor, origin, sprite)) continue;
+			const auto before = scene.Casters.size();
+			addCaster(sprite);
+			if (scene.Budget.Exhausted) return false;
+			if (scene.Casters.size() != before) ++scene.OffscreenCasters;
 		}
 	}
 	if (!scene.Mesh.Triangles.Size())
 		return false;
 	const FVector3 aim = origin + forward;
-	const FVector3 up = std::abs(forward.Y) < 0.98f ? FVector3(0, 1, 0) : FVector3(0, 0, 1);
+	DVector3 worldUp;
+	if (!HWFlashlightProjectionUp(DVector3(forward.X, forward.Z, forward.Y), HWSpotUp(beam), worldUp))
+		return false;
+	const FVector3 up = RenderPosition(worldUp);
 	VSMatrix lightView = VSMatrix::identity(), projection = VSMatrix::identity();
 	lightView.lookAt(origin.X, origin.Y, origin.Z, aim.X, aim.Y, aim.Z, up.X, up.Y, up.Z);
 	projection.perspective(float(2.0 * halfAngle), 1.f, 1.f, radius + 32.f);

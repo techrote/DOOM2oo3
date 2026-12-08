@@ -4,12 +4,16 @@
 #include "cmdlib.h"
 #include "gameconfigfile.h"
 #include "hw_material.h"
+#include "pbr_material_profile_io.h"
+#include "c_dispatch.h"
+#include "printf.h"
 #include "texturemanager.h"
 #include "vm.h"
 
 #include <algorithm>
 #include <chrono>
 #include <cmath>
+#include <cstdlib>
 #include <filesystem>
 #include <fstream>
 #include <map>
@@ -97,15 +101,10 @@ bool ReadOverrides(const std::filesystem::path& path, Overrides& entries)
 	{
 		if (line.empty() || line.front() == '#')
 			continue;
-		std::istringstream row(line);
-		std::string key, extra;
-		std::array<int, 5> values;
-		if (!(row >> key >> values[0] >> values[1] >> values[2] >> values[3] >> values[4]) || row >> extra)
-			continue;
+		std::string key;
 		PBRMaterialTuning tuning;
-		for (size_t i = 0; i < values.size(); ++i)
-			tuning.Values[i] = std::clamp(values[i], i < 2 ? -100 : 0, i < 2 ? 100 : 200) / 100.f;
-		entries[key] = tuning;
+		if (ParsePBRMaterialOverride(line, key, tuning))
+			entries[key] = tuning;
 	}
 	return file.eof() && !file.bad();
 }
@@ -117,13 +116,10 @@ bool WriteOverrides(const std::filesystem::path& path, const Overrides& entries)
 	std::ofstream file(temporary);
 	if (!file)
 		return false;
-	file << "# PBR material overrides. Roughness, metalness, normal, AO and depth in hundredths.\n";
+	file << "# PBR material overrides v2. Roughness, metalness, normal, AO, depth and self-emission in hundredths.\n";
 	for (const auto& [key, tuning] : entries)
 	{
-		file << key;
-		for (float value : tuning.Values)
-			file << ' ' << std::lround(value * 100.f);
-		file << '\n';
+		WritePBRMaterialOverride(file, key, tuning);
 	}
 	file.close();
 
@@ -214,6 +210,54 @@ FGameTexture* FindMaterial(const FString& input)
 	}
 	return match;
 }
+
+
+bool SetPreviewParameter(int parameter, double value)
+{
+	auto texture = SelectedTexture();
+	if (!texture || parameter < 0 || size_t(parameter) >= Preview.Values.size() || !std::isfinite(value))
+		return false;
+	const auto adjusted = float(std::round(std::clamp(value, parameter < 2 ? -1.0 : 0.0,
+		parameter < 2 ? 1.0 : 2.0) * 100.0) / 100.0);
+	if (Preview.Values[parameter] != adjusted)
+	{
+		Preview.Values[parameter] = adjusted;
+		++Revision;
+		InvalidatePBRLevelMesh(texture);
+	}
+	return true;
+}
+
+bool SavePreview()
+{
+	if (!SelectedTexture() || !GameConfig)
+		return false;
+	const auto path = OverridePath();
+	Overrides entries;
+	if (!ReadOverrides(path, entries))
+		return false;
+	if (Preview.Values == Defaults.Values)
+		entries.erase(SelectedKey);
+	else
+		entries[SelectedKey] = Preview;
+	if (!WriteOverrides(path, entries))
+		return false;
+	Saved = std::move(entries);
+	++Revision;
+	return true;
+}
+
+void RestorePreview(bool saved)
+{
+	auto texture = SelectedTexture();
+	const auto value = saved ? SavedTuning(SelectedKey) : Defaults;
+	if (texture && Preview.Values != value.Values)
+	{
+		Preview = value;
+		++Revision;
+		InvalidatePBRLevelMesh(texture);
+	}
+}
 }
 
 bool CanTunePBRMaterial(FGameTexture* texture)
@@ -277,18 +321,7 @@ DEFINE_ACTION_FUNCTION(DPBRMaterialMenu, SetParameter)
 	PARAM_PROLOGUE;
 	PARAM_INT(parameter);
 	PARAM_FLOAT(value);
-	auto texture = SelectedTexture();
-	if (texture && parameter >= 0 && size_t(parameter) < Preview.Values.size() && std::isfinite(value))
-	{
-		const auto adjusted = float(std::round(std::clamp(value, parameter < 2 ? -1.0 : 0.0,
-			parameter < 2 ? 1.0 : 2.0) * 100.0) / 100.0);
-		if (Preview.Values[parameter] != adjusted)
-		{
-			Preview.Values[parameter] = adjusted;
-			++Revision;
-			InvalidatePBRLevelMesh(texture);
-		}
-	}
+	SetPreviewParameter(parameter, value);
 	return 0;
 }
 
@@ -299,48 +332,91 @@ DEFINE_ACTION_FUNCTION(DPBRMaterialMenu, HasRelief)
 	ACTION_RETURN_INT(texture && texture->GetHeightmap());
 }
 
+DEFINE_ACTION_FUNCTION(DPBRMaterialMenu, HasEmission)
+{
+	PARAM_PROLOGUE;
+	auto texture = SelectedTexture();
+	ACTION_RETURN_INT(texture && (texture->GetBrightmap() || texture->GetGlowmap()));
+}
+
 DEFINE_ACTION_FUNCTION(DPBRMaterialMenu, SaveOverrides)
 {
 	PARAM_PROLOGUE;
-	if (!SelectedTexture() || !GameConfig)
-		ACTION_RETURN_INT(false);
-	const auto path = OverridePath();
-	Overrides entries;
-	if (!ReadOverrides(path, entries))
-		ACTION_RETURN_INT(false);
-	if (Preview.Values == Defaults.Values)
-		entries.erase(SelectedKey);
-	else
-		entries[SelectedKey] = Preview;
-	if (!WriteOverrides(path, entries))
-		ACTION_RETURN_INT(false);
-	Saved = std::move(entries);
-	++Revision;
-	ACTION_RETURN_INT(true);
+	ACTION_RETURN_INT(SavePreview());
 }
 
 DEFINE_ACTION_FUNCTION(DPBRMaterialMenu, ResetOverrides)
 {
 	PARAM_PROLOGUE;
-	auto texture = SelectedTexture();
-	if (texture && Preview.Values != Defaults.Values)
-	{
-		Preview = Defaults;
-		++Revision;
-		InvalidatePBRLevelMesh(texture);
-	}
+	RestorePreview(false);
 	return 0;
 }
 
 DEFINE_ACTION_FUNCTION(DPBRMaterialMenu, DiscardPreview)
 {
 	PARAM_PROLOGUE;
-	auto texture = SelectedTexture();
-	if (texture && Preview.Values != SavedTuning(SelectedKey).Values)
-	{
-		Preview = SavedTuning(SelectedKey);
-		++Revision;
-		InvalidatePBRLevelMesh(texture);
-	}
+	RestorePreview(true);
 	return 0;
+}
+
+// The same preview/save contract as the menu, also useful for repeatable
+// material comparisons without rewriting a user's configuration by hand.
+CCMD(pbr_material)
+{
+	LoadProfile();
+	const std::string operation = argv.argc() > 1 ? argv[1] : "show";
+	if (operation == "select" && argv.argc() == 3)
+	{
+		if (!Select(FindMaterial(FString(argv[2]))))
+		{
+			Printf("No PBR material matches that name.\n");
+			return;
+		}
+	}
+	else if (operation == "pick" && argv.argc() == 2)
+	{
+		if (!Select(PickPBRMaterial()))
+		{
+			Printf("Aim at a surface with a PBR material.\n");
+			return;
+		}
+	}
+	else if (operation == "set" && argv.argc() == 4)
+	{
+		static const char* const names[] = { "roughness", "metallic", "normal", "ao", "depth", "emission" };
+		int parameter = -1;
+		for (int i = 0; i < 6; ++i)
+			if (std::string(argv[2]) == names[i]) parameter = i;
+		char* end = nullptr;
+		const double value = std::strtod(argv[3], &end);
+		if (end == argv[3] || *end != '\0' || !SetPreviewParameter(parameter, value))
+		{
+			Printf("Select a material and use: pbr_material set roughness|metallic|normal|ao|depth|emission NUMBER\n");
+			return;
+		}
+	}
+	else if (operation == "save" && argv.argc() == 2)
+	{
+		Printf("%s\n", SavePreview() ? "Material settings saved." : "Could not save material settings.");
+		return;
+	}
+	else if ((operation == "defaults" || operation == "discard") && argv.argc() == 2)
+	{
+		RestorePreview(operation == "discard");
+	}
+	else if (operation != "show" || argv.argc() > 2)
+	{
+		Printf("pbr_material select NAME | pick | set PARAMETER NUMBER | show | save | defaults | discard\n");
+		return;
+	}
+	const auto texture = SelectedTexture();
+	if (!texture)
+	{
+		Printf("No PBR material selected.\n");
+		return;
+	}
+	Printf("PBR material %s:%s roughness=%.2f metallic=%.2f normal=%.2f ao=%.2f depth=%.2f emission=%.2f\n",
+		MaterialKind(texture->GetUseType()), texture->GetName().GetChars(),
+		Preview.Values[0], Preview.Values[1], Preview.Values[2],
+		Preview.Values[3], Preview.Values[4], Preview.Values[5]);
 }

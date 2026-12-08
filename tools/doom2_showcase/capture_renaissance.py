@@ -1,0 +1,434 @@
+"""Bounded original-map captures and current-rules input replays for Renaissance 003.
+
+No WAD or derived material pack is copied into the public evidence directories.
+Software Vulkan is correctness and CPU-work evidence, never physical acceptance.
+"""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import shutil
+import statistics
+import struct
+import subprocess
+import sys
+import time
+from zipfile import ZIP_DEFLATED, ZipFile
+
+from PIL import Image, ImageChops, ImageDraw
+from capture_relief import fixed_pose
+
+IWAD_SHA256 = "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab"
+VIEWS = {
+    "entryway": ("MAP01", (-103, 1050, 90, 6)),
+    "corridor": ("MAP01", (381, 1110, 90, -14)),
+    "underhalls": ("MAP02", (1817, 1082, 180, -12)),
+    "factory": ("MAP12", None),
+}
+MODES = {"original": 0, "off": 0, "stencil": 1, "depth": 2}
+
+
+def require(value, message):
+    if not value:
+        raise RuntimeError(message)
+
+
+def digest(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def wad_directory(data):
+    require(len(data) >= 12 and data[:4] == b"IWAD", "Expected original IWAD")
+    count, offset = struct.unpack_from("<II", data, 4)
+    require(count <= 100000 and offset <= len(data) and count * 16 <= len(data) - offset,
+            "WAD directory exceeds file")
+    rows = []
+    for i in range(count):
+        start, size, raw = struct.unpack_from("<II8s", data, offset + i * 16)
+        require(start <= len(data) and size <= len(data) - start, "WAD lump exceeds file")
+        rows.append((raw.rstrip(b"\0").decode("ascii"), data[start:start + size]))
+    return rows
+
+
+def map_lumps(rows, name):
+    start = next(i for i, (n, _) in enumerate(rows) if n == name)
+    result = {}
+    for n, data in rows[start + 1:]:
+        if re.fullmatch(r"MAP\d\d", n):
+            break
+        result[n] = data
+    for n, size in (("VERTEXES", 4), ("LINEDEFS", 14), ("SIDEDEFS", 30),
+                    ("SECTORS", 26), ("THINGS", 10)):
+        require(n in result and len(result[n]) % size == 0, "Malformed classic map " + n)
+    return result
+
+
+def spawn_pose(lumps):
+    for x, y, angle, kind, flags in struct.iter_unpack("<hhHHH", lumps["THINGS"]):
+        if kind == 1:
+            return (x, y, angle, 6)
+    raise RuntimeError("Player start missing")
+
+
+def interaction_pose(lumps, kind):
+    vertices = list(struct.iter_unpack("<hh", lumps["VERTEXES"]))
+    sides = list(struct.iter_unpack("<hh8s8s8sH", lumps["SIDEDEFS"]))
+    sectors = list(struct.iter_unpack("<hh8s8shhh", lumps["SECTORS"]))
+    for index, (va, vb, flags, special, tag, front, back) in enumerate(
+            struct.iter_unpack("<7H", lumps["LINEDEFS"])):
+        if front == 65535 or front >= len(sides):
+            continue
+        side = sides[front]
+        if kind == "door":
+            eligible = special == 1 and back != 65535 and back < len(sides)
+        else:
+            eligible = special not in (0, 11, 51, 52, 124) and any(
+                t.startswith(b"SW1") for t in side[2:5])
+        if not eligible:
+            continue
+        ax, ay = vertices[va]
+        bx, by = vertices[vb]
+        length = math.hypot(bx - ax, by - ay)
+        if length < 32:
+            continue
+        nx, ny = (by - ay) / length, -(bx - ax) / length
+        x, y = (ax + bx) / 2 + nx * 40, (ay + by) / 2 + ny * 40
+        yaw = math.degrees(math.atan2(-ny, -nx)) % 360
+        target_sector = sides[back][5] if back != 65535 else side[5]
+        return (round(x, 5), round(y, 5), round(yaw, 5), 0), {
+            "line": index, "side": front, "sector": target_sector,
+            "special": special, "tag": tag, "kind": kind,
+            "source_ceiling": sectors[target_sector][1],
+        }
+    raise RuntimeError("No suitable original " + kind + " in map")
+
+
+def input_demo(path, map_name, action, count=4096):
+    # Valid version-109 short-tic input only. The engine explicitly imports this
+    # into CURRENT rules; this is not a vanilla demo-synchronisation claim.
+    data = bytearray((109, 2, 1, int(map_name[3:]), 0, 0, 0, 0, 0, 1, 0, 0, 0))
+    for tic in range(count):
+        forward = side = yaw = buttons = 0
+        if action == "roam":
+            if 12 <= tic < 75:
+                forward = 25
+            if 40 <= tic < 110:
+                side = 16
+            if 100 <= tic < 145:
+                yaw = 1
+            if 20 <= tic < 125:
+                buttons |= 1
+        elif action in ("door", "switch"):
+            if tic in (24, 60):
+                buttons = 2
+        data.extend((forward & 255, side & 255, yaw & 255, buttons))
+    data.append(0x80)
+    path.write_bytes(data)
+
+
+def fixture(path, pose, *, flashlight=True, freeze=True, probe=None):
+    x, y, yaw, pitch = pose
+    sample = ""
+    if probe:
+        s, side = probe["sector"], probe["side"]
+        sample = f'''
+        Console.Printf("D2K3_PROBE %d %.6f %s %s %s",
+            level.time, level.sectors[{s}].ceilingplane.ZatPoint(({x},{y})),
+            TexMan.GetName(level.sides[{side}].GetTexture(Side.top)),
+            TexMan.GetName(level.sides[{side}].GetTexture(Side.mid)),
+            TexMan.GetName(level.sides[{side}].GetTexture(Side.bottom)));
+'''
+    script = f'''version "4.10"
+class RenaissanceCaptureInput : EventHandler
+{{
+    override void WorldTick()
+    {{
+        if (players[0].mo == null) return;
+        if (level.time == 2)
+        {{
+            let pawn = players[0].mo;
+            let sector = level.PointInSector(({x}, {y}));
+            pawn.SetOrigin(({x}, {y}, sector.floorplane.ZatPoint(({x}, {y}))), false);
+            pawn.A_SetAngle({yaw});
+            pawn.A_SetPitch({pitch});
+            let lamp = SDVKLocalFlashlightHandler(EventHandler.Find("SDVKLocalFlashlightHandler"));
+            if (lamp != null) lamp.Enabled[0] = {"true" if flashlight else "false"};
+            {"level.SetFrozen(true);" if freeze else ""}
+        }}
+        {sample}
+        {"" if freeze else 'Console.Printf("D2K3_STATE %d %.6f %.6f %.6f %d", level.time, players[0].mo.Pos.X, players[0].mo.Pos.Y, players[0].mo.Pos.Z, players[0].mo.health);'}
+    }}
+}}
+'''
+    with ZipFile(path, "w", compression=ZIP_DEFLATED) as archive:
+        archive.writestr("MAPINFO", 'GameInfo { AddEventHandlers = "RenaissanceCaptureInput" }\n')
+        archive.writestr("ZSCRIPT", script)
+
+
+def validate_observation(data, sha, map_name, count, software):
+    build = data["build"]
+    require(build["commit"] == sha and build["working_tree"] == "clean", "Runtime source mismatch")
+    require(build["backend"] == "vulkan", "Expected native Vulkan")
+    if software:
+        require(build["vulkan"]["device_type"] == 4 and
+                "llvmpipe" in build["device"].lower() and
+                not build["vulkan"]["ray_query_enabled"], "Expected CPU llvmpipe with RT disabled")
+    require(data["status"] == "COLLECTED_PENDING_VALIDATION" and
+            data["observed_frames"] == count and data["dropped_records"] == 0,
+            "Incomplete capture: " + str(data.get("error")))
+    frames = [r["data"] for r in data["records"] if r["kind"] == "frame"]
+    require(len(frames) == count and all(f["map"] == map_name for f in frames),
+            "Wrong map or missing frames")
+    return frames
+
+
+def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timing=False):
+    folder = args.out / "work" / label
+    folder.mkdir(parents=True)
+    packet = folder / "input.pk3"
+    fixture(packet, pose, flashlight=mode != "original", freeze=not motion, probe=probe)
+    ini = folder / "clean.ini"
+    ini.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n"
+                   "[Doom.Player.Mod]\nsdvk_fl_aim_pitch=0\n", encoding="ascii")
+    prefix = folder / "view"
+    original = mode == "original"
+    files = [args.addons / "Local-Flashlight.pk3"]
+    if not original:
+        files += [args.addons / "DoomII-NormalPBR.pk3",
+                  args.addons / "DoomII-SpritePBR.pk3",
+                  args.addons / "DoomII-Emitter-Lighting.pk3"]
+    require(all(p.is_file() for p in files), "Material or flashlight package missing")
+    count = args.motion_frames if motion else args.timing_frames if timing else 1
+    width, height = args.width, args.height
+    argv = [str(args.engine), "-iwad", str(args.iwad), "-file", *map(str, files), str(packet),
+            "-stdout", "-nostartup", "-noautoload", "-noautoexec", "-nosound", "-nojoy",
+            "-rngseed", "2003", "-config", str(ini), "-savedir", str(folder),
+            "-window", "-width", str(width), "-height", str(height),
+            "-sdvkobserve", str(prefix), "-sdvkobservemode", "timing" if timing else "state",
+            "-sdvkobservewarmup", "12" if not motion else "4",
+            "-sdvkobserveframes", str(count), "-sdvkobservequit",
+            "+vid_rendermode", "4", "+vid_setsize", str(width), str(height),
+            "+gl_levelmesh", "false", "+gl_ubershaders", "false", "+gl_raytrace", "false",
+            "+gl_multisample", "0", "+gl_light_shadows", "0", "+gl_ssao", "0",
+            "+gl_bloom", "false", "+gl_texture_filter", "0",
+            "+gl_lights", str(not original).lower(), "+gl_brightmaps", str(not original).lower(),
+            "+gl_spritelight", "0" if original else "2", "+r_actorspriteshadow", "0",
+            "+gl_world_relief", str(not original).lower(),
+            "+gl_sprite_lighting_relief", str(not original).lower(),
+            "+gl_emitter_lighting", str(not original).lower(),
+            "+gl_emitter_ambient", "0.38", "+gl_emitter_ambient_specular", "0.35",
+            "+gl_shadow_puppets", str(MODES[mode]), "+gl_shadow_puppet_softness", "1",
+            "+sdvk_fl_offset_x", "16", "+sdvk_fl_offset_y", "0", "+sdvk_fl_offset_z", "12",
+            "+sdvk_fl_horizontal", "68", "+sdvk_fl_vertical", "56", "+sdvk_fl_range", "540",
+            "+cl_capfps", "false" if timing else "true", "+vid_maxfps", "0",
+            "+vid_vsync", "false", "+r_drawplayersprites", str(bool(motion)).lower(),
+            "+crosshair", "0", "+screenblocks", "12", "+con_notifylines", "0",
+            "+show_messages", "false", "+screenshot_type", "png", "+screenshot_quiet", "true"]
+    if motion:
+        demo = folder / "input.lmp"
+        input_demo(demo, map_name, motion)
+        argv += ["-sdvkobservepngs", "-playclassicinput", str(demo)]
+    else:
+        argv += ["+map", map_name]
+    log = args.out / "logs" / (label + ".log")
+    start = time.monotonic()
+    with log.open("wb") as stream:
+        result = subprocess.run(argv, cwd=args.engine.parent, stdout=stream, stderr=subprocess.STDOUT,
+                                timeout=120, check=False)
+    require(result.returncode == 0, f"Engine returned {result.returncode}; see {log.name}")
+    messages = log.read_text(encoding="utf-8", errors="replace")
+    require("Unknown command" not in messages and "Script error" not in messages,
+            "Unsupported setting or script; see " + log.name)
+    data = json.loads(prefix.with_suffix(".renderer.json").read_text())
+    frames = validate_observation(data, args.source_sha, map_name, count, args.require_software)
+    record = {
+        "map": map_name, "mode": mode, "source_sha": args.source_sha, "device": data["build"]["device"],
+        "driver": data["build"]["vulkan"].get("driver"), "resolution": [width, height],
+        "observed_frames": len(frames), "capture_elapsed_seconds": round(time.monotonic() - start, 4),
+        "camera_first": fixed_pose(frames[0]), "camera_last": fixed_pose(frames[-1]),
+        "level_tics": [f["level_tic"] for f in frames],
+        "shadow_requested": sorted({f["shadow_puppets"]["requested"] for f in frames}),
+        "shadow_active": sorted({f["shadow_puppets"]["active"] for f in frames}),
+        "physical_gpu_acceptance": False,
+    }
+    if not motion:
+        require(all(fixed_pose(f) == record["camera_first"] for f in frames), "Static camera drifted")
+    if timing:
+        values = [f["cpu_render_view_ms"] for f in frames]
+        require(all(math.isfinite(v) and v >= 0 for v in values), "Invalid CPU timing sample")
+        ordered = sorted(values)
+        record["cpu_render_view_ms"] = {
+            "median": statistics.median(values), "p95": ordered[math.ceil(.95 * len(ordered)) - 1],
+            "samples": values,
+            "scope": "RenderView steady-clock; excludes later finish/presentation. CPU software device, not GPU frame time.",
+        }
+        (args.out / "timings" / (label + ".json")).write_text(json.dumps(data))
+    elif motion:
+        sequence = [folder / f"view.frame-{i}.png" for i in range(1, count + 1)]
+        require(all(p.is_file() for p in sequence), "Missing motion frame")
+        destination = args.out / "motion" / label
+        destination.mkdir()
+        for i, path in enumerate(sequence):
+            shutil.copyfile(path, destination / f"{i:03d}.png")
+        # This is a sequential native-frame preview. It is deliberately not a
+        # real-time performance video: timing comes only from the separate runs.
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "20",
+                        "-i", str(destination / "%03d.png"), "-an", "-c:v", "libx264",
+                        "-pix_fmt", "yuv420p", str(args.out / "motion" / (label + ".mp4"))],
+                       check=True, timeout=60)
+        probe_rows = re.findall(r"D2K3_PROBE (\d+) ([-\d.]+) (\S+) (\S+) (\S+)", messages)
+        state_rows = re.findall(r"D2K3_STATE (\d+) ([-\d.]+) ([-\d.]+) ([-\d.]+) (-?\d+)", messages)
+        record["gameplay_state"] = {r[0]: [float(v) for v in r[1:4]] + [int(r[4])] for r in state_rows}
+        record["input_sha256"] = digest(demo)
+        record["probe"] = probe
+        if probe_rows:
+            ceilings = [float(r[1]) for r in probe_rows]
+            record["ceiling_motion"] = max(ceilings) - min(ceilings)
+            record["switch_textures"] = sorted({tuple(r[2:]) for r in probe_rows})
+        record["moving_camera"] = record["camera_first"] != record["camera_last"]
+        record["sequence"] = str(destination.relative_to(args.out))
+        record["playback"] = "Authored classic short-tic controls imported into current engine rules"
+        if motion == "door":
+            require(record.get("ceiling_motion", 0) > .1, "Original door did not move")
+        elif motion == "switch":
+            require(len(record.get("switch_textures", [])) > 1, "Original switch did not change state")
+        else:
+            require(record["moving_camera"], "Gameplay input did not move the player")
+    else:
+        path = args.out / "stills" / (label + ".png")
+        shutil.copyfile(prefix.with_suffix(".png"), path)
+        with Image.open(path) as im:
+            require(im.size == (width, height) and len(im.convert("RGB").getcolors(width * height)) > 32,
+                    "Blank or wrong-size scene image")
+        record["image"] = str(path.relative_to(args.out))
+    # Raw state is useful for receiver/caster and gameplay review, kept outside
+    # publication thumbnails. It contains no WAD bytes or generated textures.
+    if not timing:
+        (args.out / "logs" / (label + ".renderer.json")).write_text(json.dumps(data))
+    return record
+
+
+def comparison_sheet(out, name, rows):
+    if not rows:
+        return
+    w, h = Image.open(out / rows[0]["image"]).size
+    sheet = Image.new("RGB", (w * 2, (h + 28) * math.ceil(len(rows) / 2)), "#10151b")
+    draw = ImageDraw.Draw(sheet)
+    for i, row in enumerate(rows):
+        x, y = (i % 2) * w, (i // 2) * (h + 28)
+        with Image.open(out / row["image"]) as im:
+            sheet.paste(im.convert("RGB"), (x, y + 28))
+        draw.text((x + 10, y + 8), name + " / " + row["mode"], fill="white")
+    sheet.save(out / "stills" / (name + "-comparison.png"))
+
+
+def run(args):
+    args.out.mkdir(parents=True, exist_ok=False)
+    for name in ("work", "logs", "stills", "motion", "timings"):
+        (args.out / name).mkdir()
+    require(digest(args.iwad) == IWAD_SHA256, "Unsupported IWAD identity; no capture attempted")
+    if args.require_software:
+        import os
+        icd = os.environ.get("VK_DRIVER_FILES", "")
+        require("lvp" in Path(icd).name and Path(icd).is_file(), "Select a single explicit lavapipe ICD first")
+    rows = wad_directory(args.iwad.read_bytes())
+    report = {
+        "schema": "doom2oo3-renaissance-captures/v1", "source_sha": args.source_sha,
+        "iwad_sha256": IWAD_SHA256, "software_vulkan": args.require_software,
+        "physical_gpu_acceptance": False, "status": "RUNNING", "cases": {}, "failures": [],
+        "performance_scope": "Matched frozen-view CPU RenderView samples, not display FPS or hardware-GPU performance.",
+        "motion_scope": "Native rendered game frames in order at a fixed preview rate; original gameplay remains live.",
+    }
+
+    def save():
+        (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
+
+    def attempt(label, *positional, **kwargs):
+        try:
+            row = capture(args, label, *positional, **kwargs)
+            report["cases"][label] = row
+            print(label, "PASS", flush=True)
+            return row
+        except Exception as error:
+            report["failures"].append({"case": label, "error": str(error)})
+            print(label, "FAIL:", error, flush=True)
+        finally:
+            save()
+
+    save()
+    if args.group in ("all", "stills"):
+        for name, (map_name, pose) in VIEWS.items():
+            pose = pose or spawn_pose(map_lumps(rows, map_name))
+            modes = ("original", "off", "stencil", "depth") if name == "entryway" else ("original", "depth")
+            matched = [attempt(name + "-" + mode, map_name, pose, mode) for mode in modes]
+            good = [r for r in matched if r]
+            if good:
+                if any(r["camera_first"] != good[0]["camera_first"] for r in good):
+                    report["failures"].append({"case": name, "error": "Comparison camera mismatch"})
+                comparison_sheet(args.out, name, good)
+    if args.group in ("all", "motion"):
+        for label, map_name, action in (("entryway-roam", "MAP01", "roam"),
+                                         ("entryway-door", "MAP01", "door"),
+                                         ("underhalls-switch", "MAP02", "switch"),
+                                         ("factory-roam", "MAP12", "roam")):
+            try:
+                lumps = map_lumps(rows, map_name)
+                pose, probe = (spawn_pose(lumps), None) if action == "roam" else interaction_pose(lumps, action)
+                original = attempt(label + "-original", map_name, pose, "original", motion=action, probe=probe)
+                enhanced = attempt(label + "-depth", map_name, pose, "depth", motion=action, probe=probe)
+                if original and enhanced:
+                    common = set(original["gameplay_state"]) & set(enhanced["gameplay_state"])
+                    require(len(common) >= 24, "Too few common game tics for regression comparison")
+                    require(original["input_sha256"] == enhanced["input_sha256"], "Gameplay input changed")
+                    mismatches = [tic for tic in sorted(common, key=int)
+                                  if original["gameplay_state"][tic] != enhanced["gameplay_state"][tic]]
+                    report.setdefault("gameplay_comparisons", {})[label] = {
+                        "common_tics": len(common), "mismatch_tics": mismatches,
+                        "scope": "Exact same input: per-tic player XYZ and health, original presentation versus enhanced.",
+                        "input_sha256": original["input_sha256"],
+                    }
+                    require(not mismatches, "Gameplay state changed with presentation on tics " + str(mismatches[:8]))
+            except Exception as error:
+                report["failures"].append({"case": label, "error": str(error)})
+                save()
+    if args.group in ("all", "timings"):
+        for name in ("entryway", "underhalls"):
+            map_name, pose = VIEWS[name]
+            # Reverse the order on the second repeat to expose warm-cache/order effects.
+            for repeat, order in enumerate((("off", "stencil", "depth"), ("depth", "stencil", "off")), 1):
+                for mode in order:
+                    attempt(f"timing-{name}-{repeat}-{mode}", map_name, pose, mode, timing=True)
+    report["status"] = "FAIL" if report["failures"] else "PASS"
+    save()
+    return 1 if report["failures"] else 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("engine", "iwad", "addons", "out"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--source-sha", required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--require-software", action="store_true")
+    mode.add_argument("--allow-physical-capture", action="store_true",
+                      help="explicit operator authorization for this bounded capture; does not grant acceptance")
+    parser.add_argument("--group", choices=("all", "stills", "motion", "timings"), default="all")
+    parser.add_argument("--width", type=int, default=640)
+    parser.add_argument("--height", type=int, default=480)
+    parser.add_argument("--motion-frames", type=int, default=96)
+    parser.add_argument("--timing-frames", type=int, default=32)
+    args = parser.parse_args()
+    require(re.fullmatch(r"[0-9a-f]{40}", args.source_sha), "Expected full source SHA")
+    require(16 <= args.motion_frames <= 128 and 16 <= args.timing_frames <= 120,
+            "Frame request outside bounded capture budgets")
+    require(320 <= args.width <= 1920 and 240 <= args.height <= 1080, "Unsupported capture size")
+    for name in ("engine", "iwad", "addons", "out"):
+        setattr(args, name, getattr(args, name).resolve())
+    sys.exit(run(args))
+
+
+if __name__ == "__main__":
+    main()

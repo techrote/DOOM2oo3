@@ -130,6 +130,7 @@ struct SurfaceUniforms
 	vec4 uViewmodelMode;
 	vec4 uWorldReliefParams;
 	vec4 uPBRMaterialFactors;
+	vec4 uPBRAdditionalFactors; // self-emission, reserved; matches SurfaceUniforms
 };
 
 struct SurfaceLightUniforms

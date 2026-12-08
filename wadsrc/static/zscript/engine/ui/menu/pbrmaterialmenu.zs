@@ -6,6 +6,7 @@ class PBRMaterialMenu : OptionMenu
 	static native double GetParameter(int parameter);
 	static native void SetParameter(int parameter, double value);
 	static native bool HasRelief();
+	static native bool HasEmission();
 	static native bool SaveOverrides();
 	static native void ResetOverrides();
 	static native void DiscardPreview();
@@ -62,7 +63,8 @@ class OptionMenuItemPBRMaterialSlider : OptionMenuSliderBase
 	override bool IsGrayed()
 	{
 		return PBRMaterialMenu.GetMaterialLabel().Length() == 0 ||
-			(parameter == 4 && !PBRMaterialMenu.HasRelief());
+			(parameter == 4 && !PBRMaterialMenu.HasRelief()) ||
+			(parameter == 5 && !PBRMaterialMenu.HasEmission());
 	}
 
 	override double GetSliderValue()

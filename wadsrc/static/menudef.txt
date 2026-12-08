@@ -2807,6 +2807,7 @@ OptionMenu "PBRMaterialMenu" protected
 	PBRMaterialSlider "Normal strength", 2, 0.0, 2.0
 	PBRMaterialSlider "Ambient occlusion strength", 3, 0.0, 2.0
 	PBRMaterialSlider "Relief depth strength", 4, 0.0, 2.0
+	PBRMaterialSlider "Self emission", 5, 0.0, 2.0
 	StaticText " "
 	PBRMaterialAction "Save material settings", 1
 	PBRMaterialAction "Preview material defaults", 2

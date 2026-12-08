@@ -67,6 +67,7 @@
 #define uSpriteReliefBounds data[uDataIndex].uSpriteReliefBounds
 #define uWorldReliefParams data[uDataIndex].uWorldReliefParams
 #define uPBRMaterialFactors data[uDataIndex].uPBRMaterialFactors
+#define uPBRAdditionalFactors data[uDataIndex].uPBRAdditionalFactors
 #define uPBRReliefDepth data[uDataIndex].uPBRReliefDepth
 #define uViewmodelSample data[uDataIndex].uViewmodelSample
 // Lighting only: preserve geometry, depth, fog, alpha and relief inputs.

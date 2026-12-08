@@ -29,6 +29,7 @@
 #include "a_dynlight.h"
 #include "hw_dynlightdata.h"
 #include "hw_flashlight.h"
+#include "hw_flashlightframe.h"
 #include "hw_lightcompat.h"
 #include "hw_shadowselection.h"
 #include "hw_shadowpuppet.h"
@@ -48,7 +49,7 @@ const HWFlashlightView* HWFlashlightView::Current = nullptr;
 HWFlashlightView::HWFlashlightView(const FRenderViewpoint* view) : Previous(Current)
 {
 	Current = nullptr;
-	if (!view || view->showviewer || !view->sector || !view->camera ||
+	if (!view || view->showviewer || !view->ViewLevel || !view->sector || !view->camera ||
 		view->camera != players[consoleplayer].mo || view->camera != players[consoleplayer].camera)
 		return;
 
@@ -72,13 +73,12 @@ HWFlashlightView::HWFlashlightView(const FRenderViewpoint* view) : Previous(Curr
 			continue;
 		const auto* data = reinterpret_cast<const uint8_t*>(beam);
 		const auto& localDir = *reinterpret_cast<const DVector3*>(data + direction->Offset);
-		if (!(std::abs(localDir.LengthSquared() - 1.0) <= 1e-5)) continue;
 		const auto& localPos = *reinterpret_cast<const DVector3*>(data + offset->Offset);
-		const DVector3 origin = view->Pos + rotation * localPos;
-		if (!std::isfinite(origin.X) || !std::isfinite(origin.Y) || !std::isfinite(origin.Z) ||
-			view->ViewLevel->PointInRenderSubsector(origin)->sector->PortalGroup != light->Sector->PortalGroup)
+		HWFlashlightFrame frame;
+		if (!HWBuildFlashlightFrame(view->Pos, rotation, localPos, localDir, frame) ||
+			view->ViewLevel->PointInRenderSubsector(frame.Position)->sector->PortalGroup != light->Sector->PortalGroup)
 			continue;
-		Poses[Count++] = { light, origin, rotation * localDir };
+		Poses[Count++] = { light, frame.Position, frame.Direction, frame.Up };
 		if (Count == Poses.size()) break;
 	}
 	if (Count) Current = this;
@@ -114,6 +114,14 @@ DVector3 HWSpotDirection(const FDynamicLight* light)
 	if (auto* pose = HWPresentedFlashlight(light)) return pose->Direction;
 	const auto pitch = *light->pPitch;
 	return { light->target->Angles.Yaw.ToVector(pitch.Cos()), -pitch.Sin() };
+}
+
+DVector3 HWSpotUp(const FDynamicLight* light)
+{
+	if (auto* pose = HWPresentedFlashlight(light)) return pose->Up;
+	// Older add-ons retain their actor pose, including an explicit GLDEFS pitch.
+	return DQuaternion::FromAngles(light->target->Angles.Yaw, *light->pPitch, nullAngle) *
+		DVector3(0.0, 0.0, 1.0);
 }
 
 //==========================================================================
