@@ -126,6 +126,10 @@ def capture(args, folder, fixture, sequence, identity):
             "wait 36; pbr_material set emission 0; wait 36; "
             "pbr_material set emission 1; pbr_material show\n", encoding="ascii")
         command += ["+exec", str(commands)]
+    (folder / "invocation.json").write_text(json.dumps({
+        "argv": command, "cwd": str(args.exe.parent), "source_sha": identity,
+        "requested_frames": frames, "sequence": sequence, "physical_gpu_acceptance": False,
+    }, indent=2) + "\n", encoding="utf-8")
     with (folder / "engine.log").open("wb") as log:
         subprocess.run(command, cwd=args.exe.parent, stdout=log, stderr=subprocess.STDOUT,
                        timeout=120, check=True)
@@ -252,10 +256,10 @@ def main():
         fixture = args.out / "emission-fixture.pk3"
         prepare(fixture)
         default = capture(args, args.out / "default", fixture, False, identity.group(1))
+        report["captures"]["default"] = {**default, "folder": default["folder"].name}
         sequence = capture(args, args.out / "sequence", fixture, True, identity.group(1))
+        report["captures"]["sequence"] = {**sequence, "folder": sequence["folder"].name}
         report["comparisons"] = compare(args.out, default, sequence)
-        report["captures"] = {name: {**shot, "folder": shot["folder"].name}
-                              for name, shot in (("default", default), ("sequence", sequence))}
         report["status"] = "PASS_SOFTWARE_VULKAN_ONLY"
         print(json.dumps(report["comparisons"], indent=2))
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:
