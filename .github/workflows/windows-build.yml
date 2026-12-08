@@ -4,12 +4,21 @@ on:
     branches: [master]
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
 jobs:
   build:
     runs-on: windows-2022
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
       - name: Configure Vulkan Doom engine
         run: cmake -S . -B build/windows -G "Visual Studio 17 2022" -A x64 -DPK3_QUIET_ZIPDIR=ON
       - name: Compile engine and resources
@@ -25,3 +34,19 @@ jobs:
         shell: pwsh
         run: |
           if (-not (Test-Path "build/flashlight-ci/Local-Flashlight.pk3")) { throw "Flashlight package missing" }
+          $observed = git rev-parse HEAD
+          if ($observed -ne $env:SOURCE_SHA) { throw "Checkout does not match the requested source" }
+          Set-Content build/windows/RelWithDebInfo/source-sha $observed -Encoding ascii
+      - name: Retain the compiled Windows runtime
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-runtime-${{ github.run_attempt }}
+          path: |
+            build/windows/RelWithDebInfo/
+            !build/windows/RelWithDebInfo/*.pdb
+            !build/windows/RelWithDebInfo/*.ilk
+            !build/windows/RelWithDebInfo/*.exp
+            !build/windows/RelWithDebInfo/*.lib
+            build/flashlight-ci/Local-Flashlight.pk3
+          if-no-files-found: error
+          retention-days: 7

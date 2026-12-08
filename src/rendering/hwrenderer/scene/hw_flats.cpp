@@ -45,6 +45,7 @@
 #include "hwrenderer/scene/hw_drawinfo.h"
 #include "flatvertices.h"
 #include "hw_drawstructs.h"
+#include "hwrenderer/hw_flashlight.h"
 #include "hw_renderstate.h"
 #include "texturemanager.h"
 #include "hw_flatdispatcher.h"
@@ -181,7 +182,7 @@ void HWFlat::SetupLights(HWFlatDispatcher *di, FRenderState& state, FLightNode *
 	{
 		FDynamicLight * light = node->lightsource;
 
-		if (!light->IsActive() || light->DontLightMap())
+		if (!light->IsActive() || (light->DontLightMap() && !(di->di->UsesEmitterLighting() && light->IsStageBEmitter())))
 		{
 			node = node->nextLight;
 			continue;
@@ -190,15 +191,17 @@ void HWFlat::SetupLights(HWFlatDispatcher *di, FRenderState& state, FLightNode *
 
 		// we must do the side check here because gl_GetLight needs the correct plane orientation
 		// which we don't have for Legacy-style 3D-floors
-		double planeh = plane.plane.ZatPoint(light->Pos);
-		if ((planeh<light->Z() && ceiling) || (planeh>light->Z() && !ceiling))
+		const auto pos = HWLightPosition(light);
+		double planeh = plane.plane.ZatPoint(pos);
+		if ((planeh<pos.Z && ceiling) || (planeh>pos.Z && !ceiling))
 		{
 			node = node->nextLight;
 			continue;
 		}
 
 		p.Set(plane.plane.Normal(), plane.plane.fD());
-		draw_dlightf += GetLight(lightdata, portalgroup, p, light, false);
+		draw_dlightf += GetLight(lightdata, portalgroup, p, light, false,
+			di->di->UsesEmitterLighting() && alpha >= 1.f ? section->sector : nullptr);
 		node = node->nextLight;
 	}
 
@@ -380,8 +383,13 @@ void HWFlat::DrawFlat(HWFlatDispatcher *di, FRenderState &state, bool translucen
 		if (sector->special != GLSector_Skybox)
 		{
 			state.SetMaterial(texture, UF_Texture, 0, CLAMP_NONE, NO_TRANSLATION, -1);
+			state.SetEmitterLightingReceiver(di->di && di->di->UsesEmitterLighting());
+			if (texture && !texture->isMasked() && !texture->isWarped() && !plane.plane.dithertransflag)
+				state.EnableWorldRelief();
 			bool texmatrix = SetPlaneTextureRotation(state, &plane, texture);
 			DrawSubsectors(di, state);
+			state.ClearWorldRelief();
+			state.SetEmitterLightingReceiver(false);
 			if (texmatrix)
 				state.SetTextureMatrix(VSMatrix::identity());
 		}

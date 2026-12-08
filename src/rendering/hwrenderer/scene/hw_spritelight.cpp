@@ -34,6 +34,7 @@
 #include "actorinlines.h"
 #include "hw_drawcontext.h"
 #include "hw_dynlightdata.h"
+#include "hwrenderer/hw_flashlight.h"
 #include "hw_shadowmap.h"
 #include "hw_visibilitycache.h"
 #include "hwrenderer/scene/hw_drawinfo.h"
@@ -132,6 +133,11 @@ public:
 		FDynamicLight* light = node->lightsource;
 		if (!light->TraceActors() || !level.levelMesh || !Actor)
 			return true;
+
+		// The first-person flashlight can move between tics. Its actor trace
+		// cache is keyed to simulation movement, so trace the presented origin directly.
+		if (const auto* pose = HWPresentedFlashlight(light))
+			return !level.levelMesh->Trace(FVector3(pose->Position), -L, dist);
 
 		unsigned index = light->ActorList.SortedFind(Actor, false);
 		auto validity = BaseValidity;
@@ -240,11 +246,12 @@ void HWDrawInfo::GetDynSpriteLight(AActor *self, sun_trace_cache_t * traceCache,
 	{
 		light=node->lightsource;
 		const char* observationDecision = "actor-policy-rejected";
-		if (light->ShouldLightActor(self))
+		if (!light->IsStageBEmitter() && light->ShouldLightActor(self))
 		{
 			if (observing) observationDecision = "radius-rejected";
 			float dist;
 			FVector3 L;
+			const auto origin = HWLightPosition(light);
 
 			// This is a performance critical section of code where we cannot afford to let the compiler decide whether to inline the function or not.
 			// This will do the calculations explicitly rather than calling one of AActor's utility functions.
@@ -255,12 +262,12 @@ void HWDrawInfo::GetDynSpriteLight(AActor *self, sun_trace_cache_t * traceCache,
 				if (fromgroup == togroup || fromgroup == 0 || togroup == 0) goto direct;
 
 				DVector2 offset = Level->Displacements.getOffset(fromgroup, togroup);
-				L = FVector3(x - (float)(light->X() + offset.X), y - (float)(light->Y() + offset.Y), z - (float)light->Z());
+				L = FVector3(x - (float)(origin.X + offset.X), y - (float)(origin.Y + offset.Y), z - (float)origin.Z);
 			}
 			else
 			{
 			direct:
-				L = FVector3(x - (float)light->X(), y - (float)light->Y(), z - (float)light->Z());
+				L = FVector3(x - (float)origin.X, y - (float)origin.Y, z - (float)origin.Z);
 			}
 
 			dist = (float)L.LengthSquared();
@@ -288,17 +295,12 @@ void HWDrawInfo::GetDynSpriteLight(AActor *self, sun_trace_cache_t * traceCache,
 
 					if (light->IsSpot())
 					{
-						DAngle negPitch = -*light->pPitch;
-						DAngle Angle = light->target->Angles.Yaw;
-						double xyLen = negPitch.Cos();
-						double spotDirX = -Angle.Cos() * xyLen;
-						double spotDirY = -Angle.Sin() * xyLen;
-						double spotDirZ = -negPitch.Sin();
-						double cosDir = L.X * spotDirX + L.Y * spotDirY + L.Z * spotDirZ;
+						const auto direction = HWSpotDirection(light);
+						double cosDir = -(L.X * direction.X + L.Y * direction.Y + L.Z * direction.Z);
 						frac *= (float)smoothstep(light->pSpotOuterAngle->Cos(), light->pSpotInnerAngle->Cos(), cosDir);
 					}
 
-					if (frac > 0 && (!light->shadowmapped || (self && light->TraceActors()) || screen->mShadowMap->ShadowTest(light->Pos, { x, y, z })))
+					if (frac > 0 && (!light->shadowmapped || (self && light->TraceActors()) || screen->mShadowMap->ShadowTest(origin, { x, y, z })))
 					{
 						if (observing) observationDecision = "selected";
 						lr = light->GetRed() / 255.0f;
@@ -313,10 +315,10 @@ void HWDrawInfo::GetDynSpriteLight(AActor *self, sun_trace_cache_t * traceCache,
 							lb *= alpha;
 						}
 
-						// Get GLDEFS intensity
-						lr *= light->GetLightDefIntensity();
-						lg *= light->GetLightDefIntensity();
-						lb *= light->GetLightDefIntensity();
+						const double intensity = light->GetLightDefIntensity() * light->GetProjectileLightScale();
+						lr *= intensity;
+						lg *= intensity;
+						lb *= intensity;
 
 						if (light->IsSubtractive())
 						{
@@ -353,11 +355,11 @@ void HWDrawInfo::GetDynSpriteLight(AActor *thing, particle_t *particle, sun_trac
 }
 
 
-void HWDrawInfo::GetDynSpriteLightList(AActor *self, double x, double y, double z, sun_trace_cache_t * traceCache, FDynLightData &modellightdata, bool isModel)
+void HWDrawInfo::GetDynSpriteLightList(AActor *self, double x, double y, double z, sun_trace_cache_t * traceCache, FDynLightData &modellightdata, bool isModel, bool flashlightOnly, bool emitterReceiver)
 {
 	modellightdata.Clear();
 
-	if (self && (self->flags5 & MF5_BRIGHT))
+	if (!flashlightOnly && self && (self->flags5 & MF5_BRIGHT))
 		return;
 
 	float actorradius = self ? (float)self->RenderRadius() : 1;
@@ -365,7 +367,7 @@ void HWDrawInfo::GetDynSpriteLightList(AActor *self, double x, double y, double 
 	dl_validcount++;
 
 	const int actorPortalGroup = self && self->Sector ? self->Sector->PortalGroup : 0;
-	ActorTraceStaticLight staticLight(self, actorPortalGroup);
+	ActorTraceStaticLight staticLight(flashlightOnly ? nullptr : self, actorPortalGroup);
 
 	int gl_spritelight = get_gl_spritelight();
 
@@ -375,9 +377,10 @@ void HWDrawInfo::GetDynSpriteLightList(AActor *self, double x, double y, double 
 		AddSunLightToList(modellightdata, x, y, z, FVector3(Level->SunDirection.X + 180, 45, 0), Level->SunColor * Level->SunIntensity * gl_fakemodellightintensity, false);
 	}
 
-	if ((level.lightmaps && gl_spritelight > 0) || ActorTraceStaticLight::TraceSunVisibility(x, y, z, traceCache, (self ? staticLight.ActorMoved : traceCache ? traceCache->Pos != DVector3(x, y, z) : false)))
+	if (!flashlightOnly && ((level.lightmaps && gl_spritelight > 0) || ActorTraceStaticLight::TraceSunVisibility(x, y, z, traceCache, (self ? staticLight.ActorMoved : traceCache ? traceCache->Pos != DVector3(x, y, z) : false))))
 	{
-		AddSunLightToList(modellightdata, x, y, z, Level->SunDirection, Level->SunColor * Level->SunIntensity, gl_spritelight > 0);
+		const float ambient = emitterReceiver && UsesEmitterLighting() ? VPUniforms.StageBAmbient : 1.f;
+		AddSunLightToList(modellightdata, x, y, z, Level->SunDirection, Level->SunColor * (Level->SunIntensity * ambient), gl_spritelight > 0);
 	}
 
 	// PF-016: both candidate sources feed exactly the same filter/portal/trace
@@ -399,7 +402,9 @@ void HWDrawInfo::GetDynSpriteLightList(AActor *self, double x, double y, double 
 		{
 			FDynamicLight *light = node->lightsource;
 			if (countDiagnostics) ++candidates;
-			if (!light->ShouldLightActor(self))
+			const bool rejectedEmitter = light->IsStageBEmitter() &&
+				(!emitterReceiver || !self || !StageBEmitterAllowed(modellightdata, light, self->Sector));
+			if (rejectedEmitter || (flashlightOnly && !light->IsLocalFlashlight()) || !light->ShouldLightActor(self))
 			{
 				if (countDiagnostics) ++filtered;
 				if (countDiagnostics && SdvkDiagnostics::StateEnabled())
@@ -408,7 +413,7 @@ void HWDrawInfo::GetDynSpriteLightList(AActor *self, double x, double y, double 
 				continue;
 			}
 
-			DVector3 pos = light->PosRelative(group);
+			DVector3 pos = HWLightPositionRelative(light, group);
 			float radius = (float)(light->GetRadius() + actorradius);
 			double dx = pos.X - x;
 			double dy = pos.Y - y;
@@ -544,11 +549,11 @@ void HWDrawInfo::GetDynSpriteLightList(AActor *self, double x, double y, double 
 		SdvkDiagnostics::LightQuerySummary(this, self, x, y, z, observationSource, candidates, filtered, duplicates, traces);
 }
 
-void HWDrawInfo::GetDynSpriteLightList(AActor *thing, particle_t *particle, sun_trace_cache_t * traceCache, FDynLightData &modellightdata, bool isModel)
+void HWDrawInfo::GetDynSpriteLightList(AActor *thing, particle_t *particle, sun_trace_cache_t * traceCache, FDynLightData &modellightdata, bool isModel, bool emitterReceiver)
 {
 	if (thing)
 	{
-		GetDynSpriteLightList(thing, thing->X(), thing->Y(), thing->Center(), &thing->StaticLightsTraceCache, modellightdata, isModel);
+		GetDynSpriteLightList(thing, thing->X(), thing->Y(), thing->Center(), &thing->StaticLightsTraceCache, modellightdata, isModel, false, emitterReceiver);
 	}
 	else if (particle)
 	{

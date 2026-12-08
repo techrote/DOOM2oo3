@@ -8,6 +8,9 @@ on:
 permissions:
   contents: read
 
+env:
+  SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
 defaults:
   run:
     shell: bash
@@ -21,6 +24,8 @@ jobs:
       artifact-id: ${{ steps.runtime.outputs.artifact-id }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
       - name: Install build dependencies
         run: |
           sudo apt-get update -q
@@ -35,7 +40,7 @@ jobs:
           cp build/deps/zmusic/lib/libzmusic*.so* runtime/lib/
           strip --strip-debug runtime/vkdoom
           git rev-parse HEAD > runtime/source-sha
-          test "$(cat runtime/source-sha)" = "$GITHUB_SHA"
+          test "$(cat runtime/source-sha)" = "$SOURCE_SHA"
           tar -cf linux-runtime.tar -C runtime .
           sha256sum linux-runtime.tar > linux-runtime.tar.sha256
       - uses: actions/upload-artifact@v4
@@ -51,9 +56,7 @@ jobs:
   vulkan:
     name: Vulkan smoke (${{ matrix.map }})
     needs: build
-    runs-on:
-      group: 8core
-      labels: ubuntu-latest-m
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -61,6 +64,8 @@ jobs:
         map: [MAP01, MAP02]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
       - uses: actions/download-artifact@v4
         with:
           artifact-ids: ${{ needs.build.outputs.artifact-id }}
@@ -70,7 +75,7 @@ jobs:
           sha256sum --check linux-runtime.tar.sha256
           mkdir runtime
           tar -xf linux-runtime.tar -C runtime
-          test "$(cat runtime/source-sha)" = "$GITHUB_SHA"
+          test "$(cat runtime/source-sha)" = "$SOURCE_SHA"
       - name: Install software Vulkan and free fixture content
         run: |
           sudo apt-get update -q
@@ -97,7 +102,7 @@ jobs:
             +vid_rendermode 4 \
             +gl_light_shadows 0 +gl_levelmesh false +map "$SMOKE_MAP" \
             > evidence/engine.log 2>&1
-          /usr/bin/python3 tools/ci/check_vulkan_smoke.py evidence "$SMOKE_MAP" "$GITHUB_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
+          /usr/bin/python3 tools/ci/check_vulkan_smoke.py evidence "$SMOKE_MAP" "$SOURCE_SHA" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
