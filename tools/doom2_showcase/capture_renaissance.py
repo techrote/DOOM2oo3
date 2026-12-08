@@ -141,6 +141,27 @@ def fixture(path, pose, *, flashlight=True, freeze=True, probe=None):
             TexMan.GetName(level.sides[{side}].GetTexture(Side.mid)),
             TexMan.GetName(level.sides[{side}].GetTexture(Side.bottom)));
 '''
+    gameplay = "" if freeze else '''
+        let clip = players[0].mo.FindInventory("Clip");
+        let shell = players[0].mo.FindInventory("Shell");
+        Console.Printf("D2K3_STATE %d %.6f %.6f %.6f %d %d %d %s",
+            level.time, players[0].mo.Pos.X, players[0].mo.Pos.Y, players[0].mo.Pos.Z,
+            players[0].mo.health, clip == null ? 0 : clip.Amount,
+            shell == null ? 0 : shell.Amount,
+            players[0].ReadyWeapon == null ? 'None' : players[0].ReadyWeapon.GetClassName());
+        ThinkerIterator actors = ThinkerIterator.Create("Actor");
+        Actor actor;
+        int count = 0;
+        while (actor = Actor(actors.Next()))
+        {
+            if (actor.player != null || (!actor.bIsMonster && !actor.bShootable)) continue;
+            Console.Printf("D2K3_ACTOR %d %s %.6f %.6f %.6f %d %d %d",
+                level.time, actor.GetClassName(), actor.Pos.X, actor.Pos.Y, actor.Pos.Z,
+                actor.health, actor.frame, actor.tics);
+            count++;
+        }
+        Console.Printf("D2K3_ACTOR_END %d %d", level.time, count);
+'''
     script = f'''version "4.10"
 class RenaissanceCaptureInput : EventHandler
 {{
@@ -159,13 +180,29 @@ class RenaissanceCaptureInput : EventHandler
             {"level.SetFrozen(true);" if freeze else ""}
         }}
         {sample}
-        {"" if freeze else 'Console.Printf("D2K3_STATE %d %.6f %.6f %.6f %d", level.time, players[0].mo.Pos.X, players[0].mo.Pos.Y, players[0].mo.Pos.Z, players[0].mo.health);'}
+        {gameplay}
     }}
 }}
 '''
     with ZipFile(path, "w", compression=ZIP_DEFLATED) as archive:
         archive.writestr("MAPINFO", 'GameInfo { AddEventHandlers = "RenaissanceCaptureInput" }\n')
         archive.writestr("ZSCRIPT", script)
+
+
+def gameplay_records(messages):
+    players = {}
+    actors = {}
+    for row in re.findall(r"D2K3_STATE (\d+) ([-\d.]+) ([-\d.]+) ([-\d.]+) (-?\d+) (-?\d+) (-?\d+) (\S+)", messages):
+        players[row[0]] = [float(v) for v in row[1:4]] + [int(v) for v in row[4:7]] + [row[7]]
+    for row in re.findall(r"D2K3_ACTOR (\d+) (\S+) ([-\d.]+) ([-\d.]+) ([-\d.]+) (-?\d+) (-?\d+) (-?\d+)", messages):
+        actors.setdefault(row[0], []).append([row[1]] + [float(v) for v in row[2:5]] + [int(v) for v in row[5:]])
+    ends = dict(re.findall(r"D2K3_ACTOR_END (\d+) (\d+)", messages))
+    require(players and players.keys() == ends.keys(), "Incomplete native gameplay snapshots")
+    for tic in players:
+        snapshot = actors.setdefault(tic, [])
+        require(len(snapshot) == int(ends[tic]), "Incomplete gameplay actor list at tic " + tic)
+        snapshot.sort()
+    return players, actors
 
 
 def validate_observation(data, sha, map_name, count, software):
@@ -194,6 +231,8 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
     ini.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n"
                    "[Doom.Player.Mod]\nsdvk_fl_aim_pitch=0\n", encoding="ascii")
     prefix = folder / "view"
+    cache = folder / "application-cache"
+    cache.mkdir()
     original = mode == "original"
     files = [args.addons / "Local-Flashlight.pk3"]
     if not original:
@@ -208,6 +247,7 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
             "-rngseed", "2003", "-config", str(ini), "-savedir", str(folder),
             "-window", "-width", str(width), "-height", str(height),
             "-sdvkobserve", str(prefix), "-sdvkobservemode", "timing" if timing else "state",
+            "-sdvkobservecache", str(cache),
             "-sdvkobservewarmup", "12" if not motion else "4",
             "-sdvkobserveframes", str(count), "-sdvkobservequit",
             "+vid_rendermode", "4", "+vid_setsize", str(width), str(height),
@@ -234,6 +274,7 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
     else:
         argv += ["+map", map_name]
     log = args.out / "logs" / (label + ".log")
+    (args.out / "logs" / (label + ".invocation.json")).write_text(json.dumps({"arguments": argv}, indent=2) + "\n")
     start = time.monotonic()
     with log.open("wb") as stream:
         result = subprocess.run(argv, cwd=args.engine.parent, stdout=stream, stderr=subprocess.STDOUT,
@@ -253,6 +294,8 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
         "shadow_requested": sorted({f["shadow_puppets"]["requested"] for f in frames}),
         "shadow_active": sorted({f["shadow_puppets"]["active"] for f in frames}),
         "physical_gpu_acceptance": False,
+        "settings": frames[0]["settings"],
+        "application_cache": data["build"]["application_cache"],
     }
     if not motion:
         require(all(fixed_pose(f) == record["camera_first"] for f in frames), "Static camera drifted")
@@ -280,8 +323,11 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
                         "-pix_fmt", "yuv420p", str(args.out / "motion" / (label + ".mp4"))],
                        check=True, timeout=60)
         probe_rows = re.findall(r"D2K3_PROBE (\d+) ([-\d.]+) (\S+) (\S+) (\S+)", messages)
-        state_rows = re.findall(r"D2K3_STATE (\d+) ([-\d.]+) ([-\d.]+) ([-\d.]+) (-?\d+)", messages)
-        record["gameplay_state"] = {r[0]: [float(v) for v in r[1:4]] + [int(r[4])] for r in state_rows}
+        record["gameplay_state"], actors = gameplay_records(messages)
+        record["gameplay_actor_sha256"] = {
+            tic: hashlib.sha256(json.dumps(snapshot, separators=(",", ":")).encode()).hexdigest()
+            for tic, snapshot in actors.items()}
+        record["gameplay_actor_counts"] = {tic: len(snapshot) for tic, snapshot in actors.items()}
         record["input_sha256"] = digest(demo)
         record["probe"] = probe
         if probe_rows:
@@ -384,10 +430,11 @@ def run(args):
                     require(len(common) >= 24, "Too few common game tics for regression comparison")
                     require(original["input_sha256"] == enhanced["input_sha256"], "Gameplay input changed")
                     mismatches = [tic for tic in sorted(common, key=int)
-                                  if original["gameplay_state"][tic] != enhanced["gameplay_state"][tic]]
+                                  if original["gameplay_state"][tic] != enhanced["gameplay_state"][tic]
+                                  or original["gameplay_actor_sha256"][tic] != enhanced["gameplay_actor_sha256"][tic]]
                     report.setdefault("gameplay_comparisons", {})[label] = {
                         "common_tics": len(common), "mismatch_tics": mismatches,
-                        "scope": "Exact same input: per-tic player XYZ and health, original presentation versus enhanced.",
+                        "scope": "Same input: recorded per-tic player XYZ/health/ammo/weapon and sorted monster/shootable-actor XYZ/health/frame/tics; XYZ serialized at six decimals.",
                         "input_sha256": original["input_sha256"],
                     }
                     require(not mismatches, "Gameplay state changed with presentation on tics " + str(mismatches[:8]))
@@ -399,8 +446,13 @@ def run(args):
             map_name, pose = VIEWS[name]
             # Reverse the order on the second repeat to expose warm-cache/order effects.
             for repeat, order in enumerate((("original", "off", "stencil", "depth"), ("depth", "stencil", "off", "original")), 1):
+                matched = []
                 for mode in order:
-                    attempt(f"timing-{name}-{repeat}-{mode}", map_name, pose, mode, timing=True)
+                    row = attempt(f"timing-{name}-{repeat}-{mode}", map_name, pose, mode, timing=True)
+                    if row:
+                        matched.append(row)
+                if matched and any(row["camera_first"] != matched[0]["camera_first"] for row in matched):
+                    report["failures"].append({"case": f"timing-{name}-{repeat}", "error": "Timing camera mismatch across modes"})
     report["status"] = "FAIL" if report["failures"] else "PASS"
     save()
     return 1 if report["failures"] else 0

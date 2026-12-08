@@ -4,7 +4,7 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
-from capture_renaissance import wad_directory, input_demo, validate_observation
+from capture_renaissance import wad_directory, input_demo, validate_observation, gameplay_records
 
 
 class EvidenceInputTests(unittest.TestCase):
@@ -58,6 +58,20 @@ class EvidenceInputTests(unittest.TestCase):
 
     def test_exact_cpu_observation_is_accepted(self):
         self.assertEqual(len(validate_observation(self.observation(), "a" * 40, "MAP01", 1, True)), 1)
+
+    def test_gameplay_actor_order_is_not_identity_and_incomplete_lists_fail(self):
+        player = "D2K3_STATE 10 1.000000 2.000000 3.000000 97 42 0 Pistol\n"
+        a = "D2K3_ACTOR 10 ZombieMan 12 4 0 20 1 7\n"
+        b = "D2K3_ACTOR 10 DoomImp 4 8 0 60 3 2\n"
+        end = "D2K3_ACTOR_END 10 2\n"
+        self.assertEqual(gameplay_records(player + a + b + end), gameplay_records(player + b + a + end))
+        self.assertNotEqual(gameplay_records(player + a + b + end),
+                            gameplay_records(player.replace("97 42", "97 41") + a + b + end))
+        self.assertNotEqual(gameplay_records(player + a + b + end),
+                            gameplay_records(player + a + b.replace("60 3 2", "59 3 2") + end))
+        for missing in (player + a + end, player + a + b, a + b + end):
+            with self.assertRaises(RuntimeError):
+                gameplay_records(missing)
 
 
 if __name__ == "__main__":
