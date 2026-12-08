@@ -68,8 +68,9 @@ qualify the cumulative native renderer or gameplay.
 
 The existing physical-GPU stop remains in force. This work performs no physical
 GPU stress or driver changes and does not claim physical flashlight correction
-or owner acceptance. The portable evaluator starts with flashlight shadows off;
-the owner can compare Off, Stencil and Depth using **J** or the **O** settings.
+or owner acceptance. Fresh standalone add-on profiles and the portable evaluator
+start with flashlight shadows off; existing saved preferences are retained.
+The owner can compare Off, Stencil and Depth using **J** or the **O** settings.
 The current source must still be judged in an authorized Windows playtest,
 including walking/turning, close enemies, steep aim, doors, actor animation,
 wide/tall beams, save/load, and map transitions.
