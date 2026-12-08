@@ -1,0 +1,29 @@
+{
+  "status": "INCOMPLETE",
+  "started_utc": "2026-12-08T23:54:44.696269+00:00",
+  "software_driver": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398"
+  },
+  "renderer_commit": "b33ff31c03a94878ed449fd305ee8d7152516aca",
+  "source_sha": "b33ff31c03a94878ed449fd305ee8d7152516aca",
+  "inputs": {
+    "engine_sha256": "a3178204506afaf03d96a5fd0b83d2bde08983fdaf6ace86d41b3e6fbe754069",
+    "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "materials_sha256": "e0531522eae7527ff51fe6f25cba9bd04292276db9f1d307063e34f9130eb931"
+  },
+  "captures": {},
+  "error": "Material console command failed in /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/default",
+  "files": {
+    "default/clean.ini": "8fe33d728d79b528049a96c3605c8717408b705b4c77c7c25af45c073fd00785",
+    "default/engine.log": "bcf0677624cbe208fa58fbc5205ab7441db719dbaf24eb8077cfdd6e38fe41de",
+    "default/frame.frame-1.png": "f88e9dc69f694c17b7446f35d34ed4c8ddedae1b8ca9d1fac53d8f2e169b59a7",
+    "default/frame.frame-2.png": "f88e9dc69f694c17b7446f35d34ed4c8ddedae1b8ca9d1fac53d8f2e169b59a7",
+    "default/frame.frame-3.png": "f88e9dc69f694c17b7446f35d34ed4c8ddedae1b8ca9d1fac53d8f2e169b59a7",
+    "default/frame.frame-4.png": "f88e9dc69f694c17b7446f35d34ed4c8ddedae1b8ca9d1fac53d8f2e169b59a7",
+    "default/frame.png": "ce073040b982172bc59d96999ee307c6225bae96e6e09b117c57c41de4ef921b",
+    "default/frame.renderer.json": "9f6930528453f3315f1b5126b3f852c6d20c6d94fc3687eb27f390e48a1b1feb",
+    "emission-fixture.pk3": "9d1bf9a6bb53a4525f5c1d12928c238f60f9e387bf07bcc4e261342ca6562f76"
+  }
+}

@@ -1,0 +1,26 @@
+Captured narrow-off on CPU Vulkan
+Captured narrow-legacy on CPU Vulkan
+Captured narrow-stencil on CPU Vulkan
+Captured narrow-depth on CPU Vulkan
+Captured wide-legacy on CPU Vulkan
+Captured wide-on on CPU Vulkan
+Captured door-legacy on CPU Vulkan
+Captured door-on on CPU Vulkan
+Captured beam-off on CPU Vulkan
+Captured beam-off-depth on CPU Vulkan
+{
+  "status": "PASS",
+  "motion": {
+    "frames_with_presented_pose": 32,
+    "max_position_error": 6.547436202220586e-06,
+    "max_direction_error": 3.2763427974544446e-07,
+    "max_up_error": 3.2686751227113095e-07,
+    "distinct_camera_poses": 32,
+    "distinct_actor_tick_poses": 62,
+    "game_tics_with_multiple_presented_poses": 13,
+    "between_tic_coverage": "PASS",
+    "preview": "motion/motion-preview.gif",
+    "preview_frame_duration_ms": 100,
+    "preview_is_realtime": false
+  }
+}

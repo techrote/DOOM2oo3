@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_material_emission.py", line 271, in <module>
+    main()
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_material_emission.py", line 254, in main
+    default = capture(args, args.out / "default", fixture, False, identity.group(1))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_material_emission.py", line 133, in capture
+    require("Unknown command" not in log_text and "No PBR material" not in log_text,
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_relief.py", line 101, in require
+    raise RuntimeError(message)
+RuntimeError: Material console command failed in /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/default
