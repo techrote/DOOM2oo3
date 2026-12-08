@@ -18,7 +18,12 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
     selected.update(path for path in source.rglob("*.json") if not path.name.endswith(".renderer.json"))
     folders = {source, *(p for p in source.rglob("*") if p.is_dir() and not p.is_symlink())}
     for folder in folders:
-        frames = sorted(folder.glob("*.png"))
+        # Native observer indices are not zero-padded. The final standalone
+        # frame.png can also be outside the observed sequence; select the
+        # actual numbered frames in chronological order when they exist.
+        numbered = [p for p in folder.glob("*.png") if re.search(r"\.frame-\d+\.png$", p.name)]
+        frames = (sorted(numbered, key=lambda p: int(re.search(r"\.frame-(\d+)\.png$", p.name).group(1)))
+                  if numbered else sorted(folder.glob("*.png")))
         if frames:
             selected.update(frames[i] for i in {0, len(frames) // 2, len(frames) - 1})
     omitted = []

@@ -3,10 +3,32 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from stage_focused_evidence import stage as stage_focused
 from stage_capture_evidence import stage
 
 
 class CapturePublicationTests(unittest.TestCase):
+    def test_focused_keyframes_use_native_numeric_order_and_keep_failed_logs(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            source = root / "source"
+            motion = source / "flashlight/motion"
+            motion.mkdir(parents=True)
+            for number in range(1, 33):
+                (motion / f"frame.frame-{number}.png").write_bytes(b"native image fixture")
+            (motion / "frame.png").write_bytes(b"final screenshot outside sequence")
+            (motion / "frame.renderer.json").write_text("{}")
+            (source / "private.wad").write_bytes(b"private")
+            (source / "fixture.pk3").write_bytes(b"private")
+            (source / "adverse.log").write_text("Material command failed")
+            stage_focused(source, root / "public", "1" * 40)
+            images = sorted(p.name for p in (root / "public/flashlight/motion").glob("*.png"))
+            self.assertEqual(images, ["frame.frame-1.png", "frame.frame-17.png", "frame.frame-32.png"])
+            self.assertEqual((root / "public/adverse.log").read_text(), "Material command failed")
+            self.assertFalse((root / "public/private.wad").exists())
+            self.assertFalse((root / "public/fixture.pk3").exists())
+            self.assertFalse((root / "public/flashlight/motion/frame.renderer.json").exists())
+
     def test_selected_frames_only_and_failed_evidence_is_retained(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

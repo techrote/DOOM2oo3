@@ -62,6 +62,16 @@ foreach ($mode in @('Original', 'Flashlight', 'ClassicPBR', 'Enhanced')) {
         throw "Invalid $mode input identity, initial shadow mode or interpolation setting."
     }
     if ($mode -eq 'Original' -and $plan.arguments -contains '-file') { throw 'Original mode must not load remaster add-ons.' }
+    if (($mode -eq 'Original' -or $mode -eq 'Flashlight') -and $plan.arguments -notcontains '-noextras') {
+        throw 'Original-asset modes must disable implicit stock light/brightmap/widescreen extras.'
+    }
+}
+$emissionPlanText = & powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -File $play -Iwad $badIwad -Presentation Enhanced -NoEmission -PlanOnly
+if ($LASTEXITCODE -ne 0) { throw 'Could not resolve the independent emission control.' }
+$emissionPlan = ($emissionPlanText -join [Environment]::NewLine) | ConvertFrom-Json
+if ($emissionPlan.arguments[$emissionPlan.arguments.IndexOf('+gl_pbr_emission') + 1] -ne 'false' -or
+    $emissionPlan.arguments[$emissionPlan.arguments.IndexOf('+gl_emitter_lighting') + 1] -ne 'true') {
+    throw 'Disabling PBR self emission must preserve independently selected fixture lights.'
 }
 $help = & $exe --help
 if ($LASTEXITCODE -ne 0 -or ($help -join ' ') -notmatch '--material-profile' -or
