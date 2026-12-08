@@ -72,3 +72,21 @@ the owner can compare Off, Stencil and Depth using **J** or the **O** settings.
 The current source must still be judged in an authorized Windows playtest,
 including walking/turning, close enemies, steep aim, doors, actor animation,
 wide/tall beams, save/load, and map transitions.
+
+## Native continuity fixture
+
+Generate the small, copyright-free fixture with
+`python tools/doom2_showcase/flashlight_continuity_scene.py --out continuity.pk3`.
+Load it after `Local-Flashlight.pk3` with a Doom II compatible IWAD. Use
+`FLCSTILL`, `fov 30`, mount X 0/Y -16/Z 12, aim yaw/pitch 0, range 360 and
+equal horizontal/vertical spreads of 56. The blocker is in a separate sector
+outside the camera's frustum while its shadow can reach the visible rear wall.
+
+Capture matched Depth and Stencil frames with
+`gl_shadow_puppet_offscreen false` and `true`. The diagnostic should identify
+the supplemental caster. A wide `fov 90` control submits the caster normally;
+the setting should then make no difference. In `FLCDOOR`, a closed sector
+between the lamp and blocker should prevent the new caster. Turning the
+flashlight off should leave the independent blue fill unchanged across modes.
+The fixture is a planned native test; its existence does not assert that any
+capture or image comparison has been executed.

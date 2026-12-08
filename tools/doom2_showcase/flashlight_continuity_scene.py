@@ -1,0 +1,141 @@
+"""Build copyright-free maps for off-screen flashlight caster and door checks.
+
+Load the generated PK3 after Local-Flashlight.pk3 with any Doom II compatible
+IWAD. No original game artwork or maps are copied into this fixture.
+"""
+
+import argparse
+import io
+from pathlib import Path
+import struct
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
+
+from PIL import Image, ImageDraw
+from PIL.PngImagePlugin import PngInfo
+
+from gallery import Map, png, wad
+
+
+BLOCKER = 30191
+FILL = 30192
+
+
+def room(closed):
+    level = Map()
+    xs = (-128, -24, -16, 128)
+    ys = (-80, -52, -44, -40, -24, 224)
+    sectors = {}
+    for row in range(len(ys) - 1):
+        for col in range(len(xs) - 1):
+            index = level.sector(ft="FCLFLOOR", light=40)
+            level.rows["sector"][index].update(heightceiling=160, textureceiling="FCLCEIL")
+            if row == 1 and col == 1:
+                level.rows["sector"][index].update(id=101, heightceiling=0 if closed else 160)
+            sectors[col, row] = index
+
+    # Every grid cell is a distinct sector. The narrow caster cell is wholly
+    # outside a 30-degree camera frustum, but the offset lamp sees through it.
+    for row in range(len(ys) - 1):
+        for col in range(len(xs)):
+            if col == 0:
+                front, back = sectors[0, row], None
+                a, b = (xs[col], ys[row]), (xs[col], ys[row + 1])
+            elif col == len(xs) - 1:
+                front, back = sectors[col - 1, row], None
+                a, b = (xs[col], ys[row + 1]), (xs[col], ys[row])
+            else:
+                front, back = sectors[col, row], sectors[col - 1, row]
+                a, b = (xs[col], ys[row]), (xs[col], ys[row + 1])
+            level.line(a, b, front, back, texture="FCLWALL")
+
+    for row in range(len(ys)):
+        for col in range(len(xs) - 1):
+            if row == 0:
+                front, back = sectors[col, 0], None
+                a, b = (xs[col + 1], ys[row]), (xs[col], ys[row])
+            elif row == len(ys) - 1:
+                front, back = sectors[col, row - 1], None
+                a, b = (xs[col], ys[row]), (xs[col + 1], ys[row])
+            else:
+                front, back = sectors[col, row - 1], sectors[col, row]
+                a, b = (xs[col], ys[row]), (xs[col + 1], ys[row])
+            level.line(a, b, front, back, texture="FCLWALL")
+    level.thing(1, 0, -64, angle=90)
+    level.thing(BLOCKER, -20, -32, angle=270)
+    level.thing(FILL, 96, 160, z=64)
+    return level
+
+
+ZSCRIPT = '''version "4.10"
+class SDVKContinuityBlocker : Actor
+{
+    Default
+    {
+        Radius 4;
+        Height 64;
+        Health 1000000;
+        +SOLID
+        +SHOOTABLE
+        +NOGRAVITY
+        +NOBLOOD
+    }
+    States { Spawn: FCLB A -1; Stop; }
+}
+class SDVKContinuityFill : PointLightAttenuated
+{
+    Default
+    {
+        Args 0, 0, 160, 128;
+        +DYNAMICLIGHT.NOSHADOWMAP
+    }
+    States { Spawn: TNT1 A -1; Stop; }
+}
+class SDVKContinuityHandler : EventHandler
+{
+    override void WorldTick()
+    {
+        if (level.time != 1) return;
+        let lamp = SDVKLocalFlashlightHandler(EventHandler.Find("SDVKLocalFlashlightHandler"));
+        if (lamp != null) lamp.Enabled[0] = true;
+    }
+}
+'''
+
+
+def blocker():
+    image = Image.new("RGBA", (8, 64))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle((1, 0, 6, 63), fill=(205, 205, 205, 255))
+    draw.rectangle((3, 24, 4, 39), fill=(0, 0, 0, 0))
+    metadata = PngInfo()
+    metadata.add(b"grAb", struct.pack(">ii", 4, 64))
+    buffer = io.BytesIO()
+    image.save(buffer, "PNG", pnginfo=metadata)
+    return buffer.getvalue()
+
+
+def build(path):
+    members = {
+        "maps/FLCSTILL.wad": wad("FLCSTILL", room(False).text()),
+        "maps/FLCDOOR.wad": wad("FLCDOOR", room(True).text()),
+        "sprites/FCLBA0.png": blocker(),
+        "textures/FCLWALL.png": png(Image.new("RGB", (64, 64), (100, 100, 100))),
+        "textures/FCLFLOOR.png": png(Image.new("RGB", (64, 64), (88, 88, 88))),
+        "textures/FCLCEIL.png": png(Image.new("RGB", (64, 64), (80, 80, 80))),
+        "ZSCRIPT": ZSCRIPT,
+        "MAPINFO": f'''GameInfo {{ AddEventHandlers = "SDVKContinuityHandler" }}
+DoomEdNums {{ {BLOCKER} = SDVKContinuityBlocker {FILL} = SDVKContinuityFill }}
+map FLCSTILL "Off-screen caster continuity" {{ next = "FLCDOOR" nointermission }}
+map FLCDOOR "Closed door negative" {{ next = "FLCSTILL" nointermission }}
+''',
+    }
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with ZipFile(path, "w") as archive:
+        for name, data in members.items():
+            archive.writestr(ZipInfo(name), data, compress_type=ZIP_DEFLATED)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--out", type=Path, required=True)
+    build(parser.parse_args().out)
