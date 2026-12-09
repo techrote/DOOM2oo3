@@ -88,7 +88,8 @@ def bounded_run(command, cwd, log, environment):
     return time.monotonic() - start
 
 
-def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=True, motion=False, sequence_frames=0, camera_moves=False):
+def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=True, motion=False, sequence_frames=0, camera_moves=False, observer_mode="state"):
+    require(observer_mode in ("state", "frames"), "Expected state or bounded frame observation")
     folder = args.out / label
     folder.mkdir()
     prefix = folder / "frame"
@@ -96,6 +97,7 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
     # A leading negative console value is parsed as a command-line switch by
     # the inherited argument parser; save the lateral mount in the fresh INI.
     ini.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n"
+                   f"vk_debug={str(getattr(args, 'validation', False)).lower()}\n"
                    "gl_texture_filter=0\ngl_texture_filter_anisotropic=0\n"
                    "\n[Doom.Player.Mod]\nsdvk_fl_offset_y=-16\n", encoding="ascii")
     samples = sequence_frames or (args.motion_frames if motion else 1)
@@ -103,7 +105,7 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
         str(args.engine), "-iwad", str(args.iwad), "-file", str(args.flashlight), str(args.fixture),
         "-stdout", "-nostartup", "-noautoload", "-noautoexec", "-nosound", "-nojoy", "-rngseed", "2002",
         "-config", str(ini), "-savedir", str(folder), "-window", "-width", str(SIZE[0]), "-height", str(SIZE[1]),
-        "-sdvkobserve", str(prefix), "-sdvkobservemode", "state", "-sdvkobservewarmup", "42",
+        "-sdvkobserve", str(prefix), "-sdvkobservemode", observer_mode, "-sdvkobservewarmup", "42",
         "-sdvkobserveframes", str(samples), "-sdvkobservequit",
         "+vid_rendermode", "4", "+vid_setsize", str(SIZE[0]), str(SIZE[1]),
         "+gl_levelmesh", "false", "+gl_raytrace", "false", "+lm_dynlights", "false",
@@ -124,6 +126,9 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
     ]
     if motion or sequence_frames:
         argv.insert(argv.index("+vid_rendermode"), "-sdvkobservepngs")
+    if getattr(args, "observer_cache", None) is not None:
+        argv[argv.index("+vid_rendermode"):argv.index("+vid_rendermode")] = [
+            "-sdvkobservecache", str(args.observer_cache)]
     log = folder / "engine.log"
     elapsed = bounded_run(argv, args.engine.parent, log, args.environment)
     messages = log.read_text(encoding="utf-8", errors="replace")
@@ -136,6 +141,8 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
     require(build["backend"] == "vulkan" and vulkan["device_type"] == 4
             and "llvmpipe" in build["device"].lower() and not vulkan["ray_query_enabled"],
             "The actual renderer was not CPU lavapipe with ray queries disabled")
+    require(raw["mode"] == observer_mode and (observer_mode != "frames" or
+            raw["availability"]["frame_capture"]["available"]), "Requested observation mode was not active")
     require(raw["status"] == "COLLECTED_PENDING_VALIDATION" and raw["dropped_records"] == 0
             and raw["observed_frames"] == samples, f"Incomplete capture in {folder}")
     frames = [row for row in raw["records"] if row["kind"] == "frame"]
@@ -159,7 +166,7 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
     active = sorted({row["data"]["shadow_puppets"]["active"] for row in frames})
     state = {"argv": argv, "map": map_name, "camera": camera, "requested_mode": mode,
              "active_modes": active, "offscreen": offscreen, "beam": beam, "shadow_records": shadows,
-             "wall_seconds": elapsed, "build": build, "frames": samples,
+             "wall_seconds": elapsed, "build": build, "frames": samples, "observer_mode": observer_mode,
              "screenshot": prefix.with_suffix(".png").relative_to(args.out).as_posix()}
     return pixels, state, raw, messages
 
@@ -612,11 +619,14 @@ def main():
         result = capture(args, "motion", 2, True, map_name="FLCMOVE", fov=90, motion=True)
         report["captures"]["motion"] = result[1]
         report["motion"] = verify_motion(args, result)
+        # High aim exposes more surfaces per frame; retain the accepted optical
+        # and caster snapshots without duplicating full per-draw state into the
+        # 16 MiB observer budget. The static and uncapped suites still use state.
         steep_off = capture(args, "steep-off", 0, True, map_name="FLCSTEEP", fov=90,
-                            sequence_frames=48, camera_moves=True)
+                            sequence_frames=48, camera_moves=True, observer_mode="frames")
         report["captures"]["steep-off"] = steep_off[1]
         steep_depth = capture(args, "steep-depth", 2, True, map_name="FLCSTEEP", fov=90,
-                              sequence_frames=48, camera_moves=True)
+                              sequence_frames=48, camera_moves=True, observer_mode="frames")
         report["captures"]["steep-depth"] = steep_depth[1]
         report["steep"] = verify_steep(args, steep_off, steep_depth)
         report["status"] = ("PARTIAL_SUBTIC_UNAVAILABLE" if report["motion"]["between_tic_coverage"] != "PASS"
