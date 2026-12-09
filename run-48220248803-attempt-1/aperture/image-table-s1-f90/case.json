@@ -1,0 +1,243 @@
+{
+  "variant": "table",
+  "base_archive_sha256": "64e60a090da28a610df56797ec7608b6cd347b36a05d9094ed6cf8fcd5ce157e",
+  "shader_sha1": "bafaafe2c0df5b8f18d0358c713c38df26568b41",
+  "camera": {
+    "position": [
+      0.0,
+      -64.0,
+      41.0
+    ],
+    "hardware_angles": [
+      180.0,
+      0.0,
+      0.0
+    ],
+    "angles": [
+      90.0,
+      0.0,
+      0.0
+    ],
+    "fov": 90.0,
+    "binary32_inputs_hex": "00000000000080c2000024420000344300000000000000000000b442"
+  },
+  "softness": 1,
+  "frames": 1,
+  "process": {
+    "returncode": 0,
+    "timed_out": false,
+    "wall_seconds": 10.333754916000032
+  },
+  "build": {
+    "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+    "working_tree": "clean",
+    "description": "c8da081",
+    "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+    "backend": "vulkan",
+    "renderer": "hardware",
+    "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "vulkan": {
+      "available": true,
+      "vendor_id": 65541,
+      "device_id": 0,
+      "driver_version_raw": 104865800,
+      "driver": "104865800",
+      "device_type": 4,
+      "ray_query_enabled": false,
+      "graphics_pipeline_library": true
+    },
+    "application_cache": {
+      "available": true,
+      "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/aperture/image-table-s1-f90/application-cache",
+      "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+    }
+  },
+  "pose_interpolation_disabled": false,
+  "uncapped": false,
+  "camera_precision": {
+    "effective": {
+      "position": [
+        0.0,
+        -64.0,
+        41.0
+      ],
+      "hardware_angles": [
+        180.0,
+        0.0,
+        0.0
+      ],
+      "angles": [
+        90.0,
+        0.0,
+        0.0
+      ],
+      "fov": 90.0,
+      "binary32_inputs_hex": "00000000000080c2000024420000344300000000000000000000b442"
+    },
+    "raw_first": {
+      "position": [
+        0,
+        -64,
+        41
+      ],
+      "angles": [
+        90,
+        0,
+        0
+      ],
+      "hardware_angles": [
+        180,
+        0,
+        0
+      ],
+      "fov": 90
+    },
+    "raw_variation_frames": 0,
+    "raw_position_bounds": [
+      [
+        0,
+        0
+      ],
+      [
+        -64,
+        -64
+      ],
+      [
+        41,
+        41
+      ]
+    ],
+    "raw_fov_bounds": [
+      90,
+      90
+    ],
+    "scope": "Exact binary32 XYZ/hardware-angle/FOV inputs and exact raw yaw/pitch/roll; raw doubles retained, no decimal epsilon, no interpolation or cadence override"
+  },
+  "compiler": {
+    "schema": 1,
+    "status": "PASS_COMPILER_INSPECTION_ONLY",
+    "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+    "cache_sha256": "731ce2f0192925bf001d0a2d543328301ffd517a898194e123fdc2b786fa44dc",
+    "observation_sha256": "62f41e2fbadf0f7834e7afe2d81a282ac818c2b3dec799e73ebaf7872cc78910",
+    "production_shader": "shaders/scene/shadowpuppet_depth.glsl",
+    "production_shader_sha1": "bafaafe2c0df5b8f18d0358c713c38df26568b41",
+    "cache_entries": 30,
+    "entries_including_helper": 2,
+    "modules_with_compiled_helper": 2,
+    "modules": [
+      {
+        "cache_key": "4-1ea2f22260a1469e79f9e3889e4e441a6a6dc396-3044",
+        "spirv_bytes": 185280,
+        "spirv_sha256": "a4aeebdec2a64449ec17540087f2b1659f29bbf01121888026edcde75b6e805e",
+        "functions": {
+          "PuppetNearestDepth": {
+            "transcendentals": {
+              "Sin": 0,
+              "Cos": 0,
+              "Sqrt": 0
+            },
+            "loop_merges": 0,
+            "image_gathers": 1,
+            "image_fetches": 0,
+            "helper_call_sites": {
+              "ShadowPuppetDepthVisibility": 0,
+              "PuppetNearestDepth": 0,
+              "PuppetDiskVisibility": 0
+            }
+          },
+          "PuppetDiskVisibility": {
+            "transcendentals": {
+              "Sin": 0,
+              "Cos": 0,
+              "Sqrt": 0
+            },
+            "loop_merges": 0,
+            "image_gathers": 1,
+            "image_fetches": 0,
+            "helper_call_sites": {
+              "ShadowPuppetDepthVisibility": 0,
+              "PuppetNearestDepth": 0,
+              "PuppetDiskVisibility": 0
+            }
+          },
+          "ShadowPuppetDepthVisibility": {
+            "transcendentals": {
+              "Sin": 0,
+              "Cos": 0,
+              "Sqrt": 0
+            },
+            "loop_merges": 2,
+            "image_gathers": 0,
+            "image_fetches": 1,
+            "helper_call_sites": {
+              "ShadowPuppetDepthVisibility": 0,
+              "PuppetNearestDepth": 2,
+              "PuppetDiskVisibility": 3
+            }
+          }
+        }
+      },
+      {
+        "cache_key": "4-deb944c6d317018a5b5631ed3b900a9aa8aef889-3044",
+        "spirv_bytes": 185468,
+        "spirv_sha256": "af6385aebd56494d5a8d13b6ef0bd6176ec30462650defad98da4cd4909e6c45",
+        "functions": {
+          "PuppetNearestDepth": {
+            "transcendentals": {
+              "Sin": 0,
+              "Cos": 0,
+              "Sqrt": 0
+            },
+            "loop_merges": 0,
+            "image_gathers": 1,
+            "image_fetches": 0,
+            "helper_call_sites": {
+              "ShadowPuppetDepthVisibility": 0,
+              "PuppetNearestDepth": 0,
+              "PuppetDiskVisibility": 0
+            }
+          },
+          "PuppetDiskVisibility": {
+            "transcendentals": {
+              "Sin": 0,
+              "Cos": 0,
+              "Sqrt": 0
+            },
+            "loop_merges": 0,
+            "image_gathers": 1,
+            "image_fetches": 0,
+            "helper_call_sites": {
+              "ShadowPuppetDepthVisibility": 0,
+              "PuppetNearestDepth": 0,
+              "PuppetDiskVisibility": 0
+            }
+          },
+          "ShadowPuppetDepthVisibility": {
+            "transcendentals": {
+              "Sin": 0,
+              "Cos": 0,
+              "Sqrt": 0
+            },
+            "loop_merges": 2,
+            "image_gathers": 0,
+            "image_fetches": 1,
+            "helper_call_sites": {
+              "ShadowPuppetDepthVisibility": 0,
+              "PuppetNearestDepth": 2,
+              "PuppetDiskVisibility": 3
+            }
+          }
+        }
+      }
+    ],
+    "count_scope": "Static instructions/call sites inside named functions in production bundled-compiler SPIR-V",
+    "limits": [
+      "SPIR-V instructions may be transformed by the final device driver",
+      "Static operation counts are not frame-time or physical-GPU performance measurements",
+      "Compiled function presence alone does not prove every branch executed"
+    ]
+  },
+  "compiler_scope": "Actual resource-variant compiler output; engine compile identity is shared",
+  "image": "image-table-s1-f90/frame.png",
+  "image_sha256": "942c07050d67671ca7e5eea73795b236f0ff753b4671c68b4b5e05dd6deabf31"
+}

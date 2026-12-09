@@ -1,0 +1,4488 @@
+{
+  "schema": "doom2oo3-ambient-comparison/v2",
+  "status": "COMPLETE_SOFTWARE_VULKAN_COMPARISON",
+  "started_utc": "2026-12-09T03:33:46.002557+00:00",
+  "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+  "software_driver": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398"
+  },
+  "inputs": {
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "1122ea1f210f7f8b2254f8e7eda46fe120a3fd758074be9af5c6906240c38cfc",
+    "DoomII-SpritePBR.pk3": "43417086dc9e5f8e2f908ba135965de68b18a62eedd2a3a67fafcdaf762a6f6c",
+    "DoomII-Emitter-Lighting.pk3": "9a91c18eb9e0cf0444a16dc8e86d69e82f857b4e3c782a977122e72035471610",
+    "engine_sha256": "d3212d6cf3fe4c00e9ad4d1289f0f38b965e3928c2182bb8bfee62d515448427",
+    "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab"
+  },
+  "ambient_values": [
+    0.35,
+    0.5,
+    0.65
+  ],
+  "cases": {
+    "entryway-ambient-035": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 112
+      },
+      "map": "MAP01",
+      "mode": "off",
+      "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 10.6971,
+      "camera_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        54,
+        57
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.3499999940395355,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/ambient/work/entryway-ambient-035/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/entryway-ambient-035.png",
+      "requested_ambient": 0.35,
+      "submitted_signature": {
+        "materials": {
+          "count": 56,
+          "sha256": "d8d74f86312208cc6d922aef80b027085c2ed38ad03ea8f506e4520995da9cc4"
+        },
+        "pipelines": {
+          "count": 56,
+          "sha256": "8ce1c03e1afb424b0beb8479bdae1a9964206df31a8f3e67497d05f2c347acf1"
+        },
+        "sprites": {
+          "count": 8,
+          "sha256": "277137ae45f97dec4815973785769ad82724ebb3de91bf117036c05b74564549"
+        },
+        "actors": {
+          "count": 8,
+          "sha256": "1ae89f9e5b30890b578c8d6f5fc147abee3ff8f047085008fc0fa1120669d6a9"
+        },
+        "lights": {
+          "count": 15,
+          "sha256": "a6d6dbed9ea171da46a421ca2a9f563ce0971812f7dcfa1094f891e3785ced47"
+        }
+      },
+      "pixel_regions": {
+        "left_wall": {
+          "rectangle_xyxy": [
+            24,
+            144,
+            180,
+            288
+          ],
+          "pixels": 22464,
+          "mean_encoded_rgb": [
+            6.841479700854701,
+            5.527199074074074,
+            3.9701745014245016
+          ],
+          "fraction_max_rgb_at_most_8": 0.7376246438746439,
+          "fraction_max_rgb_at_most_16": 0.9200053418803419,
+          "rgb_sha256": "29c19b3dbefa573048e78ff2a5ab500485f57b75830487d91b10162660f53779"
+        },
+        "steps": {
+          "rectangle_xyxy": [
+            64,
+            352,
+            560,
+            456
+          ],
+          "pixels": 51584,
+          "mean_encoded_rgb": [
+            21.015276054590572,
+            16.468614299007445,
+            12.049569633995038
+          ],
+          "fraction_max_rgb_at_most_8": 0.0010274503722084367,
+          "fraction_max_rgb_at_most_16": 0.1667377481389578,
+          "rgb_sha256": "a9e69fcaa9f5bd2c38b000f58f535ec753c617600f368476bfe3a5c4f207eda7"
+        },
+        "foreground_actor": {
+          "rectangle_xyxy": [
+            232,
+            128,
+            328,
+            360
+          ],
+          "pixels": 22272,
+          "mean_encoded_rgb": [
+            66.05814475574712,
+            51.06276939655172,
+            36.68242636494253
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.020339439655172414,
+          "rgb_sha256": "3e999f7488fcef7198bc5e5aadf787a7f8ef00f5b853d4f12422aae89d0d8255"
+        }
+      }
+    },
+    "entryway-ambient-050": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 112
+      },
+      "map": "MAP01",
+      "mode": "off",
+      "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 5.2858,
+      "camera_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        54,
+        56
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.5,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/ambient/work/entryway-ambient-050/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/entryway-ambient-050.png",
+      "requested_ambient": 0.5,
+      "submitted_signature": {
+        "materials": {
+          "count": 56,
+          "sha256": "d8d74f86312208cc6d922aef80b027085c2ed38ad03ea8f506e4520995da9cc4"
+        },
+        "pipelines": {
+          "count": 56,
+          "sha256": "8ce1c03e1afb424b0beb8479bdae1a9964206df31a8f3e67497d05f2c347acf1"
+        },
+        "sprites": {
+          "count": 8,
+          "sha256": "277137ae45f97dec4815973785769ad82724ebb3de91bf117036c05b74564549"
+        },
+        "actors": {
+          "count": 8,
+          "sha256": "1ae89f9e5b30890b578c8d6f5fc147abee3ff8f047085008fc0fa1120669d6a9"
+        },
+        "lights": {
+          "count": 15,
+          "sha256": "a6d6dbed9ea171da46a421ca2a9f563ce0971812f7dcfa1094f891e3785ced47"
+        }
+      },
+      "pixel_regions": {
+        "left_wall": {
+          "rectangle_xyxy": [
+            24,
+            144,
+            180,
+            288
+          ],
+          "pixels": 22464,
+          "mean_encoded_rgb": [
+            8.540998931623932,
+            6.954015313390314,
+            4.977742165242165
+          ],
+          "fraction_max_rgb_at_most_8": 0.6286057692307693,
+          "fraction_max_rgb_at_most_16": 0.8746883903133903,
+          "rgb_sha256": "b6a829108732c3e8b258a1528ba729c226c2557402d51ba299bf45a017b9471a"
+        },
+        "steps": {
+          "rectangle_xyxy": [
+            64,
+            352,
+            560,
+            456
+          ],
+          "pixels": 51584,
+          "mean_encoded_rgb": [
+            29.219098945409428,
+            22.883917493796528,
+            16.73040089950372
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.02673309553349876,
+          "rgb_sha256": "2f40c27baa7455d28276814f7ea829d831f2022e9710fc3660168cc880452bc6"
+        },
+        "foreground_actor": {
+          "rectangle_xyxy": [
+            232,
+            128,
+            328,
+            360
+          ],
+          "pixels": 22272,
+          "mean_encoded_rgb": [
+            73.67371587643679,
+            57.064251077586206,
+            41.24797952586207
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.013559626436781609,
+          "rgb_sha256": "1f6698f6647ec80d31e6bb8f32f59d2c1b6b9fbc85649ea21ac5c4f64a950424"
+        }
+      }
+    },
+    "entryway-ambient-065": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 112
+      },
+      "map": "MAP01",
+      "mode": "off",
+      "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 5.2358,
+      "camera_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        54,
+        56
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/ambient/work/entryway-ambient-065/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/entryway-ambient-065.png",
+      "requested_ambient": 0.65,
+      "submitted_signature": {
+        "materials": {
+          "count": 56,
+          "sha256": "d8d74f86312208cc6d922aef80b027085c2ed38ad03ea8f506e4520995da9cc4"
+        },
+        "pipelines": {
+          "count": 56,
+          "sha256": "8ce1c03e1afb424b0beb8479bdae1a9964206df31a8f3e67497d05f2c347acf1"
+        },
+        "sprites": {
+          "count": 8,
+          "sha256": "277137ae45f97dec4815973785769ad82724ebb3de91bf117036c05b74564549"
+        },
+        "actors": {
+          "count": 8,
+          "sha256": "1ae89f9e5b30890b578c8d6f5fc147abee3ff8f047085008fc0fa1120669d6a9"
+        },
+        "lights": {
+          "count": 15,
+          "sha256": "a6d6dbed9ea171da46a421ca2a9f563ce0971812f7dcfa1094f891e3785ced47"
+        }
+      },
+      "pixel_regions": {
+        "left_wall": {
+          "rectangle_xyxy": [
+            24,
+            144,
+            180,
+            288
+          ],
+          "pixels": 22464,
+          "mean_encoded_rgb": [
+            10.266337250712251,
+            8.346331908831909,
+            6.025551994301995
+          ],
+          "fraction_max_rgb_at_most_8": 0.5556000712250713,
+          "fraction_max_rgb_at_most_16": 0.8150373931623932,
+          "rgb_sha256": "15f5e05792f17a8439daf3caab5be5c3f662e2a8a34e1c48b936c51b63a12458"
+        },
+        "steps": {
+          "rectangle_xyxy": [
+            64,
+            352,
+            560,
+            456
+          ],
+          "pixels": 51584,
+          "mean_encoded_rgb": [
+            37.44027217741935,
+            29.318121898263026,
+            21.43001705955335
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.0035863833746898263,
+          "rgb_sha256": "a2422eb1f9d3be32513be183039d7e3fea3ff67da756ab72b3aa83a6ad80439c"
+        },
+        "foreground_actor": {
+          "rectangle_xyxy": [
+            232,
+            128,
+            328,
+            360
+          ],
+          "pixels": 22272,
+          "mean_encoded_rgb": [
+            81.27231501436782,
+            63.07174928160919,
+            45.8221084770115
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.00817169540229885,
+          "rgb_sha256": "ae878543364cf4cedafc1c1a98048dd129f706cd8887c3576e4442c9e05ad2f1"
+        }
+      }
+    },
+    "underhalls-ambient-035": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 54
+      },
+      "map": "MAP02",
+      "mode": "off",
+      "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 5.7357,
+      "camera_first": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -135,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -135,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        56,
+        58
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.3499999940395355,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/ambient/work/underhalls-ambient-035/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/underhalls-ambient-035.png",
+      "requested_ambient": 0.35,
+      "submitted_signature": {
+        "materials": {
+          "count": 27,
+          "sha256": "64c5f0e6b1761d6d648138b76fb23fa9533c6950d91cb8b36659482020eafba0"
+        },
+        "pipelines": {
+          "count": 27,
+          "sha256": "73e06b78f61f6a8c9a0af15f79be0c67451411771cf07072598b6a4bcd937806"
+        },
+        "sprites": {
+          "count": 15,
+          "sha256": "b7ce9298817055c65a5c269ee797eec32a635512cae385873f148bca8e8a8cb2"
+        },
+        "actors": {
+          "count": 15,
+          "sha256": "bac6dd6b53390b83ee26b4fd06d192214b1a37517fd94b2bba38cb8a896c8a24"
+        },
+        "lights": {
+          "count": 11,
+          "sha256": "48c878ecd7f72aea8886c1b1488a47296b3740e1cde9fcd374e34558487bef7c"
+        }
+      },
+      "pixel_regions": {
+        "left_corner": {
+          "rectangle_xyxy": [
+            8,
+            240,
+            200,
+            400
+          ],
+          "pixels": 30720,
+          "mean_encoded_rgb": [
+            4.379947916666667,
+            4.162858072916666,
+            4.02177734375
+          ],
+          "fraction_max_rgb_at_most_8": 0.913671875,
+          "fraction_max_rgb_at_most_16": 0.9892578125,
+          "rgb_sha256": "6552732c10f1303e7ae71c4f01f88c6be0d61400cf5ecc515b52241d0abd1b90"
+        },
+        "lamp_ceiling": {
+          "rectangle_xyxy": [
+            124,
+            64,
+            276,
+            168
+          ],
+          "pixels": 15808,
+          "mean_encoded_rgb": [
+            79.76284159919028,
+            79.57205212550608,
+            79.00069585020243
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.00025303643724696357,
+          "rgb_sha256": "df5ab078b415060435d2f626c9383dee85a0da5111f97f9c65f07e1844ec7266"
+        },
+        "controls": {
+          "rectangle_xyxy": [
+            280,
+            218,
+            550,
+            340
+          ],
+          "pixels": 32940,
+          "mean_encoded_rgb": [
+            24.698299939283547,
+            23.40188221007893,
+            20.477959927140255
+          ],
+          "fraction_max_rgb_at_most_8": 0.24517304189435338,
+          "fraction_max_rgb_at_most_16": 0.4286581663630844,
+          "rgb_sha256": "da03a75119db4fade8587633d672b4e459e020bc4840f933f25b343ea710e6af"
+        }
+      }
+    },
+    "underhalls-ambient-050": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 54
+      },
+      "map": "MAP02",
+      "mode": "off",
+      "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 5.5356,
+      "camera_first": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -135,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -135,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        55,
+        58
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.5,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/ambient/work/underhalls-ambient-050/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/underhalls-ambient-050.png",
+      "requested_ambient": 0.5,
+      "submitted_signature": {
+        "materials": {
+          "count": 27,
+          "sha256": "64c5f0e6b1761d6d648138b76fb23fa9533c6950d91cb8b36659482020eafba0"
+        },
+        "pipelines": {
+          "count": 27,
+          "sha256": "73e06b78f61f6a8c9a0af15f79be0c67451411771cf07072598b6a4bcd937806"
+        },
+        "sprites": {
+          "count": 15,
+          "sha256": "b7ce9298817055c65a5c269ee797eec32a635512cae385873f148bca8e8a8cb2"
+        },
+        "actors": {
+          "count": 15,
+          "sha256": "bac6dd6b53390b83ee26b4fd06d192214b1a37517fd94b2bba38cb8a896c8a24"
+        },
+        "lights": {
+          "count": 11,
+          "sha256": "48c878ecd7f72aea8886c1b1488a47296b3740e1cde9fcd374e34558487bef7c"
+        }
+      },
+      "pixel_regions": {
+        "left_corner": {
+          "rectangle_xyxy": [
+            8,
+            240,
+            200,
+            400
+          ],
+          "pixels": 30720,
+          "mean_encoded_rgb": [
+            5.774869791666666,
+            5.4998046875,
+            5.340494791666667
+          ],
+          "fraction_max_rgb_at_most_8": 0.8306640625,
+          "fraction_max_rgb_at_most_16": 0.9809244791666667,
+          "rgb_sha256": "b6fc6a9dae69678c3b2a5971990ad0695c20f1a8f41d0032f9fbbc5d6d04cb4f"
+        },
+        "lamp_ceiling": {
+          "rectangle_xyxy": [
+            124,
+            64,
+            276,
+            168
+          ],
+          "pixels": 15808,
+          "mean_encoded_rgb": [
+            80.23399544534414,
+            80.03808198380567,
+            79.46843370445345
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.0,
+          "rgb_sha256": "b96546e33564f89f10816282bd718873839d1d7177096c609779819081962783"
+        },
+        "controls": {
+          "rectangle_xyxy": [
+            280,
+            218,
+            550,
+            340
+          ],
+          "pixels": 32940,
+          "mean_encoded_rgb": [
+            26.612264723740132,
+            25.254128718882818,
+            22.15907710989678
+          ],
+          "fraction_max_rgb_at_most_8": 0.23254401942926534,
+          "fraction_max_rgb_at_most_16": 0.3974802671523983,
+          "rgb_sha256": "2205312c5c877a6cb331712f60f1956446f7251cb2407d6cbd8aa46d556ce886"
+        }
+      }
+    },
+    "underhalls-ambient-065": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 54
+      },
+      "map": "MAP02",
+      "mode": "off",
+      "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 5.4859,
+      "camera_first": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -135,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -135,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        55,
+        58
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/ambient/work/underhalls-ambient-065/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/underhalls-ambient-065.png",
+      "requested_ambient": 0.65,
+      "submitted_signature": {
+        "materials": {
+          "count": 27,
+          "sha256": "64c5f0e6b1761d6d648138b76fb23fa9533c6950d91cb8b36659482020eafba0"
+        },
+        "pipelines": {
+          "count": 27,
+          "sha256": "73e06b78f61f6a8c9a0af15f79be0c67451411771cf07072598b6a4bcd937806"
+        },
+        "sprites": {
+          "count": 15,
+          "sha256": "b7ce9298817055c65a5c269ee797eec32a635512cae385873f148bca8e8a8cb2"
+        },
+        "actors": {
+          "count": 15,
+          "sha256": "bac6dd6b53390b83ee26b4fd06d192214b1a37517fd94b2bba38cb8a896c8a24"
+        },
+        "lights": {
+          "count": 11,
+          "sha256": "48c878ecd7f72aea8886c1b1488a47296b3740e1cde9fcd374e34558487bef7c"
+        }
+      },
+      "pixel_regions": {
+        "left_corner": {
+          "rectangle_xyxy": [
+            8,
+            240,
+            200,
+            400
+          ],
+          "pixels": 30720,
+          "mean_encoded_rgb": [
+            7.245149739583334,
+            6.911328125,
+            6.732421875
+          ],
+          "fraction_max_rgb_at_most_8": 0.75009765625,
+          "fraction_max_rgb_at_most_16": 0.9686197916666667,
+          "rgb_sha256": "25aef42f1be59c1871633fe8c1361df7a1ab5363a8cc7fe25411612caa5b7fd8"
+        },
+        "lamp_ceiling": {
+          "rectangle_xyxy": [
+            124,
+            64,
+            276,
+            168
+          ],
+          "pixels": 15808,
+          "mean_encoded_rgb": [
+            80.70780617408907,
+            80.51587803643724,
+            79.93813259109312
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.0,
+          "rgb_sha256": "ab581546f49e75a3b294db2c53ad4e675a74a0687d923de94b2cd5c1ecc711be"
+        },
+        "controls": {
+          "rectangle_xyxy": [
+            280,
+            218,
+            550,
+            340
+          ],
+          "pixels": 32940,
+          "mean_encoded_rgb": [
+            28.498482088646025,
+            27.075683060109288,
+            23.80995749848209
+          ],
+          "fraction_max_rgb_at_most_8": 0.20364298724954463,
+          "fraction_max_rgb_at_most_16": 0.36193078324225864,
+          "rgb_sha256": "1d17976996f8d3f82448b570e1a0b91a7a23ac6b998e044a9e8da4ea0c405b1b"
+        }
+      }
+    },
+    "factory-ambient-035": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 252,
+        "sky": {
+          "name": "SKY2",
+          "pipeline_effects": [
+            0,
+            6
+          ],
+          "draw_roles": {
+            "textured_strips": 16,
+            "untextured_caps": 4,
+            "stencil_helpers": 74
+          },
+          "albedo_sources": [
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            }
+          ]
+        }
+      },
+      "map": "MAP12",
+      "mode": "off",
+      "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 11.9824,
+      "camera_first": {
+        "position": [
+          1824,
+          2848,
+          41
+        ],
+        "angles": [
+          -135,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1824,
+          2848,
+          41
+        ],
+        "angles": [
+          -135,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        52,
+        55
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.3499999940395355,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/ambient/work/factory-ambient-035/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/factory-ambient-035.png",
+      "requested_ambient": 0.35,
+      "submitted_signature": {
+        "materials": {
+          "count": 126,
+          "sha256": "7cfb8f25639755205a3475329c2aeb75075dd25c366fb198ef6e6e84f3154f3e"
+        },
+        "pipelines": {
+          "count": 126,
+          "sha256": "607e07a63fdb2c57c0066dfd52b4f74442ab0fa42143e44b430451326bbc61c4"
+        },
+        "sprites": {
+          "count": 32,
+          "sha256": "49640e1fd1d730dd99629d16f114204e6be5493d2c5f4776d300da568834a566"
+        },
+        "actors": {
+          "count": 31,
+          "sha256": "8512188b8a15aab3f8bdcafa865cea97e38a77f60e5748135513991b6292cf93"
+        },
+        "lights": {
+          "count": 79,
+          "sha256": "c13d5a84415842ca37d13db08daed849f908e527278e6addb96eaa986f7f40ca"
+        }
+      },
+      "pixel_regions": {
+        "left_building": {
+          "rectangle_xyxy": [
+            8,
+            96,
+            176,
+            208
+          ],
+          "pixels": 18816,
+          "mean_encoded_rgb": [
+            19.57940051020408,
+            13.999893707482993,
+            9.687872023809524
+          ],
+          "fraction_max_rgb_at_most_8": 0.6618835034013606,
+          "fraction_max_rgb_at_most_16": 0.7132759353741497,
+          "rgb_sha256": "6ef7e6f39ffab581d20ddcc4eae1f37e87da689a285a67e359c6da714ea21bf3"
+        },
+        "right_building": {
+          "rectangle_xyxy": [
+            400,
+            120,
+            624,
+            236
+          ],
+          "pixels": 25984,
+          "mean_encoded_rgb": [
+            5.389085591133005,
+            4.434113300492611,
+            2.765932881773399
+          ],
+          "fraction_max_rgb_at_most_8": 0.9276862684729064,
+          "fraction_max_rgb_at_most_16": 0.999384236453202,
+          "rgb_sha256": "1a40e89b00234e2c9edf39746217835e7e63a69c25254b5c44c582134416aeb3"
+        },
+        "courtyard": {
+          "rectangle_xyxy": [
+            64,
+            272,
+            576,
+            448
+          ],
+          "pixels": 90112,
+          "mean_encoded_rgb": [
+            7.244395862926137,
+            6.424149946732954,
+            5.2550048828125
+          ],
+          "fraction_max_rgb_at_most_8": 0.7840798117897727,
+          "fraction_max_rgb_at_most_16": 0.9267134232954546,
+          "rgb_sha256": "d1df03c1143654f4eb33e6f6127096d198bbaa4f83cc0aa935e631ce5d8483e3"
+        },
+        "sky": {
+          "rectangle_xyxy": [
+            420,
+            8,
+            600,
+            48
+          ],
+          "pixels": 7200,
+          "mean_encoded_rgb": [
+            148.73652777777778,
+            127.97763888888889,
+            113.84208333333333
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.0,
+          "rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf"
+        }
+      }
+    },
+    "factory-ambient-050": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 252,
+        "sky": {
+          "name": "SKY2",
+          "pipeline_effects": [
+            0,
+            6
+          ],
+          "draw_roles": {
+            "textured_strips": 16,
+            "untextured_caps": 4,
+            "stencil_helpers": 74
+          },
+          "albedo_sources": [
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            }
+          ]
+        }
+      },
+      "map": "MAP12",
+      "mode": "off",
+      "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 6.8682,
+      "camera_first": {
+        "position": [
+          1824,
+          2848,
+          41
+        ],
+        "angles": [
+          -135,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1824,
+          2848,
+          41
+        ],
+        "angles": [
+          -135,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        52,
+        55
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.5,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/ambient/work/factory-ambient-050/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/factory-ambient-050.png",
+      "requested_ambient": 0.5,
+      "submitted_signature": {
+        "materials": {
+          "count": 126,
+          "sha256": "7cfb8f25639755205a3475329c2aeb75075dd25c366fb198ef6e6e84f3154f3e"
+        },
+        "pipelines": {
+          "count": 126,
+          "sha256": "607e07a63fdb2c57c0066dfd52b4f74442ab0fa42143e44b430451326bbc61c4"
+        },
+        "sprites": {
+          "count": 32,
+          "sha256": "49640e1fd1d730dd99629d16f114204e6be5493d2c5f4776d300da568834a566"
+        },
+        "actors": {
+          "count": 31,
+          "sha256": "8512188b8a15aab3f8bdcafa865cea97e38a77f60e5748135513991b6292cf93"
+        },
+        "lights": {
+          "count": 79,
+          "sha256": "c13d5a84415842ca37d13db08daed849f908e527278e6addb96eaa986f7f40ca"
+        }
+      },
+      "pixel_regions": {
+        "left_building": {
+          "rectangle_xyxy": [
+            8,
+            96,
+            176,
+            208
+          ],
+          "pixels": 18816,
+          "mean_encoded_rgb": [
+            20.725446428571427,
+            14.237776360544217,
+            9.946162840136054
+          ],
+          "fraction_max_rgb_at_most_8": 0.6487563775510204,
+          "fraction_max_rgb_at_most_16": 0.6988201530612245,
+          "rgb_sha256": "0a7622760f0dc6ad221a80ecdd663df106545000c93c5cb3d2c1137fd1e8e721"
+        },
+        "right_building": {
+          "rectangle_xyxy": [
+            400,
+            120,
+            624,
+            236
+          ],
+          "pixels": 25984,
+          "mean_encoded_rgb": [
+            6.644858374384237,
+            5.435267857142857,
+            3.4817580049261085
+          ],
+          "fraction_max_rgb_at_most_8": 0.7745535714285714,
+          "fraction_max_rgb_at_most_16": 0.9992302955665024,
+          "rgb_sha256": "9985bb143ea003e10206811e808b5e2642485acfbe47207864756e643968772d"
+        },
+        "courtyard": {
+          "rectangle_xyxy": [
+            64,
+            272,
+            576,
+            448
+          ],
+          "pixels": 90112,
+          "mean_encoded_rgb": [
+            9.356134588068182,
+            8.325572620738637,
+            6.859929865056818
+          ],
+          "fraction_max_rgb_at_most_8": 0.5970126065340909,
+          "fraction_max_rgb_at_most_16": 0.8981378728693182,
+          "rgb_sha256": "dc444f33231ff250b7c46243d95e23f02e652a1f57b8440cfcb3369d036057b9"
+        },
+        "sky": {
+          "rectangle_xyxy": [
+            420,
+            8,
+            600,
+            48
+          ],
+          "pixels": 7200,
+          "mean_encoded_rgb": [
+            148.73652777777778,
+            127.97763888888889,
+            113.84208333333333
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.0,
+          "rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf"
+        }
+      }
+    },
+    "factory-ambient-065": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 252,
+        "sky": {
+          "name": "SKY2",
+          "pipeline_effects": [
+            0,
+            6
+          ],
+          "draw_roles": {
+            "textured_strips": 16,
+            "untextured_caps": 4,
+            "stencil_helpers": 74
+          },
+          "albedo_sources": [
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            }
+          ]
+        }
+      },
+      "map": "MAP12",
+      "mode": "off",
+      "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 6.9192,
+      "camera_first": {
+        "position": [
+          1824,
+          2848,
+          41
+        ],
+        "angles": [
+          -135,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1824,
+          2848,
+          41
+        ],
+        "angles": [
+          -135,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        52,
+        55
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/ambient/work/factory-ambient-065/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/factory-ambient-065.png",
+      "requested_ambient": 0.65,
+      "submitted_signature": {
+        "materials": {
+          "count": 126,
+          "sha256": "7cfb8f25639755205a3475329c2aeb75075dd25c366fb198ef6e6e84f3154f3e"
+        },
+        "pipelines": {
+          "count": 126,
+          "sha256": "607e07a63fdb2c57c0066dfd52b4f74442ab0fa42143e44b430451326bbc61c4"
+        },
+        "sprites": {
+          "count": 32,
+          "sha256": "49640e1fd1d730dd99629d16f114204e6be5493d2c5f4776d300da568834a566"
+        },
+        "actors": {
+          "count": 31,
+          "sha256": "8512188b8a15aab3f8bdcafa865cea97e38a77f60e5748135513991b6292cf93"
+        },
+        "lights": {
+          "count": 79,
+          "sha256": "c13d5a84415842ca37d13db08daed849f908e527278e6addb96eaa986f7f40ca"
+        }
+      },
+      "pixel_regions": {
+        "left_building": {
+          "rectangle_xyxy": [
+            8,
+            96,
+            176,
+            208
+          ],
+          "pixels": 18816,
+          "mean_encoded_rgb": [
+            21.702965561224488,
+            14.46827168367347,
+            10.069887329931973
+          ],
+          "fraction_max_rgb_at_most_8": 0.5983205782312925,
+          "fraction_max_rgb_at_most_16": 0.6849489795918368,
+          "rgb_sha256": "61e5495b5c348363f7fe1d678fffd9e3cde37046b5b8ee7eaf44bf0aaeaac4f8"
+        },
+        "right_building": {
+          "rectangle_xyxy": [
+            400,
+            120,
+            624,
+            236
+          ],
+          "pixels": 25984,
+          "mean_encoded_rgb": [
+            7.925261699507389,
+            6.47340671182266,
+            4.047760160098522
+          ],
+          "fraction_max_rgb_at_most_8": 0.6330434113300493,
+          "fraction_max_rgb_at_most_16": 0.9989993842364532,
+          "rgb_sha256": "c674983a54d80d005f9f7232f795fb80e351ee4ccac9c414775b00843b2a4059"
+        },
+        "courtyard": {
+          "rectangle_xyxy": [
+            64,
+            272,
+            576,
+            448
+          ],
+          "pixels": 90112,
+          "mean_encoded_rgb": [
+            11.470114968039773,
+            10.229303533380682,
+            8.4429931640625
+          ],
+          "fraction_max_rgb_at_most_8": 0.3698508522727273,
+          "fraction_max_rgb_at_most_16": 0.8515403053977273,
+          "rgb_sha256": "79d321ecb33d7065f35395467bed780a66fe48415722d267c9ee45559e2874e6"
+        },
+        "sky": {
+          "rectangle_xyxy": [
+            420,
+            8,
+            600,
+            48
+          ],
+          "pixels": 7200,
+          "mean_encoded_rgb": [
+            148.73652777777778,
+            127.97763888888889,
+            113.84208333333333
+          ],
+          "fraction_max_rgb_at_most_8": 0.0,
+          "fraction_max_rgb_at_most_16": 0.0,
+          "rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf"
+        }
+      }
+    },
+    "factory-original-reference": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 252,
+        "sky": {
+          "name": "SKY2",
+          "pipeline_effects": [
+            0,
+            6
+          ],
+          "draw_roles": {
+            "textured_strips": 16,
+            "untextured_caps": 4,
+            "stencil_helpers": 74
+          },
+          "albedo_sources": [
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            },
+            {
+              "lump": 6449,
+              "width": 256,
+              "height": 128
+            }
+          ]
+        }
+      },
+      "map": "MAP12",
+      "mode": "original",
+      "source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 6.3901,
+      "camera_first": {
+        "position": [
+          1824,
+          2848,
+          41
+        ],
+        "angles": [
+          -135,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1824,
+          2848,
+          41
+        ],
+        "angles": [
+          -135,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        45,
+        46
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 0,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": false,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/ambient/work/factory-original-reference/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/factory-original-reference.png",
+      "requested_ambient": 0.65
+    }
+  },
+  "scenes": {
+    "entryway": {
+      "ambient_values": [
+        0.35,
+        0.5,
+        0.65
+      ],
+      "images": [
+        "stills/entryway-ambient-035.png",
+        "stills/entryway-ambient-050.png",
+        "stills/entryway-ambient-065.png"
+      ],
+      "controlled_submitted_state": {
+        "materials": {
+          "count": 56,
+          "sha256": "d8d74f86312208cc6d922aef80b027085c2ed38ad03ea8f506e4520995da9cc4"
+        },
+        "pipelines": {
+          "count": 56,
+          "sha256": "8ce1c03e1afb424b0beb8479bdae1a9964206df31a8f3e67497d05f2c347acf1"
+        },
+        "sprites": {
+          "count": 8,
+          "sha256": "277137ae45f97dec4815973785769ad82724ebb3de91bf117036c05b74564549"
+        },
+        "actors": {
+          "count": 8,
+          "sha256": "1ae89f9e5b30890b578c8d6f5fc147abee3ff8f047085008fc0fa1120669d6a9"
+        },
+        "lights": {
+          "count": 15,
+          "sha256": "a6d6dbed9ea171da46a421ca2a9f563ce0971812f7dcfa1094f891e3785ced47"
+        }
+      },
+      "controlled_level_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "pixel_regions": [
+        {
+          "left_wall": {
+            "rectangle_xyxy": [
+              24,
+              144,
+              180,
+              288
+            ],
+            "pixels": 22464,
+            "mean_encoded_rgb": [
+              6.841479700854701,
+              5.527199074074074,
+              3.9701745014245016
+            ],
+            "fraction_max_rgb_at_most_8": 0.7376246438746439,
+            "fraction_max_rgb_at_most_16": 0.9200053418803419,
+            "rgb_sha256": "29c19b3dbefa573048e78ff2a5ab500485f57b75830487d91b10162660f53779"
+          },
+          "steps": {
+            "rectangle_xyxy": [
+              64,
+              352,
+              560,
+              456
+            ],
+            "pixels": 51584,
+            "mean_encoded_rgb": [
+              21.015276054590572,
+              16.468614299007445,
+              12.049569633995038
+            ],
+            "fraction_max_rgb_at_most_8": 0.0010274503722084367,
+            "fraction_max_rgb_at_most_16": 0.1667377481389578,
+            "rgb_sha256": "a9e69fcaa9f5bd2c38b000f58f535ec753c617600f368476bfe3a5c4f207eda7"
+          },
+          "foreground_actor": {
+            "rectangle_xyxy": [
+              232,
+              128,
+              328,
+              360
+            ],
+            "pixels": 22272,
+            "mean_encoded_rgb": [
+              66.05814475574712,
+              51.06276939655172,
+              36.68242636494253
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.020339439655172414,
+            "rgb_sha256": "3e999f7488fcef7198bc5e5aadf787a7f8ef00f5b853d4f12422aae89d0d8255"
+          }
+        },
+        {
+          "left_wall": {
+            "rectangle_xyxy": [
+              24,
+              144,
+              180,
+              288
+            ],
+            "pixels": 22464,
+            "mean_encoded_rgb": [
+              8.540998931623932,
+              6.954015313390314,
+              4.977742165242165
+            ],
+            "fraction_max_rgb_at_most_8": 0.6286057692307693,
+            "fraction_max_rgb_at_most_16": 0.8746883903133903,
+            "rgb_sha256": "b6a829108732c3e8b258a1528ba729c226c2557402d51ba299bf45a017b9471a"
+          },
+          "steps": {
+            "rectangle_xyxy": [
+              64,
+              352,
+              560,
+              456
+            ],
+            "pixels": 51584,
+            "mean_encoded_rgb": [
+              29.219098945409428,
+              22.883917493796528,
+              16.73040089950372
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.02673309553349876,
+            "rgb_sha256": "2f40c27baa7455d28276814f7ea829d831f2022e9710fc3660168cc880452bc6"
+          },
+          "foreground_actor": {
+            "rectangle_xyxy": [
+              232,
+              128,
+              328,
+              360
+            ],
+            "pixels": 22272,
+            "mean_encoded_rgb": [
+              73.67371587643679,
+              57.064251077586206,
+              41.24797952586207
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.013559626436781609,
+            "rgb_sha256": "1f6698f6647ec80d31e6bb8f32f59d2c1b6b9fbc85649ea21ac5c4f64a950424"
+          }
+        },
+        {
+          "left_wall": {
+            "rectangle_xyxy": [
+              24,
+              144,
+              180,
+              288
+            ],
+            "pixels": 22464,
+            "mean_encoded_rgb": [
+              10.266337250712251,
+              8.346331908831909,
+              6.025551994301995
+            ],
+            "fraction_max_rgb_at_most_8": 0.5556000712250713,
+            "fraction_max_rgb_at_most_16": 0.8150373931623932,
+            "rgb_sha256": "15f5e05792f17a8439daf3caab5be5c3f662e2a8a34e1c48b936c51b63a12458"
+          },
+          "steps": {
+            "rectangle_xyxy": [
+              64,
+              352,
+              560,
+              456
+            ],
+            "pixels": 51584,
+            "mean_encoded_rgb": [
+              37.44027217741935,
+              29.318121898263026,
+              21.43001705955335
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.0035863833746898263,
+            "rgb_sha256": "a2422eb1f9d3be32513be183039d7e3fea3ff67da756ab72b3aa83a6ad80439c"
+          },
+          "foreground_actor": {
+            "rectangle_xyxy": [
+              232,
+              128,
+              328,
+              360
+            ],
+            "pixels": 22272,
+            "mean_encoded_rgb": [
+              81.27231501436782,
+              63.07174928160919,
+              45.8221084770115
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.00817169540229885,
+            "rgb_sha256": "ae878543364cf4cedafc1c1a98048dd129f706cd8887c3576e4442c9e05ad2f1"
+          }
+        }
+      ],
+      "scope": "Readability statistics for owner review; no appearance threshold or performance claim",
+      "comparison_image": "stills/entryway-ambient.png"
+    },
+    "underhalls": {
+      "ambient_values": [
+        0.35,
+        0.5,
+        0.65
+      ],
+      "images": [
+        "stills/underhalls-ambient-035.png",
+        "stills/underhalls-ambient-050.png",
+        "stills/underhalls-ambient-065.png"
+      ],
+      "controlled_submitted_state": {
+        "materials": {
+          "count": 27,
+          "sha256": "64c5f0e6b1761d6d648138b76fb23fa9533c6950d91cb8b36659482020eafba0"
+        },
+        "pipelines": {
+          "count": 27,
+          "sha256": "73e06b78f61f6a8c9a0af15f79be0c67451411771cf07072598b6a4bcd937806"
+        },
+        "sprites": {
+          "count": 15,
+          "sha256": "b7ce9298817055c65a5c269ee797eec32a635512cae385873f148bca8e8a8cb2"
+        },
+        "actors": {
+          "count": 15,
+          "sha256": "bac6dd6b53390b83ee26b4fd06d192214b1a37517fd94b2bba38cb8a896c8a24"
+        },
+        "lights": {
+          "count": 11,
+          "sha256": "48c878ecd7f72aea8886c1b1488a47296b3740e1cde9fcd374e34558487bef7c"
+        }
+      },
+      "controlled_level_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "pixel_regions": [
+        {
+          "left_corner": {
+            "rectangle_xyxy": [
+              8,
+              240,
+              200,
+              400
+            ],
+            "pixels": 30720,
+            "mean_encoded_rgb": [
+              4.379947916666667,
+              4.162858072916666,
+              4.02177734375
+            ],
+            "fraction_max_rgb_at_most_8": 0.913671875,
+            "fraction_max_rgb_at_most_16": 0.9892578125,
+            "rgb_sha256": "6552732c10f1303e7ae71c4f01f88c6be0d61400cf5ecc515b52241d0abd1b90"
+          },
+          "lamp_ceiling": {
+            "rectangle_xyxy": [
+              124,
+              64,
+              276,
+              168
+            ],
+            "pixels": 15808,
+            "mean_encoded_rgb": [
+              79.76284159919028,
+              79.57205212550608,
+              79.00069585020243
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.00025303643724696357,
+            "rgb_sha256": "df5ab078b415060435d2f626c9383dee85a0da5111f97f9c65f07e1844ec7266"
+          },
+          "controls": {
+            "rectangle_xyxy": [
+              280,
+              218,
+              550,
+              340
+            ],
+            "pixels": 32940,
+            "mean_encoded_rgb": [
+              24.698299939283547,
+              23.40188221007893,
+              20.477959927140255
+            ],
+            "fraction_max_rgb_at_most_8": 0.24517304189435338,
+            "fraction_max_rgb_at_most_16": 0.4286581663630844,
+            "rgb_sha256": "da03a75119db4fade8587633d672b4e459e020bc4840f933f25b343ea710e6af"
+          }
+        },
+        {
+          "left_corner": {
+            "rectangle_xyxy": [
+              8,
+              240,
+              200,
+              400
+            ],
+            "pixels": 30720,
+            "mean_encoded_rgb": [
+              5.774869791666666,
+              5.4998046875,
+              5.340494791666667
+            ],
+            "fraction_max_rgb_at_most_8": 0.8306640625,
+            "fraction_max_rgb_at_most_16": 0.9809244791666667,
+            "rgb_sha256": "b6fc6a9dae69678c3b2a5971990ad0695c20f1a8f41d0032f9fbbc5d6d04cb4f"
+          },
+          "lamp_ceiling": {
+            "rectangle_xyxy": [
+              124,
+              64,
+              276,
+              168
+            ],
+            "pixels": 15808,
+            "mean_encoded_rgb": [
+              80.23399544534414,
+              80.03808198380567,
+              79.46843370445345
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.0,
+            "rgb_sha256": "b96546e33564f89f10816282bd718873839d1d7177096c609779819081962783"
+          },
+          "controls": {
+            "rectangle_xyxy": [
+              280,
+              218,
+              550,
+              340
+            ],
+            "pixels": 32940,
+            "mean_encoded_rgb": [
+              26.612264723740132,
+              25.254128718882818,
+              22.15907710989678
+            ],
+            "fraction_max_rgb_at_most_8": 0.23254401942926534,
+            "fraction_max_rgb_at_most_16": 0.3974802671523983,
+            "rgb_sha256": "2205312c5c877a6cb331712f60f1956446f7251cb2407d6cbd8aa46d556ce886"
+          }
+        },
+        {
+          "left_corner": {
+            "rectangle_xyxy": [
+              8,
+              240,
+              200,
+              400
+            ],
+            "pixels": 30720,
+            "mean_encoded_rgb": [
+              7.245149739583334,
+              6.911328125,
+              6.732421875
+            ],
+            "fraction_max_rgb_at_most_8": 0.75009765625,
+            "fraction_max_rgb_at_most_16": 0.9686197916666667,
+            "rgb_sha256": "25aef42f1be59c1871633fe8c1361df7a1ab5363a8cc7fe25411612caa5b7fd8"
+          },
+          "lamp_ceiling": {
+            "rectangle_xyxy": [
+              124,
+              64,
+              276,
+              168
+            ],
+            "pixels": 15808,
+            "mean_encoded_rgb": [
+              80.70780617408907,
+              80.51587803643724,
+              79.93813259109312
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.0,
+            "rgb_sha256": "ab581546f49e75a3b294db2c53ad4e675a74a0687d923de94b2cd5c1ecc711be"
+          },
+          "controls": {
+            "rectangle_xyxy": [
+              280,
+              218,
+              550,
+              340
+            ],
+            "pixels": 32940,
+            "mean_encoded_rgb": [
+              28.498482088646025,
+              27.075683060109288,
+              23.80995749848209
+            ],
+            "fraction_max_rgb_at_most_8": 0.20364298724954463,
+            "fraction_max_rgb_at_most_16": 0.36193078324225864,
+            "rgb_sha256": "1d17976996f8d3f82448b570e1a0b91a7a23ac6b998e044a9e8da4ea0c405b1b"
+          }
+        }
+      ],
+      "scope": "Readability statistics for owner review; no appearance threshold or performance claim",
+      "comparison_image": "stills/underhalls-ambient.png"
+    },
+    "factory": {
+      "ambient_values": [
+        0.35,
+        0.5,
+        0.65
+      ],
+      "images": [
+        "stills/factory-ambient-035.png",
+        "stills/factory-ambient-050.png",
+        "stills/factory-ambient-065.png"
+      ],
+      "controlled_submitted_state": {
+        "materials": {
+          "count": 126,
+          "sha256": "7cfb8f25639755205a3475329c2aeb75075dd25c366fb198ef6e6e84f3154f3e"
+        },
+        "pipelines": {
+          "count": 126,
+          "sha256": "607e07a63fdb2c57c0066dfd52b4f74442ab0fa42143e44b430451326bbc61c4"
+        },
+        "sprites": {
+          "count": 32,
+          "sha256": "49640e1fd1d730dd99629d16f114204e6be5493d2c5f4776d300da568834a566"
+        },
+        "actors": {
+          "count": 31,
+          "sha256": "8512188b8a15aab3f8bdcafa865cea97e38a77f60e5748135513991b6292cf93"
+        },
+        "lights": {
+          "count": 79,
+          "sha256": "c13d5a84415842ca37d13db08daed849f908e527278e6addb96eaa986f7f40ca"
+        }
+      },
+      "controlled_level_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "pixel_regions": [
+        {
+          "left_building": {
+            "rectangle_xyxy": [
+              8,
+              96,
+              176,
+              208
+            ],
+            "pixels": 18816,
+            "mean_encoded_rgb": [
+              19.57940051020408,
+              13.999893707482993,
+              9.687872023809524
+            ],
+            "fraction_max_rgb_at_most_8": 0.6618835034013606,
+            "fraction_max_rgb_at_most_16": 0.7132759353741497,
+            "rgb_sha256": "6ef7e6f39ffab581d20ddcc4eae1f37e87da689a285a67e359c6da714ea21bf3"
+          },
+          "right_building": {
+            "rectangle_xyxy": [
+              400,
+              120,
+              624,
+              236
+            ],
+            "pixels": 25984,
+            "mean_encoded_rgb": [
+              5.389085591133005,
+              4.434113300492611,
+              2.765932881773399
+            ],
+            "fraction_max_rgb_at_most_8": 0.9276862684729064,
+            "fraction_max_rgb_at_most_16": 0.999384236453202,
+            "rgb_sha256": "1a40e89b00234e2c9edf39746217835e7e63a69c25254b5c44c582134416aeb3"
+          },
+          "courtyard": {
+            "rectangle_xyxy": [
+              64,
+              272,
+              576,
+              448
+            ],
+            "pixels": 90112,
+            "mean_encoded_rgb": [
+              7.244395862926137,
+              6.424149946732954,
+              5.2550048828125
+            ],
+            "fraction_max_rgb_at_most_8": 0.7840798117897727,
+            "fraction_max_rgb_at_most_16": 0.9267134232954546,
+            "rgb_sha256": "d1df03c1143654f4eb33e6f6127096d198bbaa4f83cc0aa935e631ce5d8483e3"
+          },
+          "sky": {
+            "rectangle_xyxy": [
+              420,
+              8,
+              600,
+              48
+            ],
+            "pixels": 7200,
+            "mean_encoded_rgb": [
+              148.73652777777778,
+              127.97763888888889,
+              113.84208333333333
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.0,
+            "rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf"
+          }
+        },
+        {
+          "left_building": {
+            "rectangle_xyxy": [
+              8,
+              96,
+              176,
+              208
+            ],
+            "pixels": 18816,
+            "mean_encoded_rgb": [
+              20.725446428571427,
+              14.237776360544217,
+              9.946162840136054
+            ],
+            "fraction_max_rgb_at_most_8": 0.6487563775510204,
+            "fraction_max_rgb_at_most_16": 0.6988201530612245,
+            "rgb_sha256": "0a7622760f0dc6ad221a80ecdd663df106545000c93c5cb3d2c1137fd1e8e721"
+          },
+          "right_building": {
+            "rectangle_xyxy": [
+              400,
+              120,
+              624,
+              236
+            ],
+            "pixels": 25984,
+            "mean_encoded_rgb": [
+              6.644858374384237,
+              5.435267857142857,
+              3.4817580049261085
+            ],
+            "fraction_max_rgb_at_most_8": 0.7745535714285714,
+            "fraction_max_rgb_at_most_16": 0.9992302955665024,
+            "rgb_sha256": "9985bb143ea003e10206811e808b5e2642485acfbe47207864756e643968772d"
+          },
+          "courtyard": {
+            "rectangle_xyxy": [
+              64,
+              272,
+              576,
+              448
+            ],
+            "pixels": 90112,
+            "mean_encoded_rgb": [
+              9.356134588068182,
+              8.325572620738637,
+              6.859929865056818
+            ],
+            "fraction_max_rgb_at_most_8": 0.5970126065340909,
+            "fraction_max_rgb_at_most_16": 0.8981378728693182,
+            "rgb_sha256": "dc444f33231ff250b7c46243d95e23f02e652a1f57b8440cfcb3369d036057b9"
+          },
+          "sky": {
+            "rectangle_xyxy": [
+              420,
+              8,
+              600,
+              48
+            ],
+            "pixels": 7200,
+            "mean_encoded_rgb": [
+              148.73652777777778,
+              127.97763888888889,
+              113.84208333333333
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.0,
+            "rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf"
+          }
+        },
+        {
+          "left_building": {
+            "rectangle_xyxy": [
+              8,
+              96,
+              176,
+              208
+            ],
+            "pixels": 18816,
+            "mean_encoded_rgb": [
+              21.702965561224488,
+              14.46827168367347,
+              10.069887329931973
+            ],
+            "fraction_max_rgb_at_most_8": 0.5983205782312925,
+            "fraction_max_rgb_at_most_16": 0.6849489795918368,
+            "rgb_sha256": "61e5495b5c348363f7fe1d678fffd9e3cde37046b5b8ee7eaf44bf0aaeaac4f8"
+          },
+          "right_building": {
+            "rectangle_xyxy": [
+              400,
+              120,
+              624,
+              236
+            ],
+            "pixels": 25984,
+            "mean_encoded_rgb": [
+              7.925261699507389,
+              6.47340671182266,
+              4.047760160098522
+            ],
+            "fraction_max_rgb_at_most_8": 0.6330434113300493,
+            "fraction_max_rgb_at_most_16": 0.9989993842364532,
+            "rgb_sha256": "c674983a54d80d005f9f7232f795fb80e351ee4ccac9c414775b00843b2a4059"
+          },
+          "courtyard": {
+            "rectangle_xyxy": [
+              64,
+              272,
+              576,
+              448
+            ],
+            "pixels": 90112,
+            "mean_encoded_rgb": [
+              11.470114968039773,
+              10.229303533380682,
+              8.4429931640625
+            ],
+            "fraction_max_rgb_at_most_8": 0.3698508522727273,
+            "fraction_max_rgb_at_most_16": 0.8515403053977273,
+            "rgb_sha256": "79d321ecb33d7065f35395467bed780a66fe48415722d267c9ee45559e2874e6"
+          },
+          "sky": {
+            "rectangle_xyxy": [
+              420,
+              8,
+              600,
+              48
+            ],
+            "pixels": 7200,
+            "mean_encoded_rgb": [
+              148.73652777777778,
+              127.97763888888889,
+              113.84208333333333
+            ],
+            "fraction_max_rgb_at_most_8": 0.0,
+            "fraction_max_rgb_at_most_16": 0.0,
+            "rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf"
+          }
+        }
+      ],
+      "scope": "Readability statistics for owner review; no appearance threshold or performance claim",
+      "comparison_image": "stills/factory-ambient.png",
+      "matched_original_sky": [
+        {
+          "rectangle_xyxy": [
+            420,
+            8,
+            600,
+            48
+          ],
+          "reference_mean_rgb": [
+            148.73652777777778,
+            127.97763888888889,
+            113.84208333333333
+          ],
+          "enhanced_mean_rgb": [
+            148.73652777777778,
+            127.97763888888889,
+            113.84208333333333
+          ],
+          "mean_absolute_rgb_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scope": "Matched native unlit skyline, original source albedo and nearest sampling"
+        },
+        {
+          "rectangle_xyxy": [
+            420,
+            8,
+            600,
+            48
+          ],
+          "reference_mean_rgb": [
+            148.73652777777778,
+            127.97763888888889,
+            113.84208333333333
+          ],
+          "enhanced_mean_rgb": [
+            148.73652777777778,
+            127.97763888888889,
+            113.84208333333333
+          ],
+          "mean_absolute_rgb_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scope": "Matched native unlit skyline, original source albedo and nearest sampling"
+        },
+        {
+          "rectangle_xyxy": [
+            420,
+            8,
+            600,
+            48
+          ],
+          "reference_mean_rgb": [
+            148.73652777777778,
+            127.97763888888889,
+            113.84208333333333
+          ],
+          "enhanced_mean_rgb": [
+            148.73652777777778,
+            127.97763888888889,
+            113.84208333333333
+          ],
+          "mean_absolute_rgb_delta": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "scope": "Matched native unlit skyline, original source albedo and nearest sampling"
+        }
+      ]
+    }
+  },
+  "failures": [],
+  "physical_gpu_acceptance": false,
+  "scope": "Ten bounded native stills, each verified by two ordinary paused-clock frames: three ambient choices on three original maps and one matched Factory sky reference. No appearance acceptance or renderer performance measurement.",
+  "completed_utc": "2026-12-09T03:34:57.382197+00:00"
+}
