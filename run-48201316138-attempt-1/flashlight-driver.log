@@ -1,0 +1,21 @@
+Captured narrow-off on CPU Vulkan
+Captured narrow-legacy on CPU Vulkan
+Captured narrow-stencil on CPU Vulkan
+Captured narrow-depth on CPU Vulkan
+Captured wide-legacy on CPU Vulkan
+Captured wide-on on CPU Vulkan
+Captured door-legacy on CPU Vulkan
+Captured door-on on CPU Vulkan
+Captured beam-off on CPU Vulkan
+Captured beam-off-depth on CPU Vulkan
+Traceback (most recent call last):
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_flashlight_continuity.py", line 641, in <module>
+    main()
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_flashlight_continuity.py", line 619, in main
+    steep_off = capture(args, "steep-off", 0, True, map_name="FLCSTEEP", fov=90,
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_flashlight_continuity.py", line 143, in capture
+    require(raw["status"] == "COLLECTED_PENDING_VALIDATION" and raw["dropped_records"] == 0
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_flashlight_continuity.py", line 36, in require
+    raise RuntimeError(message)
+RuntimeError: Incomplete capture in /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/steep-off

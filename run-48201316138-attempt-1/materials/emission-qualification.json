@@ -1,0 +1,3900 @@
+{
+  "status": "PASS_SOFTWARE_VULKAN_ONLY",
+  "started_utc": "2026-12-09T01:18:13.418161+00:00",
+  "software_driver": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398"
+  },
+  "renderer_commit": "12b99114e3ce13e4c9cc12c312d5f61a69d3ff01",
+  "source_sha": "12b99114e3ce13e4c9cc12c312d5f61a69d3ff01",
+  "inputs": {
+    "engine_sha256": "8af629940f17e8dca4a64e990886e71ed10a83ffcde6a485178c528fef430913",
+    "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "materials_sha256": "086fd1263c2edb9e0adcbe0f5a1c437de7f57f1a4426d37b90f7a0f156c75498"
+  },
+  "captures": {
+    "default": {
+      "folder": "default",
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-NormalPBR.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/emission-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-noextras",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2003",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/default/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/default",
+        "-window",
+        "-width",
+        "640",
+        "-height",
+        "480",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/default/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "6",
+        "-sdvkobserveframes",
+        "4",
+        "-sdvkobservepngs",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "640",
+        "480",
+        "+gl_levelmesh",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_light_shadows",
+        "0",
+        "+gl_shadow_puppets",
+        "0",
+        "+gl_lights",
+        "false",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_tonemap",
+        "0",
+        "+gl_multisample",
+        "0",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+gl_precache",
+        "true",
+        "+gl_pbr_emission",
+        "true",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+fov",
+        "90",
+        "+crosshair",
+        "0",
+        "+use_mouse",
+        "false",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+screenshot_quiet",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_emitter_lighting",
+        "false",
+        "+map",
+        "EM003000"
+      ],
+      "build": {
+        "commit": "12b99114e3ce13e4c9cc12c312d5f61a69d3ff01",
+        "working_tree": "clean",
+        "description": "12b9911",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 12b99114e3ce13e4c9cc12c312d5f61a69d3ff01\nWorking tree: clean\nGit description: 12b9911\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "observed": [
+        {
+          "frame": 1,
+          "image": "frame.frame-1.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 39,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 2,
+          "image": "frame.frame-2.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 40,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 3,
+          "image": "frame.frame-3.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 41,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 4,
+          "image": "frame.frame-4.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 42,
+          "verified_nearest_albedo_draws": 3
+        }
+      ]
+    },
+    "sequence": {
+      "folder": "sequence",
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-NormalPBR.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/emission-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-noextras",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2003",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/sequence/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/sequence",
+        "-window",
+        "-width",
+        "640",
+        "-height",
+        "480",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/sequence/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "2",
+        "-sdvkobserveframes",
+        "128",
+        "-sdvkobservepngs",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "640",
+        "480",
+        "+gl_levelmesh",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_light_shadows",
+        "0",
+        "+gl_shadow_puppets",
+        "0",
+        "+gl_lights",
+        "false",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_tonemap",
+        "0",
+        "+gl_multisample",
+        "0",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+gl_precache",
+        "true",
+        "+gl_pbr_emission",
+        "true",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+fov",
+        "90",
+        "+crosshair",
+        "0",
+        "+use_mouse",
+        "false",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+screenshot_quiet",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_emitter_lighting",
+        "false",
+        "+map",
+        "EM003000",
+        "+exec",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/materials/sequence/emission-sequence.cfg"
+      ],
+      "build": {
+        "commit": "12b99114e3ce13e4c9cc12c312d5f61a69d3ff01",
+        "working_tree": "clean",
+        "description": "12b9911",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 12b99114e3ce13e4c9cc12c312d5f61a69d3ff01\nWorking tree: clean\nGit description: 12b9911\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "observed": [
+        {
+          "frame": 1,
+          "image": "frame.frame-1.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 35,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 2,
+          "image": "frame.frame-2.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 37,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 3,
+          "image": "frame.frame-3.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 38,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 4,
+          "image": "frame.frame-4.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 39,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 5,
+          "image": "frame.frame-5.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 40,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 6,
+          "image": "frame.frame-6.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 42,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 7,
+          "image": "frame.frame-7.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 43,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 8,
+          "image": "frame.frame-8.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 44,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 9,
+          "image": "frame.frame-9.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 45,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 10,
+          "image": "frame.frame-10.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 46,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 11,
+          "image": "frame.frame-11.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 47,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 12,
+          "image": "frame.frame-12.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 48,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 13,
+          "image": "frame.frame-13.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 50,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 14,
+          "image": "frame.frame-14.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 51,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 15,
+          "image": "frame.frame-15.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 52,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 16,
+          "image": "frame.frame-16.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 53,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 17,
+          "image": "frame.frame-17.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 54,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 18,
+          "image": "frame.frame-18.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 55,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 19,
+          "image": "frame.frame-19.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 56,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 20,
+          "image": "frame.frame-20.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 58,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 21,
+          "image": "frame.frame-21.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 59,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 22,
+          "image": "frame.frame-22.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 60,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 23,
+          "image": "frame.frame-23.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 61,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 24,
+          "image": "frame.frame-24.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 62,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 25,
+          "image": "frame.frame-25.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 63,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 26,
+          "image": "frame.frame-26.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 64,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 27,
+          "image": "frame.frame-27.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 66,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 28,
+          "image": "frame.frame-28.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 67,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 29,
+          "image": "frame.frame-29.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 68,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 30,
+          "image": "frame.frame-30.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 69,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 31,
+          "image": "frame.frame-31.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 70,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 32,
+          "image": "frame.frame-32.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 71,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 33,
+          "image": "frame.frame-33.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 72,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 34,
+          "image": "frame.frame-34.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 73,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 35,
+          "image": "frame.frame-35.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 75,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 36,
+          "image": "frame.frame-36.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 76,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 37,
+          "image": "frame.frame-37.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 77,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 38,
+          "image": "frame.frame-38.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 78,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 39,
+          "image": "frame.frame-39.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 79,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 40,
+          "image": "frame.frame-40.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 80,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 41,
+          "image": "frame.frame-41.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 81,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 42,
+          "image": "frame.frame-42.png",
+          "strength": 0,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 82,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 43,
+          "image": "frame.frame-43.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 84,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 44,
+          "image": "frame.frame-44.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90.0
+          },
+          "level_tic": 85,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 45,
+          "image": "frame.frame-45.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 86,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 46,
+          "image": "frame.frame-46.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 87,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 47,
+          "image": "frame.frame-47.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 88,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 48,
+          "image": "frame.frame-48.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 89,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 49,
+          "image": "frame.frame-49.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 90,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 50,
+          "image": "frame.frame-50.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 92,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 51,
+          "image": "frame.frame-51.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 93,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 52,
+          "image": "frame.frame-52.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 94,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 53,
+          "image": "frame.frame-53.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 95,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 54,
+          "image": "frame.frame-54.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 96,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 55,
+          "image": "frame.frame-55.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 97,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 56,
+          "image": "frame.frame-56.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 98,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 57,
+          "image": "frame.frame-57.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 100,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 58,
+          "image": "frame.frame-58.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90.0
+          },
+          "level_tic": 101,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 59,
+          "image": "frame.frame-59.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 102,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 60,
+          "image": "frame.frame-60.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 103,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 61,
+          "image": "frame.frame-61.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 104,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 62,
+          "image": "frame.frame-62.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 105,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 63,
+          "image": "frame.frame-63.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 106,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 64,
+          "image": "frame.frame-64.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 107,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 65,
+          "image": "frame.frame-65.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 109,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 66,
+          "image": "frame.frame-66.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90.0
+          },
+          "level_tic": 110,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 67,
+          "image": "frame.frame-67.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 111,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 68,
+          "image": "frame.frame-68.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 112,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 69,
+          "image": "frame.frame-69.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 113,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 70,
+          "image": "frame.frame-70.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 114,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 71,
+          "image": "frame.frame-71.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 115,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 72,
+          "image": "frame.frame-72.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 117,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 73,
+          "image": "frame.frame-73.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 118,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 74,
+          "image": "frame.frame-74.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 119,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 75,
+          "image": "frame.frame-75.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 120,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 76,
+          "image": "frame.frame-76.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 121,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 77,
+          "image": "frame.frame-77.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 122,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 78,
+          "image": "frame.frame-78.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 123,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 79,
+          "image": "frame.frame-79.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 124,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 80,
+          "image": "frame.frame-80.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 125,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 81,
+          "image": "frame.frame-81.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 127,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 82,
+          "image": "frame.frame-82.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 128,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 83,
+          "image": "frame.frame-83.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 129,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 84,
+          "image": "frame.frame-84.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 130,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 85,
+          "image": "frame.frame-85.png",
+          "strength": 0,
+          "master_enabled": false,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 131,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 86,
+          "image": "frame.frame-86.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 132,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 87,
+          "image": "frame.frame-87.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 133,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 88,
+          "image": "frame.frame-88.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 135,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 89,
+          "image": "frame.frame-89.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 136,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 90,
+          "image": "frame.frame-90.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 137,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 91,
+          "image": "frame.frame-91.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 138,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 92,
+          "image": "frame.frame-92.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 139,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 93,
+          "image": "frame.frame-93.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 140,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 94,
+          "image": "frame.frame-94.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 141,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 95,
+          "image": "frame.frame-95.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 143,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 96,
+          "image": "frame.frame-96.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 144,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 97,
+          "image": "frame.frame-97.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 145,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 98,
+          "image": "frame.frame-98.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 146,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 99,
+          "image": "frame.frame-99.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 147,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 100,
+          "image": "frame.frame-100.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 148,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 101,
+          "image": "frame.frame-101.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 149,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 102,
+          "image": "frame.frame-102.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 151,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 103,
+          "image": "frame.frame-103.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 152,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 104,
+          "image": "frame.frame-104.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 153,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 105,
+          "image": "frame.frame-105.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 154,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 106,
+          "image": "frame.frame-106.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 155,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 107,
+          "image": "frame.frame-107.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 156,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 108,
+          "image": "frame.frame-108.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 157,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 109,
+          "image": "frame.frame-109.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 159,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 110,
+          "image": "frame.frame-110.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 160,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 111,
+          "image": "frame.frame-111.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 161,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 112,
+          "image": "frame.frame-112.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 162,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 113,
+          "image": "frame.frame-113.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 163,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 114,
+          "image": "frame.frame-114.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 164,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 115,
+          "image": "frame.frame-115.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 166,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 116,
+          "image": "frame.frame-116.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 167,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 117,
+          "image": "frame.frame-117.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 168,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 118,
+          "image": "frame.frame-118.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 169,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 119,
+          "image": "frame.frame-119.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 170,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 120,
+          "image": "frame.frame-120.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 171,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 121,
+          "image": "frame.frame-121.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 172,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 122,
+          "image": "frame.frame-122.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 173,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 123,
+          "image": "frame.frame-123.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 175,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 124,
+          "image": "frame.frame-124.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 176,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 125,
+          "image": "frame.frame-125.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 177,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 126,
+          "image": "frame.frame-126.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 178,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 127,
+          "image": "frame.frame-127.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 179,
+          "verified_nearest_albedo_draws": 3
+        },
+        {
+          "frame": 128,
+          "image": "frame.frame-128.png",
+          "strength": 1,
+          "master_enabled": true,
+          "camera": {
+            "position": [
+              0,
+              -96,
+              41
+            ],
+            "angles": [
+              90,
+              -10.0,
+              0
+            ],
+            "hardware_angles": [
+              180,
+              -11.94713,
+              0
+            ],
+            "fov": 90
+          },
+          "level_tic": 180,
+          "verified_nearest_albedo_draws": 3
+        }
+      ]
+    }
+  },
+  "comparisons": {
+    "phases": [
+      {
+        "strength": 1,
+        "master_enabled": true,
+        "frames": 21
+      },
+      {
+        "strength": 0,
+        "master_enabled": true,
+        "frames": 21
+      },
+      {
+        "strength": 1,
+        "master_enabled": true,
+        "frames": 22
+      },
+      {
+        "strength": 0,
+        "master_enabled": false,
+        "frames": 21
+      },
+      {
+        "strength": 1,
+        "master_enabled": true,
+        "frames": 43
+      }
+    ],
+    "off_vs_default": {
+      "changed_pixels": 10760,
+      "pixels_over_2": 7715,
+      "maximum_channel_delta": 77
+    },
+    "restore_vs_default": {
+      "changed_pixels": 0,
+      "pixels_over_2": 0,
+      "maximum_channel_delta": 0
+    },
+    "master_off_vs_default": {
+      "changed_pixels": 10760,
+      "pixels_over_2": 7715,
+      "maximum_channel_delta": 77
+    },
+    "master_restore_vs_default": {
+      "changed_pixels": 0,
+      "pixels_over_2": 0,
+      "maximum_channel_delta": 0
+    },
+    "unrelated_floor_changed_pixels": 0,
+    "master_vs_selected_off_changed_pixels": 0
+  },
+  "files": {
+    "default/clean.ini": "4d0cd0a53a1589e1a1608338b1ccdd6a4809bd489becd57faeed85db83ed1a2a",
+    "default/engine.log": "d7e111679493bde9b994af6fc595ed49b74a69a946c5f8f2d0f68227afac2e24",
+    "default/frame.frame-1.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "default/frame.frame-2.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "default/frame.frame-3.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "default/frame.frame-4.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "default/frame.png": "e2afa78856747480c428d13ed49fc9712c2e003d3dfd93e486cd546a417d0f1f",
+    "default/frame.renderer.json": "917b2f9121046afaeb12baa9b2671f5b076e7c1779ffc3e35c8806e7fff19ec6",
+    "default/invocation.json": "5d1918ac7e036e188b68bccf1913d17dad15ae2a35a43d2dbfdc219920e78b1c",
+    "emission-default-off-restored.png": "319addf00e9f267fcc4788df5ccf8d9c145c6a74da5a646f0d0c708c0f396e44",
+    "emission-fixture.pk3": "9d1bf9a6bb53a4525f5c1d12928c238f60f9e387bf07bcc4e261342ca6562f76",
+    "sequence/clean.ini": "23245aaba505815eea8d1cb356e3a28452fdd4ae21606e3f9debe91c58bd033b",
+    "sequence/emission-sequence.cfg": "7b717cdbbbaca0a2f0811f45f7ca63b3ee259db8a015d7e47ed38410bb74e315",
+    "sequence/engine.log": "3d1a97045438d9d4c9323bbe943e99e01bcde2424cd15b3cdd0920da10d1af6d",
+    "sequence/frame.frame-1.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-10.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-100.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-101.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-102.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-103.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-104.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-105.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-106.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-107.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-108.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-109.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-11.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-110.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-111.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-112.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-113.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-114.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-115.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-116.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-117.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-118.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-119.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-12.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-120.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-121.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-122.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-123.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-124.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-125.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-126.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-127.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-128.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-13.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-14.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-15.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-16.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-17.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-18.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-19.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-2.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-20.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-21.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-22.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-23.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-24.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-25.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-26.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-27.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-28.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-29.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-3.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-30.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-31.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-32.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-33.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-34.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-35.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-36.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-37.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-38.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-39.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-4.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-40.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-41.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-42.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-43.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-44.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-45.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-46.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-47.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-48.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-49.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-5.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-50.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-51.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-52.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-53.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-54.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-55.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-56.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-57.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-58.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-59.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-6.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-60.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-61.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-62.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-63.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-64.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-65.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-66.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-67.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-68.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-69.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-7.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-70.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-71.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-72.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-73.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-74.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-75.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-76.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-77.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-78.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-79.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-8.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-80.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-81.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-82.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-83.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-84.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-85.png": "960121bff2425f0480e234f54bf28f4efde2f82078df67d1a98a94bf30ec4c66",
+    "sequence/frame.frame-86.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-87.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-88.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-89.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-9.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-90.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-91.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-92.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-93.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-94.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-95.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-96.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-97.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-98.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.frame-99.png": "5b2ac8619ef2e1e605f37591b5e91da101e7034ee2004bba001b76bd1df3532a",
+    "sequence/frame.png": "e2afa78856747480c428d13ed49fc9712c2e003d3dfd93e486cd546a417d0f1f",
+    "sequence/frame.renderer.json": "36241dafbb441da76531bd14c7dde067d2f5386f9b2b367c2b7a9f75fb0aedf8",
+    "sequence/invocation.json": "7968bf686632f85041ec9913fb2191ec590042818c365b8b4cfeed3bda5ae504"
+  }
+}
