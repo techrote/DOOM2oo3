@@ -1,0 +1,57 @@
+name: Retain qualified Renaissance 003 evaluator draft
+on:
+  push:
+    branches: [specialist/evaluator-delivery-003]
+permissions:
+  contents: write
+  actions: read
+env:
+  EVALUATOR_SOURCE: 9b6d2b3fad3af63a522fbefee589c1ef1942d6ab
+  WINDOWS_RUN: '48213681646'
+  LINUX_RUN: '48213681700'
+  GH_REPO: ${{ github.repository }}
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  retain:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the exact qualified Windows package
+        uses: actions/download-artifact@v4
+        with:
+          name: Doom2OO3-Windows-${{ env.EVALUATOR_SOURCE }}
+          run-id: ${{ env.WINDOWS_RUN }}
+          github-token: ${{ github.token }}
+          path: delivery-input
+      - name: Verify and retain an unpublished evaluator draft
+        run: python3 tools/windows_evaluator/retain_draft_evaluator.py
+      - name: Publish source-bound delivery receipt
+        env:
+          BRANCH: evidence/dynamic-lighting-003-windows-delivery/${{ env.EVALUATOR_SOURCE }}
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            exit 1
+          fi
+          git worktree add --detach receipt HEAD
+          git -C receipt checkout --orphan "$BRANCH"
+          git -C receipt rm -rf --quiet .
+          cp delivery/EVALUATOR-DELIVERY.json receipt/
+          cp delivery/EVALUATOR-README.md receipt/README.md
+          cp delivery/WINDOWS-MATERIAL-QUALIFICATION.json receipt/
+          cp delivery/windows-launcher.json delivery/windows-launcher.png receipt/
+          cp delivery/PACKAGE-SHA256.json receipt/
+          git -C receipt config user.name 'Doom2OO3 evaluator workflow'
+          git -C receipt config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C receipt add .
+          git -C receipt commit -m "Retain draft evaluator delivery for $EVALUATOR_SOURCE"
+          git -C receipt push origin "HEAD:refs/heads/$BRANCH"
+      - name: Retain publication receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evaluator-draft-delivery-receipt
+          path: |
+            delivery/EVALUATOR-DELIVERY.json
+            delivery/EVALUATOR-README.md
+          retention-days: 14
