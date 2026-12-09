@@ -90,7 +90,8 @@ def run_case(args, label, changes, observer_mode, pose, work):
         "set startup-with-shell on\nset debuginfod enabled off\nset follow-fork-mode parent\n"
         f"set exec-wrapper {args.stdbuf} -oL -eL\n"
         "handle SIGPIPE nostop noprint pass\nhandle SIGSEGV stop print nopass\n"
-        "handle SIGABRT stop print nopass\nrun\n"
+        "handle SIGABRT stop print nopass\nstart\n"
+        'printf "\\nD2K3_GDB_STARTUP_READY\\n"\ncontinue\n'
         'printf "\\nD2K3_GDB_INFERIOR_STOP\\n"\ninfo program\nbt 32\n'
         "thread apply all bt 8\ninfo registers\nx/12i $pc-12\nquit\n", encoding="ascii")
     command = [args.gdb, "--quiet", "--batch", "-x", str(commands), "--args", *engine_command]
@@ -122,14 +123,16 @@ def run_case(args, label, changes, observer_mode, pose, work):
                 "Debugger replay produced unexpected renderer identity")
         observed = {key: raw[key] for key in ("status", "observed_frames", "dropped_records")}
     backtrace = re.findall(r"^#\d+[^\n]*", log, flags=re.MULTILINE)
-    debugger_stop = bool(fault and "D2K3_GDB_INFERIOR_STOP" in log and backtrace)
+    startup_ready = "D2K3_GDB_STARTUP_READY" in log
+    debugger_stop = bool(startup_ready and fault and "D2K3_GDB_INFERIOR_STOP" in log and backtrace)
     engine_fatal = "*** Fatal Error ***" in log and "signal 11" in log
-    completed = (observed and observed["status"] == "COLLECTED_PENDING_VALIDATION"
+    completed = (startup_ready and observed and observed["status"] == "COLLECTED_PENDING_VALIDATION"
                  and observed["observed_frames"] == 4 and observed["dropped_records"] == 0)
     result = {"status": "TIMEOUT" if timed_out else "STOPPED_" + fault[1] if debugger_stop else
                         "COMPLETED_4_FRAMES" if completed else
                         "ENGINE_FATAL_WITHOUT_DEBUGGER_STACK" if engine_fatal else "INCOMPLETE",
         "native_identity_verified": native_identity, "gdb_returncode": process.returncode,
+        "debugger_reached_main": startup_ready,
         "debugger_stop_with_backtrace": debugger_stop, "backtrace_lines": len(backtrace),
         "engine_reported_sigsegv": engine_fatal,
         "elapsed_seconds": elapsed, "observation": observed, "changes": changes,
