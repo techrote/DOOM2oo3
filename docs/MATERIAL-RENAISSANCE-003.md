@@ -45,9 +45,14 @@ these are source-image checks, not native-rendering acceptance.
 **Self emission** in **Options → PBR materials** controls the selected material's
 brightness from its emission maps. The range is 0–2, with 1 preserving the
 authored result. Zero restores its ordinary reflective shading. It does not
-alter an adjacent room's lighting. Existing `gl_brightmaps` provides a global
-map toggle; the per-material slider is disabled when the material has no
-brightmap or glow map.
+alter an adjacent room's lighting. **Enable PBR self emission** in the same menu
+is the saved master switch (`gl_pbr_emission`, default true). It zeros only the
+effective emission upload and preserves saved and unsaved per-material values;
+re-enabling it restores those strengths. It updates immediate and LevelMesh
+material caches. Original non-PBR palette brightmaps retain their behavior.
+The per-material slider is disabled when the material has no brightmap or glow
+map. The previously documented `gl_brightmaps` variable does not exist in this
+engine; its rejected native capture remains adverse evidence.
 
 The independent emitter-lighting add-on places real point/directional sources.
 Those sources, the flashlight and projectile lights retain their own controls.
@@ -104,8 +109,10 @@ python tools/doom2_showcase/capture_material_emission.py --engine /path/to/vkdoo
 
 The source-only fixture references the owner's COMPSTA1 display and surrounds
 it with constant synthetic materials. It captures the default presentation and
-a native 1 → 0 → 1 console sequence in one renderer process, within the observer's
-128-frame PNG limit. The oracle requires a clean build of the requested commit,
+a native selected-material 1 → 0 → 1 sequence followed by master OFF → ON in
+one renderer process, within the observer's 128-frame PNG limit. Submitted
+factors on an unrelated PBR control distinguish individual and global effects.
+The oracle requires a clean build of the requested commit,
 a CPU Vulkan device, submitted emission factors, a fixed camera, no active lights, a visible bounded
 OFF difference, unchanged unrelated floor pixels and exact default/restored
 image equality. All frame PNGs, renderer observations, command lines, logs and

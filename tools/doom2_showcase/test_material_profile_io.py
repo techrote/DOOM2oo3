@@ -39,6 +39,13 @@ int main()
     PBRMaterialTuning restored;
     assert(ParsePBRMaterialOverride(output.str(), key, restored));
     assert(key == "a|b|1:compsta1" && restored.Values == value.Values);
+    const auto authored = restored.Values;
+    const auto disabled = restored.WithEmissionEnabled(false);
+    assert(disabled.Values[5] == 0.f && restored.Values == authored);
+    for (int i = 0; i < 5; ++i) assert(disabled.Values[i] == authored[i]);
+    assert(restored.WithEmissionEnabled(true).Values == authored);
+    restored.Values[5] = 0.f;
+    assert(restored.WithEmissionEnabled(true).Values[5] == 0.f);
 }
 '''
 

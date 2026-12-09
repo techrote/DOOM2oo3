@@ -2798,6 +2798,7 @@ OptionMenu "PBRMaterialMenu" protected
 	Title "PBR materials"
 	DontDim
 	DontBlur
+	Option "Enable PBR self emission", gl_pbr_emission, "OnOff"
 	StaticTextSwitchable "No material selected", "", "PBRMaterialName", 1
 	PBRMaterialAction "Pick aimed surface", 0
 	PBRMaterialLookup "Find by texture name"
