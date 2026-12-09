@@ -398,6 +398,20 @@ jobs:
             --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
             --addons build/capture-addons --out build/evidence-focused/materials \
             --source-sha "$SOURCE_SHA" > build/evidence-focused/material-driver.log 2>&1
+      - name: Qualify source-derived lava and fire animation emission
+        id: animation
+        continue-on-error: true
+        run: |
+          doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
+          test -n "$doom_lvp_icd"
+          test "$(printf '%s\n' "$doom_lvp_icd" | wc -l)" -eq 1
+          export VK_DRIVER_FILES="$doom_lvp_icd"
+          export LD_LIBRARY_PATH="$PWD/build/runtime/lib"
+          xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' timeout --kill-after=10s 150s \
+            /usr/bin/python3 tools/doom2_showcase/capture_material_animation.py \
+            --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
+            --addons build/capture-addons --out build/evidence-focused/animation \
+            --source-sha "$SOURCE_SHA" > build/evidence-focused/animation-driver.log 2>&1
       - name: Validate one native depth-shadow capture with Khronos layers
         id: validation
         continue-on-error: true
@@ -481,17 +495,19 @@ jobs:
           git -C build/focused-publish commit -m "Retain focused native evidence for $SOURCE_SHA ($ATTEMPT)"
           git -C build/focused-publish push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
           printf 'Focused evidence: https://github.com/%s/tree/%s/%s\n\nPhysical GPU acceptance: PENDING\n' "$GITHUB_REPOSITORY" "$EVIDENCE_BRANCH" "$ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
-      - name: Require both independent native harnesses
+      - name: Require independent native capture outcomes
         if: always()
         env:
           FLASHLIGHT: ${{ steps.flashlight.outcome }}
           MATERIALS: ${{ steps.materials.outcome }}
+          ANIMATION: ${{ steps.animation.outcome }}
           VALIDATION: ${{ steps.validation.outcome }}
           SHADER_AUDIT: ${{ steps.shader_audit.outcome }}
           LIFECYCLE: ${{ steps.lifecycle.outcome }}
         run: |
           test "$FLASHLIGHT" = success
           test "$MATERIALS" = success
+          test "$ANIMATION" = success
           test "$VALIDATION" = success
           test "$SHADER_AUDIT" = success
           test "$LIFECYCLE" = success

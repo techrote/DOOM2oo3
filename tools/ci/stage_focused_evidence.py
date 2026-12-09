@@ -40,6 +40,7 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
         shutil.copyfile(path, target)
     status = {}
     for label, report in (("flashlight", "manifest.json"), ("materials", "emission-qualification.json"),
+                          ("animation", "animation-qualification.json"),
                           ("validation", "validation-qualification.json"), ("lifecycle", "lifecycle-qualification.json")):
         path = source / label / report
         status[label] = json.loads(path.read_text()).get("status", "INCOMPLETE") if path.is_file() else "MISSING"
