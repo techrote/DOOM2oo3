@@ -124,6 +124,9 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
     ]
     if motion or sequence_frames:
         argv.insert(argv.index("+vid_rendermode"), "-sdvkobservepngs")
+    if getattr(args, "observer_cache", None) is not None:
+        argv[argv.index("+vid_rendermode"):argv.index("+vid_rendermode")] = [
+            "-sdvkobservecache", str(args.observer_cache)]
     log = folder / "engine.log"
     elapsed = bounded_run(argv, args.engine.parent, log, args.environment)
     messages = log.read_text(encoding="utf-8", errors="replace")

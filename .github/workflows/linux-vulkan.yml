@@ -349,6 +349,7 @@ jobs:
             build/evidence-focused/**/*.gif
             build/evidence-focused/**/*.json
             build/evidence-focused/**/*.log
+            build/evidence-focused/validation/application-cache/shadercache.zdsc
           if-no-files-found: warn
           compression-level: 0
           retention-days: 14
