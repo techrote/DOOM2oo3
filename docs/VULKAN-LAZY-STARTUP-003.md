@@ -1,0 +1,54 @@
+# Vulkan startup descriptors: retained crash and correction
+
+## Observed failure
+
+The historical renderer `193173dc952bbda06d527df20a570951cac7d026`
+crashes during original MAP01 recorded-input gameplay on hosted software Vulkan.
+The external debugger harness at
+`12b99114e3ce13e4c9cc12c312d5f61a69d3ff01` reached `main` and stopped the
+faulting thread before the application's crash handler in all five controls:
+Depth with the weapon, Depth with the weapon hidden, shadows Off, timing-only
+observation, and sector-only weapon lighting. Each result remains
+`STOPPED_SIGSEGV`; collecting the debugger evidence is not a gameplay pass.
+
+The fault is a null indirect read in the generated shader code on `llvmpipe-0`:
+`mov 0x78(%rax),%rcx` produces `rcx=0`, then `mov (%rcx),%rcx` faults.
+The main thread is concurrently in `ImageViewBuilder::Create`, called from
+`VkHardwareTexture::CreateTexture`, `CreateImage`, `GetImage`, and
+`VkMaterial::GetDescriptorEntry`. This establishes a shader execution failure
+during lazy texture creation; the stack alone does not identify a faulty driver.
+
+The full logs and invocation records are retained in [Actions run
+48201316138](https://github.com/techrote/DOOM2oo3/actions/runs/48201316138),
+artifact `crash-replay-193-12b99114e3ce13e4c9cc12c312d5f61a69d3ff01-1`
+(artifact ID `16237380274`, SHA-256
+`abf68e477e5f2e50cb8b2eda70e0c7e403d1975e330434d767b737e8963cc0cc`).
+The compact [receipt](evidence/vulkan-lazy-startup-193-adverse.json) preserves
+source identities, case outcomes, and individual debugger-log hashes.
+
+## Source defect and narrow correction
+
+`VkDescriptorSetManager::Init` created buffer descriptors without initializing
+the bindless slots for the null texture (0), BRDF lookup texture (1), or game
+palette (2). Its only fixed-slot publication callers were
+`StartPrecaching` and `SetTextureFilterMode`. The classic-input importer sets
+`precache=false` around `G_InitNew`, while startup texture-filter callbacks can
+be suppressed. That path can therefore reach a PBR shader's unconditional
+`texture(textures[BrdfLUT], ...)` with slot 1 never written.
+
+Initialization now queues those same three existing fixed-slot writes from
+`VkDescriptorSetManager::Init`. The texture and sampler owners already exist at
+that point in `VulkanRenderDevice::InitializeState`. The existing
+`UpdateBindlessDescriptorSet` submission path publishes the writes, and the
+existing transfer commands prepare their image contents before scene draws.
+Sampler replacement and map-precache publication retain their existing order.
+This change adds no device wait, forced precaching, gameplay change, or altered
+material/shadow policy.
+
+## Qualification boundary
+
+At this source checkpoint the missing initialization is confirmed by source
+inspection. Native replay of the corrected executable is still required to
+establish that it resolves the observed crash. The historical failure receipt
+is not overwritten. The PR #215 physical flashlight stop and owner acceptance
+remain **HOLD**; software Vulkan evidence cannot satisfy them.

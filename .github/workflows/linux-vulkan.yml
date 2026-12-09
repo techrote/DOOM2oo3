@@ -284,7 +284,7 @@ jobs:
       - name: Install software Vulkan and debugger
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y mesa-vulkan-drivers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy gdb
+          sudo apt-get install -y mesa-vulkan-drivers vulkan-validationlayers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy gdb
       - name: Generate private source-bound replay materials
         run: |
           git fetch --no-tags --depth=1 origin "$REPLAY_RENDERER_SHA"
@@ -307,7 +307,7 @@ jobs:
             /usr/bin/python3 tools/ci/debug_original_motion.py \
             --engine build/replay-runtime/vkdoom --iwad build/input/doom2.wad \
             --addons build/capture-addons --out build/evidence-crash-replay/cases \
-            --source-sha "$REPLAY_RENDERER_SHA" --require-software \
+            --source-sha "$REPLAY_RENDERER_SHA" --require-software --control-set lazy \
             > build/evidence-crash-replay/driver.log 2>&1
       - name: Retain historical crash stacks and negative controls
         if: always()

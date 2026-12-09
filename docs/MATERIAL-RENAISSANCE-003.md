@@ -88,6 +88,12 @@ engine; its rejected native capture remains adverse evidence.
 The independent emitter-lighting add-on places real point/directional sources.
 Those sources, the flashlight and projectile lights retain their own controls.
 A brighter monitor mask alone does not cast light or shadows onto other objects.
+Switch indicators likewise use the material belonging to the current SW1/SW2
+texture selected by Doom's existing switch handling. For example, MAP02's
+reviewed SW1COMM/SW2COMM pair has separate source-device masks. Added room
+emitters are installed from the authored/inferred layout; they do not monitor
+switch textures or implement switch-controlled electrical circuits. Existing
+door, floor and sector-light actions retain their original gameplay handling.
 
 The five existing saved material controls remain available: roughness,
 metallicity, normal strength, ambient occlusion and relief depth. Existing
@@ -185,7 +191,18 @@ remained unchanged. The compact
 `docs/evidence/material-emission-193-incomplete.json` receipt binds those
 observations to the original adverse report and image hashes. The fixture now
 holds initial ON for 60 tics and retains the later 24-tic intervals and all
-128 requested frames; acceptance still requires a fresh complete capture.
+128 requested frames.
+
+The fresh candidate `d6abd7c0` capture passes the full five-phase software
+Vulkan gate. It retains 25 initial-ON, 24 selected-OFF, 24 restored-ON, 24
+master-OFF and 31 restored-ON frames. Both OFF paths change 10,760 pixels
+(7,715 above a two-level channel delta); both restores match default exactly,
+and the unrelated floor has no changed pixels. The submitted albedo samplers
+are verified nearest throughout. The compact
+`docs/evidence/material-emission-d6-native.json` receipt binds this result to
+the full hosted report, source/driver identity, input hashes and phase images.
+This qualifies the recorded static COMPSTA1 fixture on software Vulkan; it
+does not replace the separate original-map, animation or physical-GPU checks.
 
 For original-map emission comparisons, the Entryway corridor's TEKGREN5 lamp
 stripe and Underhalls' FLAT2 lamp are reviewed source fixtures. Keep nearby room
@@ -203,7 +220,8 @@ One 128-frame process records master emission ON, OFF and restored ON. Every
 phase must contain all resolved native frames, each with its own authored
 native-size mask and actual nearest albedo sampler. The comparison pairs
 images only when the resolved floor and wall frame names both match; it
-requires stable pixels within each state, visible OFF differences, an
+requires stable pixels within each state, visible OFF differences in both
+the floor and wall regions, an
 unchanged unrelated ceiling and exact restored pixels. Native frame order
 must follow the original animation cycle. The report and raw images retain
 any failed phase or binding check. `animation-on-off-restored.png` is a native

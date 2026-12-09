@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import ntpath
 import os
 from pathlib import Path
 import re
@@ -16,6 +17,20 @@ import time
 from zipfile import ZipFile
 
 IWAD_SHA256 = "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab"
+
+
+def isolated_windows_environment(environment: dict) -> dict:
+    # Windows os.environ performs case-insensitive lookup, but copy() returns
+    # a regular dictionary whose keys are uppercase. Preserve that contract
+    # explicitly instead of depending on the worker's original spelling.
+    result = {key.upper(): value for key, value in environment.items()}
+    windows = result.get("SYSTEMROOT")
+    if not windows:
+        raise ValueError("Windows SYSTEMROOT is required for isolated frozen generation")
+    result["PATH"] = ntpath.join(windows, "System32") + ";" + windows
+    for variable in ("PYTHONHOME", "PYTHONPATH"):
+        result.pop(variable, None)
+    return result
 
 
 def digest(path: Path) -> str:
@@ -81,11 +96,7 @@ def main() -> None:
             raise ValueError("Source generator checkout differs")
         report["source"] = identity["source"]
         report["frozen_executable_sha256"] = digest(args.frozen)
-        frozen_environment = os.environ.copy()
-        windows = Path(frozen_environment["SystemRoot"])
-        frozen_environment["PATH"] = os.pathsep.join((str(windows / "System32"), str(windows)))
-        for variable in ("PYTHONHOME", "PYTHONPATH"):
-            frozen_environment.pop(variable, None)
+        frozen_environment = isolated_windows_environment(os.environ)
         report["frozen_environment"] = {"PATH": "Windows/System32 and Windows only", "external_python_paths_cleared": True}
         for profile in ("original", "renaissance"):
             flags = ["--material-profile", profile]

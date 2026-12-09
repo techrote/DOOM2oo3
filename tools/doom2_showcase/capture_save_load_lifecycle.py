@@ -235,7 +235,8 @@ def main():
     args.out.mkdir(parents=True)
     report = {"schema": "doom2oo3-save-load-lifecycle/v1", "status": "INCOMPLETE",
               "source_sha": args.source_sha, "physical_gpu_acceptance": False,
-              "scope": "Ordinary save/load and MAP01 to MAP02, enhanced materials, read-only state probe"}
+              "scope": "Ordinary save/load and MAP01 to MAP02, enhanced materials, read-only state probe",
+              "transition_capture": "wipetype=0 keeps every main view on the ordinary presentation hook; wipe animation is not qualified"}
     try:
         require(sha256(args.iwad) == IWAD_SHA256, "Original input identity differs")
         environment, report["software_preflight"] = software_environment()
@@ -273,7 +274,9 @@ def main():
                    "+gl_pbr_emission", "true", "+gl_shadow_puppets", "2", "+gl_shadow_puppet_softness", "1",
                    "+sdvk_fl_power", "100", "+gl_texture_filter", "0", "+gl_ssao", "0", "+gl_bloom", "false",
                    "+cl_capfps", "true", "+vid_maxfps", "0", "+vid_vsync", "false", "+gl_precache", "true",
-                   "+crosshair", "0", "+screenblocks", "12", "+con_notifylines", "0", "+show_messages", "false",
+                   # PerformWipe bypasses End2DAndUpdate/FramePresented. Keep this
+                   # capture on the ordinary hook without changing save/load rules.
+                   "+wipetype", "0", "+crosshair", "0", "+screenblocks", "12", "+con_notifylines", "0", "+show_messages", "false",
                    "+screenshot_quiet", "true", "+screenshot_type", "png", "+use_mouse", "false",
                    "+map", "MAP01", "+exec", str(commands)]
         report["process"] = run_native(command, args.out, environment)

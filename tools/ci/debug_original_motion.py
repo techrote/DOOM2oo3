@@ -46,7 +46,7 @@ def retire_group(process):
         process.wait(timeout=2)
 
 
-def run_case(args, label, changes, observer_mode, pose, work):
+def run_case(args, label, changes, observer_mode, pose, work, *, omit=(), startup="classic-input", validation=False):
     folder = args.out / label
     folder.mkdir()
     packet, demo = work / (label + ".pk3"), work / (label + ".lmp")
@@ -54,7 +54,8 @@ def run_case(args, label, changes, observer_mode, pose, work):
     original.input_demo(demo, "MAP01", "roam")
     ini = folder / "clean.ini"
     ini.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n"
-                   "[Doom.Player.Mod]\nsdvk_fl_aim_pitch=0\n", encoding="ascii")
+                   + ("vk_debug=true\n" if validation else "")
+                   + "[Doom.Player.Mod]\nsdvk_fl_aim_pitch=0\n", encoding="ascii")
     cache = folder / "application-cache"
     cache.mkdir()
     prefix = folder / "view"
@@ -75,12 +76,14 @@ def run_case(args, label, changes, observer_mode, pose, work):
         "screenshot_quiet": "true",
     }
     settings.update(changes)
-    engine_command = [str(args.engine), "-iwad", str(args.iwad), "-file", *map(str, args.packages), str(packet),
+    packages = [path for path in args.packages if path.name not in omit]
+    engine_command = [str(args.engine), "-iwad", str(args.iwad), "-file", *map(str, packages), str(packet),
         "-stdout", "-nostartup", "-noautoload", "-noautoexec", "-nosound", "-nojoy", "-rngseed", "2003",
         "-config", str(ini), "-savedir", str(work), "-window", "-width", "640", "-height", "480",
         "-sdvkobserve", str(prefix), "-sdvkobservemode", observer_mode,
         "-sdvkobservecache", str(cache), "-sdvkobservewarmup", "4", "-sdvkobserveframes", "4",
-        "-sdvkobservequit", "-playclassicinput", str(demo)]
+        "-sdvkobservequit"]
+    engine_command += ["-playclassicinput", str(demo)] if startup == "classic-input" else ["+map", "MAP01"]
     if observer_mode == "state":
         engine_command.append("-sdvkobservepngs")
     for name, value in settings.items():
@@ -93,17 +96,23 @@ def run_case(args, label, changes, observer_mode, pose, work):
         "handle SIGABRT stop print nopass\nstart\n"
         'printf "\\nD2K3_GDB_STARTUP_READY\\n"\ncontinue\n'
         'printf "\\nD2K3_GDB_INFERIOR_STOP\\n"\ninfo program\nbt 32\n'
-        "thread apply all bt 8\ninfo registers\nx/12i $pc-12\nquit\n", encoding="ascii")
+        "thread apply all bt 16\ninfo registers\nx/12i $pc-12\ninfo proc mappings\nquit\n", encoding="ascii")
     command = [args.gdb, "--quiet", "--batch", "-x", str(commands), "--args", *engine_command]
     (folder / "invocation.json").write_text(json.dumps({"arguments": command, "cwd": str(folder),
         "renderer_source_sha": args.source_sha, "observer_mode": observer_mode,
-        "input_sha256": sha256(demo), "fixture_sha256": sha256(packet), "changes": changes}, indent=2) + "\n")
+        "input_sha256": sha256(demo) if startup == "classic-input" else None,
+        "fixture_sha256": sha256(packet), "changes": changes,
+        "startup": startup, "omitted_packages": list(omit), "core_validation_requested": validation,
+        "package_sha256": {path.name: sha256(path) for path in packages}}, indent=2) + "\n")
+    environment = args.environment.copy()
+    if validation:
+        environment["VK_INSTANCE_LAYERS"] = "VK_LAYER_KHRONOS_validation"
     started, timed_out = time.monotonic(), False
     with (folder / "gdb.log").open("wb") as stream:
-        process = subprocess.Popen(command, cwd=folder, env=args.environment, stdout=stream,
+        process = subprocess.Popen(command, cwd=folder, env=environment, stdout=stream,
                                    stderr=subprocess.STDOUT, start_new_session=True)
         try:
-            process.wait(timeout=100)
+            process.wait(timeout=60 if args.control_set == "lazy" else 100)
         except subprocess.TimeoutExpired:
             timed_out = True
         finally:
@@ -126,6 +135,8 @@ def run_case(args, label, changes, observer_mode, pose, work):
     startup_ready = "D2K3_GDB_STARTUP_READY" in log
     debugger_stop = bool(startup_ready and fault and "D2K3_GDB_INFERIOR_STOP" in log and backtrace)
     engine_fatal = "*** Fatal Error ***" in log and "signal 11" in log
+    validation_errors = [line for line in log.splitlines() if re.search(
+        r"VUID-[A-Za-z0-9_-]+|SYNC-HAZARD-[A-Z_]+|Validation Error|\[vulkan error\]", line, re.I)]
     completed = (startup_ready and observed and observed["status"] == "COLLECTED_PENDING_VALIDATION"
                  and observed["observed_frames"] == 4 and observed["dropped_records"] == 0)
     result = {"status": "TIMEOUT" if timed_out else "STOPPED_" + fault[1] if debugger_stop else
@@ -135,12 +146,18 @@ def run_case(args, label, changes, observer_mode, pose, work):
         "debugger_reached_main": startup_ready,
         "debugger_stop_with_backtrace": debugger_stop, "backtrace_lines": len(backtrace),
         "engine_reported_sigsegv": engine_fatal,
+        "startup": startup, "omitted_packages": list(omit),
+        "core_validation": {"requested": validation,
+            "active": "VK_LAYER_KHRONOS_validation enabled; debug messenger active" in log,
+            "error_line_count": len(validation_errors), "first_error_lines": validation_errors[:32]},
         "elapsed_seconds": elapsed, "observation": observed, "changes": changes,
         "observer_mode": observer_mode, "log": label + "/gdb.log"}
     (folder / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(label, result["status"], flush=True)
     for line in backtrace[:12]:
         print(line, flush=True)
+    if validation:
+        print("Core validation", json.dumps(result["core_validation"]), flush=True)
     if not debugger_stop and not completed:
         print("\n".join(log.splitlines()[-24:]), flush=True)
     return result
@@ -152,6 +169,8 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--source-sha", required=True)
     parser.add_argument("--require-software", action="store_true")
+    parser.add_argument("--control-set", choices=("historical", "lazy"), default="historical",
+                        help="Keep the retained historical controls or isolate material/startup acquisition")
     args = parser.parse_args()
     require(args.require_software, "Physical GPU replay is not authorized by this diagnostic")
     require(re.fullmatch(r"[0-9a-f]{40}", args.source_sha), "An exact renderer source SHA is required")
@@ -174,6 +193,7 @@ def main():
     harness_sha = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=SHOWCASE, text=True).strip()
     report = {"status": "INCOMPLETE", "physical_gpu_acceptance": False,
         "renderer_source_sha": args.source_sha, "harness_source_sha": harness_sha,
+        "control_set": args.control_set, "case_timeout_seconds": 60 if args.control_set == "lazy" else 100,
         "harness_sha256": sha256(Path(__file__)), "fixture_source_sha256": sha256(Path(original.__file__)),
         "engine_sha256": sha256(args.engine), "iwad_sha256": sha256(args.iwad),
         "package_sha256": {path.name: sha256(path) for path in args.packages}, "software": software,
@@ -181,20 +201,32 @@ def main():
         "cases": {}}
     try:
         pose = original.spawn_pose(original.map_lumps(original.wad_directory(args.iwad.read_bytes()), "MAP01"))
-        cases = (("state-depth-weapon", {}, "state"),
-                 ("state-depth-hidden", {"r_drawplayersprites": "false"}, "state"),
-                 ("state-off-weapon", {"gl_shadow_puppets": "0"}, "state"),
-                 ("timing-depth-weapon", {}, "timing"),
-                 ("state-depth-sector-weapon", {"gl_viewmodel_lighting": "1"}, "state"))
+        cases = (("state-depth-weapon", {}, "state", {}),
+                 ("state-depth-hidden", {"r_drawplayersprites": "false"}, "state", {}),
+                 ("state-off-weapon", {"gl_shadow_puppets": "0"}, "state", {}),
+                 ("timing-depth-weapon", {}, "timing", {}),
+                 ("state-depth-sector-weapon", {"gl_viewmodel_lighting": "1"}, "state", {}))
+        if args.control_set == "lazy":
+            cases = (("lazy-baseline", {}, "state", {}),
+                     ("lazy-no-world-pbr", {}, "state", {"omit": ("DoomII-NormalPBR.pk3",)}),
+                     ("lazy-no-sprite-pbr", {}, "state", {"omit": ("DoomII-SpritePBR.pk3",)}),
+                     ("lazy-no-pbr", {}, "state", {"omit": ("DoomII-NormalPBR.pk3", "DoomII-SpritePBR.pk3")}),
+                     ("lazy-relief-off", {"gl_world_relief": "false", "gl_sprite_lighting_relief": "false"}, "state", {}),
+                     ("lazy-sync-textures", {"gl_async_textures": "false"}, "state", {}),
+                     ("ordinary-map-startup", {}, "state", {"startup": "ordinary-map"}),
+                     ("lazy-core-validation", {}, "state", {"validation": True}))
         with TemporaryDirectory(prefix="doom2oo3-crash-input-", dir=args.out.parent) as temporary:
-            for label, changes, mode in cases:
+            for label, changes, mode, options in cases:
                 try:
-                    report["cases"][label] = run_case(args, label, changes, mode, pose, Path(temporary))
+                    report["cases"][label] = run_case(args, label, changes, mode, pose, Path(temporary), **options)
                 except Exception as error:
                     report["cases"][label] = {"status": "DRIVER_ERROR", "error": str(error)}
                 (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
         require(all(case.get("native_identity_verified") for case in report["cases"].values()),
                 "One or more debugger subruns did not establish the expected CPU renderer identity")
+        require(all(not case["core_validation"]["requested"] or case["core_validation"]["active"]
+                    for case in report["cases"].values()),
+                "The requested core validation control did not confirm an active Khronos layer and messenger")
         require(all(case["status"] == "COMPLETED_4_FRAMES" or
                     (case["status"] in ("STOPPED_SIGSEGV", "STOPPED_SIGABRT")
                      and case.get("debugger_stop_with_backtrace"))
