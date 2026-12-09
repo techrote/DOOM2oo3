@@ -32,17 +32,69 @@ def digest(path):
             value.update(block)
     return value.hexdigest()
 
+def paginated(path, field):
+    """Read every current-attempt job/artifact page without trusting page one."""
+    result = []
+    page = 1
+    separator = "&" if "?" in path else "?"
+    while True:
+        values = api(f"{path}{separator}per_page=100&page={page}")[field]
+        assert isinstance(values, list), "Invalid GitHub list response"
+        result.extend(values)
+        if len(values) < 100:
+            return result
+        page += 1
+
+
+HARNESS = os.environ["GITHUB_SHA"]
+assert re.fullmatch(r"[0-9a-f]{40}", HARNESS)
+source_commit = api(f"repos/{REPO}/git/commits/{SOURCE}")
+assert source_commit["sha"] == SOURCE
+source_identity = {"commit": SOURCE, "tree": source_commit["tree"]["sha"]}
+assert re.fullmatch(r"[0-9a-f]{40}", source_identity["tree"])
+requirements = {
+    "windows": {
+        "path": ".github/workflows/windows-build.yml",
+        "jobs": ("build",),
+    },
+    "linux": {
+        "path": ".github/workflows/linux-vulkan.yml",
+        "jobs": (
+            "Build Linux runtime",
+            "Vulkan smoke (MAP01)",
+            "Vulkan smoke (MAP02)",
+            "Original-map captures and matched CPU measurements",
+            "Native flashlight continuity and material emission",
+            "Linux Vulkan result",
+        ),
+    },
+}
 runs = {}
 for label, run_id in (("windows", WINDOWS_RUN), ("linux", LINUX_RUN)):
     run = api(f"repos/{REPO}/actions/runs/{run_id}")
+    assert run["id"] == run_id and run["repository"]["full_name"] == REPO
+    assert run["path"] == requirements[label]["path"], label + " workflow identity differs"
     assert run["head_sha"] == SOURCE and run["status"] == "completed" and run["conclusion"] == "success", label + " qualification is not complete"
-    runs[label] = {"id": run_id, "url": run["html_url"], "conclusion": run["conclusion"]}
+    jobs = paginated(f"repos/{REPO}/actions/runs/{run_id}/jobs?filter=latest", "jobs")
+    required_jobs = []
+    for name in requirements[label]["jobs"]:
+        matching_jobs = [job for job in jobs if job["name"] == name]
+        assert len(matching_jobs) == 1, label + " required job is missing or ambiguous: " + name
+        job = matching_jobs[0]
+        assert job["run_id"] == run_id and job["head_sha"] == SOURCE
+        assert job["status"] == "completed" and job["conclusion"] == "success", label + " required job did not pass: " + name
+        required_jobs.append({"id": job["id"], "name": name, "url": job["html_url"],
+                              "run_attempt": job["run_attempt"], "conclusion": job["conclusion"]})
+    runs[label] = {"id": run_id, "url": run["html_url"], "path": run["path"],
+                   "head_sha": run["head_sha"], "run_attempt": run["run_attempt"],
+                   "conclusion": run["conclusion"], "required_jobs": required_jobs}
 pr = api(f"repos/{REPO}/pulls/216")
-assert pr["draft"] and not pr["merged"] and pr["head"]["sha"] == SOURCE
-artifacts = api(f"repos/{REPO}/actions/runs/{WINDOWS_RUN}/artifacts")["artifacts"]
+assert pr["state"] == "open" and pr["draft"] and not pr["merged"] and pr["head"]["sha"] == SOURCE
+artifacts = paginated(f"repos/{REPO}/actions/runs/{WINDOWS_RUN}/artifacts", "artifacts")
 matching = [a for a in artifacts if a["name"] == "Doom2OO3-Windows-" + SOURCE and not a["expired"]]
 assert len(matching) == 1
 artifact = matching[0]
+assert artifact["workflow_run"]["id"] == WINDOWS_RUN and artifact["workflow_run"]["head_sha"] == SOURCE
 packages = list(ROOT.rglob("Doom2OO3-Windows-*.zip"))
 assert len(packages) == 1
 package = packages[0]
@@ -68,12 +120,13 @@ with ZipFile(package) as archive:
     prefix = manifest_name[:-len("PACKAGE-SHA256.json")]
     manifest_bytes = archive.read(manifest_name)
     manifest = json.loads(manifest_bytes.decode("utf-8-sig"))
-    assert manifest["source"]["commit"] == SOURCE
+    assert manifest["source"] == source_identity
     assert manifest["source"] == qualification["source"]
     assert manifest["physical_gpu_acceptance"] == "PENDING"
     assert manifest["game_iwad_included"] is False
     assert manifest["standalone_material_generator"] is True
     assert manifest["flashlight_initial_shadow_mode"] == "off"
+    assert qualification["frozen_executable_sha256"] == manifest["files"]["tools/material-generator/Build-Materials.exe"], "Qualified frozen executable differs from the packaged tool"
     assert not any(PurePosixPath(n).suffix.lower() == ".wad" for n in names)
     files = {n for n in names if not n.endswith("/")}
     assert files == {prefix + p for p in manifest["files"]} | {manifest_name}, "Unmanifested package files"
@@ -94,6 +147,8 @@ assert chooser["image"]["source_commit"] == SOURCE
 assert chooser["image"]["sha256"] == digest(OUT / "windows-launcher.png")
 assert chooser["shadows"] == "Off"
 assert chooser["modes"]["Original"] == {"effects_enabled": False, "shadows_enabled": False}
+assert chooser["modes"]["Enhanced"] == {"effects_enabled": True, "shadows_enabled": True}
+assert chooser["image"]["width"] >= 620 and chooser["image"]["height"] >= 426
 members = sum(value["members"] for profile in qualification["profiles"].values() for value in profile.values())
 notes = f"""# Renaissance 003 portable Windows evaluator — Draft / HOLD
 
@@ -128,6 +183,7 @@ files = {p.name: {"bytes": p.stat().st_size, "sha256": digest(p)}
 receipt = {"schema": "doom2oo3/retained-evaluator-verification/v1",
            "status": "QUALIFIED_PACKAGE_VERIFIED_FOR_RETENTION", "source": manifest["source"],
            "pull_request": 216, "pull_request_draft": True, "physical_gpu_acceptance": "PENDING",
+           "delivery_harness": {"commit": HARNESS, "run_id": int(os.environ["GITHUB_RUN_ID"])},
            "runs": runs, "source_artifact": {"id": artifact["id"], "bytes": artifact["size_in_bytes"],
                                             "digest": artifact.get("digest"), "name": artifact["name"]},
            "verified_package_files": len(manifest["files"]),

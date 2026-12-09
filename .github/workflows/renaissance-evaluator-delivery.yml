@@ -19,6 +19,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check delivery script syntax
         run: python3 -m py_compile tools/windows_evaluator/retain_draft_evaluator.py tools/windows_evaluator/finalize_retained_evaluator.py
+      - name: Check retention identity and receipt guards
+        run: python3 -m unittest discover -s tools/windows_evaluator -p 'test_retention.py' -v
       - name: Download the exact qualified Windows package
         uses: actions/download-artifact@v4
         with:
