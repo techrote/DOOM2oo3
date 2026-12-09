@@ -151,7 +151,7 @@ jobs:
       - name: Install bounded software-rendering tools
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y mesa-vulkan-drivers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy ffmpeg
+          sudo apt-get install -y mesa-vulkan-drivers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy ffmpeg gdb
       - name: Prepare owner-provided private map inputs
         id: inputs
         run: |
@@ -188,6 +188,7 @@ jobs:
           mkdir -p build/evidence-renaissance/logs build/evidence-renaissance/timings
           if test -f build/material-generation.log; then cp build/material-generation.log build/evidence-renaissance/logs/; fi
           if test -f build/capture-addons/material-build.json; then cp build/capture-addons/material-build.json build/evidence-renaissance/timings/; fi
+          if test -f build/runtime/vkdoom-crash.log; then cp build/runtime/vkdoom-crash.log build/evidence-renaissance/logs/runtime-last-crash.log; fi
           if test -d build/original-materials; then
             cp build/original-materials/*.log build/evidence-renaissance/logs/ 2>/dev/null || true
             if test -f build/original-materials/original-profile-comparison.json; then
@@ -205,6 +206,10 @@ jobs:
             build/evidence-renaissance/motion/
             build/evidence-renaissance/timings/
             build/evidence-renaissance/logs/
+            build/evidence-renaissance/work/**/*.png
+            build/evidence-renaissance/work/**/*.renderer.json
+            build/evidence-renaissance/work/**/invocation.json
+            build/evidence-renaissance/work/**/*crash*.log
           if-no-files-found: warn
           compression-level: 0
           retention-days: 14
@@ -275,7 +280,7 @@ jobs:
       - name: Install software Vulkan and image tools
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y mesa-vulkan-drivers vulkan-validationlayers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy
+          sudo apt-get install -y mesa-vulkan-drivers vulkan-validationlayers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy gdb
       - name: Prepare source-pinned private original input
         id: inputs
         run: |
@@ -333,6 +338,7 @@ jobs:
         run: |
           mkdir -p build/evidence-focused
           if test -f build/capture-addons/material-build.json; then cp build/capture-addons/material-build.json build/evidence-focused/; fi
+          if test -f build/runtime/vkdoom-crash.log; then cp build/runtime/vkdoom-crash.log build/evidence-focused/runtime-last-crash.log; fi
       - name: Retain all successful and adverse focused evidence
         if: always()
         uses: actions/upload-artifact@v4
