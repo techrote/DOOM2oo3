@@ -1,4 +1,8 @@
-"""Retain one qualified evaluator as an unpublished, source-bound draft download."""
+"""Verify one source-bound portable evaluator before retaining its download.
+
+This reads successful qualification artifacts. It never creates a release,
+changes the physical stop, executes the renderer, or modifies the package.
+"""
 from pathlib import Path, PurePosixPath
 from zipfile import ZipFile
 import hashlib
@@ -51,9 +55,13 @@ reports = list(ROOT.rglob("WINDOWS-MATERIAL-QUALIFICATION.json"))
 assert len(reports) == 1
 qualification = json.loads(reports[0].read_text(encoding="utf-8-sig"))
 assert qualification["status"] == "PASS_FULL_FROZEN_GENERATION"
-assert qualification["source_commit"] == SOURCE and qualification["physical_gpu_acceptance"] is False
+assert qualification["source_commit"] == SOURCE and qualification["physical_gpu_acceptance"] == "PENDING"
 with ZipFile(package) as archive:
     names = archive.namelist()
+    assert len(names) == len(set(names)), "Duplicate ZIP paths"
+    for name in names:
+        safe = PurePosixPath(name)
+        assert not safe.is_absolute() and ".." not in safe.parts and "\\" not in name
     manifests = [n for n in names if PurePosixPath(n).name == "PACKAGE-SHA256.json"]
     assert len(manifests) == 1
     manifest_name = manifests[0]
@@ -61,14 +69,18 @@ with ZipFile(package) as archive:
     manifest_bytes = archive.read(manifest_name)
     manifest = json.loads(manifest_bytes.decode("utf-8-sig"))
     assert manifest["source"]["commit"] == SOURCE
+    assert manifest["source"] == qualification["source"]
     assert manifest["physical_gpu_acceptance"] == "PENDING"
     assert manifest["game_iwad_included"] is False
     assert manifest["standalone_material_generator"] is True
     assert manifest["flashlight_initial_shadow_mode"] == "off"
     assert not any(PurePosixPath(n).suffix.lower() == ".wad" for n in names)
+    files = {n for n in names if not n.endswith("/")}
+    assert files == {prefix + p for p in manifest["files"]} | {manifest_name}, "Unmanifested package files"
     for path, expected in manifest["files"].items():
         safe = PurePosixPath(path)
-        assert not safe.is_absolute() and ".." not in safe.parts
+        assert not safe.is_absolute() and ".." not in safe.parts and "\\" not in path
+        assert re.fullmatch(r"[0-9a-f]{64}", expected)
         assert hashlib.sha256(archive.read(prefix + path)).hexdigest() == expected, path
     (OUT / "PACKAGE-SHA256.json").write_bytes(manifest_bytes)
 for path in (package, sidecars[0], reports[0]):
@@ -80,19 +92,16 @@ for name in ("windows-launcher.png", "windows-launcher.json"):
 chooser = json.loads((OUT / "windows-launcher.json").read_text(encoding="utf-8-sig"))
 assert chooser["image"]["source_commit"] == SOURCE
 assert chooser["image"]["sha256"] == digest(OUT / "windows-launcher.png")
-tag = "renaissance-003-evaluator-" + SOURCE[:12]
-lookup = subprocess.run(["gh", "api", f"repos/{REPO}/releases/tags/{tag}"],
-                        text=True, capture_output=True, timeout=45)
-if lookup.returncode == 0:
-    raise RuntimeError("This draft already exists; inspect its assets before any further write")
-assert "HTTP 404" in lookup.stderr, lookup.stderr
+assert chooser["shadows"] == "Off"
+assert chooser["modes"]["Original"] == {"effects_enabled": False, "shadows_enabled": False}
+members = sum(value["members"] for profile in qualification["profiles"].values() for value in profile.values())
 notes = f"""# Renaissance 003 portable Windows evaluator — Draft / HOLD
 
 Source: `{SOURCE}`. [Cumulative implementation and retained adverse evidence](https://github.com/{REPO}/pull/216).
 
-**Physical flashlight correction and owner acceptance remain unestablished.** PR #215's physical-GPU stop remains in force. This is an unpublished evaluation draft, not an accepted release.
+**Physical flashlight correction and owner acceptance remain unestablished.** PR #215's physical-GPU stop remains in force. This is an evaluation artifact attached to a draft pull request, not an accepted release.
 
-Download `{package.name}`, extract the whole archive into a writable folder, and run **RUN-WINDOWS.cmd**. Choose your own supported IWAD and a presentation. Python and a development environment are unnecessary. Start with shadows Off; Stencil and Depth remain available for the explicit owner comparison. Existing Original presentation, source art and normal gameplay rules remain available.
+Download the artifact, then extract `{package.name}` fully into a writable folder and run **RUN-WINDOWS.cmd**. Choose your own supported IWAD and a presentation. Python and a development environment are unnecessary. The chooser starts with shadows Off. Any physical comparison remains subject to the existing stop being separately lifted.
 
 The ZIP contains engine/resources, the standalone local material builder, controls and integrity information. No game IWAD or generated original-game material pack is included.
 
@@ -100,45 +109,30 @@ The ZIP contains engine/resources, the standalone local material builder, contro
 
 - [Windows build, extracted chooser and complete source/frozen generation]({runs["windows"]["url"]}).
 - [Native software-Vulkan captures, gameplay comparisons and bounded validation]({runs["linux"]["url"]}).
-- All {len(manifest["files"])} packaged file hashes were verified again before retaining this draft.
+- All {len(manifest["files"])} packaged file hashes were verified again before retaining this download.
+- The full Windows source/frozen generator comparison matched {members:,} decompressed members.
 - Software-Vulkan timings are not physical GPU time; fixed-rate videos are not real-time playback.
-- The actual Windows chooser image and full generation receipt are included as separate assets.
+- The actual Windows chooser image and full generation receipt accompany the package.
 
 ZIP: {package.stat().st_size:,} bytes.
 
 SHA-256: `{package_sha}`.
 
 Original/Flashlight/ClassicPBR/Enhanced are selectable. L toggles the lamp, O opens its settings, J cycles shadow modes, and R/V/B compare relief and fixtures in Enhanced. See README-WINDOWS.md inside the archive for the complete guide.
+
+The source checkout's workspace connection failed during delivery. This verified GitHub artifact is the available download; no separate ChatGPT attachment was made. Retention is requested for 90 days, subject to the repository's artifact policy.
 """
-notes_file = OUT / "EVALUATOR-README.md"
-notes_file.write_text(notes, encoding="utf-8")
-assets = sorted(p for p in OUT.iterdir() if p.is_file())
-subprocess.run(["gh", "release", "create", tag, *map(str, assets),
-                "--target", SOURCE, "--title", "Renaissance 003 Windows evaluator [Draft / HOLD]",
-                "--notes-file", str(notes_file), "--draft", "--prerelease"],
-               check=True, timeout=180)
-release = api(f"repos/{REPO}/releases/tags/{tag}")
-assert release["draft"] and release["prerelease"] and release["target_commitish"] == SOURCE
-by_name = {asset["name"]: asset for asset in release["assets"]}
-published = {}
-for path in assets:
-    asset = by_name[path.name]
-    sha = digest(path)
-    assert asset["state"] == "uploaded" and asset["size"] == path.stat().st_size
-    if asset.get("digest"):
-        assert asset["digest"] == "sha256:" + sha
-    published[path.name] = {"bytes": path.stat().st_size, "sha256": sha,
-                            "asset_id": asset["id"], "url": asset["browser_download_url"],
-                            "github_digest": asset.get("digest")}
-receipt = {"schema": "doom2oo3/draft-evaluator-delivery/v1",
-           "status": "QUALIFIED_PACKAGE_RETAINED_AS_DRAFT", "source": manifest["source"],
-           "draft": True, "prerelease": True, "physical_gpu_acceptance": False,
-           "release_id": release["id"], "release_url": release["html_url"], "tag": tag,
+(OUT / "EVALUATOR-README.md").write_text(notes, encoding="utf-8")
+files = {p.name: {"bytes": p.stat().st_size, "sha256": digest(p)}
+         for p in sorted(OUT.iterdir()) if p.is_file()}
+receipt = {"schema": "doom2oo3/retained-evaluator-verification/v1",
+           "status": "QUALIFIED_PACKAGE_VERIFIED_FOR_RETENTION", "source": manifest["source"],
+           "pull_request": 216, "pull_request_draft": True, "physical_gpu_acceptance": "PENDING",
            "runs": runs, "source_artifact": {"id": artifact["id"], "bytes": artifact["size_in_bytes"],
-                                            "digest": artifact.get("digest")},
+                                            "digest": artifact.get("digest"), "name": artifact["name"]},
            "verified_package_files": len(manifest["files"]),
-           "matching_generated_members": sum(value["members"] for profile in qualification["profiles"].values() for value in profile.values()),
-           "assets": published, "renderer_executions_by_delivery": 0}
-(OUT / "EVALUATOR-DELIVERY.json").write_text(json.dumps(receipt, indent=2) + "\n")
-subprocess.run(["gh", "release", "upload", tag, str(OUT / "EVALUATOR-DELIVERY.json")], check=True, timeout=45)
+           "matching_generated_members": members, "files": files,
+           "renderer_executions_by_delivery": 0, "release_created": False,
+           "retention_days_requested": 90}
+(OUT / "EVALUATOR-VERIFICATION.json").write_text(json.dumps(receipt, indent=2) + "\n")
 print(json.dumps(receipt, indent=2))

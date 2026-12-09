@@ -1,4 +1,4 @@
-name: Retain qualified Renaissance 003 evaluator draft
+name: Retain qualified Renaissance 003 evaluator download
 on:
   push:
     branches: [specialist/evaluator-delivery-003]
@@ -17,6 +17,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Check delivery script syntax
+        run: python3 -m py_compile tools/windows_evaluator/retain_draft_evaluator.py tools/windows_evaluator/finalize_retained_evaluator.py
       - name: Download the exact qualified Windows package
         uses: actions/download-artifact@v4
         with:
@@ -24,8 +26,23 @@ jobs:
           run-id: ${{ env.WINDOWS_RUN }}
           github-token: ${{ github.token }}
           path: delivery-input
-      - name: Verify and retain an unpublished evaluator draft
+      - name: Verify the qualified evaluator
         run: python3 tools/windows_evaluator/retain_draft_evaluator.py
+      - name: Retain the verified evaluator download
+        id: retained
+        uses: actions/upload-artifact@v4
+        with:
+          name: Doom2OO3-Windows-evaluator-${{ env.EVALUATOR_SOURCE }}
+          path: delivery/
+          compression-level: 0
+          retention-days: 90
+          if-no-files-found: error
+      - name: Record retained artifact identity
+        env:
+          RETAINED_ARTIFACT_ID: ${{ steps.retained.outputs.artifact-id }}
+          RETAINED_ARTIFACT_URL: ${{ steps.retained.outputs.artifact-url }}
+          RETAINED_ARTIFACT_DIGEST: ${{ steps.retained.outputs.artifact-digest }}
+        run: python3 tools/windows_evaluator/finalize_retained_evaluator.py
       - name: Publish source-bound delivery receipt
         env:
           BRANCH: evidence/dynamic-lighting-003-windows-delivery/${{ env.EVALUATOR_SOURCE }}
@@ -44,14 +61,15 @@ jobs:
           git -C receipt config user.name 'Doom2OO3 evaluator workflow'
           git -C receipt config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git -C receipt add .
-          git -C receipt commit -m "Retain draft evaluator delivery for $EVALUATOR_SOURCE"
+          git -C receipt commit -m "Retain verified evaluator download for $EVALUATOR_SOURCE"
           git -C receipt push origin "HEAD:refs/heads/$BRANCH"
-      - name: Retain publication receipt
+      - name: Retain delivery receipt
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: evaluator-draft-delivery-receipt
+          name: evaluator-delivery-receipt
           path: |
             delivery/EVALUATOR-DELIVERY.json
+            delivery/EVALUATOR-VERIFICATION.json
             delivery/EVALUATOR-README.md
-          retention-days: 14
+          retention-days: 90
