@@ -8,7 +8,8 @@ import unittest
 from PIL import Image
 
 from capture_material_ambient import (AMBIENTS, compare_rows, pixel_regions,
-                                     submitted_signature, validate_ambient)
+                                     paused_submitted_signature, submitted_signature, validate_ambient)
+from capture_renaissance import static_pause_clock
 
 
 class AmbientComparisonTests(unittest.TestCase):
@@ -31,7 +32,9 @@ class AmbientComparisonTests(unittest.TestCase):
         signature = submitted_signature(self.observation())
         return [{"source_sha": "a" * 40, "camera_first": [0, 1, 2], "camera_last": [0, 1, 2],
                  "settings": {"gl_texture_filter": 0}, "submitted_signature": signature,
-                 "resolution": [640, 480], "observed_frames": 1, "shadow_requested": [0],
+                 "resolution": [640, 480], "observed_frames": 2, "shadow_requested": [0],
+                 "level_tics": [8, 8], "static_clock": {"method": "ordinary-console-pause",
+                    "delay_console_ticks": 8, "level_tic": 8, "retained_frames": 2},
                  "shadow_active": [0], "stage_b": {"requested": True, "ambient": ambient,
                     "intensity": 1, "ambient_specular": .35}, "image": f"{ambient}.png",
                  "pixel_regions": {"corner": {"mean_encoded_rgb": [1, 2, 3]}}}
@@ -78,7 +81,7 @@ class AmbientComparisonTests(unittest.TestCase):
 
     def test_requested_ambient_alone_cannot_pass_a_confounded_comparison(self):
         self.assertEqual(compare_rows(self.rows())["ambient_values"], list(AMBIENTS))
-        for defect in ("ambient", "specular", "intensity", "shadow", "camera", "sampler", "source", "actor", "missing"):
+        for defect in ("ambient", "specular", "intensity", "shadow", "camera", "sampler", "source", "actor", "level_clock", "missing"):
             rows = self.rows()
             if defect in ("ambient", "specular", "intensity"):
                 key = "ambient_specular" if defect == "specular" else defect
@@ -93,10 +96,55 @@ class AmbientComparisonTests(unittest.TestCase):
                 rows[1]["source_sha"] = "b" * 40
             elif defect == "actor":
                 rows[1]["submitted_signature"] = {"actors": {"sha256": "changed"}}
+            elif defect == "level_clock":
+                rows[1]["level_tics"] = [9, 9]
+                rows[1]["static_clock"]["level_tic"] = 9
             else:
                 rows.pop()
             with self.subTest(defect=defect), self.assertRaises(RuntimeError):
                 compare_rows(rows)
+
+
+    def test_pause_stops_level_time_but_keeps_the_native_frame_clock_running(self):
+        frames = [{"level_tic": 8, "gametic": 21}, {"level_tic": 8, "gametic": 22}]
+        self.assertEqual(static_pause_clock(frames), {"method": "ordinary-console-pause",
+            "delay_console_ticks": 8, "level_tic": 8, "retained_frames": 2})
+        for defect in ("unpaused", "duplicate", "backwards", "before_camera", "late", "missing"):
+            actual = deepcopy(frames)
+            if defect == "unpaused":
+                actual[1]["level_tic"] += 1
+            elif defect == "duplicate":
+                actual[1]["gametic"] = actual[0]["gametic"]
+            elif defect == "backwards":
+                actual[1]["gametic"] = actual[0]["gametic"] - 1
+            elif defect == "before_camera":
+                for frame in actual:
+                    frame["level_tic"] = 2
+            elif defect == "late":
+                for frame in actual:
+                    frame["level_tic"] = 56
+            else:
+                actual.pop()
+            with self.subTest(defect=defect), self.assertRaises(RuntimeError):
+                static_pause_clock(actual)
+
+    def test_paused_packet_still_rejects_any_light_pulse_or_material_drift(self):
+        packet = {"records": [dict(deepcopy(row), frame=frame) for frame in (1, 2)
+                              for row in self.observation()["records"]]}
+        self.assertEqual(paused_submitted_signature(packet),
+                         submitted_signature(self.observation()))
+        for defect in ("pulse", "art", "missing"):
+            actual = deepcopy(packet)
+            if defect == "pulse":
+                # Retained 1dd Entryway changed only pulse radius/strength at
+                # adjacent tics; neither light field may be dropped by the fix.
+                actual["records"][-1]["data"]["light"]["strength"] += .41
+            elif defect == "art":
+                actual["records"][4]["data"]["shader"] = 0
+            else:
+                actual["records"] = actual["records"][:4]
+            with self.subTest(defect=defect), self.assertRaises(RuntimeError):
+                paused_submitted_signature(actual)
 
     def test_pixel_statistics_name_their_encoded_threshold_and_bounds(self):
         with tempfile.TemporaryDirectory() as folder:

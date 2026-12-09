@@ -74,7 +74,9 @@ CCMD(shadow_puppets_cycle)
 	Printf("Flashlight shadows: %s\n", names[next]);
 }
 
-CUSTOM_CVAR(Float, gl_emitter_ambient, 0.35f, CVAR_ARCHIVE | CVAR_GLOBALCONFIG)
+// Preserve archived choices; fresh enhanced games use the visually reviewed
+// fill from the controlled Underhalls/Factory comparison (1dd5a78).
+CUSTOM_CVAR(Float, gl_emitter_ambient, 0.65f, CVAR_ARCHIVE | CVAR_GLOBALCONFIG)
 {
 	if (!std::isfinite(float(self)) || self < 0.f) self = 0.f;
 	else if (self > 1.f) self = 1.f;
