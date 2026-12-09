@@ -138,10 +138,9 @@ The additional `FLCSTEEP` trajectory sweeps 71.5 to 85.5 degrees of upward aim
 over a 32-tic cycle. Forty-eight capped frames retain the actual accepted depth
 projection matrix and compare its basis with the presented camera. A matched
 Off sequence checks actual receiving pixels; absent casters or unmatched views
-are reported as partial coverage. This new steep-aim extension awaits a native
-candidate qualification; the earlier motion PASS below used modest pitch
-changes. The retained steep captures and their separate post-run reanalysis
-are described below. The harness writes its manifest before requiring full
+are reported as partial coverage. The earlier motion PASS below used modest
+pitch changes. The retained steep captures, their separate post-run reanalysis,
+and the subsequent complete native qualification are described below. The harness writes its manifest before requiring full
 `PASS`, so a partial observation now exits nonzero while retaining its evidence.
 
 ## Retained hosted native evidence
@@ -263,3 +262,34 @@ game tics, with no mismatches in the recorded player/monster state. The overall
 run still failed its two Factory sky checks; those failures remain in the
 report. This establishes a bounded software-Vulkan startup correction on those
 paths, independently of the still-open physical flashlight acceptance.
+
+## Fresh complete flashlight qualification
+
+Source `1dd5a78ac36a80b8203076237834939786061c96` subsequently completed the
+entire flashlight harness with an actual
+[PASS manifest](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003-focused/1dd5a78ac36a80b8203076237834939786061c96/run-48207540802-attempt-1/flashlight/manifest.json).
+All 14 subruns identify that exact clean source, native Vulkan on CPU llvmpipe
+and disabled ray queries. The strict final coverage gate exited successfully;
+this is a fresh native run, distinct from the 08d reanalysis.
+
+| Check | Observed result |
+| --- | --- |
+| Ten static controls | Both Stencil and Depth matched all 15,089 opaque and 53,317 clear receiver samples. All 12,373 independent-blue-fill samples within the opaque set matched. Four full-image negative controls had zero channel difference. |
+| Uncapped camera and caster motion | 32 distinct presented camera poses and 32 submitted caster centers; 12 game tics each contained multiple distinct camera and caster poses. The 19 actor light-query centers are simulation samples. |
+| Interpolation and light-relative cards | Maximum flashlight origin error `6.55e-6` map units; submitted caster-center error `4.98e-6`; card-basis error `6.68e-8`. |
+| Same-process caster lifecycle | 48 frames: 8 solid, 14 corpse, 16 destroyed and 10 recreated; two sampled destruction/recreation transitions. Every frame's 76,800 pixels exactly matched its applicable static control. |
+| Steep aim | All 48 actual Depth projections accepted across three old-threshold crossings; matched Off poses and receiving shadows on both sides. Minimum adjacent projection-up dot `0.9997158661`. |
+
+The fresh [motion preview](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003-focused/1dd5a78ac36a80b8203076237834939786061c96/run-48207540802-attempt-1/flashlight/motion/motion-preview.gif)
+uses 100 ms per sampled frame and is not realtime playback. Full raw state,
+all frames and the containing job's adverse evidence are retained in
+[artifact 16238154202](https://github.com/techrote/DOOM2oo3/actions/runs/48207540802/artifacts/16238154202),
+ZIP SHA-256 `2606bd63a188a4596692dcd8fd5dc130ec8305010ecd1d10d076009aa9b1dcc0`.
+The exact native engine SHA-256 is
+`0a2cbe546b5399b51147334935917f8528de2ebfb9eac7467496e557005ee8c4`.
+
+The containing focused job still failed its separate ambient-comparison gate;
+its flashlight, material, animation, core-validation, shader-inspection and
+save/load outcomes succeeded. This component PASS does not erase the overall
+failure, qualify unobserved original-map cases, or change the physical-GPU
+stop. Standalone and evaluator defaults remain as documented above.
