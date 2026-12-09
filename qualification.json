@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "status": "PASS_CPU_GEOMETRY_ONLY",
+  "source_commit": "fbc2a9040d8790eed0864e19196d5fe1c7ac2962",
+  "production_change_commit": "0482001d01edefbcf39e75513f6157fa1786ba56",
+  "next_cumulative_source": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "physical_gpu_acceptance": false,
+  "renderer_executions": 0,
+  "scope": "Standalone production C++ geometry and optical-frame fixture; no new native renderer or physical GPU qualification",
+  "source_case": {
+    "width": 64,
+    "height": 64,
+    "pixelstretch": 1.2,
+    "roll_degrees": 45,
+    "horizontal_uv_mirror": true,
+    "light_radius": 360
+  },
+  "actual_cpp_receipt": {
+    "status": "PASS",
+    "checks": 68811,
+    "pole_adjacent_dot_min": 0.999999984769,
+    "donor_pole_adjacent_dot_min": -0.724450097297,
+    "card_bound_old_radius": 41.7297096252,
+    "card_bound_radius": 49.9229621887,
+    "card_bound_nearest_corner": 355.112237176,
+    "physical_gpu_acceptance": false
+  },
+  "attempts": [
+    {
+      "run_id": 48212518418,
+      "job_id": 147992043692,
+      "source_commit": "44801ced91da364bf207b72bc7030e9b0e4c2634",
+      "status": "FAIL_STANDALONE_LINK",
+      "tests": {
+        "discovered": 98,
+        "passed": 95,
+        "skipped": 2,
+        "errors": 1
+      },
+      "native_renderer_started": false,
+      "log": "448-preflight.log",
+      "limitation": "Original wrapper captured compiler stderr but did not include it in its failure output"
+    },
+    {
+      "run_id": 48213019694,
+      "job_id": 147993764974,
+      "workflow_commit": "e319ac2da972cbdb70f12e0414398a70991fae87",
+      "source_commit": "94375082416c843da4f5a7f7110605cefa500c7d",
+      "status": "FAIL_UNDEFINED_C_SQRT",
+      "log": "943-link-failure.log"
+    },
+    {
+      "run_id": 48213365903,
+      "job_id": 147994953119,
+      "workflow_commit": "d2b64ea07612d09e7c791828be5ab429702f3938",
+      "source_commit": "fbc2a9040d8790eed0864e19196d5fe1c7ac2962",
+      "status": "PASS",
+      "log": "fbc-production-helper-pass.log"
+    }
+  ],
+  "repair": "The fixture now compiles and links the repository's actual Cephes sqrt.c, const.c and mtherr.c as C objects. Production renderer arithmetic is unchanged by the fixture repair.",
+  "coverage": [
+    "Four independently transformed card corners",
+    "All horizontal/vertical UV mirror combinations",
+    "Unchanged ordinary upright radius",
+    "Old range rejection despite an actual corner inside the light sphere",
+    "Retained old projection-axis discontinuity negative",
+    "Whole-scene budget and original optical-frame checks"
+  ],
+  "limits": [
+    "The transformed-card correction has only CPU geometric qualification in this receipt",
+    "The separate 1dd fourteen-subrun native PASS predates this correction",
+    "Existing physical GPU STOP and owner acceptance boundary remain unchanged"
+  ]
+}

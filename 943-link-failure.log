@@ -1,0 +1,217 @@
+﻿2026-12-09T02:26:00.1597747Z Current runner version: '2.338.2'
+2026-12-09T02:26:00.1623783Z ##[group]Runner Image Provisioner
+2026-12-09T02:26:00.1624677Z Hosted Compute Agent
+2026-12-09T02:26:00.1625538Z Version: 20261111.635
+2026-12-09T02:26:00.1626197Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T02:26:00.1626926Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T02:26:00.1627582Z Worker ID: {f5c7d7e9-0dca-4768-88e7-800b19960371}
+2026-12-09T02:26:00.1628300Z Region: us-east-1
+2026-12-09T02:26:00.1628884Z Cloud: AWS
+2026-12-09T02:26:00.1629388Z ##[endgroup]
+2026-12-09T02:26:00.1631097Z ##[group]Operating System
+2026-12-09T02:26:00.1631763Z Ubuntu
+2026-12-09T02:26:00.1632313Z 24.04.5
+2026-12-09T02:26:00.1632809Z LTS
+2026-12-09T02:26:00.1633329Z ##[endgroup]
+2026-12-09T02:26:00.1633871Z ##[group]Runner Image
+2026-12-09T02:26:00.1634454Z Image: ubuntu-24.04
+2026-12-09T02:26:00.1635269Z Version: 20261129.29.1
+2026-12-09T02:26:00.1637077Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T02:26:00.1638664Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T02:26:00.1639619Z ##[endgroup]
+2026-12-09T02:26:00.1640713Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T02:26:00.1643086Z Contents: read
+2026-12-09T02:26:00.1643649Z Metadata: read
+2026-12-09T02:26:00.1644206Z ##[endgroup]
+2026-12-09T02:26:00.1646768Z Secret source: Actions
+2026-12-09T02:26:00.1647729Z Cache mode: write
+2026-12-09T02:26:00.1648573Z Prepare workflow directory
+2026-12-09T02:26:00.1978680Z Prepare all required actions
+2026-12-09T02:26:00.2032013Z Getting action download info
+2026-12-09T02:26:00.4355976Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T02:26:02.1870235Z Complete job name: source
+2026-12-09T02:26:02.2520158Z ##[group]Run actions/checkout@v4
+2026-12-09T02:26:02.2520905Z with:
+2026-12-09T02:26:02.2521364Z   ref: 94375082416c843da4f5a7f7110605cefa500c7d
+2026-12-09T02:26:02.2522014Z   repository: techrote/DOOM2oo3
+2026-12-09T02:26:02.2525763Z   token: ***
+2026-12-09T02:26:02.2526205Z   ssh-strict: true
+2026-12-09T02:26:02.2526656Z   ssh-user: git
+2026-12-09T02:26:02.2527092Z   persist-credentials: true
+2026-12-09T02:26:02.2527565Z   clean: true
+2026-12-09T02:26:02.2527995Z   sparse-checkout-cone-mode: true
+2026-12-09T02:26:02.2528471Z   fetch-depth: 1
+2026-12-09T02:26:02.2528924Z   fetch-tags: false
+2026-12-09T02:26:02.2529354Z   show-progress: true
+2026-12-09T02:26:02.2529792Z   lfs: false
+2026-12-09T02:26:02.2530244Z   submodules: false
+2026-12-09T02:26:02.2530666Z   set-safe-directory: true
+2026-12-09T02:26:02.2531177Z   allow-unsafe-pr-checkout: false
+2026-12-09T02:26:02.2531951Z ##[endgroup]
+2026-12-09T02:26:05.4290286Z Syncing repository: techrote/DOOM2oo3
+2026-12-09T02:26:05.4291861Z ##[group]Getting Git version info
+2026-12-09T02:26:05.4292337Z Working directory is '/home/runner/work/DOOM2oo3/DOOM2oo3'
+2026-12-09T02:26:05.4292914Z [command]/usr/bin/git version
+2026-12-09T02:26:05.5869335Z git version 2.56.1
+2026-12-09T02:26:05.5885531Z ##[endgroup]
+2026-12-09T02:26:05.5896626Z Temporarily overriding HOME='/home/runner/work/_temp/45800504-6acf-4a40-8984-de2478ff5578' before making global git config changes
+2026-12-09T02:26:05.5897631Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T02:26:05.5901174Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/DOOM2oo3/DOOM2oo3
+2026-12-09T02:26:05.5949198Z Deleting the contents of '/home/runner/work/DOOM2oo3/DOOM2oo3'
+2026-12-09T02:26:05.5951831Z ##[group]Initializing the repository
+2026-12-09T02:26:05.5955674Z [command]/usr/bin/git init /home/runner/work/DOOM2oo3/DOOM2oo3
+2026-12-09T02:26:05.6726027Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T02:26:05.6726925Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T02:26:05.6727446Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T02:26:05.6728282Z hint: call:
+2026-12-09T02:26:05.6728640Z hint:
+2026-12-09T02:26:05.6729143Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T02:26:05.6729593Z hint:
+2026-12-09T02:26:05.6730025Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T02:26:05.6730603Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T02:26:05.6731036Z hint:
+2026-12-09T02:26:05.6731301Z hint: 	git branch -m <name>
+2026-12-09T02:26:05.6731572Z hint:
+2026-12-09T02:26:05.6731963Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T02:26:05.6732894Z Initialized empty Git repository in /home/runner/work/DOOM2oo3/DOOM2oo3/.git/
+2026-12-09T02:26:05.6739398Z [command]/usr/bin/git remote add origin https://github.com/techrote/DOOM2oo3
+2026-12-09T02:26:05.6798590Z ##[endgroup]
+2026-12-09T02:26:05.6799141Z ##[group]Disabling automatic garbage collection
+2026-12-09T02:26:05.6801017Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T02:26:05.6824882Z ##[endgroup]
+2026-12-09T02:26:05.6825617Z ##[group]Setting up auth
+2026-12-09T02:26:05.6829913Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T02:26:05.6855846Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T02:26:05.9896973Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T02:26:05.9925784Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T02:26:06.0096449Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T02:26:06.0105535Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T02:26:06.0252187Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T02:26:06.0279611Z ##[endgroup]
+2026-12-09T02:26:06.0280100Z ##[group]Fetching the repository
+2026-12-09T02:26:06.0288493Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin 94375082416c843da4f5a7f7110605cefa500c7d
+2026-12-09T02:26:08.5110812Z From https://github.com/techrote/DOOM2oo3
+2026-12-09T02:26:08.5111495Z  * branch            94375082416c843da4f5a7f7110605cefa500c7d -> FETCH_HEAD
+2026-12-09T02:26:08.5118972Z ##[endgroup]
+2026-12-09T02:26:08.5119474Z ##[group]Determining the checkout info
+2026-12-09T02:26:08.5120036Z ##[endgroup]
+2026-12-09T02:26:08.5121375Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T02:26:08.5196569Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T02:26:08.5221606Z ##[group]Checking out the ref
+2026-12-09T02:26:08.5222264Z [command]/usr/bin/git checkout --progress --force 94375082416c843da4f5a7f7110605cefa500c7d
+2026-12-09T02:26:08.9666343Z Note: switching to '94375082416c843da4f5a7f7110605cefa500c7d'.
+2026-12-09T02:26:08.9667040Z 
+2026-12-09T02:26:08.9667367Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T02:26:08.9667908Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T02:26:08.9668468Z state without impacting any branches by switching back to a branch.
+2026-12-09T02:26:08.9668767Z 
+2026-12-09T02:26:08.9669006Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T02:26:08.9669476Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T02:26:08.9669878Z 
+2026-12-09T02:26:08.9670053Z   git switch -c <new-branch-name>
+2026-12-09T02:26:08.9670277Z 
+2026-12-09T02:26:08.9670409Z Or undo this operation with:
+2026-12-09T02:26:08.9670979Z 
+2026-12-09T02:26:08.9671080Z   git switch -
+2026-12-09T02:26:08.9671278Z 
+2026-12-09T02:26:08.9671558Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T02:26:08.9671855Z 
+2026-12-09T02:26:08.9672151Z HEAD is now at 9437508 test: retain native flashlight fixture compiler and assertion diagnostics
+2026-12-09T02:26:08.9684134Z ##[endgroup]
+2026-12-09T02:26:08.9727880Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T02:26:08.9748790Z 94375082416c843da4f5a7f7110605cefa500c7d
+2026-12-09T02:26:08.9911345Z ##[group]Run test "$(git rev-parse HEAD)" = 94375082416c843da4f5a7f7110605cefa500c7d
+2026-12-09T02:26:08.9911928Z [36;1mtest "$(git rev-parse HEAD)" = 94375082416c843da4f5a7f7110605cefa500c7d[0m
+2026-12-09T02:26:08.9912300Z [36;1mc++ --version[0m
+2026-12-09T02:26:09.6317315Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:26:09.6317665Z ##[endgroup]
+2026-12-09T02:26:09.7643431Z c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-09T02:26:09.7643950Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-09T02:26:09.7644779Z This is free software; see the source for copying conditions.  There is NO
+2026-12-09T02:26:09.7645522Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-09T02:26:09.7645870Z 
+2026-12-09T02:26:09.7678647Z ##[group]Run python3 tools/doom2_showcase/test_flashlight_frame.py
+2026-12-09T02:26:09.7679072Z [36;1mpython3 tools/doom2_showcase/test_flashlight_frame.py[0m
+2026-12-09T02:26:09.7707919Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:26:09.7708210Z ##[endgroup]
+2026-12-09T02:26:12.9009580Z F
+2026-12-09T02:26:12.9010238Z ======================================================================
+2026-12-09T02:26:12.9010884Z FAIL: test_native_optical_frame_and_retained_pole_negative (__main__.FlashlightFrameTests.test_native_optical_frame_and_retained_pole_negative)
+2026-12-09T02:26:12.9011623Z ----------------------------------------------------------------------
+2026-12-09T02:26:12.9012079Z Traceback (most recent call last):
+2026-12-09T02:26:12.9012856Z   File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/test_flashlight_frame.py", line 33, in test_native_optical_frame_and_retained_pole_negative
+2026-12-09T02:26:12.9013517Z     self.assertEqual(compiled.returncode, 0,
+2026-12-09T02:26:12.9013927Z AssertionError: 1 != 0 : Native fixture compile failed:
+2026-12-09T02:26:12.9019479Z /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp: In function ‘void {anonymous}::budgetCases()’:
+2026-12-09T02:26:12.9020919Z /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:106:25: warning: loop variable ‘pair’ creates a copy from type ‘const std::pair<long unsigned int, long unsigned int>’ [-Wrange-loop-construct]
+2026-12-09T02:26:12.9021731Z   106 |         for (const auto pair : {std::pair<std::size_t, std::size_t>(maximum, 1),
+2026-12-09T02:26:12.9022066Z       |                         ^~~~
+2026-12-09T02:26:12.9022563Z /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:106:25: note: use reference type to prevent copying
+2026-12-09T02:26:12.9023133Z   106 |         for (const auto pair : {std::pair<std::size_t, std::size_t>(maximum, 1),
+2026-12-09T02:26:12.9023534Z       |                         ^~~~
+2026-12-09T02:26:12.9023765Z       |                         &
+2026-12-09T02:26:12.9024108Z In file included from /home/runner/work/DOOM2oo3/DOOM2oo3/src/common/utility/quaternion.h:3,
+2026-12-09T02:26:12.9024630Z                  from /home/runner/work/DOOM2oo3/DOOM2oo3/src/rendering/hwrenderer/hw_flashlightframe.h:3,
+2026-12-09T02:26:12.9025415Z                  from /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:1:
+2026-12-09T02:26:12.9026185Z In member function ‘constexpr TVector3<vec_t> TVector3<vec_t>::operator/(vec_t) const [with vec_t = double]’,
+2026-12-09T02:26:12.9027005Z     inlined from ‘DVector3 {anonymous}::unit(DVector3)’ at /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:44:50,
+2026-12-09T02:26:12.9028109Z     inlined from ‘std::array<double, 3> {anonymous}::cardBoundsCases()’ at /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:165:32:
+2026-12-09T02:26:12.9029078Z /home/runner/work/DOOM2oo3/DOOM2oo3/src/common/utility/vectors.h:501:67: warning: ‘farthest.TVector3<double>::X’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-09T02:26:12.9029663Z   501 |                 return TVector3(X * scalar, Y * scalar, Z * scalar);
+2026-12-09T02:26:12.9030249Z       |                                                                   ^
+2026-12-09T02:26:12.9031042Z /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp: In function ‘std::array<double, 3> {anonymous}::cardBoundsCases()’:
+2026-12-09T02:26:12.9031924Z /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:137:18: note: ‘farthest.TVector3<double>::X’ was declared here
+2026-12-09T02:26:12.9032439Z   137 |         DVector3 farthest;
+2026-12-09T02:26:12.9032710Z       |                  ^~~~~~~~
+2026-12-09T02:26:12.9033163Z In member function ‘constexpr TVector3<vec_t> TVector3<vec_t>::operator/(vec_t) const [with vec_t = double]’,
+2026-12-09T02:26:12.9034145Z     inlined from ‘DVector3 {anonymous}::unit(DVector3)’ at /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:44:50,
+2026-12-09T02:26:12.9035187Z     inlined from ‘std::array<double, 3> {anonymous}::cardBoundsCases()’ at /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:165:32:
+2026-12-09T02:26:12.9036172Z /home/runner/work/DOOM2oo3/DOOM2oo3/src/common/utility/vectors.h:501:67: warning: ‘farthest.TVector3<double>::Y’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-09T02:26:12.9036825Z   501 |                 return TVector3(X * scalar, Y * scalar, Z * scalar);
+2026-12-09T02:26:12.9037145Z       |                                                                   ^
+2026-12-09T02:26:12.9037815Z /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp: In function ‘std::array<double, 3> {anonymous}::cardBoundsCases()’:
+2026-12-09T02:26:12.9038688Z /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:137:18: note: ‘farthest.TVector3<double>::Y’ was declared here
+2026-12-09T02:26:12.9039549Z   137 |         DVector3 farthest;
+2026-12-09T02:26:12.9039883Z       |                  ^~~~~~~~
+2026-12-09T02:26:12.9040349Z In member function ‘constexpr TVector3<vec_t> TVector3<vec_t>::operator/(vec_t) const [with vec_t = double]’,
+2026-12-09T02:26:12.9041074Z     inlined from ‘DVector3 {anonymous}::unit(DVector3)’ at /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:44:50,
+2026-12-09T02:26:12.9041989Z     inlined from ‘std::array<double, 3> {anonymous}::cardBoundsCases()’ at /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:165:32:
+2026-12-09T02:26:12.9042927Z /home/runner/work/DOOM2oo3/DOOM2oo3/src/common/utility/vectors.h:501:67: warning: ‘farthest.TVector3<double>::Z’ may be used uninitialized [-Wmaybe-uninitialized]
+2026-12-09T02:26:12.9043520Z   501 |                 return TVector3(X * scalar, Y * scalar, Z * scalar);
+2026-12-09T02:26:12.9043834Z       |                                                                   ^
+2026-12-09T02:26:12.9044458Z /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp: In function ‘std::array<double, 3> {anonymous}::cardBoundsCases()’:
+2026-12-09T02:26:12.9045579Z /home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/flashlight_frame_fixture.cpp:137:18: note: ‘farthest.TVector3<double>::Z’ was declared here
+2026-12-09T02:26:12.9046164Z   137 |         DVector3 farthest;
+2026-12-09T02:26:12.9046411Z       |                  ^~~~~~~~
+2026-12-09T02:26:12.9046872Z /usr/bin/ld: /tmp/ccAeDDKv.o: in function `HWShadowPuppetCardRadius(TVector3<float> const&, TVector3<float> const&) [clone .isra.0]':
+2026-12-09T02:26:12.9047492Z flashlight_frame_fixture.cpp:(.text+0x2ce): undefined reference to `c_sqrt'
+2026-12-09T02:26:12.9047940Z /usr/bin/ld: /tmp/ccAeDDKv.o: in function `(anonymous namespace)::cardBoundsCases()':
+2026-12-09T02:26:12.9048409Z flashlight_frame_fixture.cpp:(.text+0x2a28): undefined reference to `c_sqrt'
+2026-12-09T02:26:12.9048962Z /usr/bin/ld: flashlight_frame_fixture.cpp:(.text+0x2aa2): undefined reference to `c_sqrt'
+2026-12-09T02:26:12.9049414Z /usr/bin/ld: flashlight_frame_fixture.cpp:(.text+0x2c4f): undefined reference to `c_sqrt'
+2026-12-09T02:26:12.9049864Z /usr/bin/ld: flashlight_frame_fixture.cpp:(.text+0x2cc7): undefined reference to `c_sqrt'
+2026-12-09T02:26:12.9050413Z /usr/bin/ld: /tmp/ccAeDDKv.o:flashlight_frame_fixture.cpp:(.text+0x2d4d): more undefined references to `c_sqrt' follow
+2026-12-09T02:26:12.9050868Z collect2: error: ld returned 1 exit status
+2026-12-09T02:26:12.9051042Z 
+2026-12-09T02:26:12.9051046Z 
+2026-12-09T02:26:12.9051188Z ----------------------------------------------------------------------
+2026-12-09T02:26:12.9051507Z Ran 1 test in 2.941s
+2026-12-09T02:26:12.9051652Z 
+2026-12-09T02:26:12.9051747Z FAILED (failures=1)
+2026-12-09T02:26:12.9100593Z ##[error]Process completed with exit code 1.
+2026-12-09T02:26:12.9206017Z Post job cleanup.
+2026-12-09T02:26:12.9868977Z [command]/usr/bin/git version
+2026-12-09T02:26:12.9899043Z git version 2.56.1
+2026-12-09T02:26:12.9925460Z Temporarily overriding HOME='/home/runner/work/_temp/bfcdb596-e9dd-4d2a-910b-a6f3d81cc9ee' before making global git config changes
+2026-12-09T02:26:12.9926489Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T02:26:12.9929484Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/DOOM2oo3/DOOM2oo3
+2026-12-09T02:26:12.9959159Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T02:26:12.9984119Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T02:26:13.0163392Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T02:26:13.0194713Z http.https://github.com/.extraheader
+2026-12-09T02:26:13.0207657Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T02:26:13.0225571Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T02:26:13.0395335Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T02:26:13.0418408Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T02:26:13.0717904Z Cleaning up orphan processes
+2026-12-09T02:26:13.0969668Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

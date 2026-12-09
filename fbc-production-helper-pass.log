@@ -1,0 +1,158 @@
+﻿2026-12-09T02:29:30.0381210Z Current runner version: '2.338.2'
+2026-12-09T02:29:30.0403162Z ##[group]Runner Image Provisioner
+2026-12-09T02:29:30.0403881Z Hosted Compute Agent
+2026-12-09T02:29:30.0404416Z Version: 20261111.635
+2026-12-09T02:29:30.0404967Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-09T02:29:30.0405601Z Build Date: 2026-11-11T01:49:01Z
+2026-12-09T02:29:30.0406260Z Worker ID: {e0c18fcf-62ab-4a50-a26c-adfbc8595007}
+2026-12-09T02:29:30.0406854Z Region: centralus
+2026-12-09T02:29:30.0407340Z Cloud: Azure
+2026-12-09T02:29:30.0407839Z ##[endgroup]
+2026-12-09T02:29:30.0409004Z ##[group]Operating System
+2026-12-09T02:29:30.0409581Z Ubuntu
+2026-12-09T02:29:30.0410023Z 24.04.5
+2026-12-09T02:29:30.0410441Z LTS
+2026-12-09T02:29:30.0410936Z ##[endgroup]
+2026-12-09T02:29:30.0411441Z ##[group]Runner Image
+2026-12-09T02:29:30.0412021Z Image: ubuntu-24.04
+2026-12-09T02:29:30.0412723Z Version: 20261129.29.1
+2026-12-09T02:29:30.0413817Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-09T02:29:30.0415057Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-09T02:29:30.0415926Z ##[endgroup]
+2026-12-09T02:29:30.0416844Z ##[group]GITHUB_TOKEN Permissions
+2026-12-09T02:29:30.0418688Z Contents: read
+2026-12-09T02:29:30.0419232Z Metadata: read
+2026-12-09T02:29:30.0419674Z ##[endgroup]
+2026-12-09T02:29:30.0421776Z Secret source: Actions
+2026-12-09T02:29:30.0422787Z Cache mode: write
+2026-12-09T02:29:30.0423490Z Prepare workflow directory
+2026-12-09T02:29:30.0728528Z Prepare all required actions
+2026-12-09T02:29:30.0767269Z Getting action download info
+2026-12-09T02:29:30.3657654Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-09T02:29:30.5184642Z Complete job name: source
+2026-12-09T02:29:30.5977301Z ##[group]Run actions/checkout@v4
+2026-12-09T02:29:30.5977998Z with:
+2026-12-09T02:29:30.5978387Z   ref: fbc2a9040d8790eed0864e19196d5fe1c7ac2962
+2026-12-09T02:29:30.5978902Z   repository: techrote/DOOM2oo3
+2026-12-09T02:29:30.5982006Z   token: ***
+2026-12-09T02:29:30.5982503Z   ssh-strict: true
+2026-12-09T02:29:30.5982869Z   ssh-user: git
+2026-12-09T02:29:30.5983233Z   persist-credentials: true
+2026-12-09T02:29:30.5983625Z   clean: true
+2026-12-09T02:29:30.5983996Z   sparse-checkout-cone-mode: true
+2026-12-09T02:29:30.5984414Z   fetch-depth: 1
+2026-12-09T02:29:30.5984767Z   fetch-tags: false
+2026-12-09T02:29:30.5985121Z   show-progress: true
+2026-12-09T02:29:30.5985487Z   lfs: false
+2026-12-09T02:29:30.5985820Z   submodules: false
+2026-12-09T02:29:30.5986183Z   set-safe-directory: true
+2026-12-09T02:29:30.5986598Z   allow-unsafe-pr-checkout: false
+2026-12-09T02:29:30.5987191Z ##[endgroup]
+2026-12-09T02:29:30.7896195Z Syncing repository: techrote/DOOM2oo3
+2026-12-09T02:29:30.7897706Z ##[group]Getting Git version info
+2026-12-09T02:29:30.7898440Z Working directory is '/home/runner/work/DOOM2oo3/DOOM2oo3'
+2026-12-09T02:29:30.7899499Z [command]/usr/bin/git version
+2026-12-09T02:29:30.7947037Z git version 2.56.1
+2026-12-09T02:29:30.7963237Z ##[endgroup]
+2026-12-09T02:29:30.7974997Z Temporarily overriding HOME='/home/runner/work/_temp/1b486886-f35a-473c-b97f-7dba309987b4' before making global git config changes
+2026-12-09T02:29:30.7976847Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T02:29:30.7978836Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/DOOM2oo3/DOOM2oo3
+2026-12-09T02:29:30.8019805Z Deleting the contents of '/home/runner/work/DOOM2oo3/DOOM2oo3'
+2026-12-09T02:29:30.8023962Z ##[group]Initializing the repository
+2026-12-09T02:29:30.8026891Z [command]/usr/bin/git init /home/runner/work/DOOM2oo3/DOOM2oo3
+2026-12-09T02:29:30.8107095Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-09T02:29:30.8108583Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-09T02:29:30.8109941Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-09T02:29:30.8111292Z hint: call:
+2026-12-09T02:29:30.8111951Z hint:
+2026-12-09T02:29:30.8112860Z hint: 	git config --global init.defaultBranch <name>
+2026-12-09T02:29:30.8113759Z hint:
+2026-12-09T02:29:30.8114619Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-09T02:29:30.8115860Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-09T02:29:30.8116968Z hint:
+2026-12-09T02:29:30.8117626Z hint: 	git branch -m <name>
+2026-12-09T02:29:30.8118337Z hint:
+2026-12-09T02:29:30.8119250Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-09T02:29:30.8120723Z Initialized empty Git repository in /home/runner/work/DOOM2oo3/DOOM2oo3/.git/
+2026-12-09T02:29:30.8123479Z [command]/usr/bin/git remote add origin https://github.com/techrote/DOOM2oo3
+2026-12-09T02:29:30.8173778Z ##[endgroup]
+2026-12-09T02:29:30.8174738Z ##[group]Disabling automatic garbage collection
+2026-12-09T02:29:30.8185503Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-09T02:29:30.8230016Z ##[endgroup]
+2026-12-09T02:29:30.8230903Z ##[group]Setting up auth
+2026-12-09T02:29:30.8231839Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T02:29:30.8254139Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T02:29:30.8596720Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T02:29:30.8638868Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T02:29:30.8866469Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T02:29:30.8903793Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T02:29:30.9107359Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-09T02:29:30.9149845Z ##[endgroup]
+2026-12-09T02:29:30.9150482Z ##[group]Fetching the repository
+2026-12-09T02:29:30.9159823Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin fbc2a9040d8790eed0864e19196d5fe1c7ac2962
+2026-12-09T02:29:33.5428090Z From https://github.com/techrote/DOOM2oo3
+2026-12-09T02:29:33.5429759Z  * branch            fbc2a9040d8790eed0864e19196d5fe1c7ac2962 -> FETCH_HEAD
+2026-12-09T02:29:33.5438964Z ##[endgroup]
+2026-12-09T02:29:33.5440607Z ##[group]Determining the checkout info
+2026-12-09T02:29:33.5451614Z ##[endgroup]
+2026-12-09T02:29:33.5452263Z [command]/usr/bin/git sparse-checkout disable
+2026-12-09T02:29:33.5694470Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-09T02:29:33.5730916Z ##[group]Checking out the ref
+2026-12-09T02:29:33.5734505Z [command]/usr/bin/git checkout --progress --force fbc2a9040d8790eed0864e19196d5fe1c7ac2962
+2026-12-09T02:29:34.0845645Z Note: switching to 'fbc2a9040d8790eed0864e19196d5fe1c7ac2962'.
+2026-12-09T02:29:34.0847108Z 
+2026-12-09T02:29:34.0847409Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-09T02:29:34.0848079Z changes and commit them, and you can discard any commits you make in this
+2026-12-09T02:29:34.0848743Z state without impacting any branches by switching back to a branch.
+2026-12-09T02:29:34.0849147Z 
+2026-12-09T02:29:34.0849446Z If you want to create a new branch to retain commits you create, you may
+2026-12-09T02:29:34.0850072Z do so (now or later) by using -c with the switch command. Example:
+2026-12-09T02:29:34.0850465Z 
+2026-12-09T02:29:34.0850639Z   git switch -c <new-branch-name>
+2026-12-09T02:29:34.0850884Z 
+2026-12-09T02:29:34.0851065Z Or undo this operation with:
+2026-12-09T02:29:34.0851579Z 
+2026-12-09T02:29:34.0851732Z   git switch -
+2026-12-09T02:29:34.0851987Z 
+2026-12-09T02:29:34.0852471Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-09T02:29:34.0852887Z 
+2026-12-09T02:29:34.0853212Z HEAD is now at fbc2a90 test: link the production Cephes square root in the card fixture
+2026-12-09T02:29:34.0865714Z ##[endgroup]
+2026-12-09T02:29:34.0914022Z [command]/usr/bin/git log -1 --format=%H
+2026-12-09T02:29:34.0943578Z fbc2a9040d8790eed0864e19196d5fe1c7ac2962
+2026-12-09T02:29:34.1129575Z ##[group]Run test "$(git rev-parse HEAD)" = fbc2a9040d8790eed0864e19196d5fe1c7ac2962
+2026-12-09T02:29:34.1130129Z [36;1mtest "$(git rev-parse HEAD)" = fbc2a9040d8790eed0864e19196d5fe1c7ac2962[0m
+2026-12-09T02:29:34.1130494Z [36;1mc++ --version[0m
+2026-12-09T02:29:34.1172980Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:29:34.1173251Z ##[endgroup]
+2026-12-09T02:29:34.1296046Z c++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+2026-12-09T02:29:34.1296412Z Copyright (C) 2023 Free Software Foundation, Inc.
+2026-12-09T02:29:34.1296981Z This is free software; see the source for copying conditions.  There is NO
+2026-12-09T02:29:34.1297688Z warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+2026-12-09T02:29:34.1298097Z 
+2026-12-09T02:29:34.1329751Z ##[group]Run python3 tools/doom2_showcase/test_flashlight_frame.py
+2026-12-09T02:29:34.1330167Z [36;1mpython3 tools/doom2_showcase/test_flashlight_frame.py[0m
+2026-12-09T02:29:34.1364215Z shell: /usr/bin/bash -e {0}
+2026-12-09T02:29:34.1364469Z ##[endgroup]
+2026-12-09T02:29:35.0005633Z .
+2026-12-09T02:29:35.0006450Z ----------------------------------------------------------------------
+2026-12-09T02:29:35.0006873Z Ran 1 test in 0.820s
+2026-12-09T02:29:35.0007037Z 
+2026-12-09T02:29:35.0007115Z OK
+2026-12-09T02:29:35.0008140Z {"status":"PASS","checks":68811,"pole_adjacent_dot_min":0.999999984769,"donor_pole_adjacent_dot_min":-0.724450097297,"card_bound_old_radius":41.7297096252,"card_bound_radius":49.9229621887,"card_bound_nearest_corner":355.112237176,"physical_gpu_acceptance":false}
+2026-12-09T02:29:35.0176175Z Post job cleanup.
+2026-12-09T02:29:35.0971959Z [command]/usr/bin/git version
+2026-12-09T02:29:35.1009968Z git version 2.56.1
+2026-12-09T02:29:35.1040168Z Temporarily overriding HOME='/home/runner/work/_temp/5972256e-4042-4040-8155-b1e3d81f0034' before making global git config changes
+2026-12-09T02:29:35.1041328Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-09T02:29:35.1044975Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/DOOM2oo3/DOOM2oo3
+2026-12-09T02:29:35.1078448Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-09T02:29:35.1110527Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-09T02:29:35.1394032Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-09T02:29:35.1404373Z http.https://github.com/.extraheader
+2026-12-09T02:29:35.1418346Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-09T02:29:35.1463212Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-09T02:29:35.1702906Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-09T02:29:35.1773601Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-09T02:29:35.2185440Z Cleaning up orphan processes
+2026-12-09T02:29:35.2586943Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
