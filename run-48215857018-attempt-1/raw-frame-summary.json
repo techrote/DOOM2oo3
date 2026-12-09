@@ -1,0 +1,1165 @@
+{
+  "focused/aperture/image-original-s0-f30/frame.renderer.json": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "mode": "state",
+    "observed_frames": 1,
+    "dropped_records": 0,
+    "frames": [
+      {
+        "ordinal": 1,
+        "map": "FLCSTILL",
+        "width": 320,
+        "height": 240,
+        "level_tic": 75,
+        "gametic": 75,
+        "camera": {
+          "position": [
+            0,
+            -64,
+            41
+          ],
+          "angles": [
+            90,
+            0,
+            0
+          ],
+          "hardware_angles": [
+            180,
+            0,
+            0
+          ],
+          "fraction": 1,
+          "fov": 30
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": false,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": false,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": false,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 2,
+          "active": 2,
+          "depth_softness": 0
+        }
+      }
+    ]
+  },
+  "focused/ambient/work/factory-ambient-065/view.renderer.json": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "mode": "state",
+    "observed_frames": 2,
+    "dropped_records": 0,
+    "frames": [
+      {
+        "ordinal": 1,
+        "map": "MAP12",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 62,
+        "camera": {
+          "position": [
+            1824,
+            2848,
+            41
+          ],
+          "angles": [
+            -135,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      },
+      {
+        "ordinal": 2,
+        "map": "MAP12",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 67,
+        "camera": {
+          "position": [
+            1824,
+            2848,
+            41
+          ],
+          "angles": [
+            -135,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      }
+    ]
+  },
+  "focused/ambient/work/underhalls-ambient-065/view.renderer.json": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "mode": "state",
+    "observed_frames": 2,
+    "dropped_records": 0,
+    "frames": [
+      {
+        "ordinal": 1,
+        "map": "MAP02",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 67,
+        "camera": {
+          "position": [
+            1800,
+            1160,
+            1
+          ],
+          "angles": [
+            -135,
+            -9.999999990686774,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            -11.947134017944336,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      },
+      {
+        "ordinal": 2,
+        "map": "MAP02",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 71,
+        "camera": {
+          "position": [
+            1800,
+            1160,
+            1
+          ],
+          "angles": [
+            -135,
+            -9.999999990686774,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            -11.947134017944336,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      }
+    ]
+  },
+  "focused/ambient/work/entryway-ambient-065/view.renderer.json": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "mode": "state",
+    "observed_frames": 2,
+    "dropped_records": 0,
+    "frames": [
+      {
+        "ordinal": 1,
+        "map": "MAP01",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 66,
+        "camera": {
+          "position": [
+            -103,
+            1050,
+            57
+          ],
+          "angles": [
+            90,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            180,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      },
+      {
+        "ordinal": 2,
+        "map": "MAP01",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 70,
+        "camera": {
+          "position": [
+            -103,
+            1050,
+            57
+          ],
+          "angles": [
+            90,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            180,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      }
+    ]
+  },
+  "focused/ambient/work/underhalls-ambient-050/view.renderer.json": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "mode": "state",
+    "observed_frames": 2,
+    "dropped_records": 0,
+    "frames": [
+      {
+        "ordinal": 1,
+        "map": "MAP02",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 67,
+        "camera": {
+          "position": [
+            1800,
+            1160,
+            1
+          ],
+          "angles": [
+            -135,
+            -9.999999990686774,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            -11.947134017944336,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.5,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      },
+      {
+        "ordinal": 2,
+        "map": "MAP02",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 71,
+        "camera": {
+          "position": [
+            1800,
+            1160,
+            1
+          ],
+          "angles": [
+            -135,
+            -9.999999990686774,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            -11.947134017944336,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.5,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      }
+    ]
+  },
+  "focused/ambient/work/factory-ambient-035/view.renderer.json": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "mode": "state",
+    "observed_frames": 2,
+    "dropped_records": 0,
+    "frames": [
+      {
+        "ordinal": 1,
+        "map": "MAP12",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 64,
+        "camera": {
+          "position": [
+            1824,
+            2848,
+            41
+          ],
+          "angles": [
+            -135,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.3499999940395355,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      },
+      {
+        "ordinal": 2,
+        "map": "MAP12",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 69,
+        "camera": {
+          "position": [
+            1824,
+            2848,
+            41
+          ],
+          "angles": [
+            -135,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.3499999940395355,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      }
+    ]
+  },
+  "focused/ambient/work/factory-ambient-050/view.renderer.json": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "mode": "state",
+    "observed_frames": 2,
+    "dropped_records": 0,
+    "frames": [
+      {
+        "ordinal": 1,
+        "map": "MAP12",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 62,
+        "camera": {
+          "position": [
+            1824,
+            2848,
+            41
+          ],
+          "angles": [
+            -135,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.5,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      },
+      {
+        "ordinal": 2,
+        "map": "MAP12",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 66,
+        "camera": {
+          "position": [
+            1824,
+            2848,
+            41
+          ],
+          "angles": [
+            -135,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.5,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      }
+    ]
+  },
+  "focused/ambient/work/entryway-ambient-035/view.renderer.json": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "mode": "state",
+    "observed_frames": 2,
+    "dropped_records": 0,
+    "frames": [
+      {
+        "ordinal": 1,
+        "map": "MAP01",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 65,
+        "camera": {
+          "position": [
+            -103,
+            1050,
+            57
+          ],
+          "angles": [
+            90,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            180,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.3499999940395355,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      },
+      {
+        "ordinal": 2,
+        "map": "MAP01",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 69,
+        "camera": {
+          "position": [
+            -103,
+            1050,
+            57
+          ],
+          "angles": [
+            90,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            180,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.3499999940395355,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      }
+    ]
+  },
+  "focused/ambient/work/entryway-ambient-050/view.renderer.json": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "mode": "state",
+    "observed_frames": 2,
+    "dropped_records": 0,
+    "frames": [
+      {
+        "ordinal": 1,
+        "map": "MAP01",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 65,
+        "camera": {
+          "position": [
+            -103,
+            1050,
+            57
+          ],
+          "angles": [
+            90,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            180,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.5,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      },
+      {
+        "ordinal": 2,
+        "map": "MAP01",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 69,
+        "camera": {
+          "position": [
+            -103,
+            1050,
+            57
+          ],
+          "angles": [
+            90,
+            5.999999977648258,
+            0
+          ],
+          "hardware_angles": [
+            180,
+            7.188478469848633,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.5,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      }
+    ]
+  },
+  "focused/ambient/work/underhalls-ambient-035/view.renderer.json": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "mode": "state",
+    "observed_frames": 2,
+    "dropped_records": 0,
+    "frames": [
+      {
+        "ordinal": 1,
+        "map": "MAP02",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 67,
+        "camera": {
+          "position": [
+            1800,
+            1160,
+            1
+          ],
+          "angles": [
+            -135,
+            -9.999999990686774,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            -11.947134017944336,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.3499999940395355,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      },
+      {
+        "ordinal": 2,
+        "map": "MAP02",
+        "width": 640,
+        "height": 480,
+        "level_tic": 18,
+        "gametic": 71,
+        "camera": {
+          "position": [
+            1800,
+            1160,
+            1
+          ],
+          "angles": [
+            -135,
+            -9.999999990686774,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            -11.947134017944336,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.3499999940395355,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 0,
+          "active": 0,
+          "depth_softness": 1
+        }
+      }
+    ]
+  }
+}
