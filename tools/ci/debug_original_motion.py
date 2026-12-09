@@ -80,7 +80,9 @@ def run_case(args, label, changes, observer_mode, pose, work):
         "-config", str(ini), "-savedir", str(work), "-window", "-width", "640", "-height", "480",
         "-sdvkobserve", str(prefix), "-sdvkobservemode", observer_mode,
         "-sdvkobservecache", str(cache), "-sdvkobservewarmup", "4", "-sdvkobserveframes", "4",
-        "-sdvkobservequit", "-sdvkobservepngs", "-playclassicinput", str(demo)]
+        "-sdvkobservequit", "-playclassicinput", str(demo)]
+    if observer_mode == "state":
+        engine_command.append("-sdvkobservepngs")
     for name, value in settings.items():
         engine_command.extend(["+" + name, *(value if isinstance(value, list) else [value])])
     commands = folder / "stop-before-handler.gdb"
