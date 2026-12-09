@@ -1,0 +1,10 @@
+factory-stairs-off CAPTURED
+factory-stairs-depth CAPTURED
+factory-stairs STATIC FAIL: Static pair did not exercise Off and accepted Depth
+underhalls-off CAPTURED
+underhalls-depth CAPTURED
+underhalls STATIC PASS
+underhalls-motion-off CAPTURED
+underhalls-motion-depth CAPTURED
+underhalls MOTION PASS
+{"status": "FAIL", "failures": [{"case": "factory-stairs-comparison", "error": "Static pair did not exercise Off and accepted Depth"}]}

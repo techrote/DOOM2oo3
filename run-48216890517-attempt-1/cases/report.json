@@ -1,0 +1,5017 @@
+{
+  "schema": 1,
+  "status": "FAIL",
+  "renderer_source": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "generator_source": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "harness_source": "856fb2c79543bc73674183e87a3d30cf0385234a",
+  "physical_gpu_acceptance": false,
+  "software_vulkan": true,
+  "input_sha256": {
+    "engine": "19c275c99cb4766fc369de7ff628f79bf05e00fe8112a434153ed5b739164579",
+    "iwad": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "driver": "67d04fb7bf40456985b40f7c2e24bd01145b10c9a09d748f81ab6360dd61a66e",
+    "capture_helper": "3fba0774e4859af9a1f97a8c2992681984e5edcfb5651761c9a6f52bbc4259db",
+    "DoomII-Emitter-Lighting.pk3": "9a91c18eb9e0cf0444a16dc8e86d69e82f857b4e3c782a977122e72035471610",
+    "DoomII-NormalPBR.pk3": "85ee8319378b60ab9f069dd22d6102353ca269853f634faa838c03d48df7a690",
+    "DoomII-Relief-Preview.pk3": "8f4c1a83fe48a444ca854ea48ff9c594e2ad2cf99ff0e44fba81124c5939db3e",
+    "DoomII-Sprite-Relief-Preview.pk3": "6c01ba72f25be627573b3636093c3caf4b9f2c284e09d18ab7e3746740975faa",
+    "DoomII-SpritePBR.pk3": "3cc916323ef2be6cec3a37e12ec90267cf31461974dfb6a0f954991e40e6e10c",
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3"
+  },
+  "poses": {
+    "factory-stairs": [
+      "MAP12",
+      [
+        1232.0134,
+        2713.8416,
+        198,
+        -10
+      ]
+    ],
+    "underhalls": [
+      "MAP02",
+      [
+        1800,
+        1160,
+        225,
+        -10
+      ]
+    ]
+  },
+  "reader_adjustments": [
+    "ordinary pause requires actual equal level tic >=3 and increasing game tics; no assumed upper deadline",
+    "original albedo sampler check does not require MAP12 spawn skyline at the staircase",
+    "continuous +/-11.25-degree yaw-only classic input; no shooting or translation input"
+  ],
+  "captures": {
+    "factory-stairs-off": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 52,
+        "map": "MAP12",
+        "scope": "original source bindings; no spawn-specific skyline requirement"
+      },
+      "map": "MAP12",
+      "mode": "off",
+      "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 20.431,
+      "camera_first": {
+        "position": [
+          1232.0134,
+          2713.8416,
+          41
+        ],
+        "angles": [
+          -162.0,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          432,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1232.0134,
+          2713.8416,
+          41
+        ],
+        "angles": [
+          -162.0,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          432,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        51,
+        53
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-original-shadow/cases/work/factory-stairs-off/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/factory-stairs-off.png"
+    },
+    "factory-stairs-depth": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 52,
+        "map": "MAP12",
+        "scope": "original source bindings; no spawn-specific skyline requirement"
+      },
+      "map": "MAP12",
+      "mode": "depth",
+      "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 6.992,
+      "camera_first": {
+        "position": [
+          1232.0134,
+          2713.8416,
+          41
+        ],
+        "angles": [
+          -162.0,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          432,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1232.0134,
+          2713.8416,
+          41
+        ],
+        "angles": [
+          -162.0,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          432,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        51,
+        53
+      ],
+      "shadow_requested": [
+        2
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-original-shadow/cases/work/factory-stairs-depth/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/factory-stairs-depth.png"
+    },
+    "underhalls-off": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 54,
+        "map": "MAP02",
+        "scope": "original source bindings; no spawn-specific skyline requirement"
+      },
+      "map": "MAP02",
+      "mode": "off",
+      "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 7.5437,
+      "camera_first": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -135,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -135,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        56,
+        59
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-original-shadow/cases/work/underhalls-off/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/underhalls-off.png"
+    },
+    "underhalls-depth": {
+      "observation_mode": "state",
+      "submitted_art": {
+        "verified_nearest_albedo_draws": 54,
+        "map": "MAP02",
+        "scope": "original source bindings; no spawn-specific skyline requirement"
+      },
+      "map": "MAP02",
+      "mode": "depth",
+      "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 2,
+      "capture_elapsed_seconds": 6.0915,
+      "camera_first": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -135,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -135,
+          -10.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          -11.94713,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        18,
+        18
+      ],
+      "gametics": [
+        62,
+        65
+      ],
+      "shadow_requested": [
+        2
+      ],
+      "shadow_active": [
+        2
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-original-shadow/cases/work/underhalls-depth/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "static_clock": {
+        "method": "ordinary-console-pause",
+        "delay_console_ticks": 8,
+        "level_tic": 18,
+        "retained_frames": 2
+      },
+      "image": "stills/underhalls-depth.png"
+    },
+    "underhalls-motion-off": {
+      "observation_mode": "frames",
+      "submitted_art": null,
+      "map": "MAP02",
+      "mode": "off",
+      "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 32,
+      "capture_elapsed_seconds": 15.4037,
+      "camera_first": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -157.5,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          427.5,
+          0,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1834.69214,
+          1166.25422,
+          1
+        ],
+        "angles": [
+          -157.5,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          427.5,
+          0,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        41,
+        45,
+        48,
+        51,
+        54,
+        57,
+        60,
+        65,
+        68,
+        73,
+        77,
+        82,
+        85,
+        102,
+        106,
+        110,
+        113,
+        117,
+        120,
+        123,
+        126,
+        131,
+        135,
+        142,
+        147,
+        151,
+        155,
+        158,
+        162,
+        168,
+        173,
+        176
+      ],
+      "gametics": [
+        41,
+        45,
+        48,
+        51,
+        54,
+        57,
+        60,
+        65,
+        68,
+        73,
+        77,
+        82,
+        85,
+        102,
+        106,
+        110,
+        113,
+        117,
+        120,
+        123,
+        126,
+        131,
+        135,
+        142,
+        147,
+        151,
+        155,
+        158,
+        162,
+        168,
+        173,
+        176
+      ],
+      "shadow_requested": [
+        0
+      ],
+      "shadow_active": [
+        0
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": false,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-original-shadow/cases/work/underhalls-motion-off/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "gameplay_state": {
+        "0": [
+          1104.0,
+          1984.0,
+          -0.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "1": [
+          1104.0,
+          1984.0,
+          -0.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "2": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "3": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "4": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "5": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "6": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "7": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "8": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "9": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "10": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "11": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "12": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "13": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "14": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "15": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "16": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "17": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "18": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "19": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "20": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "21": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "22": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "23": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "24": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "25": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "26": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "27": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "28": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "29": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "30": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "31": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "32": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "33": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "34": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "35": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "36": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "37": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "38": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "39": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "40": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "41": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "42": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "43": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "44": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "45": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "46": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "47": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "48": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "49": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "50": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "51": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "52": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "53": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "54": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "55": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "56": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "57": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "58": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "59": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "60": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "61": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "62": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "63": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "64": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "65": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "66": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "67": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "68": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "69": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "70": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "71": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "72": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "73": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "74": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "75": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "76": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "77": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "78": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "79": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "80": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "81": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "82": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "83": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "84": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "85": [
+          1800.0,
+          1160.0,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "86": [
+          1802.222494,
+          1164.752188,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "87": [
+          1804.173687,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "88": [
+          1804.622467,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "89": [
+          1805.029173,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "90": [
+          1805.397751,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "91": [
+          1805.731774,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "92": [
+          1806.034483,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "93": [
+          1806.308813,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "94": [
+          1806.557425,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "95": [
+          1806.782729,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "96": [
+          1806.98691,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "97": [
+          1807.17195,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "98": [
+          1807.339643,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "99": [
+          1807.491614,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "100": [
+          1807.629338,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "101": [
+          1807.75415,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "102": [
+          1807.867261,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "103": [
+          1807.969768,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "104": [
+          1808.062665,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "105": [
+          1808.146853,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "106": [
+          1808.223148,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "107": [
+          1808.29229,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "108": [
+          1808.354951,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "109": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "110": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "111": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "112": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "113": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "114": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "115": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "116": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "117": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "118": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "119": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "120": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "121": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "122": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "123": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "124": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "125": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "126": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "127": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "128": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "129": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "130": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "131": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "132": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "133": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "134": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "135": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "136": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "137": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "138": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "139": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "140": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "141": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "142": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "143": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "144": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "145": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "146": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "147": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "148": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "149": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "150": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "151": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "152": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "153": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "154": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "155": [
+          1810.945505,
+          1167.213963,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "156": [
+          1813.241732,
+          1166.623584,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "157": [
+          1815.322687,
+          1166.088553,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "158": [
+          1817.208553,
+          1165.603681,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "159": [
+          1818.91762,
+          1165.164265,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "160": [
+          1820.466461,
+          1164.766045,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "161": [
+          1821.870098,
+          1164.405158,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "162": [
+          1823.142145,
+          1164.078104,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "163": [
+          1824.294937,
+          1163.781711,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "164": [
+          1825.339654,
+          1163.513106,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "165": [
+          1826.28643,
+          1163.269682,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "166": [
+          1827.144445,
+          1163.049079,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "167": [
+          1827.922021,
+          1162.849157,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "168": [
+          1828.6267,
+          1162.667978,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "169": [
+          1829.265315,
+          1162.503785,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "170": [
+          1829.84406,
+          1162.354985,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "171": [
+          1830.368547,
+          1162.220135,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "172": [
+          1830.843864,
+          1162.097927,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "173": [
+          1831.27462,
+          1161.987176,
+          -40.0,
+          22,
+          50,
+          0,
+          "Pistol"
+        ],
+        "174": [
+          1832.527589,
+          1163.551605,
+          -40.0,
+          22,
+          50,
+          0,
+          "Pistol"
+        ],
+        "175": [
+          1833.663093,
+          1164.969369,
+          -40.0,
+          22,
+          50,
+          0,
+          "Pistol"
+        ]
+      },
+      "gameplay_actor_sha256": {
+        "0": "8021cf397b04d4b3e8af6ef8cd67887d3e0bd06a2ec4cc0e592fb1ec51bbe006",
+        "1": "f4b4053271e90d74ed6fd818a5a16d03e6530eb66c04c1111428a87c34fb938b",
+        "2": "9833452fe098d9ccb698a6deeb0c96e0cabc33fd64290e6994d61d46c7f4bd9e",
+        "3": "64a606ddaf8068e4c084332b0ec328ac942d5e80a98f52b37af836cf441f5cb8",
+        "4": "de6895e148b83906ea192755d7268bd1e06d5abafe7d454e846307172d4f008b",
+        "5": "9266a2f7a4aad1dd205f97b677bb6bff79f8b64f4dfef43442d6eaebfa247d1c",
+        "6": "794b7ad643d821df5887ba3d48458c716544d91b916d26bb580a891bf29df036",
+        "7": "00b742f616fd120e3b02a29e31e5d1a984d85b41e75db779c9bee82182dde9e4",
+        "8": "a7da62a7253e99c71345ccee097184477181b464e48c1be89ada9a6a74869c53",
+        "9": "fa3958baa8b3a05ed415f57d7430d5708243274fd543f7693a7cc3b16cdcf61d",
+        "10": "5c9a1a3a8718d42cc6c16ee648a07767c0d6d16a1225165cdc37cf9c25b4f06b",
+        "11": "2e07308154bf12299d0625490a2080afa26e34f3dc3fa3004b17f2546141f8bf",
+        "12": "32f8e325dd2d8d5bc11c8be2903eebbd004519f51f8bf6ecc541f97fde7487b2",
+        "13": "a2fbc1cd8eedcc0b2d6165f761ed2824dabc225d87441dddcba74373cc3b92ce",
+        "14": "ce17cfd206a4517e8edc4fd9df173552f3cbb1d8992b93faf5a2649e4ac920ac",
+        "15": "37053d71ea7300ad15ef1896e59c3174425b0c2b9f9b020f8d95627e86faf089",
+        "16": "e4a585c3c40e7da79685f48a11273cb122bc15cda1c133a2c08aa8e72d265ca3",
+        "17": "2a28331de131ec8bc0eb6c37e6014979ae37ca372f58f66082ed7238790f6f21",
+        "18": "2f31fd8720254e25efa4df41e9f74015ebf22ab6e8b59ac80829c308e3e01527",
+        "19": "c62cbe993b3aeab15352315c5b75edea2603da01788b04bab1ef030cd092875e",
+        "20": "fba48bd803431d0acebafdb55207d60eb6933617d4709cbde780e445b07cfaad",
+        "21": "3b9557b00ba40c681aa7da3dc59210cec78038e38f67fe4cb425853d0e1aed37",
+        "22": "340ffd06342d20106443e383d8db7836fd072a74da8524588042dfdf4c9d7c61",
+        "23": "400f552aeeca3ee9eda54623a58772896d28ce76cfde1929e7756699cdc3974e",
+        "24": "94f41c5566b62b85a70f86371573cb4e2d5a65a1d5a70eab508c565340c4c060",
+        "25": "7b066f3a2b3734e4b6c95ad3c99510f318fcf7f66c01c811a1951f82e8558324",
+        "26": "9c5d102509ed0523c5754ab141467539524997e025602bf20ac50c1673130037",
+        "27": "625bd7580f84090eeed8ccab380da9872ea971f88290923f5f8306f5e0a31518",
+        "28": "527de2626c0bfa066eaa7be1d0aeb58e8d0a04912e803b3084e683831e4a9357",
+        "29": "5325d2063bc6ef27db1344287d0e889054d14318ea5281d2d55dc8347569d331",
+        "30": "8135f556968c0b27f338f7389dd93b9ec008b83032995e58e9abcc0ce7b51813",
+        "31": "9cabefc73f12d62d9640b491e070c52baca5a7ce597c9fc1c9c2a2b9737ab0ce",
+        "32": "1a758b21fd1bc817b725e1a9b72a8db1d15c012dcbff5c677be0e1c98f075527",
+        "33": "5eacf4858d1b0cd008d9ca085d2d14ffeb24a97969c10fff5a5b0a410ae196a6",
+        "34": "5dcc9e016ba26b885e52ce6ea80857f193d4d3a32a9e3193e08c15da403d39e4",
+        "35": "f3255c37d772a07df14a953b5c5439601e90c8cb28174bfd6616f884f71972b5",
+        "36": "9295af4ea40a254d0446cac0cb5cc6252558653b4866e7eef11b15d46e2fe138",
+        "37": "3461576c80a5d889dbf22bc6b96c99758c9a013c1d3e478b65be7dbf6b17331d",
+        "38": "ced015d81abb9612647493cb6a8fcb997574d2853fc5d10d427792ede25894d7",
+        "39": "cb4bbf4fd152fc4aebd740cad28f6ba6ef5efd4d21c3f3958dffcb1c94bae1d5",
+        "40": "860f6da5b79f27acbb48cb35a957dc3b824f334708a503828aced781a6d56617",
+        "41": "db5a2e48185412f68555fc7f1c98ce885a541cec59e6e4c97a9a341b7b604208",
+        "42": "a74ac988760c478d992d2f5c862b9f2524a23a967940ad3bef695cfe9f805bbb",
+        "43": "2af2a8bc238ddb05b764b6db9597cb9e6377a41acc33fb73941c0ca0d85042d7",
+        "44": "06068d38773411be1d77e6fe2141e501bb76aa3b7d9c5261afb41502ad3e3615",
+        "45": "17a98056ff5d787063ae3e3a33193bde051073437688f5c5da6fa6c7dfd91f10",
+        "46": "abb3e9395c2fbb8ff4979f5f3268059f2272a546f30995e83a1c751a94ee8bfa",
+        "47": "cb7b2dba8781e63e5e0f2d586a547d388d5bbf265cb2529f00917cb274e917b4",
+        "48": "a8a30121f3a90b5cc5af8ae45c7200ef044b07afae7a3a9ef41194ae939161b4",
+        "49": "ee433e2ee3b1d93c90925779f2c55a93958fbd2b5841c30c4f1b5c49c1122669",
+        "50": "a4b91c8acfea568f25a54c27c4dc273e3cba3254705737c3790e5687a9af607c",
+        "51": "4d2ad4c87a2c86e05d350d3d4bda833198eca86a13c8bbf8f9d433b316a61196",
+        "52": "1c644335f9224868d70ac6a9964b4286fe790d77bfbda24b8fcb54f0218fbc9b",
+        "53": "a3ff0184e5fd64eee7228f742933ad5b15b8b6775a7854c39aaf8cbb2c757af3",
+        "54": "9b0c960aba221a11203d5e3e8057fc9fc4121edd7b069ba793e5fc5957511129",
+        "55": "0588cfa7635fe5cc80a8638c2b397d4851016946f97d50ed63d4677c13e9adc7",
+        "56": "cdcf5e838afb02d5e26e335614cb9fefdb5d167a0586fa37ec7918a916c12a0b",
+        "57": "259c3e64405fb3b8d223c54ea49d4d9c3e24f36e5b55c245f93025c41eadb282",
+        "58": "1c775e5de06e29d6b9a99456f87c6f6f7e145babe47fbb220c630951fc0adcd6",
+        "59": "191915cbb65692c0f8994ffdf3b132c62c78c5193179fe2a47381d405d8d4504",
+        "60": "1225775870ca4eb83a8cf826f055718a9f40136e633e1911343bf21c4ec4d0c4",
+        "61": "1af569e83cf6e48916d4cfb2ccf80647b40cf8bf25106385809d7fde4525dc27",
+        "62": "e02bee3337af1feb946853b560aabd02611c372158ef6724619c981b6a6a4a3b",
+        "63": "646d7675c294c906fa6ebbb71ea22484087dfd4035f1d5e632e1717742b482d2",
+        "64": "4b427e564e0264f3b3d13d915a15500cf7c229088c839dde1613eabc23391b88",
+        "65": "818812a1419c81b0658a8b032221b95d2adf6f966544c7d61a6324532654d034",
+        "66": "0c58c5137f0eef2e084c434edf96d1b379a6f2a3a181d69d533928f7541992d2",
+        "67": "98ce3c41e949626b3cacd636275b18ee87c9c33a5afafaa0ed806b22fa7e4d27",
+        "68": "019607035fbee5e1a9c3a5f733d091fd8b4b07331a67b56ddbf7fa7a984756ae",
+        "69": "64f68c939765df777dfbe821423c33aff49ba797ba085f94e2a89086cdb285a9",
+        "70": "dca2fc2af6896a235e9e8c5ab1d4e98e9f89e21bab08544194bd3b6da875c36f",
+        "71": "1f6189693dec455c6d6dd44453d28f3674f970ee816852fc6837fb87ef7d84e4",
+        "72": "1a60acedd608bf82f7ea7e237c45a29587cdef42b844c0f0126e5ea7c7d21d0a",
+        "73": "7bf520e39ff3429f6bba27e74749f4c09661b2840790327d5c53eb501f744b94",
+        "74": "04f8dfda241e6976f9ec79c6f9d0d39611083f7ab37025d1c282add6ef9ba35c",
+        "75": "db8ad84f4ea4329f699164795a14226278834a1c4dd218dd874c79f56481ed0e",
+        "76": "5e84ae5583653605b31f00acc8ef5853a0e9c497b47d99247461e3c675433c4a",
+        "77": "ab71c8f54425c6bd7a485aea561f3bb142c99072298b1a43d0b9e5a48d598253",
+        "78": "e3bcdf4b64f1c1de4c98b32ccea14c6afe6d8eb83126fa4d5445fe6ac2e199f9",
+        "79": "c8b23ca573cdd9c78870ecc11646a2fc93641f0c3387af7f88c52c85ca5ad32a",
+        "80": "37969d14d4bd7795c85e9f4464c041ad43b0f65c03366546e71ec1b0d27e1c09",
+        "81": "a2c57ad58f21f0f6db079c1e01e8fd0f7463211dbb88a0dd0d73e262dd5dd00f",
+        "82": "cdcce2865b3a9343842502851e0eef0febcf38a40d1b2cca09304bf9afe32104",
+        "83": "16b6068acdb089bdb7e696520062a286d067e5e73c243c28504094911885ddca",
+        "84": "7e8d6337fd5dc1692d1e5dd4803ebf081cf2de6d0e2540d9c94eb588f942be42",
+        "85": "9500b1b88f1878b1c8dee9205c5880c79baf9a80898d5209a170df71282f85a8",
+        "86": "6d10a2237198a4be7276e58c695537abdd2fd5488cb0304385a35b688038e29e",
+        "87": "f332e54dee3fea79e260fdf10a0b9ad8409f9122f215a6fb5050fecd318dbf69",
+        "88": "95adbc4221c3d22ac7b726836e0a20886cadf60ea8fc8067c0f7685de4ba7237",
+        "89": "29dde23a340ff71dec02bcfa6036a25da268ca518d78619d25c8025df4780ec0",
+        "90": "365595b4c998502a0affe5897f9564de3cd262de097ca78d0d4b28642cf81159",
+        "91": "0fe7521dba0f33e9d06145305512edd0da85219c70ec803eb26e87e4fd178eca",
+        "92": "aed4fb163298770757ab371ef9dc1430e66f27940d3b05042aef8e70cbbd8b8d",
+        "93": "1dcf617f09993dd208ddb67b18d043750c8dc3271489bd63be26bf5cd59368bc",
+        "94": "195b6b88ce2b3976683eb33362b38fa6d6c6796d21cc5dda3614583d4b3a0a01",
+        "95": "bf8645777223ed78e6961abff0ecb85e545ecd64345c6ab4c9748f787824d1fb",
+        "96": "4457cec68358838abefa9551fe40171291256c0c63156ef3164261e846b217a1",
+        "97": "66bc21052224bacd96483aeeae721b9536d75b34c5abc851e369d20208c64ce0",
+        "98": "01eba8cb6832df206f431cfa4779755bddc2e2b146b6b437a8dbf44a5d7396fe",
+        "99": "718ae5f1ec8dc2c0f2ad841d3736668ec1793e23ea1c2ce9c5fb62b3fe627923",
+        "100": "a3dd09a0c572231936a9d2c0c1322b5d947cb3f0fab701b2fa250ce0a59a75c4",
+        "101": "7efb357d53c8d9dd740f81080d025bf4d97d4862b0ad1d3a21703c57849212d1",
+        "102": "d22bd50640381818405391471e1990ec99a6d99a985f1fd6c27ea3d1ca06173d",
+        "103": "af0012f7733b5ce43dea08ae6f984d85ffb39087492ffaa2db2c82c3bee55fa7",
+        "104": "51f26818b9132dec5bd7b1c737dfc655d81ee6cde3d981f7b52eda4df78f6914",
+        "105": "c11ce790645fb32b357929667cac48eaf34efd866ec927d5a337c94f9d4a97f6",
+        "106": "e25aea3a7b554a032c7f3ae77c0f95dd687b62e3170c19a7c78c4cb7509fcff6",
+        "107": "3effc472f67deba64ced833dcc04b100734f2d8f1f4aa9c8c7e852c0795e6559",
+        "108": "b35a0e5751d969390ede626b9aacf19f4ce22bd5cbe664e7cb26382a4c788bd7",
+        "109": "4b5bcbfd9aaf629b8cd13eb8c93edb2bc938243035b5932eb3b454250466cdcd",
+        "110": "e86f941a913e7804d649481ed1e6aee7265392b1f7a30fcdc09119166ce068a7",
+        "111": "495908c78746a8f388085d4857fb9e74e389c741d09485e45c9d241cfcb4913b",
+        "112": "8435bbc5daa7bf964d57823a15a97ed0b8a7cfe2dfaa765b1018849221ca02fb",
+        "113": "1b25eb4400c6962ddded169e873dba784b448ad9d1f067fbdacd8d41e4ba1bbc",
+        "114": "60160635cf4f62f8bf2a0d4e421e59a332490ef56b95ace8a0ab990d5eaad32b",
+        "115": "89a4842617b7138c1183867a48fa6f2c010a4c5a63910946a98f89399053e9c3",
+        "116": "025d769d6ebf8a743ad70e45a58f81f6218633f499bca17e1c13c54a357fb498",
+        "117": "9231acd5bdfe5dde3e7544dd1157e2e9a5f4ef0ba5faf503e7a469bf781a1937",
+        "118": "a8a57d578c5a36fcb37b5f8a41a2ecde5ae58a10229275b169a5b2e4425f32aa",
+        "119": "1266059770a825a906bfacb03716e9de82ffcbab591faf19a83972aaedd31902",
+        "120": "bc2ab1fc29cab72010449d6933c747f7928987b1e8682ec8b529e7dceda968a9",
+        "121": "a7b66d64ec742a9ed72e85ef235ddcf2ffa54575e6ab471f0dc0b975a0366c65",
+        "122": "679e78005f83df49f2a669563591b0e6e9ed34a8506a92f9ec22342b2c3b12f2",
+        "123": "ddfb0e9cb62456f4535150f42638c963c8f842030e0b123f93f8ae4c4c626318",
+        "124": "d0cddb8a74b17b409c2edec3423792585f2e2e3e6870273aeb167e02c5ae1a8f",
+        "125": "8f093df216920c3cdb90310b4dbe54e4933ad9d74b274fd32a7399c737ac5761",
+        "126": "98714309df1e9a75c6b0dcf5feb4baf1b58631ddf5ad0fe0c98ba0cfccff82de",
+        "127": "9ef2f580e8d3cba5d4c8bd818d5a092d935b8edab4235dc62e269a1ae24b438d",
+        "128": "7c8068d392be7ab8f614c5016935ff02430f8c6b5153875ee65d08950cb1f737",
+        "129": "fa5b91dca50acd249122ec7681d003ba6e68578688c90ced23bb8088dbaf91d7",
+        "130": "0e071a52f159af1e93baaf80d7b60d25904ea28d017a004b4ca67e1b06285163",
+        "131": "c237e10d0b02f3d071f86c32cc0dbc7b3dd3dc1a5f68d3b141196c38faf37e85",
+        "132": "d2b2c5d99c1059a1681ae7fb720e349b73ab4b7e0a8126b1ee671b8180f45785",
+        "133": "3a278a02448f764840195bb5d38fe394e11a8a927437c10f8997e5acbf9b17b0",
+        "134": "42b85ce7ff7ead8aa4412a961da3d0d66ea7b172f39dd7245633127f4574751e",
+        "135": "809b1d5cca2fed26069585aeb922a9322d88dde992770418c5863b488100b488",
+        "136": "687e863384a007f21a208eb2cc096eeb2dbec64cebebd823df5e7c342777c766",
+        "137": "86cf2cfdc27538d2c55ca958adca830672b380478306033e0db0b2dc452708ef",
+        "138": "88be7fbf215166420d54b562347a551743a63b8ae9a664eeb7e3ed57aa4d3e5e",
+        "139": "2d2764da83d40f317b9ea06c3795e3e8be023a5a2c7e6d30bc4141085f5d3ae8",
+        "140": "5c36ae96abc3d337eb027e3e09082550b6d6abaa8e45d201b109fe1c456af82f",
+        "141": "09e824d65b1041e509d520748d63f42f0d17e8ddf795d785b8bf50ffc93e4fa1",
+        "142": "187c18f4496999cbc6debf00b09fe56a373145b1c6820483bf733edbfa2d7ed7",
+        "143": "0cb20f0c8b0b4603bbb36c8700432d71e27f499c8d304e6ed2ed9bcc533e5e5f",
+        "144": "2e252d089b0e135819d9d64873eac710b03468167a683bc2db2c058338a25989",
+        "145": "5bd27b70eadb127f10d9e6bfda15b9353d2fb11eccf7d3923a24a078bbb3c848",
+        "146": "a13690f61c1c9df5b36fe9edb66ee0633d34ff3e6ed1365da76444cadc93f205",
+        "147": "f86ba75092f106880c3ebda249797e6d1aa3e786134050a2236eea5f26033e43",
+        "148": "e8187404605fa4f1e4be7e1a9005bf84d447a5efe507c036b155799abd2c7dad",
+        "149": "e8644e3f6978fcaa76a27bb4dbe781eae5da1f02c15f7dfa87814614a5d05dbb",
+        "150": "3da7ec0a9062ae645f428051d3e7f98946f68d194a933a55bfb6342a1d254a11",
+        "151": "e600812c94d19b8c9f04b3ec392fd81c85ab78158c1478632d165c903fb1f925",
+        "152": "fac7938e138059e69368db7dbe5049e00b8933e4b6e9332ed732b9bef989389f",
+        "153": "b64055f40c1e2167aff462638a352845327ed8434f4070834896255869900293",
+        "154": "84f97f5e4f7e8c422d8dbb6ddd99c9f07545e5b2f46e94594930f36533cf7bea",
+        "155": "19a742dd228b75889a661593618e62e3635a9549ca4635dedfecf1319d0af850",
+        "156": "ad319c763facfc2c8dc7ac77294ec4935e66382a9ef97b831c3d5c900faba460",
+        "157": "4acd0f6f3d2976a1a6acfab64dda93b8d96d1db95d5a245fcd47d66fcc047a3e",
+        "158": "a02e5f9f37a04c0dc9194d944c116b9ff4fb6d882a634e1d021f6f698d62abe9",
+        "159": "d40e6be7ed981a6c6cf0ed9ad44b87795cc48a012e00d3e79f326012afb237fb",
+        "160": "e0ea694a32416bd097930a9a32825a61e00615fdece979cba694e711b5028e26",
+        "161": "efe543e140222ac4b76e65aefbb66bf3665b9b4525d35fafe1703c59a2981926",
+        "162": "dffcd4b0435da7e7cc27f765187eca10e45570e55205dab78794b39840f2d166",
+        "163": "0d634d30883fd755cf8973720c327bcec9d79dfe52c5f0faaa359807058d3590",
+        "164": "77e1cec65e0f60d304edddc8babede215dbf87b81f1e80057eba2c623dfc3429",
+        "165": "a6e4ab80b2d71030cbf9093a2ba065ba8a51bffeb6de1a0277854aa7bcf24382",
+        "166": "25070cacc9290f4448ef0abc4e118ee403326960612d21590c6380ab41d1e61a",
+        "167": "bea86b5a1e2c692974525a5980603df30ea4b601b8ec0897a14264d9e24a8cad",
+        "168": "191d632397119ad79193e8f6db379797048819477463d46d031411932542a150",
+        "169": "e9f3a48b1bebacb7f2b833954fed22ca7e2def1d7a6352709dd2701571e7a4b3",
+        "170": "58a9f7d2d46a54b6bf861c76cb17b407835a94b2fcbb54aabef62e588ed7ab6b",
+        "171": "4ab2907d8c6927f64ae15a08d4e4bf50b96d45196ee83e2b542b3847518b7ad5",
+        "172": "14823153639f0e4cbd5ee8ade60b7af971caac17ff4c5219782b7533e3c769d6",
+        "173": "78fb0973b36a3e8ed52afa482150d74493dead934c2dd276e7d0c8ca4e8dd694",
+        "174": "b406641ce8b8b185b4bee1ffebacdafc0c086b8ace0ebcb582797227eef01004",
+        "175": "032067c926366f4ea8db4e8fa695fce87c2a4d3bcd412b1dab0731c11937d69a"
+      },
+      "gameplay_actor_counts": {
+        "0": 88,
+        "1": 88,
+        "2": 88,
+        "3": 88,
+        "4": 88,
+        "5": 88,
+        "6": 88,
+        "7": 88,
+        "8": 88,
+        "9": 88,
+        "10": 88,
+        "11": 88,
+        "12": 88,
+        "13": 88,
+        "14": 88,
+        "15": 88,
+        "16": 88,
+        "17": 88,
+        "18": 88,
+        "19": 88,
+        "20": 88,
+        "21": 88,
+        "22": 88,
+        "23": 88,
+        "24": 88,
+        "25": 88,
+        "26": 88,
+        "27": 88,
+        "28": 88,
+        "29": 88,
+        "30": 88,
+        "31": 88,
+        "32": 88,
+        "33": 88,
+        "34": 88,
+        "35": 88,
+        "36": 88,
+        "37": 88,
+        "38": 88,
+        "39": 88,
+        "40": 88,
+        "41": 88,
+        "42": 88,
+        "43": 88,
+        "44": 88,
+        "45": 88,
+        "46": 88,
+        "47": 88,
+        "48": 88,
+        "49": 88,
+        "50": 88,
+        "51": 88,
+        "52": 88,
+        "53": 88,
+        "54": 88,
+        "55": 88,
+        "56": 88,
+        "57": 88,
+        "58": 88,
+        "59": 88,
+        "60": 88,
+        "61": 88,
+        "62": 88,
+        "63": 88,
+        "64": 88,
+        "65": 88,
+        "66": 88,
+        "67": 88,
+        "68": 88,
+        "69": 88,
+        "70": 88,
+        "71": 88,
+        "72": 88,
+        "73": 88,
+        "74": 88,
+        "75": 88,
+        "76": 88,
+        "77": 88,
+        "78": 88,
+        "79": 88,
+        "80": 88,
+        "81": 88,
+        "82": 88,
+        "83": 88,
+        "84": 88,
+        "85": 88,
+        "86": 88,
+        "87": 88,
+        "88": 88,
+        "89": 88,
+        "90": 88,
+        "91": 88,
+        "92": 88,
+        "93": 88,
+        "94": 88,
+        "95": 88,
+        "96": 88,
+        "97": 88,
+        "98": 88,
+        "99": 88,
+        "100": 88,
+        "101": 88,
+        "102": 88,
+        "103": 88,
+        "104": 88,
+        "105": 88,
+        "106": 88,
+        "107": 88,
+        "108": 88,
+        "109": 88,
+        "110": 88,
+        "111": 88,
+        "112": 88,
+        "113": 88,
+        "114": 88,
+        "115": 88,
+        "116": 88,
+        "117": 88,
+        "118": 88,
+        "119": 88,
+        "120": 88,
+        "121": 88,
+        "122": 88,
+        "123": 88,
+        "124": 88,
+        "125": 88,
+        "126": 88,
+        "127": 88,
+        "128": 88,
+        "129": 88,
+        "130": 88,
+        "131": 88,
+        "132": 88,
+        "133": 88,
+        "134": 88,
+        "135": 88,
+        "136": 88,
+        "137": 88,
+        "138": 88,
+        "139": 88,
+        "140": 88,
+        "141": 88,
+        "142": 88,
+        "143": 88,
+        "144": 88,
+        "145": 88,
+        "146": 88,
+        "147": 88,
+        "148": 88,
+        "149": 88,
+        "150": 88,
+        "151": 88,
+        "152": 88,
+        "153": 88,
+        "154": 88,
+        "155": 88,
+        "156": 88,
+        "157": 88,
+        "158": 88,
+        "159": 88,
+        "160": 88,
+        "161": 88,
+        "162": 88,
+        "163": 88,
+        "164": 88,
+        "165": 88,
+        "166": 88,
+        "167": 88,
+        "168": 88,
+        "169": 88,
+        "170": 88,
+        "171": 88,
+        "172": 88,
+        "173": 88,
+        "174": 88,
+        "175": 88
+      },
+      "input_sha256": "cd5b4a5774564d918db8c8af746d44d6b60414b1a30769c27f5a6cca529c6a68",
+      "probe": null,
+      "moving_camera": true,
+      "sequence": "motion/underhalls-motion-off",
+      "playback": "Authored classic short-tic controls imported into current engine rules"
+    },
+    "underhalls-motion-depth": {
+      "observation_mode": "frames",
+      "submitted_art": null,
+      "map": "MAP02",
+      "mode": "depth",
+      "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "driver": "104865800",
+      "resolution": [
+        640,
+        480
+      ],
+      "observed_frames": 32,
+      "capture_elapsed_seconds": 13.2013,
+      "camera_first": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -157.5,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          427.5,
+          0,
+          0
+        ],
+        "fov": 90
+      },
+      "camera_last": {
+        "position": [
+          1836.44346,
+          1167.96702,
+          1
+        ],
+        "angles": [
+          -157.5,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          427.5,
+          0,
+          0
+        ],
+        "fov": 90
+      },
+      "level_tics": [
+        41,
+        45,
+        48,
+        52,
+        56,
+        60,
+        63,
+        67,
+        71,
+        75,
+        79,
+        83,
+        87,
+        104,
+        108,
+        112,
+        115,
+        119,
+        123,
+        127,
+        132,
+        137,
+        142,
+        146,
+        150,
+        154,
+        158,
+        162,
+        166,
+        170,
+        174,
+        178
+      ],
+      "gametics": [
+        41,
+        45,
+        48,
+        52,
+        56,
+        60,
+        63,
+        67,
+        71,
+        75,
+        79,
+        83,
+        87,
+        104,
+        108,
+        112,
+        115,
+        119,
+        123,
+        127,
+        132,
+        137,
+        142,
+        146,
+        150,
+        154,
+        158,
+        162,
+        166,
+        170,
+        174,
+        178
+      ],
+      "shadow_requested": [
+        2
+      ],
+      "shadow_active": [
+        2
+      ],
+      "physical_gpu_acceptance": false,
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": true,
+        "r_nointerpolate": false,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-original-shadow/cases/work/underhalls-motion-depth/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      },
+      "gameplay_state": {
+        "0": [
+          1104.0,
+          1984.0,
+          -0.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "1": [
+          1104.0,
+          1984.0,
+          -0.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "2": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "3": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "4": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "5": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "6": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "7": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "8": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "9": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "10": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "11": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "12": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "13": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "14": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "15": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "16": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "17": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "18": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "19": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "20": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "21": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "22": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "23": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "24": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "25": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "26": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "27": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "28": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "29": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "30": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "31": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "32": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "33": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "34": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "35": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "36": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "37": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "38": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "39": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "40": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "41": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "42": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "43": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "44": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "45": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "46": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "47": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "48": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "49": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "50": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "51": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "52": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "53": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "54": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "55": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "56": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "57": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "58": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "59": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "60": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "61": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "62": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "63": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "64": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "65": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "66": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "67": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "68": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "69": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "70": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "71": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "72": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "73": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "74": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "75": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "76": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "77": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "78": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "79": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "80": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "81": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "82": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "83": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "84": [
+          1800.0,
+          1160.0,
+          -40.0,
+          100,
+          50,
+          0,
+          "Pistol"
+        ],
+        "85": [
+          1800.0,
+          1160.0,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "86": [
+          1802.222494,
+          1164.752188,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "87": [
+          1804.173687,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "88": [
+          1804.622467,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "89": [
+          1805.029173,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "90": [
+          1805.397751,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "91": [
+          1805.731774,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "92": [
+          1806.034483,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "93": [
+          1806.308813,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "94": [
+          1806.557425,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "95": [
+          1806.782729,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "96": [
+          1806.98691,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "97": [
+          1807.17195,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "98": [
+          1807.339643,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "99": [
+          1807.491614,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "100": [
+          1807.629338,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "101": [
+          1807.75415,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "102": [
+          1807.867261,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "103": [
+          1807.969768,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "104": [
+          1808.062665,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "105": [
+          1808.146853,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "106": [
+          1808.223148,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "107": [
+          1808.29229,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "108": [
+          1808.354951,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "109": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "110": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "111": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "112": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "113": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "114": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "115": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "116": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "117": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "118": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "119": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "120": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "121": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "122": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "123": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "124": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "125": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "126": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "127": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "128": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "129": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "130": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "131": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "132": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "133": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "134": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "135": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "136": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "137": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "138": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "139": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "140": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "141": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "142": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "143": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "144": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "145": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "146": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "147": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "148": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "149": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "150": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "151": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "152": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "153": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          58,
+          50,
+          0,
+          "Pistol"
+        ],
+        "154": [
+          1808.411737,
+          1167.865417,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "155": [
+          1810.945505,
+          1167.213963,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "156": [
+          1813.241732,
+          1166.623584,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "157": [
+          1815.322687,
+          1166.088553,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "158": [
+          1817.208553,
+          1165.603681,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "159": [
+          1818.91762,
+          1165.164265,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "160": [
+          1820.466461,
+          1164.766045,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "161": [
+          1821.870098,
+          1164.405158,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "162": [
+          1823.142145,
+          1164.078104,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "163": [
+          1824.294937,
+          1163.781711,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "164": [
+          1825.339654,
+          1163.513106,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "165": [
+          1826.28643,
+          1163.269682,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "166": [
+          1827.144445,
+          1163.049079,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "167": [
+          1827.922021,
+          1162.849157,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "168": [
+          1828.6267,
+          1162.667978,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "169": [
+          1829.265315,
+          1162.503785,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "170": [
+          1829.84406,
+          1162.354985,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "171": [
+          1830.368547,
+          1162.220135,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "172": [
+          1830.843864,
+          1162.097927,
+          -40.0,
+          37,
+          50,
+          0,
+          "Pistol"
+        ],
+        "173": [
+          1831.27462,
+          1161.987176,
+          -40.0,
+          22,
+          50,
+          0,
+          "Pistol"
+        ],
+        "174": [
+          1832.527589,
+          1163.551605,
+          -40.0,
+          22,
+          50,
+          0,
+          "Pistol"
+        ],
+        "175": [
+          1833.663093,
+          1164.969369,
+          -40.0,
+          22,
+          50,
+          0,
+          "Pistol"
+        ],
+        "176": [
+          1834.692144,
+          1166.254218,
+          -40.0,
+          22,
+          50,
+          0,
+          "Pistol"
+        ],
+        "177": [
+          1835.624721,
+          1167.418612,
+          -40.0,
+          22,
+          50,
+          0,
+          "Pistol"
+        ]
+      },
+      "gameplay_actor_sha256": {
+        "0": "8021cf397b04d4b3e8af6ef8cd67887d3e0bd06a2ec4cc0e592fb1ec51bbe006",
+        "1": "f4b4053271e90d74ed6fd818a5a16d03e6530eb66c04c1111428a87c34fb938b",
+        "2": "9833452fe098d9ccb698a6deeb0c96e0cabc33fd64290e6994d61d46c7f4bd9e",
+        "3": "64a606ddaf8068e4c084332b0ec328ac942d5e80a98f52b37af836cf441f5cb8",
+        "4": "de6895e148b83906ea192755d7268bd1e06d5abafe7d454e846307172d4f008b",
+        "5": "9266a2f7a4aad1dd205f97b677bb6bff79f8b64f4dfef43442d6eaebfa247d1c",
+        "6": "794b7ad643d821df5887ba3d48458c716544d91b916d26bb580a891bf29df036",
+        "7": "00b742f616fd120e3b02a29e31e5d1a984d85b41e75db779c9bee82182dde9e4",
+        "8": "a7da62a7253e99c71345ccee097184477181b464e48c1be89ada9a6a74869c53",
+        "9": "fa3958baa8b3a05ed415f57d7430d5708243274fd543f7693a7cc3b16cdcf61d",
+        "10": "5c9a1a3a8718d42cc6c16ee648a07767c0d6d16a1225165cdc37cf9c25b4f06b",
+        "11": "2e07308154bf12299d0625490a2080afa26e34f3dc3fa3004b17f2546141f8bf",
+        "12": "32f8e325dd2d8d5bc11c8be2903eebbd004519f51f8bf6ecc541f97fde7487b2",
+        "13": "a2fbc1cd8eedcc0b2d6165f761ed2824dabc225d87441dddcba74373cc3b92ce",
+        "14": "ce17cfd206a4517e8edc4fd9df173552f3cbb1d8992b93faf5a2649e4ac920ac",
+        "15": "37053d71ea7300ad15ef1896e59c3174425b0c2b9f9b020f8d95627e86faf089",
+        "16": "e4a585c3c40e7da79685f48a11273cb122bc15cda1c133a2c08aa8e72d265ca3",
+        "17": "2a28331de131ec8bc0eb6c37e6014979ae37ca372f58f66082ed7238790f6f21",
+        "18": "2f31fd8720254e25efa4df41e9f74015ebf22ab6e8b59ac80829c308e3e01527",
+        "19": "c62cbe993b3aeab15352315c5b75edea2603da01788b04bab1ef030cd092875e",
+        "20": "fba48bd803431d0acebafdb55207d60eb6933617d4709cbde780e445b07cfaad",
+        "21": "3b9557b00ba40c681aa7da3dc59210cec78038e38f67fe4cb425853d0e1aed37",
+        "22": "340ffd06342d20106443e383d8db7836fd072a74da8524588042dfdf4c9d7c61",
+        "23": "400f552aeeca3ee9eda54623a58772896d28ce76cfde1929e7756699cdc3974e",
+        "24": "94f41c5566b62b85a70f86371573cb4e2d5a65a1d5a70eab508c565340c4c060",
+        "25": "7b066f3a2b3734e4b6c95ad3c99510f318fcf7f66c01c811a1951f82e8558324",
+        "26": "9c5d102509ed0523c5754ab141467539524997e025602bf20ac50c1673130037",
+        "27": "625bd7580f84090eeed8ccab380da9872ea971f88290923f5f8306f5e0a31518",
+        "28": "527de2626c0bfa066eaa7be1d0aeb58e8d0a04912e803b3084e683831e4a9357",
+        "29": "5325d2063bc6ef27db1344287d0e889054d14318ea5281d2d55dc8347569d331",
+        "30": "8135f556968c0b27f338f7389dd93b9ec008b83032995e58e9abcc0ce7b51813",
+        "31": "9cabefc73f12d62d9640b491e070c52baca5a7ce597c9fc1c9c2a2b9737ab0ce",
+        "32": "1a758b21fd1bc817b725e1a9b72a8db1d15c012dcbff5c677be0e1c98f075527",
+        "33": "5eacf4858d1b0cd008d9ca085d2d14ffeb24a97969c10fff5a5b0a410ae196a6",
+        "34": "5dcc9e016ba26b885e52ce6ea80857f193d4d3a32a9e3193e08c15da403d39e4",
+        "35": "f3255c37d772a07df14a953b5c5439601e90c8cb28174bfd6616f884f71972b5",
+        "36": "9295af4ea40a254d0446cac0cb5cc6252558653b4866e7eef11b15d46e2fe138",
+        "37": "3461576c80a5d889dbf22bc6b96c99758c9a013c1d3e478b65be7dbf6b17331d",
+        "38": "ced015d81abb9612647493cb6a8fcb997574d2853fc5d10d427792ede25894d7",
+        "39": "cb4bbf4fd152fc4aebd740cad28f6ba6ef5efd4d21c3f3958dffcb1c94bae1d5",
+        "40": "860f6da5b79f27acbb48cb35a957dc3b824f334708a503828aced781a6d56617",
+        "41": "db5a2e48185412f68555fc7f1c98ce885a541cec59e6e4c97a9a341b7b604208",
+        "42": "a74ac988760c478d992d2f5c862b9f2524a23a967940ad3bef695cfe9f805bbb",
+        "43": "2af2a8bc238ddb05b764b6db9597cb9e6377a41acc33fb73941c0ca0d85042d7",
+        "44": "06068d38773411be1d77e6fe2141e501bb76aa3b7d9c5261afb41502ad3e3615",
+        "45": "17a98056ff5d787063ae3e3a33193bde051073437688f5c5da6fa6c7dfd91f10",
+        "46": "abb3e9395c2fbb8ff4979f5f3268059f2272a546f30995e83a1c751a94ee8bfa",
+        "47": "cb7b2dba8781e63e5e0f2d586a547d388d5bbf265cb2529f00917cb274e917b4",
+        "48": "a8a30121f3a90b5cc5af8ae45c7200ef044b07afae7a3a9ef41194ae939161b4",
+        "49": "ee433e2ee3b1d93c90925779f2c55a93958fbd2b5841c30c4f1b5c49c1122669",
+        "50": "a4b91c8acfea568f25a54c27c4dc273e3cba3254705737c3790e5687a9af607c",
+        "51": "4d2ad4c87a2c86e05d350d3d4bda833198eca86a13c8bbf8f9d433b316a61196",
+        "52": "1c644335f9224868d70ac6a9964b4286fe790d77bfbda24b8fcb54f0218fbc9b",
+        "53": "a3ff0184e5fd64eee7228f742933ad5b15b8b6775a7854c39aaf8cbb2c757af3",
+        "54": "9b0c960aba221a11203d5e3e8057fc9fc4121edd7b069ba793e5fc5957511129",
+        "55": "0588cfa7635fe5cc80a8638c2b397d4851016946f97d50ed63d4677c13e9adc7",
+        "56": "cdcf5e838afb02d5e26e335614cb9fefdb5d167a0586fa37ec7918a916c12a0b",
+        "57": "259c3e64405fb3b8d223c54ea49d4d9c3e24f36e5b55c245f93025c41eadb282",
+        "58": "1c775e5de06e29d6b9a99456f87c6f6f7e145babe47fbb220c630951fc0adcd6",
+        "59": "191915cbb65692c0f8994ffdf3b132c62c78c5193179fe2a47381d405d8d4504",
+        "60": "1225775870ca4eb83a8cf826f055718a9f40136e633e1911343bf21c4ec4d0c4",
+        "61": "1af569e83cf6e48916d4cfb2ccf80647b40cf8bf25106385809d7fde4525dc27",
+        "62": "e02bee3337af1feb946853b560aabd02611c372158ef6724619c981b6a6a4a3b",
+        "63": "646d7675c294c906fa6ebbb71ea22484087dfd4035f1d5e632e1717742b482d2",
+        "64": "4b427e564e0264f3b3d13d915a15500cf7c229088c839dde1613eabc23391b88",
+        "65": "818812a1419c81b0658a8b032221b95d2adf6f966544c7d61a6324532654d034",
+        "66": "0c58c5137f0eef2e084c434edf96d1b379a6f2a3a181d69d533928f7541992d2",
+        "67": "98ce3c41e949626b3cacd636275b18ee87c9c33a5afafaa0ed806b22fa7e4d27",
+        "68": "019607035fbee5e1a9c3a5f733d091fd8b4b07331a67b56ddbf7fa7a984756ae",
+        "69": "64f68c939765df777dfbe821423c33aff49ba797ba085f94e2a89086cdb285a9",
+        "70": "dca2fc2af6896a235e9e8c5ab1d4e98e9f89e21bab08544194bd3b6da875c36f",
+        "71": "1f6189693dec455c6d6dd44453d28f3674f970ee816852fc6837fb87ef7d84e4",
+        "72": "1a60acedd608bf82f7ea7e237c45a29587cdef42b844c0f0126e5ea7c7d21d0a",
+        "73": "7bf520e39ff3429f6bba27e74749f4c09661b2840790327d5c53eb501f744b94",
+        "74": "04f8dfda241e6976f9ec79c6f9d0d39611083f7ab37025d1c282add6ef9ba35c",
+        "75": "db8ad84f4ea4329f699164795a14226278834a1c4dd218dd874c79f56481ed0e",
+        "76": "5e84ae5583653605b31f00acc8ef5853a0e9c497b47d99247461e3c675433c4a",
+        "77": "ab71c8f54425c6bd7a485aea561f3bb142c99072298b1a43d0b9e5a48d598253",
+        "78": "e3bcdf4b64f1c1de4c98b32ccea14c6afe6d8eb83126fa4d5445fe6ac2e199f9",
+        "79": "c8b23ca573cdd9c78870ecc11646a2fc93641f0c3387af7f88c52c85ca5ad32a",
+        "80": "37969d14d4bd7795c85e9f4464c041ad43b0f65c03366546e71ec1b0d27e1c09",
+        "81": "a2c57ad58f21f0f6db079c1e01e8fd0f7463211dbb88a0dd0d73e262dd5dd00f",
+        "82": "cdcce2865b3a9343842502851e0eef0febcf38a40d1b2cca09304bf9afe32104",
+        "83": "16b6068acdb089bdb7e696520062a286d067e5e73c243c28504094911885ddca",
+        "84": "7e8d6337fd5dc1692d1e5dd4803ebf081cf2de6d0e2540d9c94eb588f942be42",
+        "85": "9500b1b88f1878b1c8dee9205c5880c79baf9a80898d5209a170df71282f85a8",
+        "86": "6d10a2237198a4be7276e58c695537abdd2fd5488cb0304385a35b688038e29e",
+        "87": "f332e54dee3fea79e260fdf10a0b9ad8409f9122f215a6fb5050fecd318dbf69",
+        "88": "95adbc4221c3d22ac7b726836e0a20886cadf60ea8fc8067c0f7685de4ba7237",
+        "89": "29dde23a340ff71dec02bcfa6036a25da268ca518d78619d25c8025df4780ec0",
+        "90": "365595b4c998502a0affe5897f9564de3cd262de097ca78d0d4b28642cf81159",
+        "91": "0fe7521dba0f33e9d06145305512edd0da85219c70ec803eb26e87e4fd178eca",
+        "92": "aed4fb163298770757ab371ef9dc1430e66f27940d3b05042aef8e70cbbd8b8d",
+        "93": "1dcf617f09993dd208ddb67b18d043750c8dc3271489bd63be26bf5cd59368bc",
+        "94": "195b6b88ce2b3976683eb33362b38fa6d6c6796d21cc5dda3614583d4b3a0a01",
+        "95": "bf8645777223ed78e6961abff0ecb85e545ecd64345c6ab4c9748f787824d1fb",
+        "96": "4457cec68358838abefa9551fe40171291256c0c63156ef3164261e846b217a1",
+        "97": "66bc21052224bacd96483aeeae721b9536d75b34c5abc851e369d20208c64ce0",
+        "98": "01eba8cb6832df206f431cfa4779755bddc2e2b146b6b437a8dbf44a5d7396fe",
+        "99": "718ae5f1ec8dc2c0f2ad841d3736668ec1793e23ea1c2ce9c5fb62b3fe627923",
+        "100": "a3dd09a0c572231936a9d2c0c1322b5d947cb3f0fab701b2fa250ce0a59a75c4",
+        "101": "7efb357d53c8d9dd740f81080d025bf4d97d4862b0ad1d3a21703c57849212d1",
+        "102": "d22bd50640381818405391471e1990ec99a6d99a985f1fd6c27ea3d1ca06173d",
+        "103": "af0012f7733b5ce43dea08ae6f984d85ffb39087492ffaa2db2c82c3bee55fa7",
+        "104": "51f26818b9132dec5bd7b1c737dfc655d81ee6cde3d981f7b52eda4df78f6914",
+        "105": "c11ce790645fb32b357929667cac48eaf34efd866ec927d5a337c94f9d4a97f6",
+        "106": "e25aea3a7b554a032c7f3ae77c0f95dd687b62e3170c19a7c78c4cb7509fcff6",
+        "107": "3effc472f67deba64ced833dcc04b100734f2d8f1f4aa9c8c7e852c0795e6559",
+        "108": "b35a0e5751d969390ede626b9aacf19f4ce22bd5cbe664e7cb26382a4c788bd7",
+        "109": "4b5bcbfd9aaf629b8cd13eb8c93edb2bc938243035b5932eb3b454250466cdcd",
+        "110": "e86f941a913e7804d649481ed1e6aee7265392b1f7a30fcdc09119166ce068a7",
+        "111": "495908c78746a8f388085d4857fb9e74e389c741d09485e45c9d241cfcb4913b",
+        "112": "8435bbc5daa7bf964d57823a15a97ed0b8a7cfe2dfaa765b1018849221ca02fb",
+        "113": "1b25eb4400c6962ddded169e873dba784b448ad9d1f067fbdacd8d41e4ba1bbc",
+        "114": "60160635cf4f62f8bf2a0d4e421e59a332490ef56b95ace8a0ab990d5eaad32b",
+        "115": "89a4842617b7138c1183867a48fa6f2c010a4c5a63910946a98f89399053e9c3",
+        "116": "025d769d6ebf8a743ad70e45a58f81f6218633f499bca17e1c13c54a357fb498",
+        "117": "9231acd5bdfe5dde3e7544dd1157e2e9a5f4ef0ba5faf503e7a469bf781a1937",
+        "118": "a8a57d578c5a36fcb37b5f8a41a2ecde5ae58a10229275b169a5b2e4425f32aa",
+        "119": "1266059770a825a906bfacb03716e9de82ffcbab591faf19a83972aaedd31902",
+        "120": "bc2ab1fc29cab72010449d6933c747f7928987b1e8682ec8b529e7dceda968a9",
+        "121": "a7b66d64ec742a9ed72e85ef235ddcf2ffa54575e6ab471f0dc0b975a0366c65",
+        "122": "679e78005f83df49f2a669563591b0e6e9ed34a8506a92f9ec22342b2c3b12f2",
+        "123": "ddfb0e9cb62456f4535150f42638c963c8f842030e0b123f93f8ae4c4c626318",
+        "124": "d0cddb8a74b17b409c2edec3423792585f2e2e3e6870273aeb167e02c5ae1a8f",
+        "125": "8f093df216920c3cdb90310b4dbe54e4933ad9d74b274fd32a7399c737ac5761",
+        "126": "98714309df1e9a75c6b0dcf5feb4baf1b58631ddf5ad0fe0c98ba0cfccff82de",
+        "127": "9ef2f580e8d3cba5d4c8bd818d5a092d935b8edab4235dc62e269a1ae24b438d",
+        "128": "7c8068d392be7ab8f614c5016935ff02430f8c6b5153875ee65d08950cb1f737",
+        "129": "fa5b91dca50acd249122ec7681d003ba6e68578688c90ced23bb8088dbaf91d7",
+        "130": "0e071a52f159af1e93baaf80d7b60d25904ea28d017a004b4ca67e1b06285163",
+        "131": "c237e10d0b02f3d071f86c32cc0dbc7b3dd3dc1a5f68d3b141196c38faf37e85",
+        "132": "d2b2c5d99c1059a1681ae7fb720e349b73ab4b7e0a8126b1ee671b8180f45785",
+        "133": "3a278a02448f764840195bb5d38fe394e11a8a927437c10f8997e5acbf9b17b0",
+        "134": "42b85ce7ff7ead8aa4412a961da3d0d66ea7b172f39dd7245633127f4574751e",
+        "135": "809b1d5cca2fed26069585aeb922a9322d88dde992770418c5863b488100b488",
+        "136": "687e863384a007f21a208eb2cc096eeb2dbec64cebebd823df5e7c342777c766",
+        "137": "86cf2cfdc27538d2c55ca958adca830672b380478306033e0db0b2dc452708ef",
+        "138": "88be7fbf215166420d54b562347a551743a63b8ae9a664eeb7e3ed57aa4d3e5e",
+        "139": "2d2764da83d40f317b9ea06c3795e3e8be023a5a2c7e6d30bc4141085f5d3ae8",
+        "140": "5c36ae96abc3d337eb027e3e09082550b6d6abaa8e45d201b109fe1c456af82f",
+        "141": "09e824d65b1041e509d520748d63f42f0d17e8ddf795d785b8bf50ffc93e4fa1",
+        "142": "187c18f4496999cbc6debf00b09fe56a373145b1c6820483bf733edbfa2d7ed7",
+        "143": "0cb20f0c8b0b4603bbb36c8700432d71e27f499c8d304e6ed2ed9bcc533e5e5f",
+        "144": "2e252d089b0e135819d9d64873eac710b03468167a683bc2db2c058338a25989",
+        "145": "5bd27b70eadb127f10d9e6bfda15b9353d2fb11eccf7d3923a24a078bbb3c848",
+        "146": "a13690f61c1c9df5b36fe9edb66ee0633d34ff3e6ed1365da76444cadc93f205",
+        "147": "f86ba75092f106880c3ebda249797e6d1aa3e786134050a2236eea5f26033e43",
+        "148": "e8187404605fa4f1e4be7e1a9005bf84d447a5efe507c036b155799abd2c7dad",
+        "149": "e8644e3f6978fcaa76a27bb4dbe781eae5da1f02c15f7dfa87814614a5d05dbb",
+        "150": "3da7ec0a9062ae645f428051d3e7f98946f68d194a933a55bfb6342a1d254a11",
+        "151": "e600812c94d19b8c9f04b3ec392fd81c85ab78158c1478632d165c903fb1f925",
+        "152": "fac7938e138059e69368db7dbe5049e00b8933e4b6e9332ed732b9bef989389f",
+        "153": "b64055f40c1e2167aff462638a352845327ed8434f4070834896255869900293",
+        "154": "84f97f5e4f7e8c422d8dbb6ddd99c9f07545e5b2f46e94594930f36533cf7bea",
+        "155": "19a742dd228b75889a661593618e62e3635a9549ca4635dedfecf1319d0af850",
+        "156": "ad319c763facfc2c8dc7ac77294ec4935e66382a9ef97b831c3d5c900faba460",
+        "157": "4acd0f6f3d2976a1a6acfab64dda93b8d96d1db95d5a245fcd47d66fcc047a3e",
+        "158": "a02e5f9f37a04c0dc9194d944c116b9ff4fb6d882a634e1d021f6f698d62abe9",
+        "159": "d40e6be7ed981a6c6cf0ed9ad44b87795cc48a012e00d3e79f326012afb237fb",
+        "160": "e0ea694a32416bd097930a9a32825a61e00615fdece979cba694e711b5028e26",
+        "161": "efe543e140222ac4b76e65aefbb66bf3665b9b4525d35fafe1703c59a2981926",
+        "162": "dffcd4b0435da7e7cc27f765187eca10e45570e55205dab78794b39840f2d166",
+        "163": "0d634d30883fd755cf8973720c327bcec9d79dfe52c5f0faaa359807058d3590",
+        "164": "77e1cec65e0f60d304edddc8babede215dbf87b81f1e80057eba2c623dfc3429",
+        "165": "a6e4ab80b2d71030cbf9093a2ba065ba8a51bffeb6de1a0277854aa7bcf24382",
+        "166": "25070cacc9290f4448ef0abc4e118ee403326960612d21590c6380ab41d1e61a",
+        "167": "bea86b5a1e2c692974525a5980603df30ea4b601b8ec0897a14264d9e24a8cad",
+        "168": "191d632397119ad79193e8f6db379797048819477463d46d031411932542a150",
+        "169": "e9f3a48b1bebacb7f2b833954fed22ca7e2def1d7a6352709dd2701571e7a4b3",
+        "170": "58a9f7d2d46a54b6bf861c76cb17b407835a94b2fcbb54aabef62e588ed7ab6b",
+        "171": "4ab2907d8c6927f64ae15a08d4e4bf50b96d45196ee83e2b542b3847518b7ad5",
+        "172": "14823153639f0e4cbd5ee8ade60b7af971caac17ff4c5219782b7533e3c769d6",
+        "173": "78fb0973b36a3e8ed52afa482150d74493dead934c2dd276e7d0c8ca4e8dd694",
+        "174": "b406641ce8b8b185b4bee1ffebacdafc0c086b8ace0ebcb582797227eef01004",
+        "175": "032067c926366f4ea8db4e8fa695fce87c2a4d3bcd412b1dab0731c11937d69a",
+        "176": "e7bba1f7530f3ce795624519c197559177cfccdecd0c12f75376104829070a41",
+        "177": "2a99239dcc319833364e7d6488459b82dbab49009e39e406dd7cbd2b9af816fe"
+      },
+      "gameplay_actor_counts": {
+        "0": 88,
+        "1": 88,
+        "2": 88,
+        "3": 88,
+        "4": 88,
+        "5": 88,
+        "6": 88,
+        "7": 88,
+        "8": 88,
+        "9": 88,
+        "10": 88,
+        "11": 88,
+        "12": 88,
+        "13": 88,
+        "14": 88,
+        "15": 88,
+        "16": 88,
+        "17": 88,
+        "18": 88,
+        "19": 88,
+        "20": 88,
+        "21": 88,
+        "22": 88,
+        "23": 88,
+        "24": 88,
+        "25": 88,
+        "26": 88,
+        "27": 88,
+        "28": 88,
+        "29": 88,
+        "30": 88,
+        "31": 88,
+        "32": 88,
+        "33": 88,
+        "34": 88,
+        "35": 88,
+        "36": 88,
+        "37": 88,
+        "38": 88,
+        "39": 88,
+        "40": 88,
+        "41": 88,
+        "42": 88,
+        "43": 88,
+        "44": 88,
+        "45": 88,
+        "46": 88,
+        "47": 88,
+        "48": 88,
+        "49": 88,
+        "50": 88,
+        "51": 88,
+        "52": 88,
+        "53": 88,
+        "54": 88,
+        "55": 88,
+        "56": 88,
+        "57": 88,
+        "58": 88,
+        "59": 88,
+        "60": 88,
+        "61": 88,
+        "62": 88,
+        "63": 88,
+        "64": 88,
+        "65": 88,
+        "66": 88,
+        "67": 88,
+        "68": 88,
+        "69": 88,
+        "70": 88,
+        "71": 88,
+        "72": 88,
+        "73": 88,
+        "74": 88,
+        "75": 88,
+        "76": 88,
+        "77": 88,
+        "78": 88,
+        "79": 88,
+        "80": 88,
+        "81": 88,
+        "82": 88,
+        "83": 88,
+        "84": 88,
+        "85": 88,
+        "86": 88,
+        "87": 88,
+        "88": 88,
+        "89": 88,
+        "90": 88,
+        "91": 88,
+        "92": 88,
+        "93": 88,
+        "94": 88,
+        "95": 88,
+        "96": 88,
+        "97": 88,
+        "98": 88,
+        "99": 88,
+        "100": 88,
+        "101": 88,
+        "102": 88,
+        "103": 88,
+        "104": 88,
+        "105": 88,
+        "106": 88,
+        "107": 88,
+        "108": 88,
+        "109": 88,
+        "110": 88,
+        "111": 88,
+        "112": 88,
+        "113": 88,
+        "114": 88,
+        "115": 88,
+        "116": 88,
+        "117": 88,
+        "118": 88,
+        "119": 88,
+        "120": 88,
+        "121": 88,
+        "122": 88,
+        "123": 88,
+        "124": 88,
+        "125": 88,
+        "126": 88,
+        "127": 88,
+        "128": 88,
+        "129": 88,
+        "130": 88,
+        "131": 88,
+        "132": 88,
+        "133": 88,
+        "134": 88,
+        "135": 88,
+        "136": 88,
+        "137": 88,
+        "138": 88,
+        "139": 88,
+        "140": 88,
+        "141": 88,
+        "142": 88,
+        "143": 88,
+        "144": 88,
+        "145": 88,
+        "146": 88,
+        "147": 88,
+        "148": 88,
+        "149": 88,
+        "150": 88,
+        "151": 88,
+        "152": 88,
+        "153": 88,
+        "154": 88,
+        "155": 88,
+        "156": 88,
+        "157": 88,
+        "158": 88,
+        "159": 88,
+        "160": 88,
+        "161": 88,
+        "162": 88,
+        "163": 88,
+        "164": 88,
+        "165": 88,
+        "166": 88,
+        "167": 88,
+        "168": 88,
+        "169": 88,
+        "170": 88,
+        "171": 88,
+        "172": 88,
+        "173": 88,
+        "174": 88,
+        "175": 88,
+        "176": 88,
+        "177": 88
+      },
+      "input_sha256": "cd5b4a5774564d918db8c8af746d44d6b60414b1a30769c27f5a6cca529c6a68",
+      "probe": null,
+      "moving_camera": true,
+      "sequence": "motion/underhalls-motion-depth",
+      "playback": "Authored classic short-tic controls imported into current engine rules"
+    }
+  },
+  "comparisons": {
+    "factory-stairs": {
+      "status": "NOT_QUALIFIED"
+    },
+    "factory-stairs-motion": {
+      "status": "NOT_RUN_STATIC_PAIR_FAILED"
+    },
+    "underhalls": {
+      "status": "PASS_STATIC_PAIR",
+      "darkened_pixels_over_2": 483,
+      "brightened_pixels_over_2": 0,
+      "submitted_signatures": [
+        {
+          "materials": {
+            "count": 27,
+            "sha256": "64c5f0e6b1761d6d648138b76fb23fa9533c6950d91cb8b36659482020eafba0"
+          },
+          "pipelines": {
+            "count": 27,
+            "sha256": "73e06b78f61f6a8c9a0af15f79be0c67451411771cf07072598b6a4bcd937806"
+          },
+          "sprites": {
+            "count": 15,
+            "sha256": "b7ce9298817055c65a5c269ee797eec32a635512cae385873f148bca8e8a8cb2"
+          },
+          "actors": {
+            "count": 15,
+            "sha256": "bac6dd6b53390b83ee26b4fd06d192214b1a37517fd94b2bba38cb8a896c8a24"
+          },
+          "lights": {
+            "count": 11,
+            "sha256": "48c878ecd7f72aea8886c1b1488a47296b3740e1cde9fcd374e34558487bef7c"
+          }
+        },
+        {
+          "materials": {
+            "count": 27,
+            "sha256": "64c5f0e6b1761d6d648138b76fb23fa9533c6950d91cb8b36659482020eafba0"
+          },
+          "pipelines": {
+            "count": 27,
+            "sha256": "73e06b78f61f6a8c9a0af15f79be0c67451411771cf07072598b6a4bcd937806"
+          },
+          "sprites": {
+            "count": 15,
+            "sha256": "b7ce9298817055c65a5c269ee797eec32a635512cae385873f148bca8e8a8cb2"
+          },
+          "actors": {
+            "count": 15,
+            "sha256": "bac6dd6b53390b83ee26b4fd06d192214b1a37517fd94b2bba38cb8a896c8a24"
+          },
+          "lights": {
+            "count": 11,
+            "sha256": "48c878ecd7f72aea8886c1b1488a47296b3740e1cde9fcd374e34558487bef7c"
+          }
+        }
+      ],
+      "optical_off": {
+        "frames": 2,
+        "accepted_depth_frames": 0,
+        "distinct_camera_poses": 1,
+        "distinct_light_origins": 1,
+        "distinct_light_directions": 1,
+        "maximum_error": {
+          "position": 3.4383297071784203e-06,
+          "direction": 1.7207245718058925e-07,
+          "up": 1.7178499881823805e-07
+        },
+        "submitted_caster_classes": []
+      },
+      "optical_depth": {
+        "frames": 2,
+        "accepted_depth_frames": 2,
+        "distinct_camera_poses": 1,
+        "distinct_light_origins": 1,
+        "distinct_light_directions": 1,
+        "maximum_error": {
+          "position": 3.4383297071784203e-06,
+          "direction": 1.7207245718058925e-07,
+          "up": 1.7178499881823805e-07
+        },
+        "submitted_caster_classes": [
+          "ShotgunGuy",
+          "Zombieman"
+        ]
+      },
+      "scope": "Original-map controlled visual comparison; inspect raw images for receiver location",
+      "comparison": "stills/underhalls-comparison.png"
+    },
+    "underhalls-motion": {
+      "status": "PASS_BOUNDED_MOTION",
+      "common_game_tics": 176,
+      "mismatch_tics": [],
+      "off": {
+        "frames": 32,
+        "accepted_depth_frames": 0,
+        "distinct_camera_poses": 20,
+        "distinct_light_origins": 20,
+        "distinct_light_directions": 13,
+        "maximum_error": {
+          "position": 1.1779970431076358e-06,
+          "direction": 5.957270217312385e-08,
+          "up": 5.768428845698281e-08
+        },
+        "submitted_caster_classes": []
+      },
+      "depth": {
+        "frames": 32,
+        "accepted_depth_frames": 32,
+        "distinct_camera_poses": 22,
+        "distinct_light_origins": 21,
+        "distinct_light_directions": 12,
+        "maximum_error": {
+          "position": 1.1779970431076358e-06,
+          "direction": 5.957270217312385e-08,
+          "up": 5.768428845698281e-08
+        },
+        "submitted_caster_classes": [
+          "ShotgunGuy",
+          "Zombieman"
+        ]
+      },
+      "input_sha256": "cd5b4a5774564d918db8c8af746d44d6b60414b1a30769c27f5a6cca529c6a68",
+      "scope": "32 tic-capped native frames per mode; yaw input only; original actors live; no between-tic or hardware acceptance claim"
+    }
+  },
+  "failures": [
+    {
+      "case": "factory-stairs-comparison",
+      "error": "Static pair did not exercise Off and accepted Depth"
+    }
+  ],
+  "scope": "Original MAP12/MAP02 geometry and actor population; only initial camera placement and static capture freeze. Enhanced Off versus Enhanced Depth, never Original versus Depth.",
+  "files": {
+    "logs/factory-stairs-depth.invocation.json": "4d099ec973549356e7c6a08a5d9c5bdf14479cf392ac0101a417dfd3ee8548d4",
+    "logs/factory-stairs-depth.log": "a1f2ad4920d3cac6a25d75bb2a162d987e84615d34bad3a871541d131c834e81",
+    "logs/factory-stairs-depth.process.json": "7d404d9cf390eb04775393852300570f6ebe91cd1145b508c62ca8cc95c7b7a6",
+    "logs/factory-stairs-depth.renderer.json": "96e8cd9ab6830ec6678109dc783329cbc25d2f69f88b3869d602326bf684fec7",
+    "logs/factory-stairs-off.invocation.json": "d0acd43c206648c6033b8305448eb575662633f9f1f0b37cf7fbd2a58a9eb32b",
+    "logs/factory-stairs-off.log": "b0374a5b4993889c796e88cc6b8ea1207a2b08d877927b14cf24c6fca2246c21",
+    "logs/factory-stairs-off.process.json": "edf090c9e2917ada874174431519ce9cd03c4c606c165c8d45e7c39041025a40",
+    "logs/factory-stairs-off.renderer.json": "8f651569dbb648151452acc479ae640d27b885414add891b5b4a2bd6688e8f15",
+    "logs/underhalls-depth.invocation.json": "a35a912cbe28bb14852ffd800b777b814976070a1745a8565b1620e1d1f260fc",
+    "logs/underhalls-depth.log": "201ebc17096ca4b2b66c89501f564b7a099032d2274e6a3ee6b42fc7f642f395",
+    "logs/underhalls-depth.process.json": "a53d0c934ace9a1960562fd65649e1087951da0b536f77abd8f79792694127e1",
+    "logs/underhalls-depth.renderer.json": "a8421a750df03c1570f02e7ce85d1840566a882f09611df2c1e6a4380491e0ce",
+    "logs/underhalls-motion-depth.invocation.json": "6843e1cbb44af9060e50418f47bd8053ab6bf28569c2147634122df65718e1e6",
+    "logs/underhalls-motion-depth.log": "5a2bd25f86f62834d00f1db2b7603b6b0ae80a76e2f3fe9c1894f4cf5ff851d9",
+    "logs/underhalls-motion-depth.process.json": "fda2096a12b627be25f6e515277babe8f2e0bf4ceb00d84b5e789f6c917a7956",
+    "logs/underhalls-motion-depth.renderer.json": "b72f7f5777f075cb195f87e766a3d8ddc392e69cce764cdf990d37a485a9e035",
+    "logs/underhalls-motion-off.invocation.json": "22b860d71a58e20a000cc958c0f94f7de81093b7f18c2ef6b1142c73d1d824a7",
+    "logs/underhalls-motion-off.log": "9305e98efe976fd00d37e2743f5104b12065819e90907508cc234a7755961c73",
+    "logs/underhalls-motion-off.process.json": "cafbd99975ff861dc7f2c155f77ffcca149d1be180ab100df0b665f957f1019a",
+    "logs/underhalls-motion-off.renderer.json": "574eed03316e9a9fb6f7d45db7738a01b6dea0c97fb95ec5dc871417e2eb2f20",
+    "logs/underhalls-off.invocation.json": "e24cc5e8b533c6b5599c2b518f3075626bdd1c23d9283812958f848cc3809caf",
+    "logs/underhalls-off.log": "9429d9b7b6ca15f9d855f46aa4f013ebb4826b5ebd3cedfd89c06d4b0ab8e8ae",
+    "logs/underhalls-off.process.json": "1856554b8ef6bd3ea86cd1ea96728bdf2b1becc53bd8b121fe84b645e86c478e",
+    "logs/underhalls-off.renderer.json": "bf22021190d2f562db812ed67a31fddec3a76400d1a37bfa38bd144cc37b9a10",
+    "motion/underhalls-motion-depth/000.png": "53fd21b201fbe4df7af7fde384c3d0b012d205a4b1490908d60f725fcc02b760",
+    "motion/underhalls-motion-depth/001.png": "5c04e8fcbaaf832b83735c9853a766e7647e75a3d6e00f03565ae92d356d9cd1",
+    "motion/underhalls-motion-depth/002.png": "c69c1af3d6aca927e86667d604c4e3b1447182d1eb621f5fcf0926c6019eaa05",
+    "motion/underhalls-motion-depth/003.png": "4207a8a2e064ee6a7d9513a6d3d88c48e89be6d5fd3d098f54e9785def32e1a7",
+    "motion/underhalls-motion-depth/004.png": "aff38c0c78965460b9c1de11de693839e7f12f3f7951e28de2b9c20359816d4f",
+    "motion/underhalls-motion-depth/005.png": "ab0896b5dfe3a1233759a385c0240fa44b35f3bd07a39959378698bd00bdf452",
+    "motion/underhalls-motion-depth/006.png": "5d5984c2a6e811b6f42e1860b7e07fac562cb912ea6b4cee2780cfa5d6d52170",
+    "motion/underhalls-motion-depth/007.png": "0a7801470aa00058d37810937a95314750bbfa6d595dc25aa6b53d4a4048a0e0",
+    "motion/underhalls-motion-depth/008.png": "e637f3856b33309ce026058bada9be55a992eae51ba570b948b95cd52e870632",
+    "motion/underhalls-motion-depth/009.png": "e26119530c79353f2467cef5992a7e8e06e66c9547cf34412f6f5ecd86ea445f",
+    "motion/underhalls-motion-depth/010.png": "e26119530c79353f2467cef5992a7e8e06e66c9547cf34412f6f5ecd86ea445f",
+    "motion/underhalls-motion-depth/011.png": "b6f44f34fdaa2cf8d19bd1d54ed412a89f81c727c85f0f41d74c9cdac81330b9",
+    "motion/underhalls-motion-depth/012.png": "18f45736d07230b0abe4b150581912c185e7e7646c79894e9c94b8bdfdf4ffdc",
+    "motion/underhalls-motion-depth/013.png": "ad831b14d6d94427416f16f5e508d57970af6948ee3d84dd160f9663789029b2",
+    "motion/underhalls-motion-depth/014.png": "77769e2b6bc90bdf4a0f0ff9124c621b12e38241e45cde1a98a34f5dee91b7f9",
+    "motion/underhalls-motion-depth/015.png": "a5550b268e158d90f0934a3fa7898695499b7c2d5c2edce891665c1d9fb8c4d9",
+    "motion/underhalls-motion-depth/016.png": "01d06ad1d0662f40919893fd016e363d2b29c1293f89140fe6f3e61feecc31c2",
+    "motion/underhalls-motion-depth/017.png": "fef46ce4104200f1e71e8882287b754114b34a3fb0d8d1d6a561c774243156ea",
+    "motion/underhalls-motion-depth/018.png": "2dbf6e312f365ad005d5c4072dd2ad44b513c3d25f932a2cc1f151949398fa6d",
+    "motion/underhalls-motion-depth/019.png": "ae4e510d04cc92803fc5a829f6afffe8d104a54ab4dce8ea218daae3d8a8c528",
+    "motion/underhalls-motion-depth/020.png": "f6cd4da953264f0aa6043c44d8b36fdc0adbafeb8aaaa941fef45a75ab4f8608",
+    "motion/underhalls-motion-depth/021.png": "28a6ba17371b1ae4e7721d9b9ba66643e1620d3ceaaaee55ff3fdddf4175f03a",
+    "motion/underhalls-motion-depth/022.png": "13a0be92a63f642f036063cd148b0bce340693b806c5ed59b8d7948cb6b51a3d",
+    "motion/underhalls-motion-depth/023.png": "44d6df9350330f9f16291115248a255afc14c07c82cd18912e67b8be25bee0d8",
+    "motion/underhalls-motion-depth/024.png": "c29323770db93b5129c04927e62294cce7d5da1b5508f9111e7345a6fc86c181",
+    "motion/underhalls-motion-depth/025.png": "bc215baf60dfb754d37448405062e77530af6a352afc67e41e163f1e56ab10ac",
+    "motion/underhalls-motion-depth/026.png": "ce592946fd8e6e5e07b28ab7c75b1f4dc1608e5a515f8f95a71eb1b9c4bdd544",
+    "motion/underhalls-motion-depth/027.png": "a0234bc3270ffc4183e5e36f3af6ec7b83532ab062731106929f41a4a2fb968f",
+    "motion/underhalls-motion-depth/028.png": "96092f2be35c15a652355ccb84e3b1434461dd60a43e1109f05c0da5f856d77f",
+    "motion/underhalls-motion-depth/029.png": "b8eaa9b90350f63c9ffc209c19bdc1a3cf8ae2dd3c5fdf6b442b8ef0f82441dd",
+    "motion/underhalls-motion-depth/030.png": "bc0679cff0202f0a2bc70070bdbc0b37b95eb7aa6b195aa7f733cc4338d17b3e",
+    "motion/underhalls-motion-depth/031.png": "85fc959ed1b85f15cb04a4fdab860575b07ff5f0b4255eaf90c10cf1ad96850d",
+    "motion/underhalls-motion-depth.mp4": "c144774bf1c2c3748b8d56f6240848f75624c74b58b47738bd0b10bf7d2eeb3a",
+    "motion/underhalls-motion-off/000.png": "5063b07fe8a978b81c3be22c2b249f8cfa561968ab6dc63bd5ce0105d495f0e0",
+    "motion/underhalls-motion-off/001.png": "6eaea1636cad66f1454f374c012340d3994932aea0533ed9d7e9682de9013cf0",
+    "motion/underhalls-motion-off/002.png": "277dc4e270e56afe62f94115fe899d0aba176e4035e326ad864378548526d778",
+    "motion/underhalls-motion-off/003.png": "c5d53007f2c7840f8c157235393b9c992fc19141ff9e7858ab6133e397f6d0ef",
+    "motion/underhalls-motion-off/004.png": "c011ad8936d431244621c44e06a69463dad6ebaac3f8972b1e5adb8e7dbb1491",
+    "motion/underhalls-motion-off/005.png": "969e98aca26adfbd68c4254ba3278525f1982c5d417aa38b67284bdc3f770222",
+    "motion/underhalls-motion-off/006.png": "81e1ed330a96df860e4cd2d6ce0724b3091d7c2d268ba3c54e43ca5be71d6937",
+    "motion/underhalls-motion-off/007.png": "ea49588b11b8b281aef97d883aa5504a80927cfc560761c457cc0fb7ae6a748e",
+    "motion/underhalls-motion-off/008.png": "8b576ce24ce504d8f7783f3b49cb5addb81aba41f58ee1e7ab3a53537358e808",
+    "motion/underhalls-motion-off/009.png": "98edd0b1cf75a0bfd55831328f6dc0d494f136022fc94dbcb5f4fae7b5917b47",
+    "motion/underhalls-motion-off/010.png": "99402d74c7162122d0515f564b5b11cc7c11e7b1ec03ac9cf5339901787642d1",
+    "motion/underhalls-motion-off/011.png": "86975969c376e27d9710d78effa0c8e8620b08a63aad82c0560f6ea51dde08ee",
+    "motion/underhalls-motion-off/012.png": "cbf37687e9ed20427d04d973b5ed188f88b6890bf5538242cd8a9dd9a6d85d30",
+    "motion/underhalls-motion-off/013.png": "dd1dbc5ac029a1019af54acf9fe19ba9d694491cacbd2c8b5adc2db9878dc470",
+    "motion/underhalls-motion-off/014.png": "95b9050db02195e1580c700178c9d19ae68bec5222a1b0960175d1661c81f06f",
+    "motion/underhalls-motion-off/015.png": "f17ecdaef4cf4edba1708ad65b3574367ec58e29e73f6591b8efa4f90f351466",
+    "motion/underhalls-motion-off/016.png": "c29213d66a05d39c1d929ef675ebc9e80c10fe2250ea79ebd558a5c3616fc15d",
+    "motion/underhalls-motion-off/017.png": "4cb64044abd2f143de2cc2a5e5d3564bb6bf107c5cd269aab06cd9f8287ddddf",
+    "motion/underhalls-motion-off/018.png": "4f94857312df62c44c7a5a904099d9e7970d5b52ec6cc28eb53660f0bfe166d3",
+    "motion/underhalls-motion-off/019.png": "a5b445d31cd7c602d537c5b05e98b6ea893630a97c8fe21279ac49717ebe005e",
+    "motion/underhalls-motion-off/020.png": "f24c96841a2b4b8c99e04e7dee9ae3d5253f6ff0c5ea69832bb49e7d23c5d8e9",
+    "motion/underhalls-motion-off/021.png": "31c46261c29a11bbd6e0c6e598d3f5d49db735132c837d9fdad8c95441cfcdb2",
+    "motion/underhalls-motion-off/022.png": "25f6e3925ddca2c16c65066aab433e43ee499e06bb91981eeace207ebb75399c",
+    "motion/underhalls-motion-off/023.png": "7365caf4c70912b34de652bfc0d61bb96e1fa1e998e7709a1289b80d92f8c20a",
+    "motion/underhalls-motion-off/024.png": "66b3e698a93b118a5c7847df8e6990c9c50d7206fac53f45e52c1043eb0c43f2",
+    "motion/underhalls-motion-off/025.png": "56c136fc016635dfcc61eae61f7dbcf2121903ec9c7ab9bb3a8cf9a79d5684e1",
+    "motion/underhalls-motion-off/026.png": "bf49b16be20f1afbfc24af6371ad28b51924bb24e94bf96e5e86d50c6ffbef2c",
+    "motion/underhalls-motion-off/027.png": "eb5f997c59c0f4b415ae48bdd78c276054d93ea1e80b155b24b306111e8aa0ab",
+    "motion/underhalls-motion-off/028.png": "70d106ebe0589d03bff31c447677845fdb96e2b1e944a0f7141b216ebb03b6ee",
+    "motion/underhalls-motion-off/029.png": "3ed0f5cae5cbc48994b415426bf4e1d269434ba2500c936bf93651a8deab5cdd",
+    "motion/underhalls-motion-off/030.png": "ca902a4e84621adbad418c2330e1c3d13e847250c2356d690db3da1ef0ffa17b",
+    "motion/underhalls-motion-off/031.png": "59d8276a1c8738f01b1f059648a04b82c315dc3bedf78c200fdfd0cf00201806",
+    "motion/underhalls-motion-off.mp4": "ca526d3e3daeebd932ea2d27db6f15ddc8e7c33d047ec973f6901a3c80d1c5df",
+    "stills/factory-stairs-depth.png": "cf95feb6434c75af6ca6383f18657f7ba66a570c2fef29e16ed854ef00bf3e97",
+    "stills/factory-stairs-off.png": "cf95feb6434c75af6ca6383f18657f7ba66a570c2fef29e16ed854ef00bf3e97",
+    "stills/underhalls-comparison.png": "ec87633c5875b926c075c2585bdd0752c17a6aaf750c4157146831196ef09cfc",
+    "stills/underhalls-depth.png": "a21c96edce99a9725d9ab6f041d3526d8c0044256db8fc959dc8da313131cee5",
+    "stills/underhalls-difference-x4.png": "11dbe8c54f96e29341bb3bdaee9b58dadbd2b15e95eee143bf7550e84c2b47ce",
+    "stills/underhalls-off.png": "c90f07a96d481a20fd0116ac6994ed9dc20479bfe10ad1a4b516a1f1c5315a27",
+    "work/factory-stairs-depth/clean.ini": "e124843659c7e2025fb09203d7077b0ba9d5686f72afda5e790b43c42cf83a2d",
+    "work/factory-stairs-depth/view.png": "cf95feb6434c75af6ca6383f18657f7ba66a570c2fef29e16ed854ef00bf3e97",
+    "work/factory-stairs-depth/view.renderer.json": "5b91c9d2432ca3807ec88649fdd82c170813bc41b3197a6ae5ab10656c584523",
+    "work/factory-stairs-off/clean.ini": "52f3566f05fd6f65673b46f33a7d068862c1aabd04cfbd444ae99ad3615c2ae4",
+    "work/factory-stairs-off/view.png": "cf95feb6434c75af6ca6383f18657f7ba66a570c2fef29e16ed854ef00bf3e97",
+    "work/factory-stairs-off/view.renderer.json": "750cdd95d56ccb068fe08dc5864e3f85cac1a6e3857266cc2022a7fb8d50119b",
+    "work/underhalls-depth/clean.ini": "5613c65944dd008344c0cf16926b3f5a827b9d83d430687a32f4f836b34b5c78",
+    "work/underhalls-depth/view.png": "a21c96edce99a9725d9ab6f041d3526d8c0044256db8fc959dc8da313131cee5",
+    "work/underhalls-depth/view.renderer.json": "733ab3a6f08fce13d15aa985c553da10f1dc7cc7f77144e28478f721d60c7076",
+    "work/underhalls-motion-depth/clean.ini": "cfaac801121458816ca9cad3a43222736941bae8f17fec3042dde5f58b33b12a",
+    "work/underhalls-motion-depth/view.frame-1.png": "53fd21b201fbe4df7af7fde384c3d0b012d205a4b1490908d60f725fcc02b760",
+    "work/underhalls-motion-depth/view.frame-10.png": "e26119530c79353f2467cef5992a7e8e06e66c9547cf34412f6f5ecd86ea445f",
+    "work/underhalls-motion-depth/view.frame-11.png": "e26119530c79353f2467cef5992a7e8e06e66c9547cf34412f6f5ecd86ea445f",
+    "work/underhalls-motion-depth/view.frame-12.png": "b6f44f34fdaa2cf8d19bd1d54ed412a89f81c727c85f0f41d74c9cdac81330b9",
+    "work/underhalls-motion-depth/view.frame-13.png": "18f45736d07230b0abe4b150581912c185e7e7646c79894e9c94b8bdfdf4ffdc",
+    "work/underhalls-motion-depth/view.frame-14.png": "ad831b14d6d94427416f16f5e508d57970af6948ee3d84dd160f9663789029b2",
+    "work/underhalls-motion-depth/view.frame-15.png": "77769e2b6bc90bdf4a0f0ff9124c621b12e38241e45cde1a98a34f5dee91b7f9",
+    "work/underhalls-motion-depth/view.frame-16.png": "a5550b268e158d90f0934a3fa7898695499b7c2d5c2edce891665c1d9fb8c4d9",
+    "work/underhalls-motion-depth/view.frame-17.png": "01d06ad1d0662f40919893fd016e363d2b29c1293f89140fe6f3e61feecc31c2",
+    "work/underhalls-motion-depth/view.frame-18.png": "fef46ce4104200f1e71e8882287b754114b34a3fb0d8d1d6a561c774243156ea",
+    "work/underhalls-motion-depth/view.frame-19.png": "2dbf6e312f365ad005d5c4072dd2ad44b513c3d25f932a2cc1f151949398fa6d",
+    "work/underhalls-motion-depth/view.frame-2.png": "5c04e8fcbaaf832b83735c9853a766e7647e75a3d6e00f03565ae92d356d9cd1",
+    "work/underhalls-motion-depth/view.frame-20.png": "ae4e510d04cc92803fc5a829f6afffe8d104a54ab4dce8ea218daae3d8a8c528",
+    "work/underhalls-motion-depth/view.frame-21.png": "f6cd4da953264f0aa6043c44d8b36fdc0adbafeb8aaaa941fef45a75ab4f8608",
+    "work/underhalls-motion-depth/view.frame-22.png": "28a6ba17371b1ae4e7721d9b9ba66643e1620d3ceaaaee55ff3fdddf4175f03a",
+    "work/underhalls-motion-depth/view.frame-23.png": "13a0be92a63f642f036063cd148b0bce340693b806c5ed59b8d7948cb6b51a3d",
+    "work/underhalls-motion-depth/view.frame-24.png": "44d6df9350330f9f16291115248a255afc14c07c82cd18912e67b8be25bee0d8",
+    "work/underhalls-motion-depth/view.frame-25.png": "c29323770db93b5129c04927e62294cce7d5da1b5508f9111e7345a6fc86c181",
+    "work/underhalls-motion-depth/view.frame-26.png": "bc215baf60dfb754d37448405062e77530af6a352afc67e41e163f1e56ab10ac",
+    "work/underhalls-motion-depth/view.frame-27.png": "ce592946fd8e6e5e07b28ab7c75b1f4dc1608e5a515f8f95a71eb1b9c4bdd544",
+    "work/underhalls-motion-depth/view.frame-28.png": "a0234bc3270ffc4183e5e36f3af6ec7b83532ab062731106929f41a4a2fb968f",
+    "work/underhalls-motion-depth/view.frame-29.png": "96092f2be35c15a652355ccb84e3b1434461dd60a43e1109f05c0da5f856d77f",
+    "work/underhalls-motion-depth/view.frame-3.png": "c69c1af3d6aca927e86667d604c4e3b1447182d1eb621f5fcf0926c6019eaa05",
+    "work/underhalls-motion-depth/view.frame-30.png": "b8eaa9b90350f63c9ffc209c19bdc1a3cf8ae2dd3c5fdf6b442b8ef0f82441dd",
+    "work/underhalls-motion-depth/view.frame-31.png": "bc0679cff0202f0a2bc70070bdbc0b37b95eb7aa6b195aa7f733cc4338d17b3e",
+    "work/underhalls-motion-depth/view.frame-32.png": "85fc959ed1b85f15cb04a4fdab860575b07ff5f0b4255eaf90c10cf1ad96850d",
+    "work/underhalls-motion-depth/view.frame-4.png": "4207a8a2e064ee6a7d9513a6d3d88c48e89be6d5fd3d098f54e9785def32e1a7",
+    "work/underhalls-motion-depth/view.frame-5.png": "aff38c0c78965460b9c1de11de693839e7f12f3f7951e28de2b9c20359816d4f",
+    "work/underhalls-motion-depth/view.frame-6.png": "ab0896b5dfe3a1233759a385c0240fa44b35f3bd07a39959378698bd00bdf452",
+    "work/underhalls-motion-depth/view.frame-7.png": "5d5984c2a6e811b6f42e1860b7e07fac562cb912ea6b4cee2780cfa5d6d52170",
+    "work/underhalls-motion-depth/view.frame-8.png": "0a7801470aa00058d37810937a95314750bbfa6d595dc25aa6b53d4a4048a0e0",
+    "work/underhalls-motion-depth/view.frame-9.png": "e637f3856b33309ce026058bada9be55a992eae51ba570b948b95cd52e870632",
+    "work/underhalls-motion-depth/view.png": "0bb1da31788ede34e42bf12affb04d9a499222e0725ad5d34775caabc6908de6",
+    "work/underhalls-motion-depth/view.renderer.json": "a065689935fd57bceb9c9d6a1a289808c188df757c6f68cdf069eba94c58e8da",
+    "work/underhalls-motion-off/clean.ini": "d6669d16ad6813b739787ab6498140f04291f816f4fb8c66cdb901566b86b952",
+    "work/underhalls-motion-off/view.frame-1.png": "5063b07fe8a978b81c3be22c2b249f8cfa561968ab6dc63bd5ce0105d495f0e0",
+    "work/underhalls-motion-off/view.frame-10.png": "98edd0b1cf75a0bfd55831328f6dc0d494f136022fc94dbcb5f4fae7b5917b47",
+    "work/underhalls-motion-off/view.frame-11.png": "99402d74c7162122d0515f564b5b11cc7c11e7b1ec03ac9cf5339901787642d1",
+    "work/underhalls-motion-off/view.frame-12.png": "86975969c376e27d9710d78effa0c8e8620b08a63aad82c0560f6ea51dde08ee",
+    "work/underhalls-motion-off/view.frame-13.png": "cbf37687e9ed20427d04d973b5ed188f88b6890bf5538242cd8a9dd9a6d85d30",
+    "work/underhalls-motion-off/view.frame-14.png": "dd1dbc5ac029a1019af54acf9fe19ba9d694491cacbd2c8b5adc2db9878dc470",
+    "work/underhalls-motion-off/view.frame-15.png": "95b9050db02195e1580c700178c9d19ae68bec5222a1b0960175d1661c81f06f",
+    "work/underhalls-motion-off/view.frame-16.png": "f17ecdaef4cf4edba1708ad65b3574367ec58e29e73f6591b8efa4f90f351466",
+    "work/underhalls-motion-off/view.frame-17.png": "c29213d66a05d39c1d929ef675ebc9e80c10fe2250ea79ebd558a5c3616fc15d",
+    "work/underhalls-motion-off/view.frame-18.png": "4cb64044abd2f143de2cc2a5e5d3564bb6bf107c5cd269aab06cd9f8287ddddf",
+    "work/underhalls-motion-off/view.frame-19.png": "4f94857312df62c44c7a5a904099d9e7970d5b52ec6cc28eb53660f0bfe166d3",
+    "work/underhalls-motion-off/view.frame-2.png": "6eaea1636cad66f1454f374c012340d3994932aea0533ed9d7e9682de9013cf0",
+    "work/underhalls-motion-off/view.frame-20.png": "a5b445d31cd7c602d537c5b05e98b6ea893630a97c8fe21279ac49717ebe005e",
+    "work/underhalls-motion-off/view.frame-21.png": "f24c96841a2b4b8c99e04e7dee9ae3d5253f6ff0c5ea69832bb49e7d23c5d8e9",
+    "work/underhalls-motion-off/view.frame-22.png": "31c46261c29a11bbd6e0c6e598d3f5d49db735132c837d9fdad8c95441cfcdb2",
+    "work/underhalls-motion-off/view.frame-23.png": "25f6e3925ddca2c16c65066aab433e43ee499e06bb91981eeace207ebb75399c",
+    "work/underhalls-motion-off/view.frame-24.png": "7365caf4c70912b34de652bfc0d61bb96e1fa1e998e7709a1289b80d92f8c20a",
+    "work/underhalls-motion-off/view.frame-25.png": "66b3e698a93b118a5c7847df8e6990c9c50d7206fac53f45e52c1043eb0c43f2",
+    "work/underhalls-motion-off/view.frame-26.png": "56c136fc016635dfcc61eae61f7dbcf2121903ec9c7ab9bb3a8cf9a79d5684e1",
+    "work/underhalls-motion-off/view.frame-27.png": "bf49b16be20f1afbfc24af6371ad28b51924bb24e94bf96e5e86d50c6ffbef2c",
+    "work/underhalls-motion-off/view.frame-28.png": "eb5f997c59c0f4b415ae48bdd78c276054d93ea1e80b155b24b306111e8aa0ab",
+    "work/underhalls-motion-off/view.frame-29.png": "70d106ebe0589d03bff31c447677845fdb96e2b1e944a0f7141b216ebb03b6ee",
+    "work/underhalls-motion-off/view.frame-3.png": "277dc4e270e56afe62f94115fe899d0aba176e4035e326ad864378548526d778",
+    "work/underhalls-motion-off/view.frame-30.png": "3ed0f5cae5cbc48994b415426bf4e1d269434ba2500c936bf93651a8deab5cdd",
+    "work/underhalls-motion-off/view.frame-31.png": "ca902a4e84621adbad418c2330e1c3d13e847250c2356d690db3da1ef0ffa17b",
+    "work/underhalls-motion-off/view.frame-32.png": "59d8276a1c8738f01b1f059648a04b82c315dc3bedf78c200fdfd0cf00201806",
+    "work/underhalls-motion-off/view.frame-4.png": "c5d53007f2c7840f8c157235393b9c992fc19141ff9e7858ab6133e397f6d0ef",
+    "work/underhalls-motion-off/view.frame-5.png": "c011ad8936d431244621c44e06a69463dad6ebaac3f8972b1e5adb8e7dbb1491",
+    "work/underhalls-motion-off/view.frame-6.png": "969e98aca26adfbd68c4254ba3278525f1982c5d417aa38b67284bdc3f770222",
+    "work/underhalls-motion-off/view.frame-7.png": "81e1ed330a96df860e4cd2d6ce0724b3091d7c2d268ba3c54e43ca5be71d6937",
+    "work/underhalls-motion-off/view.frame-8.png": "ea49588b11b8b281aef97d883aa5504a80927cfc560761c457cc0fb7ae6a748e",
+    "work/underhalls-motion-off/view.frame-9.png": "8b576ce24ce504d8f7783f3b49cb5addb81aba41f58ee1e7ab3a53537358e808",
+    "work/underhalls-motion-off/view.png": "ee36490a7d69dc93d174c635ed84ccb91f460250c7eb8d11a728cbed90943d88",
+    "work/underhalls-motion-off/view.renderer.json": "753ee5ad5cc6f1d2f82f39cace4d6c5e6719120088da72810f001585210bcaed",
+    "work/underhalls-off/clean.ini": "604ec9d7e73eba96538963ae4517138ee21607eec926fb41dc0ec373b43c892b",
+    "work/underhalls-off/view.png": "c90f07a96d481a20fd0116ac6994ed9dc20479bfe10ad1a4b516a1f1c5315a27",
+    "work/underhalls-off/view.renderer.json": "d3360009d7822a12b31e9fd2ad434b1449ec74dd2db8ccb8d90eb226bfd3769d"
+  }
+}

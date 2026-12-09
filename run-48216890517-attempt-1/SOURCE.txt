@@ -1,0 +1,3 @@
+Renderer and generator: 9b6d2b3fad3af63a522fbefee589c1ef1942d6ab
+Supplemental harness: 856fb2c79543bc73674183e87a3d30cf0385234a
+Unchanged native renderer; original maps; CPU Vulkan only; physical acceptance false.

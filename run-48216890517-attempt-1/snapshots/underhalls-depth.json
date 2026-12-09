@@ -1,0 +1,670 @@
+{
+  "build": {
+    "commit": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+    "working_tree": "clean",
+    "description": "9b6d2b3",
+    "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 9b6d2b3fad3af63a522fbefee589c1ef1942d6ab\nWorking tree: clean\nGit description: 9b6d2b3\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+    "backend": "vulkan",
+    "renderer": "hardware",
+    "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "vulkan": {
+      "available": true,
+      "vendor_id": 65541,
+      "device_id": 0,
+      "driver_version_raw": 104865800,
+      "driver": "104865800",
+      "device_type": 4,
+      "ray_query_enabled": false,
+      "graphics_pipeline_library": true
+    },
+    "application_cache": {
+      "available": true,
+      "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-original-shadow/cases/work/underhalls-depth/application-cache",
+      "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+    }
+  },
+  "status": "COLLECTED_PENDING_VALIDATION",
+  "mode": "state",
+  "observed_frames": 2,
+  "dropped_records": 0,
+  "error": "",
+  "records": [
+    {
+      "kind": "flashlight-pose",
+      "frame": 1,
+      "count": 1,
+      "data": {
+        "beam_ordinal": 0,
+        "owner_tid": 0,
+        "map": "MAP02",
+        "portal_group": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "position": [
+          1790.3316276159978,
+          1150.3316274194135,
+          15.596061446067742
+        ],
+        "direction": [
+          -0.7664620838949827,
+          -0.6186365648805572,
+          0.17269688016135545
+        ],
+        "up": [
+          0.12278778536806452,
+          0.1227877878646748,
+          0.9848075830034537
+        ],
+        "head_offset": [
+          16,
+          0,
+          12
+        ],
+        "head_direction": [
+          0.9945218365519018,
+          -0.10452845483079498,
+          0
+        ],
+        "view_fraction": 1
+      }
+    },
+    {
+      "kind": "flashlight-pose",
+      "frame": 1,
+      "count": 1,
+      "data": {
+        "beam_ordinal": 1,
+        "owner_tid": 0,
+        "map": "MAP02",
+        "portal_group": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "position": [
+          1790.3316276159978,
+          1150.3316274194135,
+          15.596061446067742
+        ],
+        "direction": [
+          -0.6963641130261858,
+          -0.6963641271851659,
+          0.17364815312664358
+        ],
+        "up": [
+          0.12278778536806452,
+          0.1227877878646748,
+          0.9848075830034537
+        ],
+        "head_offset": [
+          16,
+          0,
+          12
+        ],
+        "head_direction": [
+          1,
+          0,
+          0
+        ],
+        "view_fraction": 1
+      }
+    },
+    {
+      "kind": "flashlight-pose",
+      "frame": 1,
+      "count": 1,
+      "data": {
+        "beam_ordinal": 2,
+        "owner_tid": 0,
+        "map": "MAP02",
+        "portal_group": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "position": [
+          1790.3316276159978,
+          1150.3316274194135,
+          15.596061446067742
+        ],
+        "direction": [
+          -0.6186365492962943,
+          -0.7664620964735496,
+          0.17269688016135545
+        ],
+        "up": [
+          0.12278778536806452,
+          0.1227877878646748,
+          0.9848075830034537
+        ],
+        "head_offset": [
+          16,
+          0,
+          12
+        ],
+        "head_direction": [
+          0.9945218365519018,
+          0.10452845483079498,
+          0
+        ],
+        "view_fraction": 1
+      }
+    },
+    {
+      "kind": "flashlight-shadow",
+      "frame": 1,
+      "count": 1,
+      "data": {
+        "mode": 2,
+        "casters": 3,
+        "offscreen_casters": 0,
+        "mask_pieces": 564,
+        "caster_snapshot": [
+          {
+            "tid": 0,
+            "class": "ShotgunGuy",
+            "health": 30,
+            "solid": true,
+            "top_left": [
+              1729.10009765625,
+              906.3797607421875,
+              15
+            ],
+            "across": [
+              -34.20017623901367,
+              11.240456581115723,
+              0
+            ],
+            "down": [
+              0,
+              0,
+              -55
+            ]
+          },
+          {
+            "tid": 0,
+            "class": "Zombieman",
+            "health": 20,
+            "solid": true,
+            "top_left": [
+              1648.2943115234375,
+              1021.940185546875,
+              10
+            ],
+            "across": [
+              33.655174255371094,
+              -29.87187957763672,
+              0
+            ],
+            "down": [
+              0,
+              0,
+              -50
+            ]
+          },
+          {
+            "tid": 0,
+            "class": "Zombieman",
+            "health": 20,
+            "solid": true,
+            "top_left": [
+              1655.150634765625,
+              1105.9356689453125,
+              14
+            ],
+            "across": [
+              17.698806762695312,
+              -35.87133026123047,
+              0
+            ],
+            "down": [
+              0,
+              0,
+              -54
+            ]
+          }
+        ],
+        "caster_coordinates": "doom-xyz",
+        "caster_snapshot_limit": 16,
+        "light_projection": [
+          1.0483289957046509,
+          0.18202821910381317,
+          -0.6975852251052856,
+          -0.6963656544685364,
+          0,
+          1.4600406885147095,
+          0.17394062876701355,
+          0.1736365407705307,
+          -1.0483289957046509,
+          0.18202821910381317,
+          -0.6975852251052856,
+          -0.6963656544685364,
+          -670.9306640625,
+          -558.0545654296875,
+          2047.648681640625,
+          2045.06884765625
+        ],
+        "light_projection_layout": "column-major-renderer-xzy",
+        "caster_snapshot_complete": true
+      }
+    },
+    {
+      "kind": "frame",
+      "frame": 1,
+      "count": 1,
+      "data": {
+        "gametic": 62,
+        "level_tic": 18,
+        "map": "MAP02",
+        "cpu_render_view_ms": 11.070714,
+        "visual_time": {
+          "scope": "main-view-owner",
+          "delta_seconds": 0,
+          "accumulated_seconds": 0.2,
+          "generation": 3,
+          "main_frame": 13,
+          "delta_valid": false,
+          "interpolation_valid": false,
+          "clamped": false,
+          "discontinuity": "pause"
+        },
+        "camera": {
+          "position": [
+            1800,
+            1160,
+            1
+          ],
+          "angles": [
+            -135,
+            -9.999999990686774,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            -11.947134017944336,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 2,
+          "active": 2,
+          "depth_softness": 1
+        },
+        "cpu_scope": "RenderView steady-clock interval; excludes later finish/presentation",
+        "state_instrumentation": true,
+        "frame_capture_instrumentation": false,
+        "hardware_renderer": true,
+        "width": 640,
+        "height": 480,
+        "walls": 10,
+        "flats": 4,
+        "sprites": 15,
+        "decals": 0,
+        "portals": 0,
+        "vertices": 48,
+        "light_wall_considered": 59,
+        "light_wall_rendered": 34,
+        "light_flat_considered": 50,
+        "light_flat_rendered": 26,
+        "authored_lights": 60,
+        "active_lights": 60,
+        "spot_lights": 3,
+        "relief_flashlight_lights": 3,
+        "subtractive_lights": 0,
+        "additive_lights": 0,
+        "actor_light_queries": 15,
+        "actor_light_candidates": 332,
+        "actor_light_selected": 74,
+        "actor_light_filtered": 192,
+        "actor_light_duplicates": 66,
+        "actor_light_traces": 0,
+        "shadow_candidates": 16,
+        "shadow_selected": 16,
+        "shadow_dropped": 0
+      }
+    },
+    {
+      "kind": "flashlight-pose",
+      "frame": 2,
+      "count": 1,
+      "data": {
+        "beam_ordinal": 0,
+        "owner_tid": 0,
+        "map": "MAP02",
+        "portal_group": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "position": [
+          1790.3316276159978,
+          1150.3316274194135,
+          15.596061446067742
+        ],
+        "direction": [
+          -0.7664620838949827,
+          -0.6186365648805572,
+          0.17269688016135545
+        ],
+        "up": [
+          0.12278778536806452,
+          0.1227877878646748,
+          0.9848075830034537
+        ],
+        "head_offset": [
+          16,
+          0,
+          12
+        ],
+        "head_direction": [
+          0.9945218365519018,
+          -0.10452845483079498,
+          0
+        ],
+        "view_fraction": 1
+      }
+    },
+    {
+      "kind": "flashlight-pose",
+      "frame": 2,
+      "count": 1,
+      "data": {
+        "beam_ordinal": 1,
+        "owner_tid": 0,
+        "map": "MAP02",
+        "portal_group": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "position": [
+          1790.3316276159978,
+          1150.3316274194135,
+          15.596061446067742
+        ],
+        "direction": [
+          -0.6963641130261858,
+          -0.6963641271851659,
+          0.17364815312664358
+        ],
+        "up": [
+          0.12278778536806452,
+          0.1227877878646748,
+          0.9848075830034537
+        ],
+        "head_offset": [
+          16,
+          0,
+          12
+        ],
+        "head_direction": [
+          1,
+          0,
+          0
+        ],
+        "view_fraction": 1
+      }
+    },
+    {
+      "kind": "flashlight-pose",
+      "frame": 2,
+      "count": 1,
+      "data": {
+        "beam_ordinal": 2,
+        "owner_tid": 0,
+        "map": "MAP02",
+        "portal_group": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "position": [
+          1790.3316276159978,
+          1150.3316274194135,
+          15.596061446067742
+        ],
+        "direction": [
+          -0.6186365492962943,
+          -0.7664620964735496,
+          0.17269688016135545
+        ],
+        "up": [
+          0.12278778536806452,
+          0.1227877878646748,
+          0.9848075830034537
+        ],
+        "head_offset": [
+          16,
+          0,
+          12
+        ],
+        "head_direction": [
+          0.9945218365519018,
+          0.10452845483079498,
+          0
+        ],
+        "view_fraction": 1
+      }
+    },
+    {
+      "kind": "flashlight-shadow",
+      "frame": 2,
+      "count": 1,
+      "data": {
+        "mode": 2,
+        "casters": 3,
+        "offscreen_casters": 0,
+        "mask_pieces": 564,
+        "caster_snapshot": [
+          {
+            "tid": 0,
+            "class": "ShotgunGuy",
+            "health": 30,
+            "solid": true,
+            "top_left": [
+              1729.10009765625,
+              906.3797607421875,
+              15
+            ],
+            "across": [
+              -34.20017623901367,
+              11.240456581115723,
+              0
+            ],
+            "down": [
+              0,
+              0,
+              -55
+            ]
+          },
+          {
+            "tid": 0,
+            "class": "Zombieman",
+            "health": 20,
+            "solid": true,
+            "top_left": [
+              1648.2943115234375,
+              1021.940185546875,
+              10
+            ],
+            "across": [
+              33.655174255371094,
+              -29.87187957763672,
+              0
+            ],
+            "down": [
+              0,
+              0,
+              -50
+            ]
+          },
+          {
+            "tid": 0,
+            "class": "Zombieman",
+            "health": 20,
+            "solid": true,
+            "top_left": [
+              1655.150634765625,
+              1105.9356689453125,
+              14
+            ],
+            "across": [
+              17.698806762695312,
+              -35.87133026123047,
+              0
+            ],
+            "down": [
+              0,
+              0,
+              -54
+            ]
+          }
+        ],
+        "caster_coordinates": "doom-xyz",
+        "caster_snapshot_limit": 16,
+        "light_projection": [
+          1.0483289957046509,
+          0.18202821910381317,
+          -0.6975852251052856,
+          -0.6963656544685364,
+          0,
+          1.4600406885147095,
+          0.17394062876701355,
+          0.1736365407705307,
+          -1.0483289957046509,
+          0.18202821910381317,
+          -0.6975852251052856,
+          -0.6963656544685364,
+          -670.9306640625,
+          -558.0545654296875,
+          2047.648681640625,
+          2045.06884765625
+        ],
+        "light_projection_layout": "column-major-renderer-xzy",
+        "caster_snapshot_complete": true
+      }
+    },
+    {
+      "kind": "frame",
+      "frame": 2,
+      "count": 1,
+      "data": {
+        "gametic": 65,
+        "level_tic": 18,
+        "map": "MAP02",
+        "cpu_render_view_ms": 10.928001,
+        "visual_time": {
+          "scope": "main-view-owner",
+          "delta_seconds": 0,
+          "accumulated_seconds": 0.2,
+          "generation": 3,
+          "main_frame": 14,
+          "delta_valid": false,
+          "interpolation_valid": false,
+          "clamped": false,
+          "discontinuity": "pause"
+        },
+        "camera": {
+          "position": [
+            1800,
+            1160,
+            1
+          ],
+          "angles": [
+            -135,
+            -9.999999990686774,
+            0
+          ],
+          "hardware_angles": [
+            405,
+            -11.947134017944336,
+            0
+          ],
+          "fraction": 1,
+          "fov": 90
+        },
+        "settings": {
+          "vid_rendermode": 4,
+          "gl_levelmesh": false,
+          "lm_dynlights": false,
+          "gl_ubershaders": false,
+          "gl_lightprobe": true,
+          "vk_rayquery": false,
+          "cl_capfps": true,
+          "r_nointerpolate": true,
+          "gl_texture_filter": 0,
+          "gl_texture_filter_anisotropic": 0,
+          "gl_multisample": 0,
+          "gl_light_shadows": 0,
+          "gl_light_shadow_filter": 1,
+          "effective_sprite_light_mode": 2,
+          "gl_bloom": false,
+          "gl_ssao": 0,
+          "gl_tonemap": 0
+        },
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_puppets": {
+          "requested": 2,
+          "active": 2,
+          "depth_softness": 1
+        },
+        "cpu_scope": "RenderView steady-clock interval; excludes later finish/presentation",
+        "state_instrumentation": true,
+        "frame_capture_instrumentation": false,
+        "hardware_renderer": true,
+        "width": 640,
+        "height": 480,
+        "walls": 10,
+        "flats": 4,
+        "sprites": 15,
+        "decals": 0,
+        "portals": 0,
+        "vertices": 48,
+        "light_wall_considered": 59,
+        "light_wall_rendered": 34,
+        "light_flat_considered": 50,
+        "light_flat_rendered": 26,
+        "authored_lights": 60,
+        "active_lights": 60,
+        "spot_lights": 3,
+        "relief_flashlight_lights": 3,
+        "subtractive_lights": 0,
+        "additive_lights": 0,
+        "actor_light_queries": 15,
+        "actor_light_candidates": 332,
+        "actor_light_selected": 74,
+        "actor_light_filtered": 192,
+        "actor_light_duplicates": 66,
+        "actor_light_traces": 0,
+        "shadow_candidates": 16,
+        "shadow_selected": 16,
+        "shadow_dropped": 0
+      }
+    }
+  ],
+  "subset_of": "cases/work/underhalls-depth/view.renderer.json",
+  "full_raw_sha256": "733ab3a6f08fce13d15aa985c553da10f1dc7cc7f77144e28478f721d60c7076",
+  "scope": "Actual native frame/light/caster subset; complete per-draw raw is in the Actions artifact"
+}
