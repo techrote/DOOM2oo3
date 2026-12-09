@@ -14,6 +14,7 @@ import re
 import shutil
 import signal
 import statistics
+import struct
 import subprocess
 import time
 
@@ -29,6 +30,44 @@ from inspect_shadow_aperture_spirv import inspect
 SIZE = (320, 240)
 STATIC = ((0, 30), (1, 30), (1, 90), (2, 90))
 ORDER = ("original", "table", "table", "original")
+
+
+def effective_camera(camera):
+    """Compare the exact binary32 inputs accepted by the ordinary HW view API.
+
+    RenderViewpoint takes float fov; SetupView/SetViewMatrix take float XYZ
+    and FRotator hardware angles. Preserve raw binary64 values separately.
+    This does not assert that every internal double or GPU matrix was observed.
+    """
+    position = camera["position"]
+    angles = camera["angles"]
+    hardware = camera["hardware_angles"]
+    require(len(position) == len(angles) == len(hardware) == 3
+            and all(math.isfinite(value) for value in [*position, *angles, *hardware, camera["fov"]]),
+            "Invalid native camera inputs")
+    packed = struct.pack("<7f", *position, *hardware, camera["fov"])
+    values = struct.unpack("<7f", packed)
+    return {"position": list(values[:3]), "hardware_angles": list(values[3:6]),
+            "angles": list(angles), "fov": values[6], "binary32_inputs_hex": packed.hex()}
+
+
+def qualify_static_camera(frames, fov):
+    require(bool(frames), "Missing static native camera samples")
+    expected = effective_camera({"position": [0., -64., 41.], "angles": [90., 0., 0.],
+                                 "hardware_angles": [180., 0., 0.], "fov": float(fov)})
+    cameras = [{key: frame["camera"][key] for key in
+                ("position", "angles", "hardware_angles", "fov")} for frame in frames]
+    require(all(effective_camera(camera) == expected for camera in cameras),
+            "The exact binary32 view inputs or raw camera angles changed")
+    return {"effective": expected, "raw_first": cameras[0],
+            "raw_variation_frames": sum(camera != cameras[0] for camera in cameras),
+            "raw_position_bounds": [[min(camera["position"][axis] for camera in cameras),
+                                     max(camera["position"][axis] for camera in cameras)]
+                                    for axis in range(3)],
+            "raw_fov_bounds": [min(camera["fov"] for camera in cameras),
+                               max(camera["fov"] for camera in cameras)],
+            "scope": "Exact binary32 XYZ/hardware-angle/FOV inputs and exact raw yaw/pitch/roll; "
+                     "raw doubles retained, no decimal epsilon, no interpolation or cadence override"}
 
 
 def run_process(command, folder, environment, deadline):
@@ -99,9 +138,6 @@ def capture(args, name, resource_variant, softness, fov, *, timing=False):
                "+sdvk_fl_aim_pitch", "0", "+sdvk_fl_power", "100", "+sdvk_fl_range", "360",
                "+sdvk_fl_horizontal", "56", "+sdvk_fl_vertical", "56", "+fov", str(fov),
                "+crosshair", "0", "+con_notifylines", "0", "+show_messages", "false", "+use_mouse", "false",
-               # A static timing pose must not acquire sub-ULP interpolation drift.
-               # This pins pose interpolation only; both timing variants remain uncapped.
-               "+r_nointerpolate", "true" if timing else "false",
                "+cl_capfps", "false" if timing else "true", "+vid_vsync", "false", "+vid_maxfps", "0",
                "+gl_precache", "true", "+screenshot_type", "png", "+screenshot_quiet", "true", "+map", "FLCSTILL"]
     process = run_process(command, folder, environment, args.deadline)
@@ -121,14 +157,14 @@ def capture(args, name, resource_variant, softness, fov, *, timing=False):
             "Incomplete native experiment observation")
     frames = [r["data"] for r in raw["records"] if r["kind"] == "frame"]
     require(len(frames) == count, "Wrong native frame count")
-    camera = {key: frames[0]["camera"][key] for key in ("position", "angles", "fov")}
+    camera_receipt = qualify_static_camera(frames, fov)
+    camera = camera_receipt["effective"]
     for frame in frames:
         require(frame["map"] == "FLCSTILL" and (frame["width"], frame["height"]) == SIZE
                 and frame["shadow_puppets"]["active"] == 2
                 and frame["shadow_puppets"]["depth_softness"] == softness
                 and frame["settings"]["cl_capfps"] == (not timing)
-                and frame["settings"]["r_nointerpolate"] == timing
-                and {key: frame["camera"][key] for key in camera} == camera,
+                and not frame["settings"]["r_nointerpolate"],
                 "Aperture mode, pose, resolution, or timing cadence changed")
     compiled = inspect(cache / "shadercache.zdsc", args.work / f"{resource_variant}.glsl", raw_path, args.source_sha)
     counts = [m["functions"]["ShadowPuppetDepthVisibility"]["transcendentals"] for m in compiled["modules"]]
@@ -139,7 +175,7 @@ def capture(args, name, resource_variant, softness, fov, *, timing=False):
     result = {"variant": resource_variant, "base_archive_sha256": args.variants[resource_variant]["base_archive_sha256"],
               "shader_sha1": compiled["production_shader_sha1"], "camera": camera,
               "softness": softness, "frames": count, "process": process, "build": build,
-              "pose_interpolation_disabled": timing, "uncapped": timing,
+              "pose_interpolation_disabled": False, "uncapped": timing, "camera_precision": camera_receipt,
               "compiler": compiled, "compiler_scope": "Actual resource-variant compiler output; engine compile identity is shared"}
     if timing:
         values = [row["cpu_render_view_ms"] for row in frames]
