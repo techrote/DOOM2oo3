@@ -317,6 +317,7 @@ jobs:
             build/evidence-crash-replay/**/*.png
             build/evidence-crash-replay/**/*.gdb
             build/evidence-crash-replay/**/*.ini
+            build/evidence-crash-replay/**/*.zdsc
           if-no-files-found: warn
           retention-days: 14
       - name: Show bounded diagnostic stack output
