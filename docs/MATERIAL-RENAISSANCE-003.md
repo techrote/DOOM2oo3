@@ -247,27 +247,56 @@ surface gates pass within that same native run: the floor region changes
 independent surface measurements are in
 `docs/evidence/material-animation-08d-native.json`.
 
-## Compare ambient readability
+## Ambient readability and fresh default
 
-The bounded comparison driver records ambient fill 0.35, 0.50 and 0.65 in
-Entryway, Underhalls and The Factory. It keeps shadows Off, matching the fresh
-evaluator's initial enhanced preset, and holds the other material and lighting
-controls fixed. A fourth Factory shot with original presentation verifies that
-the skyline pixels remain exactly equal. Each process has a fresh configuration
-and shader cache and the existing 120-second process limit.
+Fresh enhanced games now use `gl_emitter_ambient 0.65`. Existing saved choices
+are preserved, ambient specular remains 0.35, and the menu still exposes the
+full fill control. Original presentation does not enable emitter lighting.
+The ordinary original-map capture default is also 0.65 so new review images
+represent the fresh evaluator.
+
+This choice follows the actual `1dd5a78a` Underhalls and Factory comparisons
+at 0.35, 0.50 and 0.65. Both scenes held submitted material, pipeline, sprite,
+actor and light signatures equal. At 0.65, more stone, actor and courtyard
+detail is visible while the local fixture contrast and original colours remain.
+The Factory exterior is still dark: 0.65 is the best of these tested choices,
+not a universal appearance pass. Its 7,200-pixel sky region stays exactly equal
+to original presentation at all three values.
+
+That run's Entryway comparison remains **INCOMPLETE**. The 0.35 capture reached
+level tic 56, while 0.50 and 0.65 reached tic 55. Three built-in pickup pulse
+lights changed radius and derived strength: ARMORBONUS at (176,1248,18), and
+HEALTHPOTION at (544,1568,66) and (544,1632,66). These are not inferred fixture
+lights. `FDynamicLight::Tick` advances their pulses from `Level->maptime`;
+actor freeze does not stop that clock. The light guard correctly detected the
+confound. The failed report, exact source observations, controlled scene
+statistics and visual decision are bound by
+`docs/evidence/material-ambient-1dd-native-review.json`.
+
+The bounded comparison driver keeps shadows Off, matching the fresh
+evaluator, and holds the other controls fixed. Its ambient-only fixture now
+uses the ordinary `wait 8; pause` command after positioning the camera. Each
+process retains two native state frames and requires a stopped level clock
+while game tics advance, plus equal submitted state within the two frames and
+across all three ambient values. No pulse-light fields are discarded. The
+existing HUD control hides the pause plaque; no world pixels are edited.
+Failure to establish the same clock or light state remains INCOMPLETE.
+Normal gameplay and timing captures do not use this pause fixture.
 
 ```text
 python tools/doom2_showcase/capture_material_ambient.py --engine /path/to/vkdoom --source-sha FULL_BUILD_COMMIT --iwad /path/to/doom2.wad --addons /path/to/renaissance --out /path/to/new-ambient-comparison
 ```
 
-`ambient-comparison.json` records actual Stage B settings, source/package
-hashes, matched submitted material/pipeline/actor/light samples and fixed
-pixel regions. The three comparison sheets retain actual native images.
-Region statistics describe encoded RGB values and explicitly named dark-pixel
-thresholds; they are not calibrated scene luminance or an appearance score.
-Completion means the controlled comparison was collected, with appearance
-left for review. This driver changes no production default, and the existing
-original-map capture default remains 0.38.
+Ten bounded processes cover Entryway, Underhalls and The Factory, plus an
+original Factory sky reference. Each has a fresh configuration and shader
+cache and the existing 120-second process limit. `ambient-comparison.json`
+records actual Stage B settings, source/package hashes, stopped and advancing
+native clocks, matched submitted state and fixed pixel regions. The comparison
+sheets retain native images. Region statistics describe encoded RGB and
+explicitly named dark-pixel thresholds; they are not calibrated luminance or
+an appearance score. Completion means the controlled comparison was collected.
+The revised pause fixture still needs its own successful native result; the
+earlier failed Entryway comparison is not relabelled.
 
 These controls do not establish physical-GPU flashlight correction. PR #215's
 adverse Windows evidence and the physical test stop remain in force.

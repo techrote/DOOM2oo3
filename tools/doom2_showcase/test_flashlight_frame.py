@@ -36,6 +36,8 @@ class FlashlightFrameTests(unittest.TestCase):
             self.assertGreater(receipt["checks"], 60000)
             self.assertGreater(receipt["pole_adjacent_dot_min"], .999999)
             self.assertLess(receipt["donor_pole_adjacent_dot_min"], .90)
+            self.assertLess(receipt["card_bound_old_radius"], receipt["card_bound_radius"] - 1)
+            self.assertLess(receipt["card_bound_nearest_corner"], 360)
             self.assertFalse(receipt["physical_gpu_acceptance"])
             print(result.stdout.strip())
 

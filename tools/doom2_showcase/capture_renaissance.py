@@ -259,9 +259,24 @@ def completed_view_wall_summary(data):
             "measurement": "CPU wall elapsed through normal graphics-fence completion; not GPU time or game FPS"}
 
 
+def static_pause_clock(frames):
+    """Verify the ordinary ticker stopped while two native renders completed."""
+    require(len(frames) == 2, "Paused static comparison requires two retained frames")
+    tics = [frame["level_tic"] for frame in frames]
+    game_tics = [frame["gametic"] for frame in frames]
+    require(all(isinstance(tic, int) and not isinstance(tic, bool) for tic in tics + game_tics),
+            "Paused comparison has invalid native clock values")
+    require(3 <= tics[0] <= 12 and tics[0] == tics[1] and game_tics[1] > game_tics[0],
+            "Ordinary pause did not hold the level clock while native game tics advanced")
+    return {"method": "ordinary-console-pause", "delay_console_ticks": 8,
+            "level_tic": tics[0], "retained_frames": 2}
+
+
 def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timing=False,
-            ambient=0.38):
+            ambient=0.65, pause_static=False):
     require(math.isfinite(ambient) and 0 <= ambient <= 1, "Invalid requested ambient fill")
+    require(not pause_static or (not motion and not timing),
+            "The paused clock is only available to static material comparisons")
     folder = args.out / "work" / label
     folder.mkdir(parents=True)
     packet = folder / "input.pk3"
@@ -279,7 +294,7 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
                   args.addons / "DoomII-SpritePBR.pk3",
                   args.addons / "DoomII-Emitter-Lighting.pk3"]
     require(all(p.is_file() for p in files), "Material or flashlight package missing")
-    count = args.motion_frames if motion else args.timing_frames if timing else 1
+    count = args.motion_frames if motion else args.timing_frames if timing else 2 if pause_static else 1
     width, height = args.width, args.height
     argv = [str(args.engine), "-iwad", str(args.iwad), "-file", *map(str, files), str(packet),
             "-stdout", "-nostartup", "-noautoload", "-noautoexec", "-nosound", "-nojoy",
@@ -315,6 +330,14 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
         argv += ["-sdvkobservepngs", "-playclassicinput", str(demo)]
     else:
         argv += ["+map", map_name]
+    if pause_static:
+        # Actor freeze does not stop FDynamicLight's Level->maptime pulses.
+        # Use the ordinary pause command after the camera fixture has run.
+        # Hide the normal pause plaque through the existing HUD control; the
+        # scene remains a native render with its real lights and textures.
+        pause_script = folder / "pause-static.cfg"
+        pause_script.write_text("wait 8; pause\n", encoding="ascii")
+        argv += ["+hud_toggled", "true", "+exec", str(pause_script)]
     log = args.out / "logs" / (label + ".log")
     environment = os.environ.copy()
     if args.require_software:
@@ -381,6 +404,7 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
         "observed_frames": len(frames), "capture_elapsed_seconds": round(time.monotonic() - start, 4),
         "camera_first": fixed_pose(frames[0]), "camera_last": fixed_pose(frames[-1]),
         "level_tics": [f["level_tic"] for f in frames],
+        "gametics": [f["gametic"] for f in frames],
         "shadow_requested": sorted({f["shadow_puppets"]["requested"] for f in frames}),
         "shadow_active": sorted({f["shadow_puppets"]["active"] for f in frames}),
         "physical_gpu_acceptance": False,
@@ -390,6 +414,10 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
     }
     if not motion:
         require(all(fixed_pose(f) == record["camera_first"] for f in frames), "Static camera drifted")
+    if pause_static:
+        record["static_clock"] = static_pause_clock(frames)
+        require(all(f["stage_b"] == record["stage_b"] and f["settings"] == record["settings"]
+                    for f in frames), "Paused material controls changed between native frames")
     if timing:
         require(record["shadow_requested"] == [MODES[mode]] and
                 record["shadow_active"] == [MODES[mode]],

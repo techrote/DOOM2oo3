@@ -1,5 +1,8 @@
 #include "hw_flashlightframe.h"
 #include "hw_shadowpuppetbudget.h"
+#include "hw_shadowpuppetbounds.h"
+#include "matrix.h"
+#include <array>
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>
@@ -110,6 +113,69 @@ void budgetCases()
 	}
 }
 
+std::array<double, 3> cardBoundsCases()
+{
+	// Exercise the actual special-sprite transform: unstretch, roll, restretch.
+	// The oracle is the distance to each separately transformed corner, not
+	// the candidate's choice of diagonal.
+	Matrix3x4 transform;
+	transform.MakeIdentity();
+	transform.Scale(1.f, 1.f / 1.2f, 1.f);
+	transform.Rotate(-1.f, 0.f, 0.f, 45.f);
+	transform.Scale(1.f, 1.2f, 1.f);
+	const std::array<FVector3, 4> corners = {
+		transform * FVector3(0.f, 0.f, 0.f),
+		transform * FVector3(0.f, 0.f, 64.f),
+		transform * FVector3(0.f, -64.f, 0.f),
+		transform * FVector3(0.f, -64.f, 64.f)
+	};
+	const auto center = (corners[0] + corners[1] + corners[2] + corners[3]) * 0.25f;
+	const auto across = corners[0] - corners[1]; // horizontal UV mirror
+	const auto down = corners[2] - corners[0];
+	const float radius = HWShadowPuppetCardRadius(across, down);
+	const float oldRadius = float((across + down).Length() * 0.5);
+	DVector3 farthest;
+	double maximumCornerDistance = -1;
+	for (const auto& corner : corners)
+	{
+		const auto delta = corner - center;
+		const auto distance = delta.Length();
+		if (distance > maximumCornerDistance)
+		{
+			maximumCornerDistance = distance;
+			farthest = DVector3(delta.X, delta.Y, delta.Z);
+		}
+	}
+	require(maximumCornerDistance > oldRadius + 1.0, "old one-diagonal bound misses a real transformed corner");
+	for (float flipX : {-1.f, 1.f})
+	for (float flipY : {-1.f, 1.f})
+	{
+		const float mirroredRadius = HWShadowPuppetCardRadius(across * flipX, down * flipY);
+		require(mirroredRadius == radius, "UV mirrors leave geometric radius unchanged");
+		for (const auto& corner : corners)
+			require((corner - center).Length() <= mirroredRadius + 1e-4,
+				"candidate sphere contains every independently transformed corner");
+	}
+	const FVector3 uprightAcross(64.f, 0.f, 0.f), uprightDown(0.f, -96.f, 0.f);
+	require(HWShadowPuppetCardRadius(uprightAcross, uprightDown) ==
+		float((uprightAcross + uprightDown).Length() * 0.5), "ordinary upright radius is unchanged");
+
+	// A non-edge-on card can reach the lamp even when its center is just
+	// outside the old radius-plus-extent rejection boundary.
+	const DVector3 relative = unit(farthest) * -405.0 + DVector3(5.0, 0.0, 0.0);
+	double nearestCorner = std::numeric_limits<double>::infinity();
+	for (const auto& corner : corners)
+	{
+		const auto delta = corner - center;
+		nearestCorner = std::min(nearestCorner,
+			(relative + DVector3(delta.X, delta.Y, delta.Z)).Length());
+	}
+	require(relative.Length() > 360.0 + oldRadius, "old range rejection loses the card");
+	require(nearestCorner < 360.0, "an actual card corner remains inside the light range");
+	require(relative.Length() <= 360.0 + radius, "conservative range bound retains the card");
+	return {oldRadius, radius, nearestCorner};
+}
+
 std::pair<double, double> poleSweep()
 {
 	double candidateMinimum = 1, donorMinimum = 1;
@@ -148,10 +214,14 @@ int main()
 	frameCases();
 	invalidCases();
 	budgetCases();
+	const auto cardBounds = cardBoundsCases();
 	const auto pole = poleSweep();
 	std::cout.precision(12);
 	std::cout << "{\"status\":\"PASS\",\"checks\":" << checks
 		<< ",\"pole_adjacent_dot_min\":" << pole.first
 		<< ",\"donor_pole_adjacent_dot_min\":" << pole.second
+		<< ",\"card_bound_old_radius\":" << cardBounds[0]
+		<< ",\"card_bound_radius\":" << cardBounds[1]
+		<< ",\"card_bound_nearest_corner\":" << cardBounds[2]
 		<< ",\"physical_gpu_acceptance\":false}\n";
 }

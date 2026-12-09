@@ -89,6 +89,16 @@ def submitted_signature(raw):
     return result
 
 
+def paused_submitted_signature(raw):
+    """Keep every light field and require stable state in both paused frames."""
+    signatures = [submitted_signature({"records": [row for row in raw["records"]
+                                                    if row["frame"] == frame]})
+                  for frame in (1, 2)]
+    require(signatures[0] == signatures[1],
+            "Submitted scene changed between the two paused native frames")
+    return signatures[0]
+
+
 def validate_ambient(row, requested):
     stage = row["stage_b"]
     require(stage["requested"] and abs(stage["ambient"] - requested) < 1e-6 and
@@ -124,10 +134,12 @@ def compare_rows(rows):
     for row, ambient in zip(rows, AMBIENTS):
         validate_ambient(row, ambient)
         for field in ("source_sha", "camera_first", "camera_last", "settings", "submitted_signature",
-                      "resolution", "observed_frames", "shadow_requested", "shadow_active"):
+                      "resolution", "observed_frames", "shadow_requested", "shadow_active",
+                      "static_clock", "level_tics"):
             require(row[field] == rows[0][field], f"Ambient comparison changed {field}")
     return {"ambient_values": list(AMBIENTS), "images": [row["image"] for row in rows],
             "controlled_submitted_state": rows[0]["submitted_signature"],
+            "controlled_level_clock": rows[0]["static_clock"],
             "pixel_regions": [row["pixel_regions"] for row in rows],
             "scope": "Readability statistics for owner review; no appearance threshold or performance claim"}
 
@@ -137,7 +149,7 @@ def sheet(out, scene, rows):
     draw = ImageDraw.Draw(image)
     for index, row in enumerate(rows):
         x = index * 640
-        draw.text((x + 10, 8), f"{scene} / ambient {row['requested_ambient']:.2f} / shadows Off", fill="white")
+        draw.text((x + 10, 8), f"{scene} / ambient {row['requested_ambient']:.2f} / shadows Off / paused tic {row['static_clock']['level_tic']}", fill="white")
         with Image.open(out / row["image"]) as native:
             image.paste(native.convert("RGB"), (x, 28))
     path = out / "stills" / f"{scene}-ambient.png"
@@ -163,23 +175,23 @@ def run(args):
     for name in ("work", "logs", "stills"):
         (args.out / name).mkdir()
     directory = wad_directory(args.iwad.read_bytes())
-    report = {"schema": "doom2oo3-ambient-comparison/v1", "status": "INCOMPLETE",
+    report = {"schema": "doom2oo3-ambient-comparison/v2", "status": "INCOMPLETE",
               "started_utc": datetime.now(timezone.utc).isoformat(), "source_sha": args.source_sha,
               "software_driver": driver, "inputs": inputs, "ambient_values": list(AMBIENTS),
               "cases": {}, "scenes": {}, "failures": [], "physical_gpu_acceptance": False,
-              "scope": "Ten bounded native stills: three ambient choices on three original maps and one matched Factory sky reference. No production default changes, appearance acceptance or renderer performance measurement."}
+              "scope": "Ten bounded native stills, each verified by two ordinary paused-clock frames: three ambient choices on three original maps and one matched Factory sky reference. No appearance acceptance or renderer performance measurement."}
 
     def save():
         (args.out / "ambient-comparison.json").write_text(json.dumps(report, indent=2) + "\n")
 
     def attempt(label, map_name, pose, mode, ambient):
         try:
-            row = capture(args, label, map_name, pose, mode, ambient=ambient)
+            row = capture(args, label, map_name, pose, mode, ambient=ambient, pause_static=True)
             row["requested_ambient"] = ambient
             raw = json.loads((args.out / "work" / label / "view.renderer.json").read_text())
             if mode != "original":
                 validate_ambient(row, ambient)
-                row["submitted_signature"] = submitted_signature(raw)
+                row["submitted_signature"] = paused_submitted_signature(raw)
             report["cases"][label] = row
             print(label, "CAPTURED", flush=True)
             return row
@@ -204,7 +216,7 @@ def run(args):
             report["scenes"][scene] = compare_rows(rows)
             report["scenes"][scene]["comparison_image"] = sheet(args.out, scene, rows)
             if scene == "factory":
-                original = attempt("factory-original-reference", map_name, pose, "original", 0.38)
+                original = attempt("factory-original-reference", map_name, pose, "original", 0.65)
                 require(original is not None, "Factory original reference did not complete")
                 checks = [compare_factory_sky(args.out, original, row) for row in rows]
                 require(all(check["mean_absolute_rgb_delta"] == [0, 0, 0] for check in checks),
