@@ -16,6 +16,9 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
     output.mkdir(parents=True)
     selected = set(source.rglob("*.log")) | set(source.rglob("*.gif"))
     selected.update((source / "ambient" / "stills").glob("*-ambient.png"))
+    comparison = source / "resources" / "resource-lifecycle.png"
+    if comparison.is_file():
+        selected.add(comparison)
     selected.update(path for path in source.rglob("*.json") if not path.name.endswith(".renderer.json"))
     folders = {source, *(p for p in source.rglob("*") if p.is_dir() and not p.is_symlink())}
     for folder in folders:
@@ -44,6 +47,7 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
                           ("animation", "animation-qualification.json"),
                           ("aperture", "aperture-experiment.json"),
                           ("ambient", "ambient-comparison.json"),
+                          ("resources", "resource-lifecycle-qualification.json"),
                           ("validation", "validation-qualification.json"), ("lifecycle", "lifecycle-qualification.json")):
         path = source / label / report
         status[label] = json.loads(path.read_text()).get("status", "INCOMPLETE") if path.is_file() else "MISSING"
@@ -54,13 +58,42 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
                "oversize_files_retained_only_in_artifact": omitted,
                "raw_state_and_all_frames": "Retained in the corresponding Actions artifact"}
     (output / "publication.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    (output / "README.md").write_text(
-        "# Focused native evidence\n\n" + f"Source: {source_sha}\n\n" +
-        f"Capture outcomes: {json.dumps(status)}. Physical GPU acceptance: **pending**.\n\n" +
-        "PNG images are unchanged native captures or explicitly labelled diagnostic differences. " +
-        "Only the first, middle and last PNG in each capture folder are retained here. " +
-        "The GIF is a fixed-rate preview, not a frame-time measurement. All frames, raw state " +
-        "and adverse results remain in the Actions artifact. No game input or fixture PK3 is included.\n")
+    lines = ["# Focused native evidence", "", f"Source: `{source_sha}`", "",
+             "Physical GPU acceptance: **pending**. Completed components do not erase a failed "
+             "containing attempt. Exact outcomes and unchanged file hashes are in "
+             "[publication.json](publication.json).", "",
+             "| Component | Native outcome | Receipt |",
+             "| --- | --- | --- |"]
+    names = {"flashlight": ("Presented flashlight and caster lifecycle", "manifest.json"),
+             "materials": ("Material emission and restoration", "emission-qualification.json"),
+             "animation": ("Lava and fire animation", "animation-qualification.json"),
+             "validation": ("Active core Vulkan validation", "validation-qualification.json"),
+             "lifecycle": ("Save/load and map ownership", "lifecycle-qualification.json"),
+             "resources": ("Sampler, shadow-mode and resize lifecycle", "resource-lifecycle-qualification.json"),
+             "ambient": ("Matched ambient alternatives", "ambient-comparison.json"),
+             "aperture": ("Nonshipping aperture experiment", "aperture-experiment.json")}
+    for key, (title, filename) in names.items():
+        link = f"[report]({key}/{filename})" if (output / key / filename).is_file() else "Missing"
+        lines.append(f"| {title} | {status[key]} | {link} |")
+    lines += ["", "## Native visual comparisons", "",
+              "Comparison sheets add labels and may resize panes for review. Underlying native "
+              "PNGs are retained unchanged. The GIF uses a fixed preview rate, not real-time "
+              "playback or frame-time measurement.", ""]
+    for path in sorted((output / "ambient" / "stills").glob("*-ambient.png")):
+        lines += [f"### {path.stem.removesuffix('-ambient').title()} ambient fill", "",
+                  f"![Native ambient alternatives](ambient/stills/{path.name})", ""]
+    resource_sheet = output / "resources" / "resource-lifecycle.png"
+    if resource_sheet.is_file():
+        lines += ["### Ordinary resource changes", "",
+                  "![Native filter, shadow and resize phases](resources/resource-lifecycle.png)", ""]
+    motion = output / "flashlight" / "motion" / "motion-preview.gif"
+    if motion.is_file():
+        lines += ["### Presented flashlight motion", "",
+                  "![Sampled native flashlight motion](flashlight/motion/motion-preview.gif)", ""]
+    lines += ["All native frames, raw state and adverse logs remain in the corresponding Actions "
+              "artifact. Sparse keyframes and the explicitly selected comparison sheets are retained "
+              "here. No game input, material pack or fixture PK3 is included.", ""]
+    (output / "README.md").write_text("\n".join(lines), encoding="utf-8")
     return receipt
 
 

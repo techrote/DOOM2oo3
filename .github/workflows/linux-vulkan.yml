@@ -470,6 +470,20 @@ jobs:
             --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
             --addons build/capture-addons --out build/evidence-focused/lifecycle \
             --source-sha "$SOURCE_SHA" > build/evidence-focused/lifecycle-driver.log 2>&1
+      - name: Qualify native sampler, shadow-mode and resize lifecycle
+        id: resources
+        continue-on-error: true
+        run: |
+          doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
+          test -n "$doom_lvp_icd"
+          test "$(printf '%s\n' "$doom_lvp_icd" | wc -l)" -eq 1
+          export VK_DRIVER_FILES="$doom_lvp_icd"
+          export LD_LIBRARY_PATH="$PWD/build/runtime/lib"
+          xvfb-run -a -s '-screen 0 1024x768x24 -nolisten tcp' timeout --kill-after=10s 150s \
+            /usr/bin/python3 tools/doom2_showcase/capture_resource_lifecycle.py \
+            --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
+            --addons build/capture-addons --out build/evidence-focused/resources \
+            --source-sha "$SOURCE_SHA" > build/evidence-focused/resources-driver.log 2>&1
       - name: Retain actual generated material coverage
         if: always()
         run: |
@@ -558,6 +572,7 @@ jobs:
           VALIDATION: ${{ steps.validation.outcome }}
           SHADER_AUDIT: ${{ steps.shader_audit.outcome }}
           LIFECYCLE: ${{ steps.lifecycle.outcome }}
+          RESOURCES: ${{ steps.resources.outcome }}
           AMBIENT: ${{ steps.ambient.outcome }}
         run: |
           test "$FLASHLIGHT" = success
@@ -566,6 +581,7 @@ jobs:
           test "$VALIDATION" = success
           test "$SHADER_AUDIT" = success
           test "$LIFECYCLE" = success
+          test "$RESOURCES" = success
           test "$AMBIENT" = success
 
   result:

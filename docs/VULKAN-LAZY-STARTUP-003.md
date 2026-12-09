@@ -58,8 +58,24 @@ material/shadow policy.
 
 ## Qualification boundary
 
-At this source checkpoint the missing initialization is confirmed by source
-inspection. Native replay of the corrected executable is still required to
-establish that it resolves the observed crash. The historical failure receipt
-is not overwritten. The PR #215 physical flashlight stop and owner acceptance
-remain **HOLD**; software Vulkan evidence cannot satisfy them.
+The corrected executable at `08d53a2dfa401cc34306774b61361c7d378fbe7f`
+completed all four previously crashing enhanced Depth motion sequences on
+hosted software Vulkan: Entryway movement, the Entryway door, the Underhalls
+switch, and Factory movement. Each sequence completed all 96 requested frames.
+The same-input original and enhanced captures shared 626 recorded game tics
+(161, 135, 148, and 182 respectively), with zero mismatches in the recorded
+player position, health, ammunition, and weapon, or the sorted monster/shootable
+actor position, health, frame, and state tics. This is bounded gameplay evidence
+for these inputs; it is not exhaustive gameplay equivalence.
+
+The [exact-source report](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003/08d53a2dfa401cc34306774b61361c7d378fbe7f/run-48203775196-attempt-1/report.json)
+retains both the completed motion results and its two separate Factory sky
+oracle failures. Those failures do not describe native crashes: the original
+predicate rejected the engine's untextured sky-cap effect alongside its normal
+unlit sky effect. Neither that report nor any historical crash receipt is
+rewritten as a pass.
+
+This native result supports the fixed-slot initialization correction for the
+observed non-precached startup failure on llvmpipe. The PR #215 physical
+flashlight stop and owner acceptance remain **HOLD**; software Vulkan evidence
+cannot satisfy them.
