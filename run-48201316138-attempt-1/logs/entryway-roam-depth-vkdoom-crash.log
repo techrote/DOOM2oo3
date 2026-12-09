@@ -1,0 +1,30 @@
+*** Fatal Error ***
+Address not mapped to object (signal 11)
+Address: (nil)
+
+System: Linux ip-10-0-138-146 7.0.0-1018-aws #19~24.04.1-Ubuntu SMP PREEMPT Thu Nov 12 17:17:32 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+VKDoom version 12b9911 (12b99114e3ce13e4c9cc12c312d5f61a69d3ff01)
+Command line: /home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom -iwad /home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad -stdout -nostartup -noautoload -noautoexec -nosound -nojoy -rngseed 2003 -config /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-roam-depth/clean.ini -savedir /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-roam-depth -window -width 640 -height 480 -sdvkobserve /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-roam-depth/view -sdvkobservemode frames -sdvkobservecache /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-roam-depth/application-cache -sdvkobservewarmup 4 -sdvkobserveframes 96 -sdvkobservequit +vid_rendermode 4 +vid_setsize 640 480 +gl_levelmesh false +gl_ubershaders false +gl_raytrace false +gl_multisample 0 +gl_light_shadows 0 +gl_ssao 0 +gl_bloom false +gl_texture_filter 0 +gl_lights true +gl_pbr_emission true +gl_spritelight 2 +r_actorspriteshadow 0 +gl_world_relief true +gl_sprite_lighting_relief true +gl_emitter_lighting true +gl_emitter_ambient 0.38 +gl_emitter_ambient_specular 0.35 +gl_shadow_puppets 2 +gl_shadow_puppet_softness 1 +sdvk_fl_offset_x 16 +sdvk_fl_offset_y 0 +sdvk_fl_offset_z 12 +sdvk_fl_horizontal 68 +sdvk_fl_vertical 56 +sdvk_fl_range 540 +cl_capfps true +vid_maxfps 0 +vid_vsync false +r_drawplayersprites true +crosshair 0 +screenblocks 12 +con_notifylines 0 +show_messages false +screenshot_type png +screenshot_quiet true -sdvkobservepngs -playclassicinput /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-roam-depth/input.lmp -file /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3 /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-NormalPBR.pk3 /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-SpritePBR.pk3 /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-Emitter-Lighting.pk3 /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-roam-depth/input.pk3
+Wad 0: vkdoom.pk3
+Wad 1: game_support.pk3
+Wad 2: doom2.wad
+Wad 3: lights.pk3
+Wad 4: brightmaps.pk3
+Wad 5: game_widescreen_gfx.pk3
+Wad 6: Local-Flashlight.pk3
+Wad 7: DoomII-NormalPBR.pk3
+Wad 8: DoomII-SpritePBR.pk3
+Wad 9: DoomII-Emitter-Lighting.pk3
+Wad 10: input.pk3
+
+Current map: MAP01
+
+viewx = -96.000000
+viewy = 784.000000
+viewz = 97.000000
+viewangle = 90.000000
+
+VKDoom 12b9911 - 2026-12-09 01:02:05 +0000 - SDL version
+Compiled on Dec  9 2026
+
