@@ -247,6 +247,83 @@ jobs:
           test "$CAPTURE" = success
 
 
+  crash-replay:
+    name: Historical 193 native crash replay under external debugger
+    if: >-
+      (github.event_name == 'pull_request' &&
+       github.event.pull_request.head.repo.full_name == github.repository &&
+       github.head_ref == 'renaissance/dynamic-lighting-003') ||
+      (github.event_name == 'workflow_dispatch' &&
+       github.ref_name == 'renaissance/dynamic-lighting-003')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    env:
+      REPLAY_RENDERER_SHA: 193173dc952bbda06d527df20a570951cac7d026
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 16233557622
+          run-id: 48193894621
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/replay-runtime-artifacts
+          merge-multiple: true
+      - name: Verify the historical runtime independently of the harness source
+        run: |
+          (cd build/replay-runtime-artifacts && sha256sum --check linux-runtime.tar.sha256)
+          mkdir -p build/replay-runtime build/evidence-crash-replay
+          tar -xf build/replay-runtime-artifacts/linux-runtime.tar -C build/replay-runtime
+          test "$(cat build/replay-runtime/source-sha)" = "$REPLAY_RENDERER_SHA"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          printf 'Historical renderer: %s\nCurrent diagnostic harness: %s\nThis replay does not qualify the current renderer.\n' "$REPLAY_RENDERER_SHA" "$SOURCE_SHA" > build/evidence-crash-replay/SOURCE.txt
+      - name: Install software Vulkan and debugger
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y mesa-vulkan-drivers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy gdb
+      - name: Generate private source-bound replay materials
+        run: |
+          mkdir -p build/input
+          curl --fail --location --connect-timeout 20 --max-time 90 --retry 2 -o build/input/doom2.wad https://raw.githubusercontent.com/techronomicon-labs/Doom2OO3/7c4a717dc9541beb1b72bf3c7c76dfa8165da634/assets/wads/doom2.wad
+          printf '%s\n' '31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab  build/input/doom2.wad' | sha256sum --check
+          timeout --kill-after=10s 300s /usr/bin/python3 tools/doom2_showcase/build.py --doom2 build/input/doom2.wad --out build/capture-addons --material-profile renaissance --relief --sprite-relief --emitter-lighting --emissive-surfaces > build/evidence-crash-replay/material-generation.log 2>&1
+      - name: Catch native faults before the SDL crash handler
+        id: replay
+        continue-on-error: true
+        run: |
+          doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
+          test -n "$doom_lvp_icd"
+          test "$(printf '%s\n' "$doom_lvp_icd" | wc -l)" -eq 1
+          export VK_DRIVER_FILES="$doom_lvp_icd"
+          export LD_LIBRARY_PATH="$PWD/build/replay-runtime/lib"
+          xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' timeout --kill-after=10s 600s \
+            /usr/bin/python3 tools/ci/debug_original_motion.py \
+            --engine build/replay-runtime/vkdoom --iwad build/input/doom2.wad \
+            --addons build/capture-addons --out build/evidence-crash-replay/cases \
+            --source-sha "$REPLAY_RENDERER_SHA" --require-software \
+            > build/evidence-crash-replay/driver.log 2>&1
+      - name: Retain historical crash stacks and negative controls
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: crash-replay-193-${{ env.SOURCE_SHA }}-${{ github.run_attempt }}
+          path: |
+            build/evidence-crash-replay/**/*.json
+            build/evidence-crash-replay/**/*.log
+            build/evidence-crash-replay/**/*.txt
+            build/evidence-crash-replay/**/*.png
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Show bounded diagnostic stack output
+        if: always()
+        run: |
+          if test -f build/evidence-crash-replay/driver.log; then tail -n 240 build/evidence-crash-replay/driver.log; fi
+          printf 'Historical renderer193 replay outcome: %s\nHarness source: %s\nCurrent renderer qualification: NOT PROVIDED by this diagnostic job.\n' '${{ steps.replay.outcome }}' "$SOURCE_SHA" >> "$GITHUB_STEP_SUMMARY"
+
   focused-native:
     name: Native flashlight continuity and material emission
     needs: build
