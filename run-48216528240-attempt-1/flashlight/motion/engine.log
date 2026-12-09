@@ -1,0 +1,118 @@
+ALSA lib seq_hw.c:528:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
+VKDoom 4f34987 - 2026-12-09 02:52:27 +0000 - SDL version
+Compiled on Dec  9 2026
+
+OS: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure on x86_64
+ShadeDoomVK 0.1.0-dev
+Commit: 4f3498758848afb309c7513375b65bc800cf912f
+Working tree: clean
+Git description: 4f34987
+VKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0
+PF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71
+D_DoomInit: Static RNGseed 2002 set.
+W_Init: Init WADfiles.
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom.pk3, 721 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/game_support.pk3, 3308 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad, 2928 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/lights.pk3, 7 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/brightmaps.pk3, 499 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/game_widescreen_gfx.pk3, 214 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3, 6 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3, 12 lumps
+Using video driver x11
+Number of detected displays 1 .
+Creating window [512x384] on adapter 0
+Vulkan device: llvmpipe (LLVM 20.1.2, 256 bits)
+Vulkan device type: cpu
+Vulkan version: 1.4.318 (api) 25.2.8 (driver)
+Resolution: 320 x 240
+S_Init: Setting up sound.
+I_Init: Setting up machine state.
+CPU Vendor ID: AuthenticAMD
+  Name: AMD EPYC 9V74 80-Core Processor 
+  Family 25 (25), Model 17, Stepping 1
+  Features: SSE2 SSE3 SSSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512 F16C FMA3 BMI1 BMI2 HyperThreading
+V_Init: allocate screen.
+ST_Init: Init startup screen.
+Checking cmd-line parameters...
+S_InitData: Load sound definitions.
+G_ParseMapInfo: Load map definitions.
+Texman.Init: Init texture manager.
+ParseTeamInfo: Load team definitions.
+LoadActors: Load actor definitions.
+script parsing took 349.33 ms
+R_Init: Init Doom refresh subsystem.
+DecalLibrary: Load decals.
+M_Init: Init menus.
+P_Init: Init Playloop state.
+ParseSBarInfo: Loading custom status bar definition.
+D_CheckNetGame: Checking network game status.
+player 1 of 1 (1 nodes)
+
+----------------------------------------
+
+FLCMOVE - Uncapped moving flashlight
+
+FLC_MOTION tic=0 actor=(-20.00000,-32.00000,0.00000) pawn=(0.00000,-64.00000,-0.00000)
+SDVK observation armed: state frames=32 warmup=42; /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/motion/frame.renderer.json
+FLC_MOTION tic=1 actor=(-19.90000,-32.00000,0.00000) pawn=(0.12000,-64.00000,-0.00000)
+FLC_MOTION tic=2 actor=(-19.80075,-31.98781,0.00000) pawn=(0.23934,-63.98746,-0.00000)
+FLC_MOTION tic=3 actor=(-19.70372,-31.96362,0.00000) pawn=(0.35672,-63.96251,-0.00000)
+FLC_MOTION tic=4 actor=(-19.61036,-31.92778,0.00000) pawn=(0.47085,-63.92543,-0.00000)
+FLC_MOTION tic=5 actor=(-19.52206,-31.88084,0.00000) pawn=(0.58047,-63.87662,-0.00000)
+FLC_MOTION tic=6 actor=(-19.44015,-31.82348,0.00000) pawn=(0.68440,-63.81662,-0.00000)
+FLC_MOTION tic=7 actor=(-19.36583,-31.75657,0.00000) pawn=(0.78148,-63.74608,-0.00000)
+FLC_MOTION tic=8 actor=(-19.30023,-31.68110,0.00000) pawn=(0.87066,-63.66579,-0.00000)
+FLC_MOTION tic=9 actor=(-19.24431,-31.59819,0.00000) pawn=(0.95095,-63.57661,-0.00000)
+FLC_MOTION tic=10 actor=(-19.19891,-31.50909,0.00000) pawn=(1.02148,-63.47953,-0.00000)
+FLC_MOTION tic=11 actor=(-19.16471,-31.41512,0.00000) pawn=(1.08148,-63.37560,-0.00000)
+FLC_MOTION tic=12 actor=(-19.14221,-31.31768,0.00000) pawn=(1.13029,-63.26598,-0.00000)
+FLC_MOTION tic=13 actor=(-19.13176,-31.21823,0.00000) pawn=(1.16738,-63.15185,-0.00000)
+FLC_MOTION tic=14 actor=(-19.13350,-31.11825,0.00000) pawn=(1.19232,-63.03447,-0.00000)
+FLC_MOTION tic=15 actor=(-19.14742,-31.01922,0.00000) pawn=(1.20487,-62.91513,-0.00000)
+FLC_MOTION tic=16 actor=(-19.17330,-30.92263,0.00000) pawn=(1.20487,-62.79513,-0.00000)
+FLC_MOTION tic=17 actor=(-19.21076,-30.82991,0.00000) pawn=(1.19232,-62.67579,-0.00000)
+FLC_MOTION tic=18 actor=(-19.25925,-30.74245,0.00000) pawn=(1.16738,-62.55841,-0.00000)
+FLC_MOTION tic=19 actor=(-19.31802,-30.66155,0.00000) pawn=(1.13029,-62.44428,-0.00000)
+FLC_MOTION tic=20 actor=(-19.38622,-30.58841,0.00000) pawn=(1.08148,-62.33466,-0.00000)
+FLC_MOTION tic=21 actor=(-19.46283,-30.52413,0.00000) pawn=(1.02148,-62.23074,-0.00000)
+FLC_MOTION tic=22 actor=(-19.54670,-30.46967,0.00000) pawn=(0.95095,-62.13365,-0.00000)
+FLC_MOTION tic=23 actor=(-19.63657,-30.42583,0.00000) pawn=(0.87066,-62.04448,-0.00000)
+FLC_MOTION tic=24 actor=(-19.73113,-30.39327,0.00000) pawn=(0.78148,-61.96418,-0.00000)
+FLC_MOTION tic=25 actor=(-19.82894,-30.37248,0.00000) pawn=(0.68440,-61.89365,-0.00000)
+FLC_MOTION tic=26 actor=(-19.92856,-30.36377,0.00000) pawn=(0.58047,-61.83365,-0.00000)
+FLC_MOTION tic=27 actor=(-20.02850,-30.36726,0.00000) pawn=(0.47085,-61.78484,-0.00000)
+FLC_MOTION tic=28 actor=(-20.12727,-30.38290,0.00000) pawn=(0.35672,-61.74776,-0.00000)
+FLC_MOTION tic=29 actor=(-20.22339,-30.41046,0.00000) pawn=(0.23934,-61.72281,-0.00000)
+FLC_MOTION tic=30 actor=(-20.31545,-30.44954,0.00000) pawn=(0.12000,-61.71026,-0.00000)
+FLC_MOTION tic=31 actor=(-20.40205,-30.49954,0.00000) pawn=(0.00000,-61.71026,-0.00000)
+FLC_MOTION tic=32 actor=(-20.48191,-30.55972,0.00000) pawn=(-0.11934,-61.72281,-0.00000)
+FLC_MOTION tic=33 actor=(-20.55385,-30.62919,0.00000) pawn=(-0.23672,-61.74776,-0.00000)
+FLC_MOTION tic=34 actor=(-20.61678,-30.70690,0.00000) pawn=(-0.35085,-61.78484,-0.00000)
+FLC_MOTION tic=35 actor=(-20.66977,-30.79170,0.00000) pawn=(-0.46047,-61.83365,-0.00000)
+FLC_MOTION tic=36 actor=(-20.71203,-30.88234,0.00000) pawn=(-0.56440,-61.89365,-0.00000)
+FLC_MOTION tic=37 actor=(-20.74293,-30.97744,0.00000) pawn=(-0.66148,-61.96418,-0.00000)
+FLC_MOTION tic=38 actor=(-20.76201,-31.07560,0.00000) pawn=(-0.75066,-62.04448,-0.00000)
+FLC_MOTION tic=39 actor=(-20.76899,-31.17536,0.00000) pawn=(-0.83095,-62.13365,-0.00000)
+FLC_MOTION tic=40 actor=(-20.76376,-31.27522,0.00000) pawn=(-0.90148,-62.23074,-0.00000)
+FLC_MOTION tic=41 actor=(-20.74639,-31.37370,0.00000) pawn=(-0.96148,-62.33466,-0.00000)
+FLC_MOTION tic=42 actor=(-20.71715,-31.46933,0.00000) pawn=(-1.01029,-62.44428,-0.00000)
+FLC_MOTION tic=43 actor=(-20.67648,-31.56069,0.00000) pawn=(-1.04738,-62.55841,-0.00000)
+FLC_MOTION tic=44 actor=(-20.62498,-31.64641,0.00000) pawn=(-1.07232,-62.67579,-0.00000)
+FLC_MOTION tic=45 actor=(-20.56341,-31.72521,0.00000) pawn=(-1.08487,-62.79513,-0.00000)
+FLC_MOTION tic=46 actor=(-20.49270,-31.79592,0.00000) pawn=(-1.08487,-62.91513,-0.00000)
+FLC_MOTION tic=47 actor=(-20.41390,-31.85748,0.00000) pawn=(-1.07232,-63.03447,-0.00000)
+FLC_MOTION tic=48 actor=(-20.32818,-31.90899,0.00000) pawn=(-1.04738,-63.15185,-0.00000)
+FLC_MOTION tic=49 actor=(-20.23683,-31.94966,0.00000) pawn=(-1.01029,-63.26598,-0.00000)
+FLC_MOTION tic=50 actor=(-20.14120,-31.97890,0.00000) pawn=(-0.96148,-63.37560,-0.00000)
+FLC_MOTION tic=51 actor=(-20.04272,-31.99626,0.00000) pawn=(-0.90148,-63.47953,-0.00000)
+FLC_MOTION tic=52 actor=(-19.94285,-32.00150,0.00000) pawn=(-0.83095,-63.57661,-0.00000)
+FLC_MOTION tic=53 actor=(-19.84310,-31.99452,0.00000) pawn=(-0.75066,-63.66579,-0.00000)
+FLC_MOTION tic=54 actor=(-19.74493,-31.97544,0.00000) pawn=(-0.66148,-63.74608,-0.00000)
+FLC_MOTION tic=55 actor=(-19.64983,-31.94454,0.00000) pawn=(-0.56440,-63.81662,-0.00000)
+FLC_MOTION tic=56 actor=(-19.55920,-31.90228,0.00000) pawn=(-0.46047,-63.87662,-0.00000)
+FLC_MOTION tic=57 actor=(-19.47439,-31.84928,0.00000) pawn=(-0.35085,-63.92543,-0.00000)
+FLC_MOTION tic=58 actor=(-19.39668,-31.78635,0.00000) pawn=(-0.23672,-63.96251,-0.00000)
+FLC_MOTION tic=59 actor=(-19.32721,-31.71442,0.00000) pawn=(-0.11934,-63.98746,-0.00000)
+FLC_MOTION tic=60 actor=(-19.26703,-31.63455,0.00000) pawn=(0.00000,-64.00000,-0.00000)
+SDVK_OBSERVATION_COLLECTED: /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/motion/frame.renderer.json

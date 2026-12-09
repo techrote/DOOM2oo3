@@ -1,0 +1,29 @@
+{
+  "schema": "doom2oo3-resource-lifecycle/v1",
+  "status": "FAIL",
+  "source_sha": "4f3498758848afb309c7513375b65bc800cf912f",
+  "physical_gpu_acceptance": false,
+  "performance_samples": false,
+  "scope": "Ordinary filter 0/6/0, Off/Stencil/Depth and 640x480/800x600/640x480, static source-derived PBR wall",
+  "synchronization_validation_requested": true,
+  "inputs": {
+    "doom2.wad": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "vkdoom": "5324643f21b21dfa41012ff63bfffe173978925365927e894250875001188793",
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "846221880e25e1aff0a3202250204e679ddc901b3f14f2bdcb19464e57013add"
+  },
+  "software_preflight": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "icd_sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398",
+    "threads": "2"
+  },
+  "fixture_sha256": "7283ac16cceb971867e0e57051c0cb7dbce92bcb0dc8874f25c7910ea6cde330",
+  "console_commands": "echo D2R_PHASE initial; wait 48; gl_texture_filter 6; echo D2R_PHASE filtered; wait 6; gl_texture_filter 0; echo D2R_PHASE filter-restored; wait 6; gl_shadow_puppets 1; echo D2R_PHASE stencil; wait 6; gl_shadow_puppets 2; echo D2R_PHASE depth; wait 6; vid_setsize 800 600; echo D2R_PHASE resized; wait 6; vid_setsize 640 480; echo D2R_PHASE size-restored; wait 6; gl_shadow_puppets 1; echo D2R_PHASE stencil-restored; wait 6; gl_shadow_puppets 0; echo D2R_PHASE off-restored\n",
+  "process": {
+    "returncode": 0,
+    "timed_out": false,
+    "wall_seconds": 19.559386147999987
+  },
+  "error": "A lifecycle phase has fewer than two completed native frames"
+}
