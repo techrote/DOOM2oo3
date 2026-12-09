@@ -115,7 +115,7 @@ std::pair<double, double> poleSweep()
 	double candidateMinimum = 1, donorMinimum = 1;
 	DVector3 previous{}, donorPrevious{};
 	bool first = true;
-	// Cross both old |pitch|=acos(.98) basis switches and the exact pole.
+	// Cross both old |pitch|=asin(.98) basis switches and the exact pole.
 	// The camera-independent trigonometric oracle demands a continuous roll.
 	for (int step = -10000; step <= 10000; ++step)
 	{

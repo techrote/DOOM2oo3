@@ -21,7 +21,8 @@ playtest in #215. Neither that PR nor issue #204 is closed by this work.
   second competing copy of #215's four-caster SSBO path. The donor's reported
   Windows tests remain donor evidence; they do not qualify this candidate.
 - The donor still switched its depth-projection up axis at
-  `abs(forward.y) = 0.98`. A smoothly pitching lamp could abruptly rotate the
+  `abs(forward.y) = 0.98` (about 78.52 degrees of untrimmed pitch). A smoothly
+  pitching lamp could abruptly rotate the
   depth texel grid. The candidate carries the presented head-up vector through
   the same optical frame and projects it perpendicular to the beam. The basis
   remains continuous at steep pitches and through vertical. No simulation
