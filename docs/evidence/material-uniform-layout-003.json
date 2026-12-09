@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "status": "PASS_CPU_LAYOUT_AND_STREAM_ONLY",
+  "production_source": "15faf491df344ca7d2bd8bc038522ebc7d4aca93",
+  "source_sha256": {
+    "src/common/rendering/hwrenderer/data/hw_surfaceuniforms.h": "314b4753851e3a1f62325e4f2e6ad7f5b40d3a47a142e89e1f8087fa128ffa38",
+    "wadsrc/static/shaders/binding_struct_definitions.glsl": "8fe250f256f0ce14ff6496ea13fd6831515f907088f407e9a3b605ac532b35d2",
+    "src/common/rendering/vulkan/buffers/vk_rsbuffers.cpp": "96c43937d52c3641d7dd9d79f945dae13027fe8d6ea1bb1229b3c1eaa5709253",
+    "src/common/rendering/vulkan/buffers/vk_rsbuffers.h": "b0c41b337493513c92d17081483ed599e3819f359d63b79552f9e558a51b44e1",
+    "src/common/rendering/vulkan/shaders/vk_shader.h": "d3ff925e925981bb82483f13a19b8c5d2674946107c67039975fc97d6eae1ee1",
+    "src/common/rendering/vulkan/shaders/vk_shader.cpp": "1a3d1c29495358cb39797c0be733979dd55e60e74748fde30faca02c4d38d0e8",
+    "src/common/rendering/vulkan/descriptorsets/vk_descriptorset.cpp": "c92b05d64f9c0554013868e798c1cf929cbc06f8a6b9398d707ad0d2bbea6689",
+    "src/common/rendering/vulkan/vk_levelmesh.cpp": "4688c3f2bb6ed5aecfe92dfb1e3c011017b0af1e8bf1d77b6027cc7da6e27068",
+    "src/common/rendering/vulkan/vk_renderstate.cpp": "11e3a584d43ff842e398dd391866bee9150d60ed976f28e8561bc4bc0ea8d3f8",
+    "src/common/rendering/vulkan/commands/vk_commandbuffer.cpp": "7fe4a57e9519b2a024100da623bd612e8e6002a57d9716f117646584f9beab9a"
+  },
+  "test": "tools/doom2_showcase/test_material_profile_io.py",
+  "command": [
+    "python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tools/doom2_showcase",
+    "-p",
+    "test_material_profile_io.py",
+    "-v"
+  ],
+  "completed_checks": 3,
+  "surface_bytes": 560,
+  "emission_offset_bytes": 544,
+  "receiver_identity_offset_bytes": 412,
+  "rows_per_uniform_block": 117,
+  "uniform_descriptor_range_bytes": 65520,
+  "allocated_stream_blocks": 300,
+  "usable_stream_blocks_existing_policy": 298,
+  "usable_rows_before_wait_and_reset": 34866,
+  "alignments_tested_bytes": [
+    16,
+    64,
+    256,
+    4096
+  ],
+  "successful_row_writes": 278932,
+  "explicit_recycles_tested": 8,
+  "production_methods_compiled": [
+    "VkStreamBuffer::NextStreamDataBlock",
+    "VkSurfaceUniformsBufferWriter::Write",
+    "VkSurfaceUniformsBufferWriter::Reset"
+  ],
+  "assertions": [
+    "All GLSL SurfaceUniforms scalar/vector members match CPU offsets and final stride",
+    "Default/zero/restored emission uploads are1/0/1",
+    "Each submitted index is below117",
+    "Each dynamic offset obeys configured alignment",
+    "Every descriptor range stays within allocated buffer",
+    "Every copied row matches its source bytes",
+    "Prefix/suffix allocation guards remain unchanged",
+    "Each failed allocation requires reset at the expected full-stream boundary"
+  ],
+  "reviewed_resource_paths": [
+    "Immediate allocation and descriptor range derive from sizeof(SurfaceUniformsUBO)",
+    "Shader MAX_SURFACE_UNIFORMS define derives from the same CPU constant",
+    "LevelMesh allocation, staging size, and upload ranges derive from sizeof(SurfaceUniforms)",
+    "WaitForStreamBuffers waits for submitted command fences before resetting stream cursors"
+  ],
+  "limits": [
+    "GPU allocation and synchronization were substituted by guarded CPU memory and explicit reset",
+    "This does not reproduce or explain the original-map motion crash",
+    "This is not native GLSL compilation, physical-GPU qualification, or performance measurement"
+  ]
+}
