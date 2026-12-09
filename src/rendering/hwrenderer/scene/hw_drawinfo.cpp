@@ -942,11 +942,22 @@ void HWDrawInfo::RenderScene(FRenderState &state)
 						observedCasters += record;
 					}
 					observedCasters += ']';
+					// This is the matrix accepted by both the depth pass and its
+					// receivers, not a second reconstruction of the lamp pose.
+					std::string observedProjection = "[";
+					for (unsigned i = 0; i < 16; ++i)
+					{
+						if (i) observedProjection += ',';
+						observedProjection += SdvkObservation::Number(puppet.LightProjection.get()[i]);
+					}
+					observedProjection += ']';
 					SdvkDiagnostics::Emit("flashlight-shadow", SdvkObservation::Object()
 						.Int("mode", puppetMode).Int("casters", puppet.Casters.size())
 						.Int("offscreen_casters", puppet.OffscreenCasters).Int("mask_pieces", puppet.Budget.Used)
 						.Raw("caster_snapshot", observedCasters)
 						.Str("caster_coordinates", "doom-xyz").Int("caster_snapshot_limit", puppet.MaxCasterSnapshots)
+						.Raw("light_projection", observedProjection)
+						.Str("light_projection_layout", "column-major-renderer-xzy")
 						.Bool("caster_snapshot_complete", observedCount == puppet.Casters.size()).Json());
 				}
 			}

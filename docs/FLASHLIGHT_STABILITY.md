@@ -69,9 +69,11 @@ qualify the cumulative native renderer or gameplay.
 
 The existing physical-GPU stop remains in force. This work performs no physical
 GPU stress or driver changes and does not claim physical flashlight correction
-or owner acceptance. Fresh standalone add-on profiles and the portable evaluator
-start with flashlight shadows off; existing saved preferences are retained.
-The owner can compare Off, Stencil and Depth using **J** or the **O** settings.
+or owner acceptance. Fresh standalone add-on profiles start with flashlight
+shadows off, while existing standalone saved preferences are retained. The
+portable evaluator explicitly applies its selected mode on each launch, with
+Off as its initial/default choice. The owner can compare Off, Stencil and Depth
+using **J** or the **O** settings.
 The current source must still be judged in an authorized Windows playtest,
 including walking/turning, close enemies, steep aim, doors, actor animation,
 wide/tall beams, save/load, and map transitions.
@@ -132,6 +134,13 @@ unshadowed pixels are compared with their static controls after every phase.
 The test requires a sampled destruction followed by a new actor generation;
 it makes no claim about allocator pointer reuse.
 
+The additional `FLCSTEEP` trajectory sweeps 71.5 to 85.5 degrees of upward aim
+over a 32-tic cycle. Forty-eight capped frames retain the actual accepted depth
+projection matrix and compare its basis with the presented camera. A matched
+Off sequence checks actual receiving pixels; absent casters or unmatched views
+are reported as partial coverage. This new steep-aim extension awaits a native
+candidate capture; the earlier motion PASS below used modest pitch changes.
+
 ## Retained hosted native evidence
 
 Source `b33ff31c03a94878ed449fd305ee8d7152516aca` passed the first focused
@@ -179,3 +188,6 @@ ZIP SHA-256 `d858135f8a3332dc46697c328ed573248e66ce74d808d3c5f98d0f1fe6084c64`.
 The containing focused job again failed its material gate; the flashlight PASS
 does not erase that failure. These bounded fixture results do not qualify all
 original maps, physical flashlight correction or owner acceptance.
+The same source also retains four enhanced-motion SIGSEGVs in its
+[original-map attempt](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003/193173dc952bbda06d527df20a570951cac7d026/run-48193894621-attempt-1/report.json).
+Those crashes block gameplay acceptance independently of the focused fixture.

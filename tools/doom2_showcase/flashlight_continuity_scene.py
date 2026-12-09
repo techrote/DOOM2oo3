@@ -20,7 +20,7 @@ BLOCKER = 30191
 FILL = 30192
 
 
-def room(closed):
+def room(closed, steep=False):
     level = Map()
     xs = (-128, -24, -16, 128)
     ys = (-80, -52, -44, -40, -24, 224)
@@ -61,7 +61,12 @@ def room(closed):
                 a, b = (xs[col], ys[row]), (xs[col + 1], ys[row])
             level.line(a, b, front, back, texture="FCLWALL")
     level.thing(1, 0, -64, angle=90)
-    level.thing(BLOCKER, -20, -32, angle=270, id=101)
+    if steep:
+        # The same upright source card can intercept the steep beam and cast
+        # onto the ceiling; no new sprite or shadow implementation is needed.
+        level.thing(BLOCKER, -16, -44, z=64, angle=270, id=101)
+    else:
+        level.thing(BLOCKER, -20, -32, angle=270, id=101)
     level.thing(FILL, 96, 160, z=64)
     return level
 
@@ -140,7 +145,7 @@ class SDVKContinuityHandler : EventHandler
 
     override void WorldTick()
     {
-        if (level.MapName != "FLCSTILL" && level.MapName != "FLCDOOR" && level.MapName != "FLCMOVE" && level.MapName != "FLCLIFE") return;
+        if (level.MapName != "FLCSTILL" && level.MapName != "FLCDOOR" && level.MapName != "FLCMOVE" && level.MapName != "FLCLIFE" && level.MapName != "FLCSTEEP") return;
         if (level.time == 1)
         {
             let lamp = SDVKLocalFlashlightHandler(EventHandler.Find("SDVKLocalFlashlightHandler"));
@@ -150,6 +155,19 @@ class SDVKContinuityHandler : EventHandler
         if (level.MapName == "FLCLIFE")
         {
             LifecycleTick();
+            return;
+        }
+        if (level.MapName == "FLCSTEEP")
+        {
+            let pawn = players[0].mo;
+            if (pawn == null) return;
+            players[0].MinPitch = -89;
+            players[0].MaxPitch = 89;
+            pawn.Vel = (0, 0, 0);
+            pawn.A_SetAngle(90, SPF_INTERPOLATE);
+            pawn.A_SetPitch(-(78.5 + 7*sin((level.time % 32)*11.25)), SPF_INTERPOLATE);
+            Console.Printf("FLC_STEEP render_tic=%d phase=%d pitch=%.8f",
+                level.time + 1, level.time % 32, pawn.Pitch);
             return;
         }
         if (level.MapName != "FLCMOVE")
@@ -195,6 +213,7 @@ def build(path):
         "maps/FLCDOOR.wad": wad("FLCDOOR", room(True).text()),
         "maps/FLCMOVE.wad": wad("FLCMOVE", room(False).text()),
         "maps/FLCLIFE.wad": wad("FLCLIFE", room(False).text()),
+        "maps/FLCSTEEP.wad": wad("FLCSTEEP", room(False, steep=True).text()),
         "sprites/FCLBA0.png": blocker(),
         "textures/FCLWALL.png": png(Image.new("RGB", (64, 64), (100, 100, 100))),
         "textures/FCLFLOOR.png": png(Image.new("RGB", (64, 64), (88, 88, 88))),
@@ -207,6 +226,7 @@ map FLCSTILL "Off-screen caster continuity" {{ next = "FLCDOOR" nointermission }
 map FLCDOOR "Closed door negative" {{ next = "FLCSTILL" nointermission }}
 map FLCMOVE "Uncapped moving flashlight" {{ next = "FLCSTILL" nointermission }}
 map FLCLIFE "Caster lifetime continuity" {{ next = "FLCSTILL" nointermission }}
+map FLCSTEEP "Steep flashlight projection continuity" {{ next = "FLCSTILL" nointermission }}
 ''',
     }
     path.parent.mkdir(parents=True, exist_ok=True)
