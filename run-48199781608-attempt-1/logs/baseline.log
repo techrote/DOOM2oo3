@@ -1,0 +1,14 @@
+DoomII 1167 frames {'ammo': 9, 'armor': 8, 'weapon': 43, 'key': 12, 'powerup': 26, 'flesh': 587, 'cyborg': 166, 'human': 281, 'medical': 4, 'bone': 31} 10667152
+DBP50 1167 frames {'ammo': 9, 'armor': 8, 'weapon': 43, 'key': 12, 'powerup': 26, 'flesh': 587, 'cyborg': 166, 'human': 281, 'medical': 4, 'bone': 31} 10755735
+{
+  "DoomII": {
+    "world_bindings": 577,
+    "sprite_bindings": 1167
+  },
+  "DBP50": {
+    "world_bindings": 577,
+    "sprite_bindings": 1167,
+    "adapted_world_bindings": 524
+  }
+}
+Built add-ons in /home/runner/work/DOOM2oo3/DOOM2oo3/build/original-materials/original-material-comparison-1_a4hrk5/baseline
