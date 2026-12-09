@@ -266,8 +266,12 @@ def static_pause_clock(frames):
     game_tics = [frame["gametic"] for frame in frames]
     require(all(isinstance(tic, int) and not isinstance(tic, bool) for tic in tics + game_tics),
             "Paused comparison has invalid native clock values")
-    require(3 <= tics[0] <= 12 and tics[0] == tics[1] and game_tics[1] > game_tics[0],
-            "Ordinary pause did not hold the level clock while native game tics advanced")
+    # Console waiting and the buffered pause input are not a level-tic
+    # deadline: actual 9b6 captures paused at tic 18 after wait 8. Require
+    # the real invariant, including completion of the tic-2 camera fixture.
+    require(tics[0] >= 3 and tics[0] == tics[1] and game_tics[1] > game_tics[0],
+            f"Ordinary pause did not hold the level clock while native game tics advanced: "
+            f"level_tics={tics}, gametics={game_tics}")
     return {"method": "ordinary-console-pause", "delay_console_ticks": 8,
             "level_tic": tics[0], "retained_frames": 2}
 

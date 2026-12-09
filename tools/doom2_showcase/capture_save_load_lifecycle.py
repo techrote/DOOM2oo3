@@ -186,14 +186,18 @@ def qualify(raw: dict, messages: str, save: dict, source_sha: str) -> dict:
             "player_states": states}
 
 
-def run_native(command: list[str], folder: Path, environment: dict) -> dict:
+def run_native(command: list[str], folder: Path, environment: dict, *,
+               screen_size: tuple[int, int] = (640, 480)) -> dict:
     stdbuf = shutil.which("stdbuf")
     require(stdbuf, "Line-buffered crash diagnostics require stdbuf")
     command = [stdbuf, "-oL", "-eL", *command]
     if not environment.get("DISPLAY"):
         xvfb = shutil.which("xvfb-run")
         require(xvfb, "DISPLAY or xvfb-run is required")
-        command = [xvfb, "-a", "-s", "-screen 0 640x480x24 -nolisten tcp", *command]
+        require(len(screen_size) == 2 and all(isinstance(v, int) and 0 < v <= 4096 for v in screen_size),
+                "Invalid bounded Xvfb screen extent")
+        command = [xvfb, "-a", "-s",
+                   f"-screen 0 {screen_size[0]}x{screen_size[1]}x24 -nolisten tcp", *command]
     (folder / "invocation.json").write_text(json.dumps({"argv": command, "cwd": str(folder)}, indent=2) + "\n")
     began = time.monotonic()
     timed_out = False

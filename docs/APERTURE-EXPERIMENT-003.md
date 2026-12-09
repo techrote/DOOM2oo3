@@ -30,11 +30,16 @@ The hard-versus-soft positive control must visibly differ. Only then does the
 driver collect four uncapped, 32-frame intervals in original/table/table/original
 order. It reports both CPU RenderView and completed-view wall median/p95 through
 the normal graphics-fence endpoint. These are not GPU timestamps or game FPS.
-Static timing views explicitly set `r_nointerpolate=true` in both variants while
-retaining `cl_capfps=false`. The observer must confirm both settings and the exact
-camera pose; this avoids floating-point interpolation drift without a tolerance
-or capped frame cadence. Application caches are isolated; the driver-global
-cache is uncontrolled.
+Static timing retains ordinary uncapped interpolation: `cl_capfps=false` and the
+observed internal `r_nointerpolate=false`. The latter is not a public CVar.
+The camera guard compares exact packed binary32 XYZ, hardware angles and FOV,
+matching the actual `RenderViewpoint(float fov)` and `SetupView(float XYZ)` /
+`SetViewMatrix(FRotator, float XYZ)` input boundaries. Raw gameplay yaw, pitch and
+roll must also match exactly. Raw binary64 camera values and their observed
+ranges remain in each receipt. A one-unit binary32 change is rejected; there is
+no decimal epsilon and no renderer, interpolation or cadence override. This
+qualifies those effective view inputs, not an independently observed GPU matrix.
+Application caches are isolated; the driver-global cache is uncontrolled.
 
 The CPU numerical sweep checks 14,680,288 binary32 offset components over
 65,537 radii and seven texture sizes. Its host trigonometric model does not
@@ -68,5 +73,12 @@ comparison or demonstrated performance benefit.
 The [unchanged original report](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003-focused/1dd5a78ac36a80b8203076237834939786061c96/run-48207540802-attempt-1/aperture/aperture-experiment.json)
 and [hash-verified raw diagnostic extraction](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003-diagnostics/1dd5a78ac36a80b8203076237834939786061c96/run-48210413237-attempt-1/extraction.json)
 retain that result. The extraction ran no renderer. A new exact-source native
-ABBA comparison is required after the ordinary static interpolation setting is
-pinned; the historical failed timing result is not relabelled.
+ABBA comparison is required with the explicit effective-input precision contract;
+the historical failed timing result is not relabelled.
+
+A second retained attempt at `9b6d2b3fad3af63a522fbefee589c1ef1942d6ab`
+also remains **FAIL**. It rendered its first native still, then correctly rejected
+`Unknown command "r_nointerpolate"`. The harness had mistaken an internal
+renderer boolean for a public console control. That invalid command has been
+removed; it provides no timing or optimization qualification. The shipping
+shader is still unchanged.

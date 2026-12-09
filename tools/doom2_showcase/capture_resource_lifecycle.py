@@ -290,11 +290,15 @@ def main() -> None:
             scene, commands = prepare(Path(temporary))
             report["fixture_sha256"] = sha256(scene)
             report["console_commands"] = commands.read_text()
+            # FLCSTILL enables its beam at tic 1 and freezes actors at tic 3.
+            # Keep those startup transients outside the static-image contract.
+            # The first console transition waits 48 tics, so warmup 32 still
+            # retains the initial stable phase within the same 96-frame budget.
             command = [str(args.engine), "-iwad", str(args.iwad), "-file", *map(str, packs), str(scene),
                        "-stdout", "-nostartup", "-noautoload", "-noautoexec", "-nosound", "-nojoy", "-rngseed", "2003",
                        "-config", str(config), "-savedir", str(args.out), "-window", "-width", "640", "-height", "480",
                        "-sdvkobserve", str(args.out / "frame"), "-sdvkobservemode", "state",
-                       "-sdvkobservecache", str(cache), "-sdvkobservewarmup", "0", "-sdvkobserveframes", str(FRAMES),
+                       "-sdvkobservecache", str(cache), "-sdvkobservewarmup", "32", "-sdvkobserveframes", str(FRAMES),
                        "-sdvkobservepngs", "-sdvkobservequit", "+vid_rendermode", "4", "+vid_setsize", "640", "480",
                        "+gl_levelmesh", "false", "+gl_raytrace", "false", "+lm_dynlights", "false",
                        "+gl_ubershaders", "false", "+gl_lights", "true", "+gl_light_shadows", "0",

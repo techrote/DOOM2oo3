@@ -1,4 +1,5 @@
 from copy import deepcopy
+import inspect
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -10,6 +11,7 @@ from PIL import Image
 from capture_resource_lifecycle import (FRAMES, MATERIAL, PHASES, compare_images,
                                         prepare, qualify)
 from capture_vulkan_validation import ACTIVATION
+from capture_save_load_lifecycle import run_native
 
 SOURCE = "a" * 40
 
@@ -66,6 +68,13 @@ def example():
 
 
 class ResourceLifecycleTests(unittest.TestCase):
+    def test_resource_launcher_accepts_the_larger_xvfb_screen(self):
+        # The 9b integrated helper lost this optional keyword and failed before
+        # launching the native lifecycle fixture. Exercise the actual imported API.
+        bound = inspect.signature(run_native).bind(
+            ["vkdoom"], Path("."), {}, screen_size=(1024, 768))
+        self.assertEqual(bound.arguments["screen_size"], (1024, 768))
+
     def test_real_owner_sampler_phase_and_validation_gate(self):
         result = qualify(*example(), SOURCE)
         self.assertEqual([g["phase"] for g in result["phases"]], [p[0] for p in PHASES])
