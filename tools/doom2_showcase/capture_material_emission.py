@@ -120,10 +120,14 @@ def capture(args, folder, fixture, sequence, identity):
     if sequence:
         # A single console command chain preserves wait scheduling. Separate
         # cfg lines would each execute immediately and are not equivalent.
+        # The retained 193173d attempt first observed level tic 35, after its
+        # original 24-tic ON phase had ended. Keep that adverse result and hold
+        # initial ON through ordinary map setup. Later transitions at 84, 108
+        # and 132 still fit the unchanged 128-frame observation budget.
         commands = folder / "emission-sequence.cfg"
         commands.write_text(
             f"pbr_material select wall:{MATERIAL}; pbr_material set emission 1; "
-            "wait 24; pbr_material set emission 0; wait 24; "
+            "wait 60; pbr_material set emission 0; wait 24; "
             "pbr_material set emission 1; wait 24; gl_pbr_emission false; wait 24; "
             "gl_pbr_emission true; pbr_material show\n", encoding="ascii")
         command += ["+exec", str(commands)]

@@ -61,6 +61,16 @@ class EmissionCaptureTests(unittest.TestCase):
                 with self.assertRaisesRegex(RuntimeError, "leaked material ownership"):
                     compare(root, default, sequence)
 
+    def test_missing_initial_on_phase_remains_incomplete(self):
+        # The 193173d native run captured all 128 frames, but map setup hid
+        # its initial ON hold. Retain the strict same-process five-phase gate.
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            default, sequence = self.example(root)
+            sequence["observed"] = sequence["observed"][2:]
+            with self.assertRaisesRegex(RuntimeError, "Missing selected and master"):
+                compare(root, default, sequence)
+
     def test_absent_effect_restore_drift_and_unrelated_floor_change_are_rejected(self):
         for arguments, reason in (({"off_changes": False}, "no bounded visible effect"),
                                   ({"restored_matches": False}, "exactly preserve default"),

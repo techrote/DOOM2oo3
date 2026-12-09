@@ -140,6 +140,18 @@ image equality. All frame PNGs, renderer observations, command lines, logs and
 input hashes are retained, including failures. The generated comparison sheet
 is a fixture qualification, not a substitute for original-map gameplay.
 
+The retained `193173d` attempt completed four default and 128 sequence frames,
+but its first retained sequence frame was level tic 35: the initial 24-tic ON
+hold had already ended. The strict five-phase gate therefore remained
+INCOMPLETE. The recorded selected-OFF and master-OFF images both differed from
+the separate default by 11,810 pixels (8,281 above a two-level channel delta),
+while both restores matched that default exactly and the foreground floor
+remained unchanged. The compact
+`docs/evidence/material-emission-193-incomplete.json` receipt binds those
+observations to the original adverse report and image hashes. The fixture now
+holds initial ON for 60 tics and retains the later 24-tic intervals and all
+128 requested frames; acceptance still requires a fresh complete capture.
+
 For original-map emission comparisons, the Entryway corridor's TEKGREN5 lamp
 stripe and Underhalls' FLAT2 lamp are reviewed source fixtures. Keep nearby room
 lighting fixed while selecting the corresponding wall or flat material and
