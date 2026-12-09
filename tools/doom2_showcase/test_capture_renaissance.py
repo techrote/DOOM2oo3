@@ -3,10 +3,59 @@ import json
 import struct
 import tempfile
 import unittest
+from copy import deepcopy
 from pathlib import Path
 from PIL import Image
 from capture_renaissance import (wad_directory, input_demo, validate_observation, gameplay_records,
-                                probe_records, compare_factory_sky)
+                                probe_records, compare_factory_sky, completed_view_wall_summary)
+
+
+class CompletedViewTimingTests(unittest.TestCase):
+    def observation(self):
+        rows = []
+        for index, duration in enumerate((5.0, 8.0, 6.0), 1):
+            identity = {"map": "MAP01", "gametic": index + 10, "level_tic": index + 5}
+            rows.append({"kind": "frame", "frame": index,
+                         "data": dict(identity, cpu_render_view_ms=2.0)})
+            rows.append({"kind": "completed-view", "frame": index,
+                         "data": dict(identity, wall_ms=duration,
+                                      endpoint="normal-vulkan-update-return-after-graphics-fences")})
+        return {"mode": "timing", "build": {"backend": "vulkan"}, "records": rows,
+                "availability": {"completed_view_wall": {"available": True, "frames": 3,
+                    "scope": "CPU wall interval through graphics-fence completion, not GPU time or game FPS"}}}
+
+    def test_completed_wall_is_separate_and_paired_by_native_frame(self):
+        result = completed_view_wall_summary(self.observation())
+        self.assertEqual(result["samples"], [5, 8, 6])
+        self.assertEqual((result["median"], result["p95"]), (6, 8))
+        self.assertIn("not GPU time", result["measurement"])
+
+    def test_missing_duplicate_stale_or_wrong_mode_endpoints_fail(self):
+        for defect in ("missing", "duplicate", "map", "tic", "mode", "unavailable", "endpoint"):
+            data = deepcopy(self.observation())
+            if defect == "missing":
+                data["records"].pop()
+            elif defect == "duplicate":
+                data["records"].append(deepcopy(data["records"][1]))
+            elif defect == "map":
+                data["records"][1]["data"]["map"] = "MAP02"
+            elif defect == "tic":
+                data["records"][1]["data"]["gametic"] += 1
+            elif defect == "mode":
+                data["mode"] = "frames"
+            elif defect == "unavailable":
+                data["availability"]["completed_view_wall"]["available"] = False
+            else:
+                data["records"][1]["data"]["endpoint"] = "before-submit"
+            with self.subTest(defect=defect), self.assertRaises(RuntimeError):
+                completed_view_wall_summary(data)
+
+    def test_negative_nonfinite_or_truncated_wall_duration_fails(self):
+        for duration in (-1.0, 1.9, float("nan"), float("inf")):
+            data = self.observation()
+            data["records"][1]["data"]["wall_ms"] = duration
+            with self.subTest(duration=duration), self.assertRaises(RuntimeError):
+                completed_view_wall_summary(data)
 
 
 class EvidenceInputTests(unittest.TestCase):
