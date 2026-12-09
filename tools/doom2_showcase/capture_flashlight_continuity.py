@@ -474,7 +474,9 @@ def verify_steep(args, baseline, candidate):
         expected_up /= np.linalg.norm(expected_up)
         expected_right = np.cross(forward, expected_up)
         expected_right /= np.linalg.norm(expected_right)
-        side = abs(forward[1]) > .98
+        # Keep report counters in Python's JSON types. A NumPy bool here makes
+        # sum(a != b ...) a numpy.int64 even though each frame field is cast.
+        side = bool(abs(forward[1]) > .98)
         sides.append(side)
         # Retain the removed donor rule as a negative on the actual sampled
         # camera trajectory. This establishes that the native frames crossed it.
