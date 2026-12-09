@@ -41,18 +41,18 @@ def software_driver():
     return {"icd": str(paths[0]), "library": library, "sha256": sha256(paths[0])}
 
 
-def prepare(path):
+def prepare(path, *, floor_texture="EM003FLR", wall_texture=MATERIAL, map_name=MAP):
     room = Map()
-    sector = room.sector(ft="EM003FLR", light=64)
+    sector = room.sector(ft=floor_texture, light=64)
     room.rows["sector"][sector].update(textureceiling="EM003CEI", heightceiling=144)
     corners = ((-128, -224), (-128, 128), (128, 128), (128, -224))
     for index, (a, b) in enumerate(zip(corners, corners[1:] + corners[:1])):
-        room.line(a, b, sector, texture=MATERIAL if index == 1 else CONTROL)
+        room.line(a, b, sector, texture=wall_texture if index == 1 else CONTROL)
         room.rows["sidedef"][-1].update(scalex_mid=1, scaley_mid=1)
     room.thing(1, 0, -96, angle=90)
     members = {
-        f"maps/{MAP}.wad": wad(MAP, room.text()),
-        "MAPINFO": f'GameInfo {{ AddEventHandlers = "MaterialEmissionPose" }}\nmap {MAP} "Source display emission" {{}}\n'.encode(),
+        f"maps/{map_name}.wad": wad(map_name, room.text()),
+        "MAPINFO": f'GameInfo {{ AddEventHandlers = "MaterialEmissionPose" }}\nmap {map_name} "Source display emission" {{}}\n'.encode(),
         "ZSCRIPT": b'''version "4.10"
 class MaterialEmissionPose : EventHandler
 {
@@ -96,8 +96,8 @@ def validate_build(raw, identity, frames):
 def validate_albedo_sampling(submitted):
     """Check the sampler actually bound to each source/control albedo."""
     count = 0
-    for name in (MATERIAL, CONTROL):
-        for material in submitted[name]:
+    for name, materials in submitted.items():
+        for material in materials:
             layers = [layer for layer in material["layers"] if layer["semantic"] == "albedo"]
             require(len(layers) == 1, f"Missing unique source albedo sampler for {name}")
             sampler = layers[0]["sampler"]

@@ -31,6 +31,7 @@ generated original-game textures, telemetry or captures are uploaded by this pac
 | J | Cycle flashlight shadow modes. |
 | F1 / Options → PBR Material Editor | Pick a material and adjust its saved response, including self emission. |
 | R / V / B in Enhanced | Compare world relief, sprite relief and fixture lighting independently. |
+| Options → Emitter lighting | Adjust fixture intensity and ambient fill; optionally show the lighting comparison HUD. |
 | F1 material menu / console gl_pbr_emission | Toggle PBR self emission without switching fixture lights or changing saved per-material values. |
 
 The first launcher selection starts flashlight shadows **Off**. Depth and Stencil

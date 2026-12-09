@@ -51,6 +51,21 @@ unreviewed replacement art and carved/organic switches do not gain arbitrary
 emission. The material build report records each selected surface and mask
 coverage. Masks are embedded in the normal/PBR pack; no extra archive is needed.
 
+The emission option also completes the existing source-fire animation
+families. LAVA1/2, FIREWALA/B, FIREMAG1 and FIREBLU1 reuse the reviewed luminous
+regions of their companion frames, with the same source-palette thresholds.
+Each frame retains its own artwork and native animation timing. Cool crust,
+transparent pixels and changed replacement art stay excluded. This adds no
+room-light emitters and leaves the previous emitter-only generation path
+unchanged; emitted light and reflective surface animation remain separate.
+`verify_animated_emission.py --iwad C:/doom2.wad --out new-source-review.json`
+repeats the fourteen-frame source check without writing any artwork. The
+checked-in `docs/evidence/material-animation-source-review-003.json` receipt
+records source RGBA and mask hashes, all eight preserved masks, six added
+masks, the engine ANIMATED ranges and their eight-tic frame interval. The
+source COLORMAP supplies no automatic fullbright palette fallback for these
+inputs. Actual native animation still needs its separate pixel check.
+
 The reviewed display textures are COMPSTA1, COMPSTA2 and COMPTALL. COMPTALL's
 yellow hazard stripe and keyboard paint remain reflective. SPACEW3's inactive
 dark panels receive neither a display mask nor inferred room-light emitters.
@@ -176,6 +191,26 @@ For original-map emission comparisons, the Entryway corridor's TEKGREN5 lamp
 stripe and Underhalls' FLAT2 lamp are reviewed source fixtures. Keep nearby room
 lighting fixed while selecting the corresponding wall or flat material and
 changing only its emission factor.
+
+The separate native animation check uses the original LAVA1–4 floor and
+FIREBLU1–2 wall families, with no embedded source art or dynamic lights:
+
+```text
+python tools/doom2_showcase/capture_material_animation.py --engine /path/to/vkdoom --source-sha FULL_BUILD_COMMIT --iwad /path/to/doom2.wad --addons /path/to/renaissance --out /path/to/new-animation-check
+```
+
+One 128-frame process records master emission ON, OFF and restored ON. Every
+phase must contain all resolved native frames, each with its own authored
+native-size mask and actual nearest albedo sampler. The comparison pairs
+images only when the resolved floor and wall frame names both match; it
+requires stable pixels within each state, visible OFF differences, an
+unchanged unrelated ceiling and exact restored pixels. Native frame order
+must follow the original animation cycle. The report and raw images retain
+any failed phase or binding check. `animation-on-off-restored.png` is a native
+fixture comparison, not original-map gameplay or physical-GPU acceptance.
+The other reviewed fire families retain their fourteen-frame source-mask
+receipt; this two-family fixture does not claim native coverage of all fire
+textures.
 
 These controls do not establish physical-GPU flashlight correction. PR #215's
 adverse Windows evidence and the physical test stop remain in force.

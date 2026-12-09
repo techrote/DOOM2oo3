@@ -367,6 +367,8 @@ OVERLAY = '''
     override void RenderOverlay(RenderEvent e)
     {
         if (RoomLabel == "" || e.Camera == null || Menu.GetCurrentMenu() != null) return;
+        let overlay = CVar.GetCVar('sdvk_emitter_overlay', players[consoleplayer]);
+        if (overlay == null || !overlay.GetBool()) return;
         let mode = CVar.FindCVar('gl_emitter_lighting');
         let fill = CVar.FindCVar('gl_emitter_ambient');
         bool emitters = mode != null && mode.GetBool();
@@ -424,8 +426,10 @@ def build(path, playable=True, *, iwad=None):
     entries["ZSCRIPT"] = actor_script(playable, campaign).encode()
     entries["MAPINFO"] = ("\n".join(map_defs) + "\n").encode()
     if playable:
+        entries["CVARINFO"] = b'user bool sdvk_emitter_overlay = false;\n'
         menu = [f'OptionMenu "{MENU}"', "{", '  Title "Emitter lighting"',
                 '  Option "Emitter lighting (B)", "gl_emitter_lighting", "OnOff"',
+                '  Option "Show lighting comparison HUD", "sdvk_emitter_overlay", "OnOff"',
                 '  Slider "Legacy ambient fill", "gl_emitter_ambient", 0.0, 1.0, 0.05, 2',
                 '  Slider "PBR ambient reflections", "gl_emitter_ambient_specular", 0.0, 1.0, 0.05, 2',
                 '  Slider "Emitter intensity", "gl_emitter_intensity", 0.0, 2.0, 0.05, 2',

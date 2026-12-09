@@ -47,6 +47,20 @@ def review_page(output: Path, report: dict, source_sha: str) -> str:
             values = case["cpu_render_view_ms"]
             lines.append(f"| {name} | {case['observed_frames']} | {values['median']:.4f} | {values['p95']:.4f} |")
         lines.append("")
+    completed = [(name, case) for name, case in sorted(report.get("cases", {}).items())
+                 if "completed_view_wall_ms" in case]
+    if completed:
+        lines += ["## Completed-view wall measurements", "",
+                  "Separate CPU wall intervals for the same frozen views, ending after the "
+                  "normal Vulkan submission, presentation call and graphics-fence wait. "
+                  "They include HUD work and observer end serialization, exclude simulation "
+                  "before RenderView and display scan-out, and add no synchronization. "
+                  "These CPU-device intervals are not hardware-GPU time or game FPS.", "",
+                  "| Case | Frames | Median ms | p95 ms |", "| --- | ---: | ---: | ---: |"]
+        for name, case in completed:
+            values = case["completed_view_wall_ms"]
+            lines.append(f"| {name} | {case['observed_frames']} | {values['median']:.4f} | {values['p95']:.4f} |")
+        lines.append("")
     failures = report.get("failures", [])
     if failures:
         lines += ["## Retained failures", "",
@@ -108,6 +122,9 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
             "source_sha": source_sha,
             "scope": "Matched CPU RenderView samples on software Vulkan; not physical GPU frame time or FPS",
             "cases": timings,
+            "completed_view_wall_cases": {name: item["completed_view_wall_ms"]
+                                           for name, item in report.get("cases", {}).items()
+                                           if "completed_view_wall_ms" in item},
         }, indent=2) + "\n")
     (output / "README.md").write_text(review_page(output, report, source_sha), encoding="utf-8")
     files = {}

@@ -24,6 +24,32 @@ DISPLAYS = {
                              (160, 96, 177, 110))),
 }
 
+# The original ANIMATED ranges resolve a separate texture for every frame.
+# Complete only the reviewed source-fire families that already had masks:
+# LAVA1..4, FIREWALA/B/L, FIREMAG1..3 and FIREBLU1/2. FIRELAV3/A is already
+# complete. These aliases reuse the reviewed luminous region and thresholds;
+# they do not add entries to the independent room-light emitter catalogue.
+ANIMATED_SOURCE_FRAMES = {
+    ("flat", "LAVA1"): ("LAVA3", (64, 64)),
+    ("flat", "LAVA2"): ("LAVA3", (64, 64)),
+    ("wall", "FIREWALA"): ("FIREWALL", (128, 112)),
+    ("wall", "FIREWALB"): ("FIREWALL", (128, 112)),
+    ("wall", "FIREMAG1"): ("FIREMAG2", (128, 128)),
+    ("wall", "FIREBLU1"): ("FIREBLU2", (128, 128)),
+}
+
+
+def animation_fixture(row, fixtures):
+    """Return the existing family geometry for a reviewed native frame only."""
+    profile = ANIMATED_SOURCE_FRAMES.get((row["kind"], row["name"]))
+    if profile is None or row.get("pattern_changed"):
+        return None
+    source, (width, height) = profile
+    if row["pixels"].shape != (height, width, 4):
+        return None
+    return fixtures.get(source)
+
+
 # These are electrical buttons in the original art. Carved faces, skulls,
 # skin, mechanical lever switches and their decorative backing are excluded.
 ELECTRICAL_SWITCHES = frozenset(
@@ -59,7 +85,8 @@ def build_mask(row, context=None, fixture_mask=None):
         if fixture_mask.shape != mask.shape:
             raise ValueError("Fixture emission mask must match the source extent")
         mask = np.asarray(fixture_mask, dtype=np.float32).copy()
-        sources.append("reviewed source lamp region")
+        sources.append("reviewed animation-frame lamp region" if (kind, name) in ANIMATED_SOURCE_FRAMES
+                       else "reviewed source lamp region")
 
     rgb = pixels[:, :, :3].astype(np.float32)
     peak = rgb.max(axis=2)

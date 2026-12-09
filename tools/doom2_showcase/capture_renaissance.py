@@ -230,6 +230,35 @@ def validate_observation(data, sha, map_name, count, software):
     return frames
 
 
+def completed_view_wall_summary(data):
+    """Pair real completed-view endpoints with their native RenderView records."""
+    frame_rows = [r for r in data["records"] if r["kind"] == "frame"]
+    wall_rows = [r for r in data["records"] if r["kind"] == "completed-view"]
+    frame_ids = [r["frame"] for r in frame_rows]
+    wall_ids = [r["frame"] for r in wall_rows]
+    availability = data["availability"]["completed_view_wall"]
+    require(data["mode"] == "timing" and data["build"]["backend"] == "vulkan"
+            and availability["available"] and availability["frames"] == len(frame_rows),
+            "Completed-view wall timing is unavailable for this native interval")
+    require(frame_ids and len(set(frame_ids)) == len(frame_ids)
+            and len(set(wall_ids)) == len(wall_ids) and set(frame_ids) == set(wall_ids),
+            "Incomplete or duplicate completed-view/frame pairing")
+    endpoints = {r["frame"]: r["data"] for r in wall_rows}
+    values = []
+    for row in frame_rows:
+        frame, wall = row["data"], endpoints[row["frame"]]
+        elapsed = wall["wall_ms"]
+        require(wall["endpoint"] == "normal-vulkan-update-return-after-graphics-fences"
+                and all(wall[field] == frame[field] for field in ("map", "gametic", "level_tic"))
+                and math.isfinite(elapsed) and elapsed >= frame["cpu_render_view_ms"] >= 0,
+                "Invalid, stale or earlier-than-RenderView completed timing endpoint")
+        values.append(elapsed)
+    ordered = sorted(values)
+    return {"median": statistics.median(values), "p95": ordered[math.ceil(.95 * len(ordered)) - 1],
+            "samples": values, "scope": availability["scope"],
+            "measurement": "CPU wall elapsed through normal graphics-fence completion; not GPU time or game FPS"}
+
+
 def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timing=False):
     folder = args.out / "work" / label
     folder.mkdir(parents=True)
@@ -370,6 +399,7 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
             "samples": values,
             "scope": "RenderView steady-clock; excludes later finish/presentation. CPU software device, not GPU frame time.",
         }
+        record["completed_view_wall_ms"] = completed_view_wall_summary(data)
         (args.out / "timings" / (label + ".json")).write_text(json.dumps(data))
     elif motion:
         sequence = [folder / f"view.frame-{i}.png" for i in range(1, count + 1)]

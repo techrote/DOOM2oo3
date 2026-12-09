@@ -48,12 +48,15 @@ def build_flashlight(out):
             )
 
 
-def fixture_brightmap(row):
+def fixture_brightmap(row, complete_animation=False):
     from material_generator import np
     from stageb_layout import FLAT_FIXTURES, WALL_FIXTURES
 
     fixtures = FLAT_FIXTURES if row["kind"] == "flat" else WALL_FIXTURES
     fixture = fixtures.get(row["name"])
+    if fixture is None and complete_animation:
+        from emissive_surfaces import animation_fixture
+        fixture = animation_fixture(row, fixtures)
     if fixture is None:
         return None
     pixels = row["pixels"]
@@ -218,7 +221,7 @@ def build_materials(out, iwad, pwad, include_gallery, include_relief=False, incl
                 for channel in CHANNELS
             }
             if include_emitters or include_emissive:
-                brightmap = fixture_brightmap(row)
+                brightmap = fixture_brightmap(row, complete_animation=include_emissive)
                 if include_emissive:
                     from emissive_surfaces import build_mask
                     brightmap, emission_info = build_mask(row, context, brightmap)
@@ -316,7 +319,7 @@ def build_materials(out, iwad, pwad, include_gallery, include_relief=False, incl
                 }
             if include_emissive:
                 from emissive_surfaces import build_mask
-                fixture = fixture_brightmap(row) if not row["pattern_changed"] else None
+                fixture = fixture_brightmap(row, complete_animation=True) if not row["pattern_changed"] else None
                 brightmap, emission_info = build_mask(row, context, fixture)
                 if brightmap is not None:
                     channels = overrides[key] if key in overrides else shared[key]

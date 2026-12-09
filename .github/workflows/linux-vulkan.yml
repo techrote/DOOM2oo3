@@ -287,10 +287,14 @@ jobs:
           sudo apt-get install -y mesa-vulkan-drivers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy gdb
       - name: Generate private source-bound replay materials
         run: |
+          git fetch --no-tags --depth=1 origin "$REPLAY_RENDERER_SHA"
+          git worktree add --detach build/replay-generator "$REPLAY_RENDERER_SHA"
+          test "$(git -C build/replay-generator rev-parse HEAD)" = "$REPLAY_RENDERER_SHA"
           mkdir -p build/input
           curl --fail --location --connect-timeout 20 --max-time 90 --retry 2 -o build/input/doom2.wad https://raw.githubusercontent.com/techronomicon-labs/Doom2OO3/7c4a717dc9541beb1b72bf3c7c76dfa8165da634/assets/wads/doom2.wad
           printf '%s\n' '31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab  build/input/doom2.wad' | sha256sum --check
-          timeout --kill-after=10s 300s /usr/bin/python3 tools/doom2_showcase/build.py --doom2 build/input/doom2.wad --out build/capture-addons --material-profile renaissance --relief --sprite-relief --emitter-lighting --emissive-surfaces > build/evidence-crash-replay/material-generation.log 2>&1
+          timeout --kill-after=10s 300s /usr/bin/python3 build/replay-generator/tools/doom2_showcase/build.py --doom2 build/input/doom2.wad --out build/capture-addons --material-profile renaissance --relief --sprite-relief --emitter-lighting --emissive-surfaces > build/evidence-crash-replay/material-generation.log 2>&1
+          printf 'Historical material generator: %s\n' "$REPLAY_RENDERER_SHA" >> build/evidence-crash-replay/SOURCE.txt
       - name: Catch native faults before the SDL crash handler
         id: replay
         run: |
@@ -398,6 +402,20 @@ jobs:
             --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
             --addons build/capture-addons --out build/evidence-focused/materials \
             --source-sha "$SOURCE_SHA" > build/evidence-focused/material-driver.log 2>&1
+      - name: Qualify source-derived lava and fire animation emission
+        id: animation
+        continue-on-error: true
+        run: |
+          doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
+          test -n "$doom_lvp_icd"
+          test "$(printf '%s\n' "$doom_lvp_icd" | wc -l)" -eq 1
+          export VK_DRIVER_FILES="$doom_lvp_icd"
+          export LD_LIBRARY_PATH="$PWD/build/runtime/lib"
+          xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' timeout --kill-after=10s 150s \
+            /usr/bin/python3 tools/doom2_showcase/capture_material_animation.py \
+            --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
+            --addons build/capture-addons --out build/evidence-focused/animation \
+            --source-sha "$SOURCE_SHA" > build/evidence-focused/animation-driver.log 2>&1
       - name: Validate one native depth-shadow capture with Khronos layers
         id: validation
         continue-on-error: true
@@ -481,17 +499,19 @@ jobs:
           git -C build/focused-publish commit -m "Retain focused native evidence for $SOURCE_SHA ($ATTEMPT)"
           git -C build/focused-publish push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
           printf 'Focused evidence: https://github.com/%s/tree/%s/%s\n\nPhysical GPU acceptance: PENDING\n' "$GITHUB_REPOSITORY" "$EVIDENCE_BRANCH" "$ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
-      - name: Require both independent native harnesses
+      - name: Require independent native capture outcomes
         if: always()
         env:
           FLASHLIGHT: ${{ steps.flashlight.outcome }}
           MATERIALS: ${{ steps.materials.outcome }}
+          ANIMATION: ${{ steps.animation.outcome }}
           VALIDATION: ${{ steps.validation.outcome }}
           SHADER_AUDIT: ${{ steps.shader_audit.outcome }}
           LIFECYCLE: ${{ steps.lifecycle.outcome }}
         run: |
           test "$FLASHLIGHT" = success
           test "$MATERIALS" = success
+          test "$ANIMATION" = success
           test "$VALIDATION" = success
           test "$SHADER_AUDIT" = success
           test "$LIFECYCLE" = success

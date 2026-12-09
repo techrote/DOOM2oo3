@@ -132,6 +132,7 @@ struct Observer
     unsigned Requested = 1, Warmup = 35, Seen = 0, Collected = 0;
     unsigned WitnessPresented = 0;
     uint64_t GpuGroups = 0;
+    uint64_t CompletedViewWallSamples = 0;
     // SDVK-009 state-mode aggregates are reset for every retained frame.
     // They reuse the existing light census/query calls and add no timing-mode
     // traversal or clock sampling.
@@ -571,6 +572,9 @@ void Dump(bool complete)
             .Str("scope", "existing named Vulkan timestamp groups resolved after the graphics fence; groups may nest and are not total GPU frame time")
             .Raw("unavailable_batches", reasons).Json())
             .Raw("cpu_timing", Object().Bool("available", observer.Collected > 0).Str("scope", "steady-clock elapsed RenderView including its canvas, probe and scene work; excludes later presentation/finish and observer end serialization").Json())
+            .Raw("completed_view_wall", Object().Bool("available", observer.CompletedViewWallSamples > 0)
+                .Int("frames", observer.CompletedViewWallSamples)
+                .Str("scope", "timing-mode CPU wall interval from main-view start through normal Vulkan Update return, after submit/present and graphics-fence wait; includes HUD and observer end serialization, excludes simulation before RenderView, screenshots and display scan-out; not GPU time or game FPS").Json())
             .Raw("state", observer.StateMode && V_IsHardwareRenderer() ? Object().Bool("available", true).Str("scope", "observed immediate scene draws, LevelMesh indexed-range pipelines and actor per-pixel/CPU-aggregate light decisions; LevelMesh per-surface material/probe state remains unavailable").Json() : Unavailable(observer.StateMode ? "software scene state is covered by retained PF fixtures, not this hardware observer" : "frames and timing modes do not collect per-draw state"))
             .Raw("frame_capture", observer.FrameMode ? Object().Bool("available", true).Str("scope", "completed native frame images, camera/settings, renderer-owner snapshots and bounded flashlight poses/cards; no per-draw material or light-query coverage").Json() : Unavailable("reduced frame capture mode was not requested"))
             .Raw("gpu_total_frame", Unavailable("named timestamp groups are not an independently measured whole-frame duration"));
@@ -975,11 +979,29 @@ void FramePresented()
     auto& observer = Get();
     if (observer.Seen > observer.WitnessPresented)
     {
+        const uint64_t frame = observer.Frame.load(std::memory_order_relaxed);
+        if (!observer.StateMode && !observer.FrameMode && frame > 0 && screen->IsVulkan())
+        {
+            // End2DAndUpdate calls this after VulkanRenderDevice::Update has
+            // submitted/presented and completed its normal graphics-fence wait.
+            // Reuse the RenderView start without adding synchronization. Take
+            // the endpoint before this hook's screenshots or queued input work.
+            const double elapsed = std::chrono::duration<double, std::milli>(
+                std::chrono::steady_clock::now() - observer.Started).count();
+            try
+            {
+                Require(elapsed >= 0, "Invalid completed-view wall timing");
+                Emit("completed-view", Object().Num("wall_ms", elapsed)
+                    .Int("gametic", gametic).Int("level_tic", level.time).Str("map", level.MapName.GetChars())
+                    .Str("endpoint", "normal-vulkan-update-return-after-graphics-fences").Json());
+                ++observer.CompletedViewWallSamples;
+            }
+            catch (const std::exception& error) { Fail(error.what()); }
+        }
         WitnessObserverFrame("observer-frame-presented", observer);
         // The same ordinary screenshot writer used by final capture reads the
         // just-completed main view. No extra view/tic or fixture outcome is
         // introduced, and the following input commands have not run yet.
-        const uint64_t frame = observer.Frame.load(std::memory_order_relaxed);
         if (observer.FramePngs && frame > 0 && observer.Records.Failure().empty())
         {
             try
