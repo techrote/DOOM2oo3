@@ -139,7 +139,10 @@ over a 32-tic cycle. Forty-eight capped frames retain the actual accepted depth
 projection matrix and compare its basis with the presented camera. A matched
 Off sequence checks actual receiving pixels; absent casters or unmatched views
 are reported as partial coverage. This new steep-aim extension awaits a native
-candidate capture; the earlier motion PASS below used modest pitch changes.
+candidate qualification; the earlier motion PASS below used modest pitch
+changes. The retained steep captures and their separate post-run reanalysis
+are described below. The harness writes its manifest before requiring full
+`PASS`, so a partial observation now exits nonzero while retaining its evidence.
 
 ## Retained hosted native evidence
 
@@ -191,3 +194,72 @@ original maps, physical flashlight correction or owner acceptance.
 The same source also retains four enhanced-motion SIGSEGVs in its
 [original-map attempt](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003/193173dc952bbda06d527df20a570951cac7d026/run-48193894621-attempt-1/report.json).
 Those crashes block gameplay acceptance independently of the focused fixture.
+
+## Later steep captures and reporting failures
+
+The first steep sequence on `d6abd7c054d8217a5439d55ae247d8b8ca92b765`
+exhausted the full-state observer's 16 MiB budget: 42 observed frames, 41
+completed images and 62 dropped records. The later `12b9911` attempt retained
+the same incomplete coverage. Neither attempt qualified steep depth shadows.
+The harness subsequently selected the bounded Frames observer for this
+sequence only, preserving the accepted optical and caster snapshots without
+duplicating every surface draw. Static, lifecycle and uncapped motion captures
+continue to use full State observations.
+
+Source `08d53a2dfa401cc34306774b61361c7d378fbe7f` then recorded all 48 Off and
+48 Depth steep frames without drops. However, its verifier used a NumPy boolean
+when counting threshold crossings, making the sum a NumPy `int64`. JSON
+serialization failed after rendering and again while writing the final
+manifest. The [original focused attempt](https://github.com/techrote/DOOM2oo3/tree/evidence/dynamic-lighting-003-focused/08d53a2dfa401cc34306774b61361c7d378fbe7f/run-48203775196-attempt-1)
+remains failed with a missing flashlight manifest. It is not converted to a
+successful full-suite result.
+
+The [separate reanalysis receipt](https://github.com/techrote/DOOM2oo3/tree/evidence/dynamic-lighting-003-steep-reanalysis/08d53a2dfa401cc34306774b61361c7d378fbe7f)
+preserves all 96 unmodified PNGs, raw observations, logs, original traceback,
+input hashes and a reproducible analysis script. It uses repaired verifier
+`a3a1906f861bf5ae3d35c377e919068fa5aa6478`, with zero additional renderer
+executions. The producer converts the comparison to a Python `bool`; the strict
+JSON encoder is retained. The complete positive report and a synthetic missing-
+projection negative both serialize, while the original encoder failure is
+reproduced on the same captured input. The synthetic negative remains partial
+and is explicitly distinct from native evidence.
+
+That bounded CPU Vulkan reanalysis observed 48 accepted actual depth
+projections and three crossings of the old 78.521659-degree axis threshold.
+The smallest adjacent projection-up dot product was `0.9997158661`; evaluating
+the old donor axis-switch formula at those same observed poses gave
+`-0.9997159651`. The donor number is a mathematical negative control, not another
+native render. Maximum projection-up error against the independent pose
+calculation was `3.73e-6`, and origin error was `2.18e-5` map units. All 48
+Off/Depth poses matched, with receiver shadow pixels on both sides of the
+threshold. Retained observer bytes were 201,115 Off and 232,279 Depth. This
+capped sequence makes no between-tic cadence claim and no physical-GPU claim.
+
+## Separate original-map startup fault
+
+The historical `193173d` motion crash was isolated under an external debugger
+before changing the renderer. [Immutable diagnostic evidence](https://github.com/techrote/DOOM2oo3/tree/evidence/dynamic-lighting-003-crash-replay/193173dc952bbda06d527df20a570951cac7d026)
+retains three attempts, including the first unusable startup/attachment attempt
+and the later actual stacks. With the exact historical engine and material
+generator, the fault occurred in a llvmpipe shader worker and persisted with
+shadows disabled, the weapon hidden, relief disabled and asynchronous texture
+creation disabled. Removing both PBR packages or entering with ordinary
+`+map MAP01` completed the bounded capture. Active Khronos core validation
+reported no VUID before the reproduced fault; that silence did not establish
+descriptor safety.
+
+The source defect was in fixed Vulkan descriptor initialization. The global
+null, BRDF and palette slots were only published by texture-filter changes or
+precaching, while classic-input playback skips precaching. Initializing those
+slots when their descriptor manager is created removes that startup dependency;
+it does not change gameplay or force precaching. See
+[the causal implementation note](VULKAN-LAZY-STARTUP-003.md).
+
+The [actual 08d original-map report](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003/08d53a2dfa401cc34306774b61361c7d378fbe7f/run-48203775196-attempt-1/report.json)
+then completed all four previously crashing enhanced motion paths, each with
+96 frames, alongside the four Original controls. Entryway roam, Entryway door,
+Underhalls switch and Factory roam respectively had 161, 135, 148 and 182 common
+game tics, with no mismatches in the recorded player/monster state. The overall
+run still failed its two Factory sky checks; those failures remain in the
+report. This establishes a bounded software-Vulkan startup correction on those
+paths, independently of the still-open physical flashlight acceptance.
