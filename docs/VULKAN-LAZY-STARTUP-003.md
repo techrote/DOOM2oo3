@@ -25,6 +25,17 @@ artifact `crash-replay-193-12b99114e3ce13e4c9cc12c312d5f61a69d3ff01-1`
 `abf68e477e5f2e50cb8b2eda70e0c7e403d1975e330434d767b737e8963cc0cc`).
 The compact [receipt](evidence/vulkan-lazy-startup-193-adverse.json) preserves
 source identities, case outcomes, and individual debugger-log hashes.
+All three attempts, including the initial debugger-handshake failure, are also
+preserved in a [durable evidence commit](https://github.com/techrote/DOOM2oo3/tree/c29e5b147e4c9570104dfdd6bc14831645d9a3ca),
+with each original artifact digest and every retained file hash.
+
+The third replay keeps both the executable and generator at the historical
+source. Omitting both PBR packages permits four completed frames; omitting only
+one, disabling relief, or disabling asynchronous loading still reproduces the
+fault. Ordinary `+map MAP01` startup succeeds with both PBR packages. The core
+validation layer and debug messenger were demonstrably active in another
+crashing control and reported zero VUID/error lines. Absence of those messages
+alone therefore did not establish safe dynamic descriptor use.
 
 ## Source defect and narrow correction
 
