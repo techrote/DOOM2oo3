@@ -58,6 +58,13 @@ Each frame retains its own artwork and native animation timing. Cool crust,
 transparent pixels and changed replacement art stay excluded. This adds no
 room-light emitters and leaves the previous emitter-only generation path
 unchanged; emitted light and reflective surface animation remain separate.
+`verify_animated_emission.py --iwad C:/doom2.wad --out new-source-review.json`
+repeats the fourteen-frame source check without writing any artwork. The
+checked-in `docs/evidence/material-animation-source-review-003.json` receipt
+records source RGBA and mask hashes, all eight preserved masks, six added
+masks, the engine ANIMATED ranges and their eight-tic frame interval. The
+source COLORMAP supplies no automatic fullbright palette fallback for these
+inputs. Actual native animation still needs its separate pixel check.
 
 The reviewed display textures are COMPSTA1, COMPSTA2 and COMPTALL. COMPTALL's
 yellow hazard stripe and keyboard paint remain reflective. SPACEW3's inactive
