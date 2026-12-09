@@ -1,0 +1,4855 @@
+{
+  "status": "PASS",
+  "physical_gpu_acceptance": false,
+  "source_sha": "193173dc952bbda06d527df20a570951cac7d026",
+  "software_preflight": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "icd_sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398",
+    "threads": "2"
+  },
+  "size": [
+    320,
+    240
+  ],
+  "captures": {
+    "narrow-off": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-off/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-off",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-off/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "1",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "0",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "false",
+        "+flc_beam",
+        "true",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "30",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCSTILL"
+      ],
+      "map": "FLCSTILL",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 30
+      },
+      "requested_mode": 0,
+      "active_modes": [
+        0
+      ],
+      "offscreen": false,
+      "beam": true,
+      "shadow_records": [],
+      "wall_seconds": 10.584381807,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 1,
+      "screenshot": "narrow-off/frame.png",
+      "optical_frame": {
+        "frames_with_presented_pose": 1,
+        "max_position_error": 6.845708355740499e-07,
+        "max_direction_error": 3.422854177870249e-08,
+        "max_up_error": 3.422854177870249e-08
+      }
+    },
+    "narrow-legacy": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-legacy/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-legacy",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-legacy/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "1",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "2",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "false",
+        "+flc_beam",
+        "true",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "30",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCSTILL"
+      ],
+      "map": "FLCSTILL",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 30
+      },
+      "requested_mode": 2,
+      "active_modes": [
+        0
+      ],
+      "offscreen": false,
+      "beam": true,
+      "shadow_records": [],
+      "wall_seconds": 4.873562874000015,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 1,
+      "screenshot": "narrow-legacy/frame.png",
+      "optical_frame": {
+        "frames_with_presented_pose": 1,
+        "max_position_error": 6.845708355740499e-07,
+        "max_direction_error": 3.422854177870249e-08,
+        "max_up_error": 3.422854177870249e-08
+      }
+    },
+    "narrow-stencil": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-stencil/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-stencil",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-stencil/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "1",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "1",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "true",
+        "+flc_beam",
+        "true",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "30",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCSTILL"
+      ],
+      "map": "FLCSTILL",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 30
+      },
+      "requested_mode": 1,
+      "active_modes": [
+        1
+      ],
+      "offscreen": true,
+      "beam": true,
+      "shadow_records": [
+        {
+          "mode": 1,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        }
+      ],
+      "wall_seconds": 5.976240853999968,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 1,
+      "screenshot": "narrow-stencil/frame.png",
+      "optical_frame": {
+        "frames_with_presented_pose": 1,
+        "max_position_error": 6.845708355740499e-07,
+        "max_direction_error": 3.422854177870249e-08,
+        "max_up_error": 3.422854177870249e-08
+      }
+    },
+    "narrow-depth": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-depth/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-depth",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/narrow-depth/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "1",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "2",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "true",
+        "+flc_beam",
+        "true",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "30",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCSTILL"
+      ],
+      "map": "FLCSTILL",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 30
+      },
+      "requested_mode": 2,
+      "active_modes": [
+        2
+      ],
+      "offscreen": true,
+      "beam": true,
+      "shadow_records": [
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        }
+      ],
+      "wall_seconds": 5.073873278999997,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 1,
+      "screenshot": "narrow-depth/frame.png",
+      "optical_frame": {
+        "frames_with_presented_pose": 1,
+        "max_position_error": 6.845708355740499e-07,
+        "max_direction_error": 3.422854177870249e-08,
+        "max_up_error": 3.422854177870249e-08
+      }
+    },
+    "wide-legacy": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/wide-legacy/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/wide-legacy",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/wide-legacy/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "1",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "2",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "false",
+        "+flc_beam",
+        "true",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "90",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCSTILL"
+      ],
+      "map": "FLCSTILL",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 90
+      },
+      "requested_mode": 2,
+      "active_modes": [
+        2
+      ],
+      "offscreen": false,
+      "beam": true,
+      "shadow_records": [
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        }
+      ],
+      "wall_seconds": 6.727590537000026,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 1,
+      "screenshot": "wide-legacy/frame.png",
+      "optical_frame": {
+        "frames_with_presented_pose": 1,
+        "max_position_error": 6.845708355740499e-07,
+        "max_direction_error": 3.422854177870249e-08,
+        "max_up_error": 3.422854177870249e-08
+      }
+    },
+    "wide-on": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/wide-on/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/wide-on",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/wide-on/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "1",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "2",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "true",
+        "+flc_beam",
+        "true",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "90",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCSTILL"
+      ],
+      "map": "FLCSTILL",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 90
+      },
+      "requested_mode": 2,
+      "active_modes": [
+        2
+      ],
+      "offscreen": true,
+      "beam": true,
+      "shadow_records": [
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        }
+      ],
+      "wall_seconds": 5.174202818999959,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 1,
+      "screenshot": "wide-on/frame.png",
+      "optical_frame": {
+        "frames_with_presented_pose": 1,
+        "max_position_error": 6.845708355740499e-07,
+        "max_direction_error": 3.422854177870249e-08,
+        "max_up_error": 3.422854177870249e-08
+      }
+    },
+    "door-legacy": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/door-legacy/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/door-legacy",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/door-legacy/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "1",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "2",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "false",
+        "+flc_beam",
+        "true",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "30",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCDOOR"
+      ],
+      "map": "FLCDOOR",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 30
+      },
+      "requested_mode": 2,
+      "active_modes": [
+        0
+      ],
+      "offscreen": false,
+      "beam": true,
+      "shadow_records": [],
+      "wall_seconds": 4.8236252500000205,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 1,
+      "screenshot": "door-legacy/frame.png",
+      "optical_frame": {
+        "frames_with_presented_pose": 1,
+        "max_position_error": 6.845708355740499e-07,
+        "max_direction_error": 3.422854177870249e-08,
+        "max_up_error": 3.422854177870249e-08
+      }
+    },
+    "door-on": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/door-on/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/door-on",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/door-on/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "1",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "2",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "true",
+        "+flc_beam",
+        "true",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "30",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCDOOR"
+      ],
+      "map": "FLCDOOR",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 30.0
+      },
+      "requested_mode": 2,
+      "active_modes": [
+        0
+      ],
+      "offscreen": true,
+      "beam": true,
+      "shadow_records": [],
+      "wall_seconds": 4.773539545999995,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 1,
+      "screenshot": "door-on/frame.png",
+      "optical_frame": {
+        "frames_with_presented_pose": 1,
+        "max_position_error": 6.845708355740499e-07,
+        "max_direction_error": 3.422854177870249e-08,
+        "max_up_error": 3.422854177870249e-08
+      }
+    },
+    "beam-off": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/beam-off/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/beam-off",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/beam-off/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "1",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "0",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "false",
+        "+flc_beam",
+        "false",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "30",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCSTILL"
+      ],
+      "map": "FLCSTILL",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 30
+      },
+      "requested_mode": 0,
+      "active_modes": [
+        0
+      ],
+      "offscreen": false,
+      "beam": false,
+      "shadow_records": [],
+      "wall_seconds": 4.822941764999996,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 1,
+      "screenshot": "beam-off/frame.png"
+    },
+    "beam-off-depth": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/beam-off-depth/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/beam-off-depth",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/beam-off-depth/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "1",
+        "-sdvkobservequit",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "2",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "true",
+        "+flc_beam",
+        "false",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "30",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCSTILL"
+      ],
+      "map": "FLCSTILL",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 30.0
+      },
+      "requested_mode": 2,
+      "active_modes": [
+        0
+      ],
+      "offscreen": true,
+      "beam": false,
+      "shadow_records": [],
+      "wall_seconds": 4.923876915999983,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 1,
+      "screenshot": "beam-off-depth/frame.png"
+    },
+    "lifecycle": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/lifecycle/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/lifecycle",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/lifecycle/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "48",
+        "-sdvkobservequit",
+        "-sdvkobservepngs",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "2",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "true",
+        "+flc_beam",
+        "true",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "30",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "true",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCLIFE"
+      ],
+      "map": "FLCLIFE",
+      "camera": {
+        "position": [
+          0,
+          -64,
+          41
+        ],
+        "angles": [
+          90,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          0,
+          0
+        ],
+        "fov": 30.0
+      },
+      "requested_mode": 2,
+      "active_modes": [
+        0,
+        2
+      ],
+      "offscreen": true,
+      "beam": true,
+      "shadow_records": [
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1004,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1005,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 1,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 1005,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.969112396240234,
+                -32.49613952636719,
+                64
+              ],
+              "across": [
+                7.938222885131836,
+                0.9922780990600586,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        }
+      ],
+      "wall_seconds": 6.226212007000015,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 48,
+      "screenshot": "lifecycle/frame.png"
+    },
+    "motion": {
+      "argv": [
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom",
+        "-iwad",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "-file",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/continuity-fixture.pk3",
+        "-stdout",
+        "-nostartup",
+        "-noautoload",
+        "-noautoexec",
+        "-nosound",
+        "-nojoy",
+        "-rngseed",
+        "2002",
+        "-config",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/motion/clean.ini",
+        "-savedir",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/motion",
+        "-window",
+        "-width",
+        "320",
+        "-height",
+        "240",
+        "-sdvkobserve",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/flashlight/motion/frame",
+        "-sdvkobservemode",
+        "state",
+        "-sdvkobservewarmup",
+        "42",
+        "-sdvkobserveframes",
+        "32",
+        "-sdvkobservequit",
+        "-sdvkobservepngs",
+        "+vid_rendermode",
+        "4",
+        "+vid_setsize",
+        "320",
+        "240",
+        "+gl_levelmesh",
+        "false",
+        "+gl_raytrace",
+        "false",
+        "+lm_dynlights",
+        "false",
+        "+gl_ubershaders",
+        "false",
+        "+gl_lights",
+        "true",
+        "+gl_light_shadows",
+        "0",
+        "+gl_lightprobe",
+        "false",
+        "+gl_ssao",
+        "0",
+        "+gl_bloom",
+        "false",
+        "+gl_multisample",
+        "0",
+        "+gl_emitter_lighting",
+        "false",
+        "+gl_world_relief",
+        "false",
+        "+gl_sprite_lighting_relief",
+        "false",
+        "+gl_spritelight",
+        "2",
+        "+gl_light_sprites",
+        "true",
+        "+gl_spriteclip",
+        "0",
+        "+r_actorspriteshadow",
+        "0",
+        "+r_drawplayersprites",
+        "false",
+        "+screenblocks",
+        "12",
+        "+gl_shadow_puppets",
+        "2",
+        "+gl_shadow_puppet_softness",
+        "0",
+        "+gl_shadow_puppet_offscreen",
+        "true",
+        "+flc_beam",
+        "true",
+        "+sdvk_fl_offset_x",
+        "0",
+        "+sdvk_fl_offset_z",
+        "12",
+        "+sdvk_fl_aim_yaw",
+        "0",
+        "+sdvk_fl_aim_pitch",
+        "0",
+        "+sdvk_fl_power",
+        "100",
+        "+sdvk_fl_range",
+        "360",
+        "+sdvk_fl_horizontal",
+        "56",
+        "+sdvk_fl_vertical",
+        "56",
+        "+fov",
+        "90",
+        "+crosshair",
+        "0",
+        "+con_notifylines",
+        "0",
+        "+show_messages",
+        "false",
+        "+use_mouse",
+        "false",
+        "+cl_capfps",
+        "false",
+        "+vid_vsync",
+        "false",
+        "+vid_maxfps",
+        "0",
+        "+gl_precache",
+        "true",
+        "+screenshot_type",
+        "png",
+        "+screenshot_quiet",
+        "true",
+        "+map",
+        "FLCMOVE"
+      ],
+      "map": "FLCMOVE",
+      "camera": {
+        "position": [
+          0.23929,
+          -63.98746,
+          41
+        ],
+        "angles": [
+          89.68613,
+          -4.09587,
+          0
+        ],
+        "hardware_angles": [
+          180.31387,
+          -4.91136,
+          0
+        ],
+        "fov": 90
+      },
+      "requested_mode": 2,
+      "active_modes": [
+        2
+      ],
+      "offscreen": true,
+      "beam": true,
+      "shadow_records": [
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -24.495861053466797,
+                -32.195613861083984,
+                64
+              ],
+              "across": [
+                7.95459508895874,
+                0.8511258363723755,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -24.44471549987793,
+                -32.23537063598633,
+                64
+              ],
+              "across": [
+                7.955952167510986,
+                0.8383451104164124,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -24.4044246673584,
+                -32.26258850097656,
+                64
+              ],
+              "across": [
+                7.9569244384765625,
+                0.8290666937828064,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -24.363039016723633,
+                -32.285614013671875,
+                64
+              ],
+              "across": [
+                7.957813262939453,
+                0.8204913139343262,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -24.319961547851562,
+                -32.307498931884766,
+                64
+              ],
+              "across": [
+                7.958687782287598,
+                0.8119677901268005,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -24.25615882873535,
+                -32.33250427246094,
+                64
+              ],
+              "across": [
+                7.95982027053833,
+                0.8007872104644775,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -24.189851760864258,
+                -32.353153228759766,
+                64
+              ],
+              "across": [
+                7.96087646484375,
+                0.7902184724807739,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -24.140832901000977,
+                -32.36470413208008,
+                64
+              ],
+              "across": [
+                7.961575984954834,
+                0.783141553401947,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -24.091028213500977,
+                -32.37275695800781,
+                64
+              ],
+              "across": [
+                7.962207317352295,
+                0.7766942381858826,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -24.040706634521484,
+                -32.37865447998047,
+                64
+              ],
+              "across": [
+                7.962795734405518,
+                0.7706367373466492,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.98882293701172,
+                -32.3807373046875,
+                64
+              ],
+              "across": [
+                7.963318347930908,
+                0.7652177214622498,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.93793296813965,
+                -32.380950927734375,
+                64
+              ],
+              "across": [
+                7.963790416717529,
+                0.7602902054786682,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.88690948486328,
+                -32.37696075439453,
+                64
+              ],
+              "across": [
+                7.964175701141357,
+                0.7562459707260132,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.8359432220459,
+                -32.371524810791016,
+                64
+              ],
+              "across": [
+                7.964527606964111,
+                0.7525271773338318,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.785804748535156,
+                -32.361732482910156,
+                64
+              ],
+              "across": [
+                7.964779853820801,
+                0.7498528957366943,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.735862731933594,
+                -32.35081100463867,
+                64
+              ],
+              "across": [
+                7.9650044441223145,
+                0.7474640607833862,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.68764877319336,
+                -32.335609436035156,
+                64
+              ],
+              "across": [
+                7.965120315551758,
+                0.7462289929389954,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.638851165771484,
+                -32.319236755371094,
+                64
+              ],
+              "across": [
+                7.965213775634766,
+                0.7452290058135986,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.59254264831543,
+                -32.298683166503906,
+                64
+              ],
+              "across": [
+                7.9651899337768555,
+                0.7454845309257507,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.54691505432129,
+                -32.277652740478516,
+                64
+              ],
+              "across": [
+                7.965146541595459,
+                0.7459519505500793,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.5035457611084,
+                -32.252315521240234,
+                64
+              ],
+              "across": [
+                7.9649786949157715,
+                0.7477381825447083,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.460723876953125,
+                -32.226600646972656,
+                64
+              ],
+              "across": [
+                7.9647932052612305,
+                0.7497113347053528,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.421104431152344,
+                -32.19704055786133,
+                64
+              ],
+              "across": [
+                7.964478015899658,
+                0.7530516386032104,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.380779266357422,
+                -32.16632843017578,
+                64
+              ],
+              "across": [
+                7.964136123657227,
+                0.7566588521003723,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.345144271850586,
+                -32.132625579833984,
+                64
+              ],
+              "across": [
+                7.963660717010498,
+                0.7616470456123352,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.309717178344727,
+                -32.098751068115234,
+                64
+              ],
+              "across": [
+                7.963170051574707,
+                0.7667609453201294,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.279190063476562,
+                -32.06218338012695,
+                64
+              ],
+              "across": [
+                7.962540149688721,
+                0.7732760310173035,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.248506546020508,
+                -32.025230407714844,
+                64
+              ],
+              "across": [
+                7.961889743804932,
+                0.7799453735351562,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.223115921020508,
+                -31.986173629760742,
+                64
+              ],
+              "across": [
+                7.961097717285156,
+                0.7879844307899475,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.19744873046875,
+                -31.946548461914062,
+                64
+              ],
+              "across": [
+                7.960277557373047,
+                0.7962275743484497,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.17720603942871,
+                -31.905017852783203,
+                64
+              ],
+              "across": [
+                7.9593048095703125,
+                0.8058968782424927,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        },
+        {
+          "mode": 2,
+          "casters": 1,
+          "offscreen_casters": 0,
+          "mask_pieces": 12,
+          "caster_snapshot": [
+            {
+              "tid": 101,
+              "class": "SDVKContinuityBlocker",
+              "health": 1000000,
+              "solid": true,
+              "top_left": [
+                -23.157133102416992,
+                -31.863744735717773,
+                64
+              ],
+              "across": [
+                7.958316326141357,
+                0.8155995011329651,
+                0
+              ],
+              "down": [
+                0,
+                0,
+                -64
+              ]
+            }
+          ],
+          "caster_coordinates": "doom-xyz",
+          "caster_snapshot_limit": 16,
+          "caster_snapshot_complete": true
+        }
+      ],
+      "wall_seconds": 4.7239440079999895,
+      "build": {
+        "commit": "193173dc952bbda06d527df20a570951cac7d026",
+        "working_tree": "clean",
+        "description": "193173d",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 193173dc952bbda06d527df20a570951cac7d026\nWorking tree: clean\nGit description: 193173d\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": false,
+          "reason": "no isolated application cache was requested"
+        }
+      },
+      "frames": 32,
+      "screenshot": "motion/frame.png"
+    }
+  },
+  "comparisons": {
+    "offscreen_negative": {
+      "pixels": 76800,
+      "max_channel_delta": 0
+    },
+    "stencil": {
+      "source_opaque": {
+        "samples": 15089,
+        "matched": 15089
+      },
+      "source_clear": {
+        "samples": 53317,
+        "matched": 53317
+      },
+      "independent_blue_fill": {
+        "samples": 12373,
+        "matched": 12373
+      },
+      "darkened_pixels_over_2": 17629
+    },
+    "depth": {
+      "source_opaque": {
+        "samples": 15089,
+        "matched": 15089
+      },
+      "source_clear": {
+        "samples": 53317,
+        "matched": 53317
+      },
+      "independent_blue_fill": {
+        "samples": 12373,
+        "matched": 12373
+      },
+      "darkened_pixels_over_2": 17619
+    },
+    "visible_caster_control": {
+      "pixels": 76800,
+      "max_channel_delta": 0
+    },
+    "closed_door_negative": {
+      "pixels": 76800,
+      "max_channel_delta": 0
+    },
+    "independent_fill_negative": {
+      "pixels": 76800,
+      "max_channel_delta": 0
+    }
+  },
+  "input_sha256": {
+    "engine": "5dc222e454da7267b08363e4f6b273f53195b55171dbda45326506f38f76f471",
+    "iwad": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "flashlight": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "fixture": "4cf0c8e0e86f212bfc2b62c846dbef5d375adb4c70ab5533e18623b4781b9c2b",
+    "harness": "5148d0851b8e017039bb896a9419165ca8b644a78d038ab6a3ff795b783da77c",
+    "fixture_source": "9e37c3d91de510bebb12c9bf1e1556632825c7f94d6c2e8c4bffef6c6545335b"
+  },
+  "lifecycle": {
+    "frames_with_presented_pose": 48,
+    "max_position_error": 6.845708355740499e-07,
+    "max_direction_error": 3.422854177870249e-08,
+    "max_up_error": 3.422854177870249e-08,
+    "status": "PASS",
+    "phase_samples": {
+      "1": 14,
+      "2": 16,
+      "3": 10,
+      "0": 8
+    },
+    "actor_generations": [
+      4,
+      5
+    ],
+    "sampled_destroy_recreate_transitions": 2,
+    "frames": [
+      {
+        "frame": 1,
+        "level_tic": 75,
+        "phase": 1,
+        "generation": 3,
+        "tid": 1003,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-1.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 2,
+        "level_tic": 76,
+        "phase": 1,
+        "generation": 3,
+        "tid": 1003,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-2.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 3,
+        "level_tic": 77,
+        "phase": 1,
+        "generation": 3,
+        "tid": 1003,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-3.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 4,
+        "level_tic": 78,
+        "phase": 1,
+        "generation": 3,
+        "tid": 1003,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-4.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 5,
+        "level_tic": 79,
+        "phase": 1,
+        "generation": 3,
+        "tid": 1003,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-5.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 6,
+        "level_tic": 80,
+        "phase": 1,
+        "generation": 3,
+        "tid": 1003,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-6.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 7,
+        "level_tic": 81,
+        "phase": 2,
+        "generation": 3,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-7.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 8,
+        "level_tic": 82,
+        "phase": 2,
+        "generation": 3,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-8.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 9,
+        "level_tic": 83,
+        "phase": 2,
+        "generation": 3,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-9.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 10,
+        "level_tic": 84,
+        "phase": 2,
+        "generation": 3,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-10.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 11,
+        "level_tic": 85,
+        "phase": 2,
+        "generation": 3,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-11.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 12,
+        "level_tic": 86,
+        "phase": 2,
+        "generation": 3,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-12.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 13,
+        "level_tic": 87,
+        "phase": 2,
+        "generation": 3,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-13.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 14,
+        "level_tic": 88,
+        "phase": 2,
+        "generation": 3,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-14.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 15,
+        "level_tic": 89,
+        "phase": 3,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-15.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 16,
+        "level_tic": 90,
+        "phase": 3,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-16.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 17,
+        "level_tic": 91,
+        "phase": 3,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-17.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 18,
+        "level_tic": 92,
+        "phase": 3,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-18.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 19,
+        "level_tic": 93,
+        "phase": 3,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-19.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 20,
+        "level_tic": 94,
+        "phase": 3,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-20.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 21,
+        "level_tic": 95,
+        "phase": 3,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-21.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 22,
+        "level_tic": 96,
+        "phase": 3,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-22.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 23,
+        "level_tic": 97,
+        "phase": 0,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-23.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 24,
+        "level_tic": 98,
+        "phase": 0,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-24.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 25,
+        "level_tic": 99,
+        "phase": 0,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-25.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 26,
+        "level_tic": 100,
+        "phase": 0,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-26.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 27,
+        "level_tic": 101,
+        "phase": 0,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-27.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 28,
+        "level_tic": 102,
+        "phase": 0,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-28.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 29,
+        "level_tic": 103,
+        "phase": 0,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-29.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 30,
+        "level_tic": 104,
+        "phase": 0,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-30.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 31,
+        "level_tic": 105,
+        "phase": 1,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-31.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 32,
+        "level_tic": 106,
+        "phase": 1,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-32.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 33,
+        "level_tic": 107,
+        "phase": 1,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-33.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 34,
+        "level_tic": 108,
+        "phase": 1,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-34.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 35,
+        "level_tic": 109,
+        "phase": 1,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-35.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 36,
+        "level_tic": 110,
+        "phase": 1,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-36.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 37,
+        "level_tic": 111,
+        "phase": 1,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-37.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 38,
+        "level_tic": 112,
+        "phase": 1,
+        "generation": 4,
+        "tid": 1004,
+        "exists": 1,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-38.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 39,
+        "level_tic": 113,
+        "phase": 2,
+        "generation": 4,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-39.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 40,
+        "level_tic": 114,
+        "phase": 2,
+        "generation": 4,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-40.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 41,
+        "level_tic": 115,
+        "phase": 2,
+        "generation": 4,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-41.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 42,
+        "level_tic": 116,
+        "phase": 2,
+        "generation": 4,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-42.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 43,
+        "level_tic": 117,
+        "phase": 2,
+        "generation": 4,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-43.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 44,
+        "level_tic": 118,
+        "phase": 2,
+        "generation": 4,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-44.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 45,
+        "level_tic": 119,
+        "phase": 2,
+        "generation": 4,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-45.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 46,
+        "level_tic": 120,
+        "phase": 2,
+        "generation": 4,
+        "tid": 0,
+        "exists": 0,
+        "solid": 0,
+        "health": 0,
+        "native_mode": 0,
+        "image": "lifecycle/frame.frame-46.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 47,
+        "level_tic": 121,
+        "phase": 3,
+        "generation": 5,
+        "tid": 1005,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-47.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      },
+      {
+        "frame": 48,
+        "level_tic": 122,
+        "phase": 3,
+        "generation": 5,
+        "tid": 1005,
+        "exists": 1,
+        "solid": 1,
+        "health": 1000000,
+        "native_mode": 2,
+        "image": "lifecycle/frame.frame-48.png",
+        "pixels": 76800,
+        "max_channel_delta": 0
+      }
+    ],
+    "identity_basis": "fixture generation and actual submitted caster TID; no pointer reuse assumption"
+  },
+  "motion": {
+    "frames_with_presented_pose": 32,
+    "max_position_error": 6.452206134907926e-06,
+    "max_direction_error": 3.226546411963044e-07,
+    "max_up_error": 3.2260865683588927e-07,
+    "distinct_camera_poses": 32,
+    "distinct_actor_light_query_centers": 17,
+    "actor_light_query_space": "simulation center sampled during each completed rendered frame",
+    "frames_with_actor_light_query": 32,
+    "distinct_actor_tick_poses": 17,
+    "distinct_submitted_caster_centers": 32,
+    "max_submitted_caster_center_error": 4.945001354212891e-06,
+    "max_light_relative_card_basis_error": 4.491246325560614e-08,
+    "game_tics_with_multiple_submitted_caster_centers": 15,
+    "game_tics_with_multiple_presented_poses": 15,
+    "between_tic_coverage": "PASS",
+    "preview": "motion/motion-preview.gif",
+    "preview_frame_duration_ms": 100,
+    "preview_is_realtime": false
+  },
+  "files": {
+    "beam-off/clean.ini": "055e1e8358be104b103f7f5a025f09cb111a10fbc6d30ec20afc91ce206f2be0",
+    "beam-off/engine.log": "590420e861122ce119d09c9f2e16195c0862c5b15e11a1e6b2d5775db7ceaaeb",
+    "beam-off/frame.png": "0013e0f004780be65b8150afd7120baa5391d2543562d75ee85b4473043ba528",
+    "beam-off/frame.renderer.json": "8497aa5049884506ecdf4e2130d5c3364b30834e35e47a9dd67a438d944ec3c3",
+    "beam-off-depth/clean.ini": "e3114483953ac5085f5e224d720a67cc95d27349e1414e4890faa8c5aec43258",
+    "beam-off-depth/engine.log": "033467a47e2149d476e681ab18925caf203252283adf779d938c247b4d3314f1",
+    "beam-off-depth/frame.png": "0013e0f004780be65b8150afd7120baa5391d2543562d75ee85b4473043ba528",
+    "beam-off-depth/frame.renderer.json": "3feee21a030e4ae6c22d0435abdc86d84ca6167704521197de4e8f3a883373a6",
+    "continuity-fixture.pk3": "4cf0c8e0e86f212bfc2b62c846dbef5d375adb4c70ab5533e18623b4781b9c2b",
+    "door-legacy/clean.ini": "022b5ec2fdcd372471577c69925f1411e2e327921eb78c31f1135983872fefc2",
+    "door-legacy/engine.log": "4fa885ab956f4151b99b3ed3a9bffb54926922f591d555ae908c8a76c10d6da6",
+    "door-legacy/frame.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "door-legacy/frame.renderer.json": "3465a4a66c9913522aa04e4e3e6c508dfe54662bb65e842c82d540add4117a31",
+    "door-on/clean.ini": "3e107a685be13373b1eec2ee17ae1621dbf13d4af159bd7403f5ae7a43a30990",
+    "door-on/engine.log": "2f8fc02971e612703d498ff4a0775fa7ef013509a266fa1a968ff7bd348a538b",
+    "door-on/frame.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "door-on/frame.renderer.json": "c526b74d7c4ad111cd94fae301d2d9f3f7e3da3206a4e0af099eb7ccc2df0d93",
+    "lifecycle/clean.ini": "0d9424d32dead9b6710d3672ce13139f94b0cf0563869b741b5efe3af10cb4f4",
+    "lifecycle/engine.log": "6cac221eb79ccac46bd6385818ad432afb489c8c1db28e08b2d64b98e8641404",
+    "lifecycle/frame.frame-1.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-10.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-11.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-12.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-13.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-14.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-15.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-16.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-17.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-18.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-19.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-2.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-20.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-21.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-22.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-23.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-24.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-25.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-26.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-27.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-28.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-29.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-3.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-30.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-31.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-32.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-33.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-34.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-35.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-36.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-37.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-38.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-39.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-4.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-40.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-41.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-42.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-43.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-44.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-45.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-46.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-47.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-48.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "lifecycle/frame.frame-5.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-6.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-7.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-8.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.frame-9.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "lifecycle/frame.png": "d57b366cde5423ddde256f36829e2be66e1d8019f30bdbdc89b6911493068eb4",
+    "lifecycle/frame.renderer.json": "636e7fef6858c6760962779cce5da67579c7eee090b1bb807867c11090aa7cae",
+    "motion/clean.ini": "6ec8e3ef31fe4c8c282f876250434a0d75f7fb91c8cd5417580c40bfa915a726",
+    "motion/engine.log": "9b47f03409951e75eed143364c135b36bcfc9144faf2b434d0c049007f41cb0b",
+    "motion/frame.frame-1.png": "d82785d353623bed31c67f0d81ff123e30798ada60c88bad85661716c35cb4f8",
+    "motion/frame.frame-10.png": "4639d5532147c9e1343ed1a31b6cb37600735850165f2c86e88f534e8423147b",
+    "motion/frame.frame-11.png": "2811b42f0eed9c52b7681fb293ab224f4a6ca06a25a5d65371f25ba8f3a10cf7",
+    "motion/frame.frame-12.png": "c985666c5d95805e4d53ae2951f7c3efe0b9758468c0f4b060c1072c15efaf8c",
+    "motion/frame.frame-13.png": "a260c43fbad1a89dcfb4fa0545b43674b7810e0fdcd1f24074142e9cd2ac5847",
+    "motion/frame.frame-14.png": "5b92a8a35f3c6674f935c6d15c1e820f5dc09d3f2fac64613724a0e0294bf2d2",
+    "motion/frame.frame-15.png": "0c909d44f79297b58e79744cf1de610dc054e2c7f7a4e49172554eea5695cd37",
+    "motion/frame.frame-16.png": "3cd05b4afa2c758fb9bd6c141b6637709991a9387124006460d56825942357e6",
+    "motion/frame.frame-17.png": "1be800dcfe19ea0ebf07467d0ae548764fffefbcd99404fcebdae11cce5534d3",
+    "motion/frame.frame-18.png": "05cb15d1512615d0f7c9d26d5ab303647c66044b8b8c9987731109dc74af3342",
+    "motion/frame.frame-19.png": "454895b5d74439e7fe060e278747fde6d11e87b6e8f65296ac18397b5e2eb7a5",
+    "motion/frame.frame-2.png": "22fb5e494f43e0ebafbfa2c773c9fd1cb4edc7c62274c508aee847264775b8ea",
+    "motion/frame.frame-20.png": "cb16191fcf106ef05d32825808a526cb9e9edafe4fa5f8b0743b1e7eb6416605",
+    "motion/frame.frame-21.png": "ea4c5fbbd63df5912854992e4603c31afd3ff1c7303870106292219f70a72bc3",
+    "motion/frame.frame-22.png": "7515cf8452a520738483621c513ca2fcde26512000f77d10aa94367883739ec5",
+    "motion/frame.frame-23.png": "33a56f43a7b03e88f243280df96c33226e39f79ef3756b3ed1abfdf66d921cf7",
+    "motion/frame.frame-24.png": "f1785e6ab62edbf5b6e532b5c605af4f30a159374e78136895d2095bd3b1e763",
+    "motion/frame.frame-25.png": "a527e2c126c00f36595826968314486e6bd325399ef4f024d9894bd6bf7ef664",
+    "motion/frame.frame-26.png": "dbd3c3a221c7c2b1f03ab745981fef313a1ea2a546c616c79765fef66d8c2971",
+    "motion/frame.frame-27.png": "7e5a7321a5fa99ce641bbbdf5cb86993db6017a055aa3ced81575ee4d46dc893",
+    "motion/frame.frame-28.png": "9cd95faa4bd94901aca273171acd7d5a5197caa895898dfb00812b1d51ba9cbe",
+    "motion/frame.frame-29.png": "2d6634fac2e05dd508bfa1995302f5e3c9fe5d1692774a90bfd60ace1da5cd97",
+    "motion/frame.frame-3.png": "0a2b79982e7a6e6f06ae5b9bf9a2c4b58cd20e8165cca8a8b71ac2381f6b4e51",
+    "motion/frame.frame-30.png": "a4d6df51453e02a51496c9dcc51043cd4cf2403a2acad281b7f5e5f7949298c7",
+    "motion/frame.frame-31.png": "6e286ebd823b787803990960e6c9f805517cef1e243ff8ca0edd32e177179be2",
+    "motion/frame.frame-32.png": "5c1478b3d54776f973d40d71ef5c64c56b150dcb81ae151ee1223cb213977505",
+    "motion/frame.frame-4.png": "8ccffaa803b51c0b17b00dbb22ce3466b1a84ab046292708e531e1243218a13d",
+    "motion/frame.frame-5.png": "6f8287e4423c8d019f58da53eb8c4ab688725ab6dd0617df8fdedec44b056456",
+    "motion/frame.frame-6.png": "d8c2d2f82fc07ceb7b973eac7005bfd40d6708989f7ca23d468295e4303aa483",
+    "motion/frame.frame-7.png": "ceb0b0110e8ef1d6336ddb08948ac6b3a86dffc83f9713c978fdfef6d4696bb3",
+    "motion/frame.frame-8.png": "cfc5f961563864418f54096593ddf58a1dae6ec3e81bdc812f3558422607de62",
+    "motion/frame.frame-9.png": "aa5b5f87aedc174592e8f53816adf7a4fbc18cca76c17be4e515e266ea8e3d57",
+    "motion/frame.png": "4e9b0870ac8f7407e2b886ec2bb84d13972b144e429aa43251e431d68323c856",
+    "motion/frame.renderer.json": "94845ff0ee94db49997d24584c5a2d321fa6e069f6bbd84e36aa9cc8354ed98d",
+    "motion/motion-preview.gif": "6d7d95e384aa60b7bbaf770b26c3c2b602b5cf4cc694cadcfd1a742f0ee99d51",
+    "narrow-depth/clean.ini": "18870c82e08bf5c9eca57072769a74f458c6c457699b3336c2c97eb8c7877ec6",
+    "narrow-depth/engine.log": "0fb2799b537d2798986a71609480e3b90a343cb0d2f8e8b55e040518c1453c55",
+    "narrow-depth/expected-alpha-shadow.png": "7f32174edddeda4df01b1f8eaa6f30895210c20bbf48102cf5ef7d758dbdb107",
+    "narrow-depth/frame.png": "7f9e46010ed8356c2d3e3c1ddbf48a514d2d221d1e44defa1625c7da56894358",
+    "narrow-depth/frame.renderer.json": "5f438ad14c81187fd19def1d3a567b45a7e2219342dfa945375ba9493b49ac37",
+    "narrow-depth/shadow-difference.png": "8e52226f0342b1554babe225e8487887827229ef61835d0ca49484065d043d42",
+    "narrow-legacy/clean.ini": "4ba5d9ddb54c22fab6281d4738c2d677060b0d7d1d17d756b242198115997341",
+    "narrow-legacy/engine.log": "a00608400ba33a22400f0ad454a212bb62f7b82b6440761caf6198b286b09ef6",
+    "narrow-legacy/frame.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "narrow-legacy/frame.renderer.json": "81ffdebd735a869beb10ff8f4238a7fa3bbcc171376ede73e3c4b72f64dc3906",
+    "narrow-off/clean.ini": "3d9360540e9af0e188686130e04b477b7d6163b06145eea051e5215cefc2b80d",
+    "narrow-off/engine.log": "94cd8ac8f69bb48f3006a2af53c6208aa8466397933d1c770e5056d6fe8964f2",
+    "narrow-off/frame.png": "90f61ec90803b15e9e981751dbd21b99bc9a868ed91a0c6d7719068da5d34012",
+    "narrow-off/frame.renderer.json": "548581a54632c9a42339594c4c88d0d5a0e0b4db053a9f77bf44d187113b72fe",
+    "narrow-stencil/clean.ini": "0137f1d8f53ca459527dac55fd28c36261314528baa3a1506c4fb187ffb8d217",
+    "narrow-stencil/engine.log": "b70c84d3d9dae27e6c82c550694f8acd956ca8fa62cdcd2b90f125dceef8f7a7",
+    "narrow-stencil/expected-alpha-shadow.png": "7f32174edddeda4df01b1f8eaa6f30895210c20bbf48102cf5ef7d758dbdb107",
+    "narrow-stencil/frame.png": "e3e48335e4eb3598345ca9c92049b2f9e825a0ea34c828dd933b6438fa334f94",
+    "narrow-stencil/frame.renderer.json": "9231dc28f31d278cf040e79dd0c62478a1c070623854389ffc083547f59d0733",
+    "narrow-stencil/shadow-difference.png": "26bc06ef3ec54a4908cce58023dabb4923e790f98f98805f36df2671ee154604",
+    "wide-legacy/clean.ini": "0f645cabf32f889da77bfbc4dfbcd2bb81b325aa6621821463b1b2c2d0d1558f",
+    "wide-legacy/engine.log": "b8fd749eb1cd830499678565127bcf977c1c9546dbd50d62545a66b6b4b94b14",
+    "wide-legacy/frame.png": "2581bfd6a13a1d7f977ee2c968cd9db8ce5e7b47677f99c0fee4811e9d7bc137",
+    "wide-legacy/frame.renderer.json": "1fe5eb038243d13de413a2ffc5585940e836e243fa2bb0b4c5bff7a17d1c7b87",
+    "wide-on/clean.ini": "f757f79579dfb92d67251b571ba13c4c9b18ce35fd3c57ebb47ee2954b46ba9e",
+    "wide-on/engine.log": "2259c7391258c5cf70fcf86965e813826fd6de0d01a1eadf31c2516c5ea3c0d0",
+    "wide-on/frame.png": "2581bfd6a13a1d7f977ee2c968cd9db8ce5e7b47677f99c0fee4811e9d7bc137",
+    "wide-on/frame.renderer.json": "d2a38ec4c3f60e00cef1d571dc9effacf4445d51ec10b5e9699a055d94090300"
+  }
+}
