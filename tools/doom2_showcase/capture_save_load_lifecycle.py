@@ -251,7 +251,11 @@ def main():
         report["probe_sha256"] = sha256(fixture)
         report["console_input_sha256"] = sha256(commands)
         config = args.out / "clean.ini"
-        config.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n", encoding="ascii")
+        # V_Init2 builds immutable samplers before startup +commands, while
+        # NOINITCALL filtering callbacks are disabled. Seed the real sampler state
+        # before device creation; anisotropic=0 retains the engine automatic policy.
+        config.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n"
+                          "gl_texture_filter=0\ngl_texture_filter_anisotropic=0\n", encoding="ascii")
         cache = args.out / "application-cache"
         cache.mkdir()
         prefix = args.out / "frame"
