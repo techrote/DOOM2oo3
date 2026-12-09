@@ -29,7 +29,7 @@ import flashlight_continuity_scene as fixture
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ci"))
 from capture_vulkan_validation import check_log
 
-FRAMES = 96
+FRAMES = 64
 MATERIAL = "COMPSTA1"
 # Each adjacent phase changes exactly one ordinary setting. Repeated tuples
 # remain separate phases; successful restoration is checked on native pixels.
@@ -73,8 +73,60 @@ def prepare(folder: Path) -> tuple[Path, Path]:
         steps += [command, "echo D2R_PHASE " + PHASES[index][0]]
         if index < len(COMMANDS):
             steps.append("wait 6")
+    # A native timedemo keeps one simulation tic per main frame. Stop observing
+    # before resetting the replay through the ordinary map command; direct
+    # timedemo quit would reach its intentional fatal benchmark-summary path.
+    steps += ["wait 32", "echo D2R_CLEANUP_BEGIN", "map FLCSTILL",
+              "wait 4", "echo D2R_CLEANUP_DONE", "quit"]
     commands.write_text("; ".join(steps) + "\n", encoding="ascii")
     return path, commands
+
+
+def recording_command(replay: list[str], demo: Path, script: Path, folder: Path) -> list[str]:
+    """Use the supported native recorder, without observation/replay arguments."""
+    pairs = {"-sdvkobserve", "-sdvkobservemode", "-sdvkobservecache",
+             "-sdvkobservewarmup", "-sdvkobserveframes", "-timedemo"}
+    singles = {"-sdvkobservepngs", "-sdvkobservequit"}
+    replacements = {"-config": folder / "clean.ini", "-savedir": folder, "+exec": script}
+    result = [replay[0], "-record", str(demo)]
+    index = 1
+    while index < len(replay):
+        flag = replay[index]
+        if flag in pairs:
+            index += 2
+        elif flag in singles:
+            index += 1
+        elif flag in replacements:
+            result += [flag, str(replacements[flag])]
+            index += 2
+        else:
+            result.append(flag)
+            index += 1
+    return result
+
+
+def native_demo_receipt(path: Path) -> dict:
+    data = path.read_bytes()
+    require(20 <= len(data) <= 4 * 1024 * 1024 and data[:4] == b"FORM"
+            and data[8:12] == b"ZDEM" and b"FLCSTILL\0" in data,
+            "The native recording is not the bounded FLCSTILL ZDEM")
+    lengths = {order: int.from_bytes(data[4:8], order) for order in ("little", "big")}
+    matching = [order for order, length in lengths.items() if length == len(data) - 8]
+    require(bool(matching), "Native FORM length differs from the complete recorded file")
+    return {"sha256": sha256(path), "bytes": len(data), "form_payload_bytes": len(data) - 8,
+            "form_length_byte_order": matching, "format": "native FORM/ZDEM",
+            "producer": "same exact-source engine -record; ordinary stop closes the stream",
+            "game_rules_scope": "Synthetic resource fixture only; no gameplay sync or performance claim"}
+
+
+def require_cleanup_order(messages: str):
+    collected = messages.find("SDVK_OBSERVATION_COLLECTED:")
+    reset = messages.find("D2R_CLEANUP_BEGIN")
+    finished = messages.find("D2R_CLEANUP_DONE")
+    require(0 <= collected < reset < finished,
+            "Native observation did not finish before ordinary replay cleanup")
+    require("This is not really an error." not in messages,
+            "Timedemo reached its benchmark-summary error path")
 
 
 def token(material: dict) -> tuple[int, ...]:
@@ -106,6 +158,7 @@ def check_sampler(material: dict, filtering: int) -> dict:
 
 def qualify(raw: dict, messages: str, source_sha: str) -> dict:
     validation = check_log(messages)
+    require_cleanup_order(messages)
     require("Unknown command" not in messages and "Script error" not in messages
             and "SDVK_OBSERVATION_REJECTED" not in messages, "Native commands or observation were rejected")
     markers = re.findall(r"D2R_PHASE ([a-z-]+)", messages)
@@ -131,6 +184,12 @@ def qualify(raw: dict, messages: str, source_sha: str) -> dict:
         elif row["kind"] == "flashlight-shadow":
             shadows[index].append(data)
     require(set(frames) == set(range(1, FRAMES + 1)) == set(resources), "Incomplete frame/resource pairing")
+    ordered_frames = [frames[index] for index in range(1, FRAMES + 1)]
+    for field in ("level_tic", "gametic"):
+        values = [frame[field] for frame in ordered_frames]
+        require(all(isinstance(value, int) and not isinstance(value, bool) for value in values)
+                and all(b == a + 1 for a, b in zip(values, values[1:])),
+                "Native timedemo did not advance exactly one tic per completed frame: " + field)
     camera = fixed_pose(frames[1])
     require(camera["position"][:2] == [0., -64.] and camera["angles"] == [90., 0., 0.]
             and camera["fov"] == 30, "Wrong static flashlight fixture pose")
@@ -266,7 +325,10 @@ def main() -> None:
     report = {"schema": "doom2oo3-resource-lifecycle/v1", "status": "INCOMPLETE", "source_sha": args.source_sha,
               "physical_gpu_acceptance": False, "performance_samples": False,
               "scope": "Ordinary filter 0/6/0, Off/Stencil/Depth and 640x480/800x600/640x480, static source-derived PBR wall",
-              "synchronization_validation_requested": True}
+              "synchronization_validation_requested": True,
+              "scheduling": "Supported native record then timedemo: one simulation tic per main frame; "
+                            "ordinary console wait commands schedule resource transitions. "
+                            "This is a deterministic resource fixture, not ordinary gameplay or performance."}
     try:
         packs = [args.addons / name for name in ("Local-Flashlight.pk3", "DoomII-NormalPBR.pk3")]
         require(args.engine.is_file() and all(path.is_file() for path in packs), "Missing exact-source native inputs")
@@ -290,16 +352,22 @@ def main() -> None:
             scene, commands = prepare(Path(temporary))
             report["fixture_sha256"] = sha256(scene)
             report["console_commands"] = commands.read_text()
-            # FLCSTILL enables its beam at tic 1 and freezes actors at tic 3.
-            # Keep those startup transients outside the static-image contract.
-            # The first console transition waits 48 tics, so warmup 32 still
-            # retains the initial stable phase within the same 96-frame budget.
-            command = [str(args.engine), "-iwad", str(args.iwad), "-file", *map(str, packs), str(scene),
+            demo = Path(temporary) / "resource-idle.lmp"
+            record_script = Path(temporary) / "record.cfg"
+            record_script.write_text("wait 256; stop; wait 2; quit\n", encoding="ascii")
+            producer = args.out / "producer"
+            producer.mkdir()
+            (producer / "clean.ini").write_bytes(config.read_bytes())
+            # The supported native timedemo route makes wait6 span six rendered
+            # tics even when CPU Vulkan costs more than one real-time game tic.
+            # Warmup32 excludes fixture startup; observation64 ends before the
+            # final ordinary map reset, and keeps all nine phases within16MiB.
+            command = [str(args.engine), "-timedemo", str(demo), "-iwad", str(args.iwad), "-file", *map(str, packs), str(scene),
                        "-stdout", "-nostartup", "-noautoload", "-noautoexec", "-nosound", "-nojoy", "-rngseed", "2003",
                        "-config", str(config), "-savedir", str(args.out), "-window", "-width", "640", "-height", "480",
                        "-sdvkobserve", str(args.out / "frame"), "-sdvkobservemode", "state",
                        "-sdvkobservecache", str(cache), "-sdvkobservewarmup", "32", "-sdvkobserveframes", str(FRAMES),
-                       "-sdvkobservepngs", "-sdvkobservequit", "+vid_rendermode", "4", "+vid_setsize", "640", "480",
+                       "-sdvkobservepngs", "+vid_rendermode", "4", "+vid_setsize", "640", "480",
                        "+gl_levelmesh", "false", "+gl_raytrace", "false", "+lm_dynlights", "false",
                        "+gl_ubershaders", "false", "+gl_lights", "true", "+gl_light_shadows", "0",
                        "+gl_lightprobe", "false", "+gl_ssao", "0", "+gl_bloom", "false", "+gl_multisample", "0",
@@ -314,6 +382,22 @@ def main() -> None:
                        "+use_mouse", "false", "+cl_capfps", "true", "+vid_vsync", "false", "+vid_maxfps", "0",
                        "+gl_precache", "true", "+wipetype", "0", "+screenshot_type", "png", "+screenshot_quiet", "true",
                        "+map", "FLCSTILL", "+exec", str(commands)]
+            producer_environment = environment.copy()
+            for variable, leaf in (("XDG_CACHE_HOME", "xdg-cache"), ("XDG_CONFIG_HOME", "xdg-config")):
+                directory = producer / leaf
+                directory.mkdir()
+                producer_environment[variable] = str(directory)
+            report["producer"] = run_native(
+                recording_command(command, demo, record_script, producer), producer,
+                producer_environment, screen_size=(1024, 768))
+            producer_messages = (producer / "engine.log").read_text(errors="replace")
+            require(f"Commit: {args.source_sha}" in producer_messages and "Working tree: clean" in producer_messages
+                    and "Unknown command" not in producer_messages and "Script error" not in producer_messages,
+                    "Native recording source identity or commands failed")
+            require(f"Demo {demo} recorded" in producer_messages,
+                    "The engine did not confirm closing the native recording")
+            report["producer_validation"] = check_log(producer_messages)
+            report["native_input"] = native_demo_receipt(demo)
             report["process"] = run_native(command, args.out, environment, screen_size=(1024, 768))
         messages = (args.out / "engine.log").read_text(encoding="utf-8", errors="replace")
         raw = json.loads((args.out / "frame.renderer.json").read_text())

@@ -9,7 +9,7 @@ from zipfile import ZipFile
 from PIL import Image
 
 from capture_resource_lifecycle import (FRAMES, MATERIAL, PHASES, compare_images,
-                                        prepare, qualify)
+                                        prepare, qualify, recording_command, native_demo_receipt)
 from capture_vulkan_validation import ACTIVATION
 from capture_save_load_lifecycle import run_native
 
@@ -28,10 +28,11 @@ def example():
     ordinal = 0
     for phase, (name, filtering, mode, width, height) in enumerate(PHASES):
         owner_generation = min(phase + 1, 3)
-        count = 12 if phase == 0 else 11 if phase < 5 else 10
+        count = 8 if phase == 0 else 7
         for _ in range(count):
             ordinal += 1
             frame = {"map": "FLCSTILL", "hardware_renderer": True, "walls": 3, "flats": 2,
+                     "level_tic": ordinal + 32, "gametic": ordinal + 32,
                      "camera": deepcopy(camera), "width": width, "height": height,
                      "settings": {"cl_capfps": True, "gl_texture_filter_anisotropic": 0,
                                   "gl_texture_filter": filtering},
@@ -64,6 +65,7 @@ def example():
            "build": {"commit": SOURCE, "working_tree": "clean", "backend": "vulkan", "device": "llvmpipe",
                      "vulkan": {"device_type": 4, "ray_query_enabled": False}}}
     messages = ACTIVATION + "\n" + "\n".join("D2R_PHASE " + phase[0] for phase in PHASES)
+    messages += "\nSDVK_OBSERVATION_COLLECTED: test.renderer.json\nD2R_CLEANUP_BEGIN\nD2R_CLEANUP_DONE\n"
     return raw, messages
 
 
@@ -157,6 +159,38 @@ class ResourceLifecycleTests(unittest.TestCase):
             self.assertEqual(text.count("gl_texture_filter"), 2)
             self.assertEqual(text.count("D2R_PHASE"), len(PHASES))
 
+
+    def test_timedemo_clock_and_cleanup_must_be_observed(self):
+        raw, messages = example()
+        frames = [row["data"] for row in raw["records"] if row["kind"] == "frame"]
+        frames[3]["level_tic"] += 2
+        with self.assertRaisesRegex(RuntimeError, "exactly one tic"):
+            qualify(raw, messages, SOURCE)
+        raw, messages = example()
+        with self.assertRaisesRegex(RuntimeError, "before ordinary replay cleanup"):
+            qualify(raw, messages.replace("SDVK_OBSERVATION_COLLECTED:", "MISSING:"), SOURCE)
+        with self.assertRaisesRegex(RuntimeError, "benchmark-summary error"):
+            qualify(raw, messages + "This is not really an error.", SOURCE)
+
+    def test_native_recorder_argv_does_not_replay_or_observe(self):
+        replay = ["vkdoom", "-timedemo", "input.lmp", "-iwad", "owner.wad",
+                  "-config", "main.ini", "-savedir", "main", "-sdvkobserve", "frame",
+                  "-sdvkobservemode", "state", "-sdvkobservewarmup", "32",
+                  "-sdvkobserveframes", "64", "-sdvkobservepngs",
+                  "+map", "FLCSTILL", "+exec", "phase.cfg"]
+        command = recording_command(replay, Path("native.lmp"), Path("record.cfg"), Path("producer"))
+        self.assertEqual(command[:3], ["vkdoom", "-record", "native.lmp"])
+        self.assertNotIn("-timedemo", command)
+        self.assertFalse(any(word.startswith("-sdvkobserve") for word in command))
+        self.assertEqual(command[command.index("+exec") + 1], "record.cfg")
+        self.assertEqual(command[command.index("-config") + 1], "producer/clean.ini")
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "native.lmp"
+            path.write_bytes(b"FORM" + (13).to_bytes(4, "little") + b"ZDEM" + b"FLCSTILL\0")
+            self.assertEqual(native_demo_receipt(path)["format"], "native FORM/ZDEM")
+            path.write_bytes(bytes([109]) + bytes(32))
+            with self.assertRaisesRegex(RuntimeError, "FLCSTILL ZDEM"):
+                native_demo_receipt(path)
 
 if __name__ == "__main__":
     unittest.main()
