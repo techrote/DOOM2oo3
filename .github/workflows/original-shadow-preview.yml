@@ -1,0 +1,112 @@
+name: Pair retained Underhalls Off and Depth frames
+on:
+  push:
+    branches: [specialist/original-shadow-preview-003]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  RENDERER_SHA: 9b6d2b3fad3af63a522fbefee589c1ef1942d6ab
+
+jobs:
+  paired-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the postprocessor syntax
+        run: /usr/bin/python3 -m py_compile tools/doom2_showcase/pair_original_actor_shadow.py
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 16243018099
+          run-id: 48216890517
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/native-evidence
+          merge-multiple: true
+      - name: Install image and preview tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y python3-pil python3-numpy ffmpeg
+      - name: Locate the exact retained source report
+        id: source
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          matches = []
+          for path in Path("build/native-evidence").rglob("report.json"):
+              try:
+                  value = json.loads(path.read_text())
+              except (OSError, ValueError):
+                  continue
+              if value.get("renderer_source") == os.environ["RENDERER_SHA"] and value.get("harness_source") == "856fb2c79543bc73674183e87a3d30cf0385234a":
+                  matches.append(path.parent.resolve())
+          if len(matches) != 1:
+              raise SystemExit("Expected exactly one source-pinned capture report")
+          with open(os.environ["GITHUB_ENV"], "a") as stream:
+              stream.write("NATIVE_CAPTURE_SOURCE=" + str(matches[0]) + "\n")
+          PY
+      - name: Pair unchanged native panes without executing any renderer
+        id: pair
+        continue-on-error: true
+        run: |
+          /usr/bin/python3 tools/doom2_showcase/pair_original_actor_shadow.py \
+            --source "$NATIVE_CAPTURE_SOURCE" --out build/paired-review > build/preview-driver.log 2>&1
+      - name: Expose the actual preview outcome
+        if: always()
+        run: |
+          if test -f build/preview-driver.log; then cat build/preview-driver.log; fi
+          if test -f build/paired-review/paired-review.json; then
+            /usr/bin/python3 - <<'PY'
+          import json
+          from pathlib import Path
+          data = json.loads(Path("build/paired-review/paired-review.json").read_text())
+          print(json.dumps({key: value for key, value in data.items() if key not in ("pairs", "unpaired_common_tics")}, indent=2))
+          PY
+          fi
+      - name: Retain paired preview and adverse receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paired-underhalls-off-depth-${{ github.run_attempt }}
+          path: |
+            build/preview-driver.log
+            build/paired-review/
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 21
+      - name: Publish evidence-only preview
+        if: always() && steps.source.outcome == 'success'
+        env:
+          EVIDENCE_BRANCH: evidence/dynamic-lighting-003-original-shadow-preview/${{ env.RENDERER_SHA }}
+          ATTEMPT: run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+        run: |
+          mkdir -p build/preview-stage
+          if test -d build/paired-review; then cp -r build/paired-review/. build/preview-stage/; fi
+          if test -f build/preview-driver.log; then cp build/preview-driver.log build/preview-stage/; fi
+          printf '# Retained Underhalls Off/Depth review\n\nRenderer/generator: %s. Input capture harness: 856fb2c79543bc73674183e87a3d30cf0385234a. Postprocessor: %s.\n\nThis job executes no renderer. It checks the exact published source report Git blob and each retained PNG/raw-record SHA-256, then pairs only equal level game tics, equal actual camera poses and accepted native Depth frames. Native image panes are unmodified before ordinary video encoding; labels are outside them. The preview uses a fixed 5 fps, not real-time gameplay cadence.\n\nThe parent supplemental report remains FAIL because the Factory viewpoint faced an intervening wall and submitted no caster. Underhalls passed its own static/moving-light checks. Physical GPU acceptance remains false. Read paired-review.json for the actual derived result, including rejected pairing candidates.\n' "$RENDERER_SHA" "$GITHUB_SHA" > build/preview-stage/README.md
+          if git ls-remote --exit-code --heads origin "$EVIDENCE_BRANCH" >/dev/null; then
+            git fetch --depth=1 origin "$EVIDENCE_BRANCH"
+            git worktree add --detach build/preview-publish FETCH_HEAD
+          else
+            git worktree add --detach build/preview-publish HEAD
+            git -C build/preview-publish checkout --orphan "$EVIDENCE_BRANCH"
+            git -C build/preview-publish rm -rf --quiet .
+          fi
+          test ! -e "build/preview-publish/$ATTEMPT"
+          cp -r build/preview-stage "build/preview-publish/$ATTEMPT"
+          printf '# Underhalls matched native preview attempts\n\nLatest retained attempt: [%s](%s/README.md).\n\nPhysical acceptance remains false.\n' "$ATTEMPT" "$ATTEMPT" > build/preview-publish/README.md
+          git -C build/preview-publish config user.name 'Doom2OO3 capture workflow'
+          git -C build/preview-publish config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C build/preview-publish add .
+          git -C build/preview-publish commit -m "Retain exact native Underhalls Off/Depth preview ($ATTEMPT)"
+          git -C build/preview-publish push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
+          printf 'Review: https://github.com/%s/tree/%s/%s\n' "$GITHUB_REPOSITORY" "$EVIDENCE_BRANCH" "$ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Require a complete paired preview
+        if: always()
+        env:
+          PAIR: ${{ steps.pair.outcome }}
+        run: test "$PAIR" = success
