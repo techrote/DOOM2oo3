@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "PASS",
+  "baseline_source": "844b06b7a63f105a0b7bb6f98b57fcb636256149",
+  "candidate_source": "4f3498758848afb309c7513375b65bc800cf912f",
+  "candidate_dirty": false,
+  "inputs": {
+    "doom2_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "dbp50_sha256": "da722cb243d39e2c3736742df4b69fa9d5c3b4d5e0de53f4a5404dae770e0fd2"
+  },
+  "comparison": "Every decompressed PNG and GLDEFS payload; ZIP timestamps are excluded",
+  "stages": {
+    "baseline": {
+      "returncode": 0,
+      "wall_seconds": 102.446722965,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/original-materials/original-material-comparison-0blk8gio/baseline-source/build.py",
+        "--doom2",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "--dbp50",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/DBP50.wad",
+        "--out",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/original-materials/original-material-comparison-0blk8gio/baseline"
+      ]
+    },
+    "candidate": {
+      "returncode": 0,
+      "wall_seconds": 100.68964548900001,
+      "argv": [
+        "/usr/bin/python3",
+        "-u",
+        "-B",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/build.py",
+        "--doom2",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad",
+        "--dbp50",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/DBP50.wad",
+        "--material-profile",
+        "original",
+        "--out",
+        "/home/runner/work/DOOM2oo3/DOOM2oo3/build/original-materials/original-material-comparison-0blk8gio/candidate"
+      ]
+    }
+  },
+  "packages": {
+    "DoomII-NormalPBR.pk3": {
+      "status": "PASS",
+      "baseline_members": 2309,
+      "candidate_members": 2309,
+      "matched_payloads": 2309,
+      "missing": [],
+      "added": [],
+      "different": []
+    },
+    "DoomII-SpritePBR.pk3": {
+      "status": "PASS",
+      "baseline_members": 4669,
+      "candidate_members": 4669,
+      "matched_payloads": 4669,
+      "missing": [],
+      "added": [],
+      "different": []
+    },
+    "DBP50-NormalPBR.pk3": {
+      "status": "PASS",
+      "baseline_members": 2309,
+      "candidate_members": 2309,
+      "matched_payloads": 2309,
+      "missing": [],
+      "added": [],
+      "different": []
+    },
+    "DBP50-SpritePBR.pk3": {
+      "status": "PASS",
+      "baseline_members": 4669,
+      "candidate_members": 4669,
+      "matched_payloads": 4669,
+      "missing": [],
+      "added": [],
+      "different": []
+    }
+  }
+}
