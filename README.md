@@ -1,96 +1,16 @@
-# Doom2OO3
+# Native material-animation preview
 
-A **playable** Vulkan Doom II remaster built around the original crisp textures, sprites, maps and gameplay. The visual target is an imagined 2003 remaster: source-derived material relief, local fixture lighting, a configurable flashlight and light-relative actor silhouettes.
+[Watch or download the MP4](https://raw.githubusercontent.com/techrote/DOOM2oo3/evidence/dynamic-lighting-003-animation-preview/08d53a2dfa401cc34306774b61361c7d378fbe7f/animation-native-preview.mp4) · [Frame and source receipt](animation-native-preview.json)
 
-## Renaissance 003
+This video contains all 128 retained native frames from clean candidate `08d53a2dfa401cc34306774b61361c7d378fbe7f`, captured on software Vulkan. It shows the original LAVA1–4 floor and FIREBLU1–2 wall textures in the synthetic EM003ANM material fixture, with self-emission ON, OFF and restored ON.
 
-The cumulative implementation is under review in [draft PR #216](https://github.com/techrote/DOOM2oo3/pull/216). It combines the accepted renderer foundation with the owner's material and shadow source work, then adds continuous steep-pitch flashlight orientation, bounded optional off-screen casters, preserved original material profiles, reviewed source emission and a portable Windows evaluator.
+The 640 × 480 recording is presented at a fixed **20 frames per second** for a 6.4-second preview. Its playback rate is not the renderer's measured frame rate. No new native run was used to make this preview. H.264 is a viewing copy; the original lossless PNGs and renderer observations remain the qualification evidence.
 
-The owner's failed physical Windows flashlight playtest in [PR #215](https://github.com/techrote/DOOM2oo3/pull/215) remains unresolved by physical evidence. The [physical-GPU stop](docs/physical-gpu-stop.json) stays in force. Hosted software-Vulkan captures and package checks do not establish physical flashlight correction or owner acceptance. The evaluator initially selects flashlight shadows **Off** and applies the launcher's chosen mode. The standalone add-on's new default leaves earlier saved preferences intact.
+The [native report](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003-focused/08d53a2dfa401cc34306774b61361c7d378fbe7f/run-48203775196-attempt-1/animation/animation-qualification.json) records all six source frames in every phase, independently visible floor and wall OFF effects, unchanged unrelated ceiling pixels, and exact restoration of each matching animation state. The receipt binds this MP4 to that report, the original frame order and the source build.
 
-The draft PR links source-bound original-map stills, native motion sequences, focused flashlight/material results, matched CPU-work measurements and Windows package receipts as they become available. Every attempt retains its failures. Fixed-rate motion previews are not display-FPS measurements, and software-Vulkan CPU timings are not hardware-GPU timings.
+- MP4 SHA-256: `13d3548b4e9c214c2abdf9fcb8373d71fefe16bc776fdc43cf82186398d4e6a0`
+- MP4 size: 606,444 bytes.
+- MP4 Git blob: `9ec00c31bf6031a9ff07ee740e1d770016182971`.
+- Receipt SHA-256: `8ddda070c55632fe08b6f0fdde426f6799c3ed08e4b35339c0803f9ebec743b6`.
 
-## Portable Windows evaluator
-
-Use the source-identified Windows ZIP linked from PR #216 when its packaging checks have completed. Extract the entire archive and run **RUN-WINDOWS.cmd**. Choose your own supported Doom II WAD, select a presentation, and press Play. The package includes the engine, its required files and a standalone material builder; Python and a development environment are not needed on the evaluator's machine. Material packs are generated locally from the selected original WAD.
-
-| Presentation | What it loads |
-| --- | --- |
-| Original | Original art and sector lighting, with bundled visual extras disabled |
-| Flashlight | Original presentation plus the configurable flashlight |
-| Classic PBR | The preserved original procedural material profile and flashlight |
-| Enhanced | Renaissance materials, structural relief, reviewed emissive surfaces, authored fixture lights and flashlight |
-
-Press **L** to toggle the flashlight, **O** for its settings and **J** to cycle Off, Stencil and Depth shadows. Off-screen caster continuity is a separate opt-in control. The **PBR materials** menu edits the aimed wall, flat or sprite; changes remain previews until saved. Material interpretation, room lighting, surface self-emission and shadow mode have separate controls. See the [Windows evaluator guide](tools/windows_evaluator/README-WINDOWS.md) for controls, local files and package verification.
-
-The renderer retains the source diffuse image and sprite alpha. Generated normal, roughness, metallic, occlusion, height and emission channels describe how light interacts with that art. They do not replace the visible artwork or change collision, actor animation, damage or map semantics. See [material controls and preservation](docs/MATERIAL-RENAISSANCE-003.md) and [flashlight stability notes](docs/FLASHLIGHT_STABILITY.md) for implementation details and the limits of the recorded evidence.
-
-## Donor Doom II comparisons
-
-These retained captures preview the donor changes in [PR #6 for materials and lighting](https://github.com/techronomicon-labs/Doom2OO3/pull/6) and [PR #7 for flashlight shadows](https://github.com/techronomicon-labs/Doom2OO3/pull/7). They predate the cumulative Renaissance 003 candidate; current-source capture evidence is linked separately from PR #216.
-
-### Entryway (MAP01)
-
-| A · Stock assets and sector lighting | B · PBR relief, emitters and flashlight |
-| --- | --- |
-| ![Stock Entryway with two guards on the steps](docs/screenshots/doom2-entryway-stock.png) | ![The same steps with raised metal seams, local lighting and flashlight shadows](docs/screenshots/doom2-entryway-enhanced.png) |
-
-### Entryway corridor (MAP01)
-
-| A · Sector lighting | B · Emitters with 38% ambient fill |
-| --- | --- |
-| ![Entryway corridor under sector lighting](docs/screenshots/doom2-corridor-sector-lighting.png) | ![The yellow wall bars light the surrounding panels and floor](docs/screenshots/doom2-corridor-emitter-lighting.png) |
-
-### The Factory (MAP12)
-
-| A · Flashlight shadows off | B · Depth flashlight shadows |
-| --- | --- |
-| ![A flashlight illuminates the brick wall behind an Imp](docs/screenshots/doom2-factory-shadows-off.png) | ![The Imp blocks the same beam and casts a silhouette on the brick wall and floor](docs/screenshots/doom2-factory-depth-shadows.png) |
-
-Each donor pair uses the same camera and framing in its Vulkan build. The corridor keeps PBR materials enabled in both shots, and the Factory keeps the same flashlight and ambient settings.
-
-**Exact foundation:** [ShadeDoomVK PR #195 merged commit](https://github.com/techrote/ShadeDoomVK/commit/2cc70f33295881f73c7460364c6fa8e4e546efb3). Production engine/shaders, renderer crash/correctness/performance fixes, bundled assets and the #190 material/flashlight generator are preserved from that commit. The later legacy issue programme and its multi-hour verification infrastructure are intentionally *not* part of this checkout. The Git history remains available for targeted recovery.
-
-That foundation does not establish that dynamic actor shadows were finished in #195. The engine executable is still named `vkdoom`, and internal `ShadeDoomVK` build-identity strings are retained for compatibility.
-
-## Windows build
-
-Open **Visual Studio 2022 Developer PowerShell** (Desktop development with C++, x64 Windows SDK) in the repository root:
-
-```powershell
-cmake -S . -B build/windows -G "Visual Studio 17 2022" -A x64 -DPK3_QUIET_ZIPDIR=ON
-cmake --build build/windows --config RelWithDebInfo --parallel 4
-& .\build\windows\RelWithDebInfo\vkdoom.exe --version
-```
-
-Play with your own Doom II WAD:
-
-```powershell
-& .\build\windows\RelWithDebInfo\vkdoom.exe -iwad "C:\doom2.wad"
-```
-
-## Original procedural PBR and flashlight (#190)
-
-Generate opt-in local materials from **your own** Doom II WAD (Python 3.11+, NumPy and Pillow):
-
-```powershell
-py -m pip install numpy pillow
-py tools/doom2_showcase/build.py --doom2 "C:\doom2.wad" --out ".\build\addons"
-.\tools\doom2_showcase\launch.ps1 -Game DoomII -Exe ".\build\windows\RelWithDebInfo\vkdoom.exe" -Doom2 "C:\doom2.wad" -Packages ".\build\addons"
-```
-
-Add `--dbp50 "C:\path\to\DBP50.wad"` and `--gallery` if desired; build into a fresh `--out` directory each time. The input-hash checks deliberately reject unsupported/repacked WADs; do not fabricate compatible hashes. No copyrighted game WADs or generated WAD-derived assets are distributed here.
-
-Press **L** for the flashlight and **O** for its options in the supported add-on configuration. See [building notes](docs/BUILDING.md) for dependencies and Linux compilation.
-
-## What is preserved / what is gone
-
-- **Preserved:** PR #195 renderer safety/correctness fixes, original game resource packages, GPL/third-party licensing, and the original procedural material profile and gallery. The current renderer adds the cumulative visual implementation described above.
-- **Removed from the working tree:** historical PF/SDVK programme documents, RAG/ledger and issue graph, multi-hour renderer-oracle/physical-forensic harnesses, obsolete checkers, and legacy CI.
-- **Current qualification:** native Windows compilation and portable-package checks; source-bound software-Vulkan scenes, original-map input replays, source-material equivalence and bounded Vulkan validation. Real graphical quality and physical flashlight correction still require owner evaluation.
-
-## Implementation priority
-
-Ship visible results first, with correctness safeguards. Actor shadows must affect the *right light* on real scene receivers; an easy floor-darkening decal is not an acceptable replacement. Follow [AGENTS.md](AGENTS.md) rather than any old ShadeDoomVK planning document found in Git history.
-
-Licensed under GPL-3.0 with retained upstream and third-party notices. See `LICENSE` and `docs/licenses/`.
+This is a material fixture, not original-map gameplay. It does not establish physical-GPU flashlight correction or owner acceptance. PR #215's adverse evidence and the physical-GPU stop remain in force.
