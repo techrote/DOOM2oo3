@@ -1,0 +1,328 @@
+{
+  "schema": "doom2oo3-dynamic-lighting-renaissance-003-final-review/v1",
+  "status": "CUMULATIVE_PLAYABLE_CANDIDATE_SOFTWARE_QUALIFIED_PHYSICAL_HOLD",
+  "source": {
+    "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+    "tree": "f6126a3076f7065d5f5ae73ce25cfbf1ee40f7e4",
+    "base": "844b06b7a63f105a0b7bb6f98b57fcb636256149",
+    "production_engine_shaders_and_generators_unchanged_since": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab"
+  },
+  "pull_request": {
+    "number": 216,
+    "url": "https://github.com/techrote/DOOM2oo3/pull/216",
+    "draft": true,
+    "merged": false
+  },
+  "physical": {
+    "gpu_stop": true,
+    "automatic_physical_testing_authorized": false,
+    "owner_acceptance": "PENDING",
+    "physical_flashlight_correction_established": false,
+    "stop_file_blob": "1d495d9ef39a5bb98635c0c2e8230f27eb60f995",
+    "pr215_rejected_head": "41aefd1e8f8fd5902e05dd66c2248560391c5b50",
+    "pr215_open": true,
+    "issue204_open": true
+  },
+  "required_ci": {
+    "linux": {
+      "run": 48220248803,
+      "conclusion": "success"
+    },
+    "windows": {
+      "run": 48220248785,
+      "conclusion": "success"
+    }
+  },
+  "delivery": {
+    "run": 48222747460,
+    "conclusion": "success",
+    "receipt_commit": "985051d27f917aa933aed14d0cd165c2041e671b",
+    "retained_artifact": 16246083252,
+    "package": "Doom2OO3-Windows-c8da081c6fd1.zip",
+    "bytes": 58369313,
+    "sha256": "c9a0bfa7e94b8fe916dffd7030d7ee67ce77b6cf5bf0badddcf82cee0e22fae3",
+    "verified_packaged_files": 203,
+    "frozen_source_matching_generated_members": 15813,
+    "generated_archives": 9,
+    "game_iwad_included": false,
+    "windows_gameplay_qualified": false,
+    "retained_artifact_expires_at": "2027-03-09T03:41:11Z"
+  },
+  "original_maps": {
+    "evidence_commit": "6c924085516bfb8f8f8a732b3eb61d9703e74fbd",
+    "prefix": "run-48220248803-attempt-1",
+    "status": "PASS",
+    "maps": [
+      "MAP01",
+      "MAP02",
+      "MAP12"
+    ],
+    "still_cases": 10,
+    "timing_cases": 16,
+    "motion_cases": 8,
+    "native_frames_per_motion_case": 96,
+    "shared_gameplay_tics": {
+      "entryway_roam": 153,
+      "entryway_door": 132,
+      "underhalls_switch": 141,
+      "factory_roam": 152
+    },
+    "shared_gameplay_tic_total": 578,
+    "state_mismatches": 0,
+    "matched_native_image_pairs": 167,
+    "preview_fps": 10,
+    "preview_is_realtime": false,
+    "vanilla_demo_sync_claimed": false
+  },
+  "focused": {
+    "evidence_commit": "db74c7b2510009ca8647d22c4122f553bfca3fd2",
+    "prefix": "run-48220248803-attempt-1",
+    "flashlight": {
+      "status": "PASS",
+      "captures": 14,
+      "frames": 186,
+      "uncapped_frames": 32,
+      "multiple_presented_poses_within_game_tic_groups": 13,
+      "lifetime_frames": 48,
+      "steep_frames": 48,
+      "minimum_adjacent_up_dot": 0.999715866128766
+    },
+    "resources": {
+      "status": "PASS_CORE_VALIDATION_SOFTWARE_ONLY",
+      "frames": 64,
+      "phase_counts": [
+        15,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        7
+      ],
+      "restoration_comparisons": 4,
+      "restored_pixels_changed": 0,
+      "dropped_records": 0,
+      "normal_process_exit": true
+    },
+    "save_load": {
+      "status": "PASS_SOFTWARE_VULKAN_ONLY",
+      "frames": 128,
+      "world_generations": 3,
+      "matched_restored_player_tics": 4,
+      "wipe_animation_qualified": false
+    },
+    "surface_emission": {
+      "status": "PASS_SOFTWARE_VULKAN_ONLY",
+      "default_frames": 4,
+      "sequence_frames": 128,
+      "phase_counts": [
+        25,
+        24,
+        24,
+        24,
+        31
+      ],
+      "selected_off_changed_pixels": 10760,
+      "master_off_changed_pixels": 10760,
+      "restored_pixels_changed": 0,
+      "unrelated_floor_changed_pixels": 0
+    },
+    "animation": {
+      "status": "PASS_SOFTWARE_VULKAN_ONLY",
+      "frames": 128,
+      "phase_counts": [
+        31,
+        32,
+        65
+      ],
+      "floor_frames": [
+        "LAVA1",
+        "LAVA2",
+        "LAVA3",
+        "LAVA4"
+      ],
+      "wall_frames": [
+        "FIREBLU1",
+        "FIREBLU2"
+      ],
+      "restored_pixels_changed": 0,
+      "unrelated_ceiling_changed_pixels": 0
+    },
+    "ambient": {
+      "status": "COMPLETE_SOFTWARE_VULKAN_COMPARISON",
+      "captures": 10,
+      "paused_level_tic": 18,
+      "fill_values": [
+        0.35,
+        0.5,
+        0.65
+      ],
+      "chosen_fresh_default": 0.65,
+      "sky_region_pixels": 7200,
+      "sky_rgb_changed_pixels": 0
+    }
+  },
+  "preservation": {
+    "original_profile_payloads_matched": 13956,
+    "missing": 0,
+    "added": 0,
+    "different": 0,
+    "baseline": "844b06b7a63f105a0b7bb6f98b57fcb636256149"
+  },
+  "geometry": {
+    "production_matrix_assertions": 68811,
+    "special_rolled_card_native_gpu_qualified": false
+  },
+  "performance": {
+    "device": "llvmpipe CPU Vulkan",
+    "resolution": [
+      640,
+      480
+    ],
+    "software_threads": 2,
+    "main_cohort_level_clock_paused": false,
+    "main_cohort_exact_clock_causal_shadow_delta_claimed": false,
+    "scope": "RenderView CPU work separately from completed-view CPU wall interval through normal Update and graphics-fence wait; not GPU timestamps, total gameplay frame time or display FPS.",
+    "driver_global_cache_and_host_scheduling_controlled": false,
+    "aperture": {
+      "paired_image_comparisons": 4,
+      "changed_rgb_pixels": 0,
+      "production_shader_modified": false,
+      "original_wall_repeat_medians_ms": [
+        9.159987,
+        14.4910995
+      ],
+      "table_wall_repeat_medians_ms": [
+        15.246854,
+        9.5912365
+      ],
+      "original_pooled_wall_median_p95_ms": [
+        9.220993,
+        14.820011
+      ],
+      "table_pooled_wall_median_p95_ms": [
+        10.0617185,
+        15.738027
+      ],
+      "repeatable_speedup_established": false
+    },
+    "paused_entryway": {
+      "status": "PASS_PAUSED_STATIC_SOFTWARE_ONLY",
+      "run": 48224808015,
+      "evidence_commit": "e5faa2bb4512fe97568d0d9cabb17c5cb48c7ecb",
+      "harness_source": "a1df535d7a20ddfb94552727e69af7b155b51d85",
+      "controlled_level_tic": 18,
+      "order": [
+        "off",
+        "stencil",
+        "depth",
+        "depth",
+        "stencil",
+        "off"
+      ],
+      "processes": 12,
+      "state_frames": 12,
+      "timing_frames": 192,
+      "sampling": "Two State frames precede each separate 32-frame timing process. Exact paused tic, pose, source, addons and settings bind their state. Timing mode itself does not record per-light state. Application caches are fresh; driver-global cache and hosted scheduling are uncontrolled.",
+      "per_mode": {
+        "off": {
+          "samples": 64,
+          "cpu_median_p95_ms": [
+            0.362838,
+            0.451185
+          ],
+          "wall_median_p95_ms": [
+            62.876887999999994,
+            68.357005
+          ]
+        },
+        "stencil": {
+          "samples": 64,
+          "cpu_median_p95_ms": [
+            0.497078,
+            0.526377
+          ],
+          "wall_median_p95_ms": [
+            82.2137065,
+            85.512297
+          ]
+        },
+        "depth": {
+          "samples": 64,
+          "cpu_median_p95_ms": [
+            0.398536,
+            0.419757
+          ],
+          "wall_median_p95_ms": [
+            81.11184850000001,
+            85.864468
+          ]
+        }
+      },
+      "native_light_census": {
+        "authored_lights": 55,
+        "active_lights": 55,
+        "spot_lights": 3,
+        "relief_flashlight_lights": 3,
+        "subtractive_lights": 0,
+        "additive_lights": 0
+      },
+      "queried_light_multiset": {
+        "count": 17,
+        "sha256": "e2059c4ad492ec40e28d7ad4d934bd61bcd96f8bf4135a82be3baf066671a996",
+        "scope": "Observed queried-light subset, not the full native census. Receiver query reuse deduplicated by semantic key within each frame; physical multiplicity retained across distinct keys. All observed properties except process-local semantic key and census ordinal retained without rounding; unobserved cone parameters are not inferred."
+      },
+      "accepted_optical_poses": {
+        "count": 3,
+        "sha256": "b93c56e4ec79919a91d1077c79a0b64ec050e349c7d93764e8d95af8954b860a",
+        "scope": "All accepted native optical-pose and owner fields, without rounding. Only process-local beam ordinal excluded after verifying unique ordinals 0, 1 and 2."
+      },
+      "artifact": {
+        "id": 16247667310,
+        "bytes": 16758594,
+        "sha256": "2363792dc4608e842cb9fdd40491a773c3f591c2d5d4b148b7ca96bdb6726206",
+        "independently_downloaded_hash_verified": true
+      },
+      "harness_tests_passed": 10
+    }
+  },
+  "retained_adverse": {
+    "physical_pr": 215,
+    "software_crash_replay_commit": "c29e5b147e4c9570104dfdd6bc14831645d9a3ca",
+    "prior_failed_runs_relabelled": false,
+    "resource_4f_failure": "All command phases consumed before warm-up ended; 96 observed frames covered only the final state.",
+    "supplemental_factory_shadow_view": "NOT_QUALIFIED: intervening architecture obscured the intended caster; parent run remains failed.",
+    "paused_evidence_commit": "e1632d71307bae0c8b180434500ae7419c9e03bf",
+    "paused_prenative_runs": [
+      48221413334,
+      48224030744
+    ],
+    "paused_fov_oracle_failure": {
+      "run": 48224250957,
+      "evidence_commit": "75cdca177037c56e1cd0627c42544fd03f976372",
+      "status": "FAIL",
+      "raw_fov": [
+        90,
+        89.99999999999999
+      ],
+      "corrected_only_at_production_float_fov_api_boundary": true,
+      "one_binary32_ulp_rejection_control_passed": true
+    }
+  },
+  "appearance_limits": [
+    "Underhalls rear corner and actor remain poorly legible.",
+    "Factory exterior wall remains substantially darker than Original.",
+    "Static inferred fixture lights are not established as switch-responsive electrical circuits."
+  ],
+  "team": {
+    "specialist_count": 3,
+    "roles": [
+      "Flashlight causality, ownership, occlusion and temporal coherence",
+      "Source-derived materials, emission and atmospheric lighting",
+      "Vulkan resource/performance qualification, gameplay and portable Windows"
+    ],
+    "parent_review": true
+  }
+}
