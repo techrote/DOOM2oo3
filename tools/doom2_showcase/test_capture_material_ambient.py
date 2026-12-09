@@ -106,10 +106,16 @@ class AmbientComparisonTests(unittest.TestCase):
 
 
     def test_pause_stops_level_time_but_keeps_the_native_frame_clock_running(self):
-        frames = [{"level_tic": 8, "gametic": 21}, {"level_tic": 8, "gametic": 22}]
+        # Observed 9b6 Entryway values: transport is deliberately not
+        # interpreted as a wait-8 -> level-tic-8 deadline.
+        frames = [{"level_tic": 18, "gametic": 65}, {"level_tic": 18, "gametic": 69}]
         self.assertEqual(static_pause_clock(frames), {"method": "ordinary-console-pause",
-            "delay_console_ticks": 8, "level_tic": 8, "retained_frames": 2})
-        for defect in ("unpaused", "duplicate", "backwards", "before_camera", "late", "missing"):
+            "delay_console_ticks": 8, "level_tic": 18, "retained_frames": 2})
+        for tic in (3, 8, 56):
+            actual = [{"level_tic": tic, "gametic": tic + 20},
+                      {"level_tic": tic, "gametic": tic + 24}]
+            self.assertEqual(static_pause_clock(actual)["level_tic"], tic)
+        for defect in ("unpaused", "duplicate", "backwards", "before_camera", "noninteger", "missing"):
             actual = deepcopy(frames)
             if defect == "unpaused":
                 actual[1]["level_tic"] += 1
@@ -120,9 +126,8 @@ class AmbientComparisonTests(unittest.TestCase):
             elif defect == "before_camera":
                 for frame in actual:
                     frame["level_tic"] = 2
-            elif defect == "late":
-                for frame in actual:
-                    frame["level_tic"] = 56
+            elif defect == "noninteger":
+                actual[1]["level_tic"] = 18.0
             else:
                 actual.pop()
             with self.subTest(defect=defect), self.assertRaises(RuntimeError):

@@ -1,0 +1,296 @@
+{
+  "schema": "doom2oo3-ambient-clock-review/v1",
+  "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "status": "INCOMPLETE_NATIVE_REPORT_WITH_POSITIVE_STATE_REANALYSIS",
+  "physical_gpu_acceptance": false,
+  "native_report": {
+    "ref": "evidence/dynamic-lighting-003-focused/9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+    "path": "run-48213681700-attempt-1/ambient/ambient-comparison.json",
+    "git_blob_sha": "fcff81541b74ab1315af7fd26a2951829d13d3e1",
+    "status": "INCOMPLETE",
+    "failure": "All nine enhanced captures failed the reader's assumed upper bound level_tic <= 12. Each native process completed two frames."
+  },
+  "artifact": {
+    "id": 16243231380,
+    "bytes": 98313454,
+    "sha256": "879bfb3871f635a2b98e17436110dc9963a017acf4765cb292c226d9332bbaa0"
+  },
+  "raw_evidence": {
+    "ref": "evidence/dynamic-lighting-003-diagnostics/9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+    "directory": "run-48215857018-attempt-1",
+    "frame_summary_git_blob_sha": "be8f2b81a4682b02602b0db73f442bd7b7d3d20a",
+    "cases": [
+      {
+        "case": "entryway-ambient-035",
+        "path": "focused/ambient/work/entryway-ambient-035/view.renderer.json",
+        "git_blob_sha": "43df3cc9d8b8d8210457103c4f7f90ab2a66ccb7",
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          65,
+          69
+        ]
+      },
+      {
+        "case": "entryway-ambient-050",
+        "path": "focused/ambient/work/entryway-ambient-050/view.renderer.json",
+        "git_blob_sha": "43a29b5c4d38066501a260d73b8686e1b61ece30",
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          65,
+          69
+        ]
+      },
+      {
+        "case": "entryway-ambient-065",
+        "path": "focused/ambient/work/entryway-ambient-065/view.renderer.json",
+        "git_blob_sha": "92cc9170095e32f2e4d7587e336b383f97b84ada",
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          66,
+          70
+        ]
+      },
+      {
+        "case": "underhalls-ambient-035",
+        "path": "focused/ambient/work/underhalls-ambient-035/view.renderer.json",
+        "git_blob_sha": "183da7d18a9e98da1ea75994eb205be9ec6a3c50",
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          67,
+          71
+        ]
+      },
+      {
+        "case": "underhalls-ambient-050",
+        "path": "focused/ambient/work/underhalls-ambient-050/view.renderer.json",
+        "git_blob_sha": "d49d2d0e2fd632d04f46756d500d9725202ec422",
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          67,
+          71
+        ]
+      },
+      {
+        "case": "underhalls-ambient-065",
+        "path": "focused/ambient/work/underhalls-ambient-065/view.renderer.json",
+        "git_blob_sha": "600fc74cd549511092cfdfb76574bd02d96da18e",
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          67,
+          71
+        ]
+      },
+      {
+        "case": "factory-ambient-035",
+        "path": "focused/ambient/work/factory-ambient-035/view.renderer.json",
+        "git_blob_sha": "bfdae229c95a4232913876a0cb89608406aaba1a",
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          64,
+          69
+        ]
+      },
+      {
+        "case": "factory-ambient-050",
+        "path": "focused/ambient/work/factory-ambient-050/view.renderer.json",
+        "git_blob_sha": "d07ea59fa3cb97f67cc4185b999e251a56a17c3f",
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          62,
+          66
+        ]
+      },
+      {
+        "case": "factory-ambient-065",
+        "path": "focused/ambient/work/factory-ambient-065/view.renderer.json",
+        "git_blob_sha": "3ac6712900aca0777ee559814426f9f4cb16b03d",
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          62,
+          67
+        ]
+      }
+    ]
+  },
+  "independent_reanalysis": {
+    "method": "Read the unchanged raw JSON with JavaScript. Reproduce six-decimal normalization and the existing five submitted-state groups; retain all light fields except process-local semantic_key/list ordinal as before. No new renderer process or image reconstruction.",
+    "scene_results": {
+      "entryway": {
+        "within": [
+          true,
+          true,
+          true
+        ],
+        "across": true,
+        "counts": {
+          "materials": 56,
+          "pipelines": 56,
+          "sprites": 8,
+          "actors": 8,
+          "lights": 15
+        },
+        "clocks": [
+          [
+            [
+              18,
+              65
+            ],
+            [
+              18,
+              69
+            ]
+          ],
+          [
+            [
+              18,
+              65
+            ],
+            [
+              18,
+              69
+            ]
+          ],
+          [
+            [
+              18,
+              66
+            ],
+            [
+              18,
+              70
+            ]
+          ]
+        ]
+      },
+      "underhalls": {
+        "within": [
+          true,
+          true,
+          true
+        ],
+        "across": true,
+        "counts": {
+          "materials": 27,
+          "pipelines": 27,
+          "sprites": 15,
+          "actors": 15,
+          "lights": 11
+        },
+        "clocks": [
+          [
+            [
+              18,
+              67
+            ],
+            [
+              18,
+              71
+            ]
+          ],
+          [
+            [
+              18,
+              67
+            ],
+            [
+              18,
+              71
+            ]
+          ],
+          [
+            [
+              18,
+              67
+            ],
+            [
+              18,
+              71
+            ]
+          ]
+        ]
+      },
+      "factory": {
+        "within": [
+          true,
+          true,
+          true
+        ],
+        "across": true,
+        "counts": {
+          "materials": 126,
+          "pipelines": 126,
+          "sprites": 32,
+          "actors": 31,
+          "lights": 79
+        },
+        "clocks": [
+          [
+            [
+              18,
+              64
+            ],
+            [
+              18,
+              69
+            ]
+          ],
+          [
+            [
+              18,
+              62
+            ],
+            [
+              18,
+              66
+            ]
+          ],
+          [
+            [
+              18,
+              62
+            ],
+            [
+              18,
+              67
+            ]
+          ]
+        ]
+      }
+    },
+    "conclusion": "All 18 frames have level_tic 18; game tics advance 4 or 5. Every group is equal within each pair and across all three ambient choices. The ordinary pause worked; the reader's <=12 deadline was false."
+  },
+  "correction": "Remove only the unsupported upper deadline. Keep level_tic >=3 after the camera fixture, identical retained level tics, increasing game tics, full light signatures within/across samples, exact camera/settings/material checks, and Factory sky comparison. Diagnostics now print both clocks on failure.",
+  "limits": [
+    "The original INCOMPLETE receipt is not relabelled.",
+    "The original Factory reference was never executed after the earlier scene gate failed; this state reanalysis is not a complete ten-image comparison.",
+    "Python tests for the corrected reader and its next native collection remain pending at this checkpoint.",
+    "No physical-GPU correction or owner appearance acceptance."
+  ]
+}
