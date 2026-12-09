@@ -25,9 +25,9 @@ class MaterialAnimationTests(unittest.TestCase):
                     frame = len(observed) + 1
                     image = Image.new("RGB", SIZE, (72, 72, 72))
                     image.paste((120 + index * 16, 28, 20) if strength else (30 + index * 4, 7, 5),
-                                (160, 300, 480, 440))
+                                (160, 400, 480, 480))
                     image.paste((32, 48, 180 + (index % 2) * 20) if strength else (8, 12, 45 + (index % 2) * 5),
-                                (220, 100, 420, 240))
+                                (220, 180, 420, 350))
                     name = f"frame-{frame}.png"
                     image.save(folder / name)
                     observed.append({"frame": frame, "image": name, "level_tic": frame,
@@ -112,6 +112,21 @@ class MaterialAnimationTests(unittest.TestCase):
                 row["layers"][0]["sampler"]["min_filter"] = 1
             with self.subTest(defect=defect), self.assertRaises(RuntimeError):
                 resolved_materials(candidate)
+
+    def test_one_working_surface_cannot_conceal_another_missing_effect(self):
+        for family, rectangle in (("floor", (160, 400, 480, 480)),
+                                  ("wall", (220, 180, 420, 350))):
+            with self.subTest(family=family), TemporaryDirectory() as temporary:
+                folder, observed = self.example(Path(temporary))
+                for index in range(8, 16):
+                    path = folder / observed[index]["image"]
+                    with Image.open(path) as image:
+                        changed = image.copy()
+                    with Image.open(folder / observed[index - 8]["image"]) as original:
+                        changed.paste(original.crop(rectangle), rectangle)
+                    changed.save(path)
+                with self.assertRaisesRegex(RuntimeError, f"Animated {family} emission OFF"):
+                    compare(folder, observed)
 
     def test_animated_fixture_references_original_frames_without_embedding_art(self):
         with TemporaryDirectory() as temporary:

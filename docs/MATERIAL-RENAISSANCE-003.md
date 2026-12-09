@@ -209,7 +209,8 @@ One 128-frame process records master emission ON, OFF and restored ON. Every
 phase must contain all resolved native frames, each with its own authored
 native-size mask and actual nearest albedo sampler. The comparison pairs
 images only when the resolved floor and wall frame names both match; it
-requires stable pixels within each state, visible OFF differences, an
+requires stable pixels within each state, visible OFF differences in both
+the floor and wall regions, an
 unchanged unrelated ceiling and exact restored pixels. Native frame order
 must follow the original animation cycle. The report and raw images retain
 any failed phase or binding check. `animation-on-off-restored.png` is a native

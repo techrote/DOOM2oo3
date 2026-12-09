@@ -29,6 +29,9 @@ FRAMES = 128
 FAMILIES = {"floor": ("LAVA1", "LAVA2", "LAVA3", "LAVA4"),
             "wall": ("FIREBLU1", "FIREBLU2")}
 EXTENTS = {"floor": (64, 64), "wall": (128, 128)}
+# Interior regions of the two visible source surfaces at the validated pose.
+# Both must change; a working floor must not conceal a missing wall effect.
+SURFACE_REGIONS = {"floor": (200, 430, 440, 470), "wall": (240, 200, 400, 320)}
 
 
 def resolved_materials(materials):
@@ -136,12 +139,19 @@ def compare(folder, observed):
         require(32 < off["pixels_over_2"] < SIZE[0] * SIZE[1] * 0.98,
                 "Animated emission OFF had no bounded visible effect")
         require(restored["changed_pixels"] == 0, "Restored animation state did not exactly preserve ON pixels")
+        surface_differences = {}
+        for family, rectangle in SURFACE_REGIONS.items():
+            difference = differences(images[0].crop(rectangle), images[1].crop(rectangle))
+            require(difference["pixels_over_2"] > 32,
+                    f"Animated {family} emission OFF had no visible effect on its own surface")
+            surface_differences[family] = {"rectangle_xyxy": rectangle, **difference}
         ceiling = (0, 0, SIZE[0], 16)
         require(differences(images[0].crop(ceiling), images[1].crop(ceiling))["changed_pixels"] == 0,
                 "Animation emission altered the unrelated ceiling")
         examples = [rows[0]["image"] for rows in samples]
         comparisons.append({"animation": dict(zip(FAMILIES, state)), "phase_frame_counts": list(map(len, samples)),
                             "images": examples, "off_vs_on": off, "restored_vs_on": restored,
+                            "surface_off_vs_on": surface_differences,
                             "unrelated_ceiling_changed_pixels": 0})
         for column, (image, label) in enumerate(zip(images, ("ON", "OFF", "Restored: exact ON"))):
             x, y = column * SIZE[0], state_index * (SIZE[1] + 30)
