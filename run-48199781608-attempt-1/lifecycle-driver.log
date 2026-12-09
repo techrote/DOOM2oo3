@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_save_load_lifecycle.py", line 310, in <module>
+    main()
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_save_load_lifecycle.py", line 288, in main
+    with Image.open(path) as image:
+         ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3/dist-packages/PIL/Image.py", line 3241, in open
+    fp = builtins.open(filename, "rb")
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/lifecycle/frame.frame-53.png'
