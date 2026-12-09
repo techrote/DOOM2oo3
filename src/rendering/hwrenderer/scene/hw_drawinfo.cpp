@@ -36,8 +36,10 @@
 #include "hw_portal.h"
 #include "hw_renderstate.h"
 #include "hw_drawinfo.h"
+#include "hw_drawstructs.h"
 #include "hw_drawcontext.h"
 #include "hw_walldispatcher.h"
+#include "hw_flatdispatcher.h"
 #include "hw_visibleset.h"
 #include "hw_fakeflat.h"
 #include "po_man.h"
@@ -52,10 +54,13 @@
 #include "actorinlines.h"
 #include "hw_vertexbuilder.h"
 #include "hw_lighting.h"
+#include "hwrenderer/hw_shadowpuppet.h"
+#include "vulkan/vk_renderdevice.h"
 #include "d_main.h"
 #include "swrenderer/r_swcolormaps.h"
 #include "hwrenderer/diagnostics/hw_pfviewdiagnostics.h"
 #include "hwrenderer/diagnostics/hw_sdvkdiagnostics.h"
+#include "hwrenderer/diagnostics/hw_sdvkdiagnosticcore.h"
 
 EXTERN_CVAR(Float, r_visibility)
 EXTERN_CVAR(Int, lm_background_updates);
@@ -64,6 +69,8 @@ EXTERN_CVAR(Bool, gl_portals)
 EXTERN_CVAR(Bool, gl_render_things);
 EXTERN_CVAR(Bool, gl_render_walls);
 EXTERN_CVAR(Bool, gl_render_flats);
+EXTERN_CVAR(Int, gl_shadow_puppets);
+EXTERN_CVAR(Int, gl_shadow_puppets_active);
 
 CVAR(Bool, lm_always_update, false, 0)
 
@@ -145,6 +152,9 @@ void HWDrawInfo::StartScene(FRenderViewpoint &parentvp, HWViewpointUniforms *uni
 		VPUniforms.SunColor = level.SunColor;
 		VPUniforms.SunIntensity = level.SunIntensity;
 	}
+	ShadowPuppetsEligible = false;
+	VPUniforms.ShadowPuppetMode = 0;
+	VPUniforms.ShadowPuppetTexture = 0;
 	mClipper->SetViewpoint(Viewpoint);
 	vClipper->SetViewpoint(Viewpoint);
 	rClipper->SetViewpoint(Viewpoint);
@@ -813,9 +823,21 @@ void HWDrawInfo::UpdateLightmaps()
 	VisibleTiles.Result.Clear();
 }
 
+static void RemoveLegacySpriteShadows(HWDrawList& list, const std::unordered_set<const AActor*>& casters)
+{
+	// The translucent list hasn't been sorted yet. Remove only the duplicate
+	// floor billboards for actors projected successfully in this view.
+	if (list.Size() == 0) return;
+	auto end = std::remove_if(list.drawitems.begin(), list.drawitems.end(), [&](const HWDrawItem& item) {
+		if (item.rendertype != DrawType_SPRITE) return false;
+		const auto* sprite = list.sprites[item.index];
+		return sprite->index == -1 && casters.count(sprite->actor) != 0;
+	});
+	list.drawitems.Resize(unsigned(end - list.drawitems.begin()));
+}
+
 void HWDrawInfo::RenderScene(FRenderState &state)
 {
-	const auto &vp = Viewpoint;
 	RenderAll.Clock();
 
 	UpdateLightmaps();
@@ -852,6 +874,99 @@ void HWDrawInfo::RenderScene(FRenderState &state)
 
 	state.EnableTexture(gl_texture);
 	state.EnableBrightmap(true);
+	const int puppetMode = gl_shadow_puppets;
+	if (ShadowPuppetsEligible && !outer && (puppetMode == 1 || puppetMode == 2))
+	{
+		auto* device = static_cast<VulkanRenderDevice*>(screen);
+		HWShadowPuppetScene puppet;
+		if ((puppetMode != 1 || device->SupportsShadowPuppetStencil()) && BuildShadowPuppetScene(*this, puppet, puppetMode == 1))
+		{
+			int visibility = 0;
+			if (puppetMode == 1)
+			{
+				// Replay the receiver geometry into the same depth attachment as the main scene.
+				state.SetColorMask(false);
+				state.EnableTexture(false);
+				drawlists[GLDL_PLAINWALLS].DrawWalls(this, state, false);
+				// A flood fill for a missing wall texture owns its own stencil and
+				// has no receiver depth. Leave it to the regular colour pass.
+				HWFlatDispatcher dispatcher(this);
+				const auto& flats = drawlists[GLDL_PLAINFLATS];
+				for (const auto& item : flats.drawitems)
+				{
+					auto* flat = flats.flats[item.index];
+					if (!(flat->hacktype & SSRF_FLOODHACK)) flat->DrawFlat(&dispatcher, state, false);
+				}
+				state.EnableTexture(gl_texture);
+				state.SetColorMask(true);
+				const auto clip = ShadowPuppetVulkanProjection(VPUniforms.mProjectionMatrix, VPUniforms.mViewMatrix);
+				visibility = device->RenderShadowPuppetStencil(puppet.Mesh, puppet.Origin, clip, screen->mSceneViewport);
+			}
+			else
+			{
+				visibility = device->RenderShadowPuppetDepth(puppet.Mesh.Triangles, puppet.LightProjection);
+			}
+			if (visibility > 0)
+			{
+				RemoveLegacySpriteShadows(drawlists[GLDL_TRANSLUCENT], puppet.Casters);
+				VPUniforms.ShadowPuppetTexture = visibility;
+				VPUniforms.ShadowPuppetMode = puppetMode;
+				VPUniforms.ShadowPuppetSoftness = gl_shadow_puppet_softness;
+				VPUniforms.ShadowPuppetProjection = puppet.LightProjection;
+				vpIndex = state.SetViewpoint(VPUniforms);
+				HWShadowPuppetFlashlight = puppet.Flashlight;
+				state.SetShadowPuppetReceiver(true);
+				gl_shadow_puppets_active = puppetMode;
+				if (SdvkDiagnostics::FrameSnapshotEnabled())
+				{
+					// Semantic identities qualify retirement/recreation without
+					// treating an allocator address as a durable actor identity.
+					std::string observedCasters = "[";
+					unsigned observedCount = 0;
+					const auto worldVector = [](const FVector3& value) {
+						return '[' + SdvkObservation::Number(value.X) + ',' + SdvkObservation::Number(value.Z) + ',' +
+							SdvkObservation::Number(value.Y) + ']';
+					};
+					for (const auto& card : puppet.CasterSnapshots)
+					{
+						const auto* actor = card.Actor;
+						const auto record = SdvkObservation::Object().Int("tid", actor->tid)
+							.Str("class", actor->GetClass()->TypeName.GetChars()).Int("health", actor->health)
+							.Bool("solid", !!(actor->flags & MF_SOLID))
+							.Raw("top_left", worldVector(card.TopLeft)).Raw("across", worldVector(card.Across))
+							.Raw("down", worldVector(card.Down)).Json();
+						// Leave room under the observer's 16 KiB record bound even
+						// when an add-on supplies unusually long class names.
+						if (observedCasters.size() + record.size() + 2 > 12 * 1024) break;
+						if (observedCount++) observedCasters += ',';
+						observedCasters += record;
+					}
+					observedCasters += ']';
+					// This is the matrix accepted by both the depth pass and its
+					// receivers, not a second reconstruction of the lamp pose.
+					std::string observedProjection = "[";
+					for (unsigned i = 0; i < 16; ++i)
+					{
+						if (i) observedProjection += ',';
+						observedProjection += SdvkObservation::Number(puppet.LightProjection.get()[i]);
+					}
+					observedProjection += ']';
+					SdvkDiagnostics::Emit("flashlight-shadow", SdvkObservation::Object()
+						.Int("mode", puppetMode).Int("casters", puppet.Casters.size())
+						.Int("offscreen_casters", puppet.OffscreenCasters).Int("mask_pieces", puppet.Budget.Used)
+						.Raw("caster_snapshot", observedCasters)
+						.Str("caster_coordinates", "doom-xyz").Int("caster_snapshot_limit", puppet.MaxCasterSnapshots)
+						.Raw("light_projection", observedProjection)
+						.Str("light_projection_layout", "column-major-renderer-xzy")
+						.Bool("caster_snapshot_complete", observedCount == puppet.Casters.size()).Json());
+				}
+			}
+		}
+		if (puppet.Budget.Exhausted && SdvkDiagnostics::FrameSnapshotEnabled())
+			SdvkDiagnostics::Emit("flashlight-shadow", SdvkObservation::Object()
+				.Int("mode", 0).Int("requested_mode", puppetMode).Str("fallback", "geometry-budget")
+				.Int("mask_pieces", puppet.Budget.Used).Int("mask_piece_limit", HWShadowPuppetBudget::Limit).Json());
+	}
 
 	// To do: replace this with classic light lists
 	/*
@@ -875,6 +990,8 @@ void HWDrawInfo::RenderScene(FRenderState &state)
 	RenderFlat.Unclock();
 
 	drawlists[GLDL_PLAINFLATS].DrawFlats(this, state, false);
+	state.SetShadowPuppetReceiver(false);
+	HWShadowPuppetFlashlight.Count = 0;
 
 	// Part 2: masked geometry. This is set up so that only pixels with alpha>gl_mask_threshold will show
 	state.AlphaFunc(Alpha_GEqual, gl_mask_threshold);

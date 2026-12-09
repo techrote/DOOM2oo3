@@ -1,0 +1,67 @@
+{
+  "schema": "doom2oo3/save-load-capture-adverse/v1",
+  "status": "RETAINED_CAPTURE_GATE_FAILURE",
+  "source_sha": "d6abd7c054d8217a5439d55ae247d8b8ca92b765",
+  "physical_gpu_acceptance": false,
+  "run_url": "https://github.com/techrote/DOOM2oo3/actions/runs/48199781608",
+  "artifact_id": 16236637490,
+  "artifact_sha256": "c0c25fd42ae9c8ee364e6c7dbc04a0c7c3aeadda642c8b9068425b4a9307aae4",
+  "process": {
+    "returncode": 0,
+    "timed_out": false,
+    "wall_seconds": 21.81023195199998
+  },
+  "world_events": [
+    {
+      "generation": 1,
+      "map": "MAP01",
+      "save_restore": false,
+      "level_tic": 0
+    },
+    {
+      "generation": 2,
+      "map": "MAP01",
+      "save_restore": true,
+      "level_tic": 73
+    },
+    {
+      "generation": 3,
+      "map": "MAP02",
+      "save_restore": false,
+      "level_tic": 0
+    }
+  ],
+  "mesh_lifetimes": [
+    {
+      "owner": 3,
+      "map": "MAP01",
+      "first_frame": 1,
+      "frames": 52
+    },
+    {
+      "owner": 5,
+      "map": "MAP01",
+      "first_frame": 53,
+      "frames": 16
+    },
+    {
+      "owner": 7,
+      "map": "MAP02",
+      "first_frame": 69,
+      "frames": 60
+    }
+  ],
+  "matched_restored_player_tics": 4,
+  "native_frame_records": 128,
+  "dropped_records": 0,
+  "actual_pngs": 126,
+  "missing_png_frames": [
+    53,
+    69
+  ],
+  "missing_image_context": "First new mesh-owner views at save reload and MAP02 transition; immediately following views report visual_time discontinuity=wipe.",
+  "error": "[Errno 2] No such file or directory: '/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/lifecycle/frame.frame-53.png'",
+  "source_cause": "D_Display's PerformWipe path bypasses End2DAndUpdate and its FramePresented screenshot hook.",
+  "correction": "Set wipetype=0 in this bounded lifecycle fixture, retaining ordinary save/load/map commands and the strict128-image gate.",
+  "limits": "Saved/player/light/resource lifecycle assertions completed, but the historical capture remains FAIL. Wipe animation is excluded from the revised fixture; default game presentation is unchanged. Corrected native run is pending."
+}

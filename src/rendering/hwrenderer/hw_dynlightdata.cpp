@@ -28,14 +28,119 @@
 #include "actorinlines.h"
 #include "a_dynlight.h"
 #include "hw_dynlightdata.h"
+#include "hw_flashlight.h"
+#include "hw_flashlightframe.h"
 #include "hw_lightcompat.h"
+#include "hw_shadowselection.h"
+#include "hw_shadowpuppet.h"
+#include "hwrenderer/diagnostics/hw_sdvkdiagnostics.h"
+#include "hwrenderer/diagnostics/hw_sdvkdiagnosticcore.h"
 #include"hw_cvars.h"
 #include "v_video.h"
 #include "hwrenderer/scene/hw_drawstructs.h"
 #include "g_levellocals.h"
+#include "quaternion.h"
+#include "r_utility.h"
+#include "types.h"
 
 // If we want to share the array to avoid constant allocations it needs to be thread local unless it'd be littered with expensive synchronization.
 thread_local FDynLightData lightdata;
+
+const HWFlashlightView* HWFlashlightView::Current = nullptr;
+
+HWFlashlightView::HWFlashlightView(const FRenderViewpoint* view) : Previous(Current)
+{
+	Current = nullptr;
+	if (!view || view->showviewer || !view->ViewLevel || !view->sector || !view->camera ||
+		view->camera != players[consoleplayer].mo || view->camera != players[consoleplayer].camera)
+		return;
+
+	// Older flashlight packages have a complete simulation pose but no
+	// head-local mount. Continue using their original actor and angles.
+	static const FName beamName("SDVKLocalFlashlightBeam"), offsetName("HeadOffset"), directionName("HeadDirection");
+	auto* beamClass = PClass::FindClass(beamName);
+	if (!beamClass) return;
+	auto* offset = dyn_cast<PField>(beamClass->FindSymbol(offsetName, true));
+	auto* direction = dyn_cast<PField>(beamClass->FindSymbol(directionName, true));
+	if (!offset || !direction || offset->Type != TypeVector3 || direction->Type != TypeVector3 ||
+		((offset->Flags | direction->Flags) & VARF_Meta))
+		return;
+
+	const auto rotation = DQuaternion::FromAngles(view->Angles.Yaw, view->Angles.Pitch, view->Angles.Roll);
+	for (auto* light = view->ViewLevel->lights; light; light = light->next)
+	{
+		const auto* beam = light->target.Get();
+		if (!beam || beam->master != view->camera || !light->IsActive() || !light->IsSpot() ||
+			!beam->IsKindOf(beamClass) || !light->Sector || light->Sector->PortalGroup != view->sector->PortalGroup)
+			continue;
+		const auto* data = reinterpret_cast<const uint8_t*>(beam);
+		const auto& localDir = *reinterpret_cast<const DVector3*>(data + direction->Offset);
+		const auto& localPos = *reinterpret_cast<const DVector3*>(data + offset->Offset);
+		HWFlashlightFrame frame;
+		if (!HWBuildFlashlightFrame(view->Pos, rotation, localPos, localDir, frame) ||
+			view->ViewLevel->PointInRenderSubsector(frame.Position)->sector->PortalGroup != light->Sector->PortalGroup)
+			continue;
+		Poses[Count++] = { light, frame.Position, frame.Direction, frame.Up };
+		// Observe the accepted optical frame even when every eligible actor is
+		// outside the camera frustum and no sprite-light query is submitted.
+		if (SdvkDiagnostics::FrameSnapshotEnabled())
+		{
+			const auto vector = [](const DVector3& value) {
+				return '[' + SdvkObservation::Number(value.X) + ',' + SdvkObservation::Number(value.Y) + ',' +
+					SdvkObservation::Number(value.Z) + ']';
+			};
+			SdvkDiagnostics::Emit("flashlight-pose", SdvkObservation::Object()
+				.Int("beam_ordinal", Count - 1).Int("owner_tid", view->camera->tid)
+                .Str("map", view->ViewLevel->MapName.GetChars()).Int("portal_group", light->Sector->PortalGroup)
+                .Int("light_actor_tid", beam->tid).Str("light_actor_class", beam->GetClass()->TypeName.GetChars())
+				.Raw("position", vector(frame.Position)).Raw("direction", vector(frame.Direction))
+				.Raw("up", vector(frame.Up)).Raw("head_offset", vector(localPos))
+				.Raw("head_direction", vector(localDir)).Num("view_fraction", view->TicFrac).Json());
+		}
+		if (Count == Poses.size()) break;
+	}
+	if (Count) Current = this;
+}
+
+HWFlashlightView::~HWFlashlightView()
+{
+	Current = Previous;
+}
+
+const HWFlashlightPose* HWPresentedFlashlight(const FDynamicLight* light)
+{
+	const auto* view = HWFlashlightView::Current;
+	if (view)
+		for (unsigned i = 0; i < view->Count; ++i)
+			if (view->Poses[i].Light == light) return &view->Poses[i];
+	return nullptr;
+}
+
+DVector3 HWLightPosition(const FDynamicLight* light)
+{
+	if (auto* pose = HWPresentedFlashlight(light)) return pose->Position;
+	return light->Pos;
+}
+
+DVector3 HWLightPositionRelative(const FDynamicLight* light, int portalGroup)
+{
+	return HWLightPosition(light) + light->Level->Displacements.getOffset(light->Sector->PortalGroup, portalGroup);
+}
+
+DVector3 HWSpotDirection(const FDynamicLight* light)
+{
+	if (auto* pose = HWPresentedFlashlight(light)) return pose->Direction;
+	const auto pitch = *light->pPitch;
+	return { light->target->Angles.Yaw.ToVector(pitch.Cos()), -pitch.Sin() };
+}
+
+DVector3 HWSpotUp(const FDynamicLight* light)
+{
+	if (auto* pose = HWPresentedFlashlight(light)) return pose->Up;
+	// Older add-ons retain their actor pose, including an explicit GLDEFS pitch.
+	return DQuaternion::FromAngles(light->target->Angles.Yaw, *light->pPitch, nullAngle) *
+		DVector3(0.0, 0.0, 1.0);
+}
 
 //==========================================================================
 //
@@ -49,15 +154,50 @@ CVAR (Bool, gl_light_particles, true, CVAR_ARCHIVE | CVAR_GLOBALCONFIG);
 
 CVAR (Bool, gl_light_shadow_nearest_dither, true, CVAR_ARCHIVE | CVAR_GLOBALCONFIG);
 
+bool FDynamicLight::IsLocalFlashlight() const
+{
+	// Both variants of the existing flashlight inherit the same beam actor.
+	static const FName beamClass("SDVKLocalFlashlightBeam");
+	const auto actor = target.Get();
+	return IsSpot() && actor && actor->IsKindOf(beamClass);
+}
+
+bool FDynamicLight::IsStageBEmitter() const
+{
+	static const FName pointClass("SDVKStageBPointEmitter");
+	const auto actor = target.Get();
+	return actor && (actor->IsKindOf(pointClass) || IsStageBDirectional());
+}
+
+bool FDynamicLight::IsStageBDirectional() const
+{
+	static const FName directionalClass("SDVKStageBDirectionalEmitter");
+	const auto actor = target.Get();
+	return actor && actor->IsKindOf(directionalClass);
+}
+
+bool StageBEmitterAllowed(const FDynLightData& dld, const FDynamicLight* light, const sector_t* receiver)
+{
+	// A receiver shares the emitter's authored sector, even across closed doors.
+	if (!receiver || light->Sector != receiver || !screen->mShadowMap->Enabled() ||
+		light->mShadowmapIndex < 0 || light->mShadowmapIndex >= static_cast<int>(HWShadowMapLightCapacity))
+		return false;
+	unsigned emitters = 0;
+	for (auto& packed : dld.arrays[LIGHTARRAY_NORMAL])
+		if (packed.flags & LIGHTINFO_STAGE_B_EMITTER) ++emitters;
+	// A corridor can have nine authored wall strips on the same floor receiver.
+	return emitters < 12;
+}
 
 //==========================================================================
 //
 // Sets up the parameters to render one dynamic light onto one plane
 //
 //==========================================================================
-bool GetLight(FDynLightData& dld, int group, Plane & p, FDynamicLight * light, bool checkside)
+bool GetLight(FDynLightData& dld, int group, Plane & p, FDynamicLight * light, bool checkside, const sector_t* emitterReceiver)
 {
-	DVector3 pos = light->PosRelative(group);
+	if (light->IsStageBEmitter() && !StageBEmitterAllowed(dld, light, emitterReceiver)) return false;
+	DVector3 pos = HWLightPositionRelative(light, group);
 	float radius = (light->GetRadius());
 
 	auto dist = fabs(p.DistToPoint((float)pos.X, (float)pos.Z, (float)pos.Y));
@@ -81,10 +221,11 @@ bool GetLight(FDynLightData& dld, int group, Plane & p, FDynamicLight * light, b
 void AddLightToList(FDynLightData &dld, int group, FDynamicLight * light, bool forceAttenuate, bool doTrace)
 {
 	FDynLightInfo info = {};
+	const bool emitter = light->IsStageBEmitter();
 
 	int i = LIGHTARRAY_NORMAL;
 
-	DVector3 pos = light->PosRelative(group);
+	DVector3 pos = HWLightPositionRelative(light, group);
 	
 	info.radius = light->GetRadius();
 
@@ -102,8 +243,22 @@ void AddLightToList(FDynLightData &dld, int group, FDynamicLight * light, bool f
 	if (light->target && (light->target->renderflags2 & RF2_LIGHTMULTALPHA))
 		cs *= (float)light->target->Alpha;
 
-	// Multiply intensity from GLDEFS
-	cs *= (float)light->GetLightDefIntensity();
+	cs *= (float)light->GetLightDefIntensity() * light->GetProjectileLightScale();
+	if (emitter)
+	{
+		const int intensity = light->GetSecondaryIntensity();
+		cs *= intensity == 0 ? 1.f : clamp(intensity, 0, 200) * 0.01f;
+		info.radius = std::min(info.radius, 512.f);
+		info.flags |= LIGHTINFO_STAGE_B_EMITTER;
+		if (light->IsStageBDirectional())
+		{
+			const auto& angles = light->target->Angles;
+			info.flags |= LIGHTINFO_STAGE_B_DIRECTIONAL;
+			info.spotDirX = float(-angles.Yaw.Cos() * angles.Pitch.Cos());
+			info.spotDirY = float(angles.Pitch.Sin());
+			info.spotDirZ = float(-angles.Yaw.Sin() * angles.Pitch.Cos());
+		}
+	}
 
 	info.r = HWLightCompat::NormalizeColorChannel(light->GetRed()) * cs;
 	info.g = HWLightCompat::NormalizeColorChannel(light->GetGreen()) * cs;
@@ -120,7 +275,7 @@ void AddLightToList(FDynLightData &dld, int group, FDynamicLight * light, bool f
 		i = LIGHTARRAY_SUBTRACTIVE;
 	}
 
-	if(light->shadowmapped && screen->mShadowMap->Enabled())
+	if((light->shadowmapped || emitter) && screen->mShadowMap->Enabled())
 	{
 		info.flags |= LIGHTINFO_SHADOWMAPPED;
 		info.shadowIndex = light->mShadowmapIndex;
@@ -139,16 +294,16 @@ void AddLightToList(FDynLightData &dld, int group, FDynamicLight * light, bool f
 	if (light->IsSpot())
 	{
 		info.flags |= LIGHTINFO_SPOT;
+		if (HWShadowPuppetFlashlight.Contains(light)) info.flags |= LIGHTINFO_SHADOW_PUPPET;
+		if ((gl_world_relief || gl_sprite_lighting_relief || gl_emitter_lighting) && light->IsLocalFlashlight()) info.flags |= LIGHTINFO_FLASHLIGHT;
 
 		info.spotInnerAngle = (float)light->pSpotInnerAngle->Cos();
 		info.spotOuterAngle = (float)light->pSpotOuterAngle->Cos();
 
-		DAngle negPitch = -*light->pPitch;
-		DAngle Angle = light->target->Angles.Yaw;
-		double xzLen = negPitch.Cos();
-		info.spotDirX = float(-Angle.Cos() * xzLen);
-		info.spotDirY = float(-negPitch.Sin());
-		info.spotDirZ = float(-Angle.Sin() * xzLen);
+		const auto direction = HWSpotDirection(light);
+		info.spotDirX = float(-direction.X);
+		info.spotDirY = float(-direction.Z);
+		info.spotDirZ = float(-direction.Y);
 	}
 
 	if(light->Trace() && doTrace)

@@ -24,9 +24,13 @@ enum class LevelMeshDrawSurface;
 // relaxed flag load before constructing records or examining diagnostic state.
 namespace SdvkDiagnostics
 {
-extern std::atomic<bool> EnabledFlag, StateFlag, GpuFlag;
+extern std::atomic<bool> EnabledFlag, StateFlag, FrameFlag, GpuFlag;
 inline bool Enabled() { return EnabledFlag.load(std::memory_order_relaxed); }
 inline bool StateEnabled() { return StateFlag.load(std::memory_order_relaxed); }
+// Frame capture retains small camera/light/owner snapshots without collecting
+// every material, draw and light-query record for a long gameplay sequence.
+inline bool FrameCaptureEnabled() { return FrameFlag.load(std::memory_order_relaxed); }
+inline bool FrameSnapshotEnabled() { return StateEnabled() || FrameCaptureEnabled(); }
 inline bool GpuTimingRequested() { return GpuFlag.load(std::memory_order_relaxed); }
 // Explicit SDVK-161 fixture requests twelve bounded submitted-work snapshots;
 // frame/resource/lifecycle evidence still covers every retained frame.

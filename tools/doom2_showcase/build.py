@@ -6,7 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-FLASHLIGHT_FILES = ("ZSCRIPT", "CVARINFO", "MAPINFO", "KEYCONF", "MENUDEF")
+FLASHLIGHT_FILES = ("ZSCRIPT", "CVARINFO", "DEFCVARS", "MAPINFO", "KEYCONF", "MENUDEF")
 HEROES = [
     "DOOR3",
     "SW1METAL",
@@ -48,8 +48,36 @@ def build_flashlight(out):
             )
 
 
-def dbp50_material_inputs(effective_rows, original, replacement):
-    """Yield changed art and switch context using the effective definition and patches."""
+def fixture_brightmap(row, complete_animation=False):
+    from material_generator import np
+    from stageb_layout import FLAT_FIXTURES, WALL_FIXTURES
+
+    fixtures = FLAT_FIXTURES if row["kind"] == "flat" else WALL_FIXTURES
+    fixture = fixtures.get(row["name"])
+    if fixture is None and complete_animation:
+        from emissive_surfaces import animation_fixture
+        fixture = animation_fixture(row, fixtures)
+    if fixture is None:
+        return None
+    pixels = row["pixels"]
+    mask = np.zeros(pixels.shape[:2], dtype=np.uint8)
+    for x0, y0, x1, y1 in fixture.regions:
+        source = pixels[y0:y1, x0:x1]
+        red, green, blue, alpha = source.astype(np.int32).transpose(2, 0, 1)
+        if row["name"] == "TEKGREN5":
+            value = 190 * ((red == 255) & (green == 255) & (blue < 224))
+        elif row["name"] == "EXITSIGN":
+            value = np.where((red >= 48) & (red > 2 * np.maximum(green, blue)), 72 + red // 4, 0)
+        else:
+            peak = np.maximum(np.maximum(red, green), blue)
+            value = np.clip((peak - 104) * 1.12, 0, 154)
+        mask[y0:y1, x0:x1] = np.where(alpha == 255, value, 0)
+    return mask if mask.any() else None
+
+
+def dbp50_material_inputs(effective_rows, original, replacement, include_unchanged=False,
+                         wall_context=None):
+    """Yield effective art and switch context for material and relief generation."""
     import dbp50_effective as dbp
     import wall_materials as walls
 
@@ -60,18 +88,96 @@ def dbp50_material_inputs(effective_rows, original, replacement):
     if tables:
         definitions.update(walls.definitions(tables))
     for row in effective_rows:
-        if row["rgba_changed"] and not row["placeholder"]:
-            yield row, walls.context(row, rows, definitions, decoder)
+        if (include_unchanged or row["rgba_changed"]) and not row["placeholder"]:
+            yield row, (wall_context or walls.context)(row, rows, definitions, decoder)
 
 
-def build_materials(out, iwad, pwad, include_gallery):
+def world_relief(row, family, context):
+    from relief_flat_profiles import height_map as flat_height
+    from relief_wall_profiles import height_map as wall_height
+    from structural_relief import height_map as authored_height
+
+    kind, name, pixels = row["kind"], row["name"], row["pixels"]
+    hand_drawn = authored_height(kind, name, pixels)
+    if hand_drawn is not None:
+        data, profile = hand_drawn
+        return data, profile, "hand-authored"
+    profile = (
+        flat_height(name, pixels) if kind == "flat" else wall_height(row, family, context)
+    )
+    if profile is None:
+        return None, "No reliable structure identified", "neutral"
+    data, label = profile
+    return data, label, "material profile" if data is not None else "neutral"
+
+
+def unlit_artwork(entries, material_profile):
+    """Keep sky art on the renderer's existing unlit texture path.
+
+    A flat normal map still selects the PBR shader, but a sky dome has no
+    world-surface normal. Its distant artwork must not become a lit material.
+    The frozen original profile keeps its historic archive contents exactly.
+    """
+    if material_profile != "renaissance":
+        return []
+    return [dict(kind=entry["kind"], name=entry["name"],
+                 reason="Sky artwork retains the original unlit material")
+            for entry in entries
+            if not entry["placeholder"] and entry["family"] == "sky / static artwork"]
+
+
+def write_wall_pack(out, game, entries, shared, overrides, heights,
+                    material_profile="original"):
+    definitions = []
+    restriction = "iwad " if game == "DoomII" else ""
+    unlit = {(entry["kind"], entry["name"])
+             for entry in unlit_artwork(entries, material_profile)}
+    with ZipFile(out / f"{game}-NormalPBR.pk3", "w", ZIP_DEFLATED) as package:
+        for entry in entries:
+            if entry["placeholder"]:
+                continue
+            key = entry["kind"], entry["name"]
+            if key in unlit:
+                continue
+            target = "texture" if key[0] == "wall" else "flat"
+            data = overrides[key] if key in overrides else shared[key]
+            if key in heights:
+                data = dict(data, height=heights[key])
+            paths = {
+                channel: f"sdvkwallpbr/{entry['id']:04}/{channel}.png"
+                for channel in data
+            }
+            for channel, path in paths.items():
+                package.writestr(path, data[channel])
+            layers = " ".join(
+                f'{channel} "{path}" {{ filter {"nearest" if channel == "brightmap" else "linear"} }}'
+                for channel, path in paths.items()
+            )
+            definitions.append(
+                f"material {target} {key[1]} {{ {restriction}{layers} }}"
+            )
+        package.writestr("GLDEFS", "\n".join(definitions) + "\n")
+    return len(definitions)
+
+
+def build_materials(out, iwad, pwad, include_gallery, include_relief=False, include_sprite_relief=False,
+                    include_emitters=False, material_profile=None, include_emissive=False):
     from PIL import Image
 
     import dbp50_effective as dbp
     import material_generator as base
     import sprite_materials as sprites
-    import wall_materials as walls
-    from material_profiles_v2 import build_channels
+    if material_profile is None:
+        material_profile = "renaissance" if (include_relief or include_sprite_relief or
+                                             include_emitters or include_emissive) else "original"
+    if material_profile == "original":
+        import wall_materials_original as walls
+        from material_profiles_original import build_channels
+    elif material_profile == "renaissance":
+        import wall_materials as walls
+        from material_profiles_v2 import build_channels
+    else:
+        raise ValueError(f"Unknown material profile: {material_profile}")
 
     stock_sprites, palette = sprites.read_wad(iwad, dbp.IWAD_SHA256, b"IWAD")
     mod_sprites, mod_palette = ({}, None)
@@ -85,31 +191,6 @@ def build_materials(out, iwad, pwad, include_gallery):
         walls.validate_maps(maps, row["pixels"])
         return maps, info
 
-    def write_wall_pack(game, entries, shared, overrides):
-        definitions = []
-        restriction = "iwad " if game == "DoomII" else ""
-        with ZipFile(out / f"{game}-NormalPBR.pk3", "w", ZIP_DEFLATED) as package:
-            for entry in entries:
-                if entry["placeholder"]:
-                    continue
-                key = entry["kind"], entry["name"]
-                target = "texture" if key[0] == "wall" else "flat"
-                paths = {
-                    channel: f"sdvkwallpbr/{entry['id']:04}/{channel}.png"
-                    for channel in CHANNELS
-                }
-                for channel, path in paths.items():
-                    data = overrides[key] if key in overrides else shared[key]
-                    package.writestr(path, data[channel])
-                layers = " ".join(
-                    f'{c} "{paths[c]}" {{ filter linear }}' for c in CHANNELS
-                )
-                definitions.append(
-                    f"material {target} {key[1]} {{ {restriction}{layers} }}"
-                )
-            package.writestr("GLDEFS", "\n".join(definitions) + "\n")
-        return len(definitions)
-
     wad = base.Wad(iwad)
     rows = sorted(
         wad.textures() + wad.flats(), key=lambda row: (row["kind"], row["name"])
@@ -118,6 +199,11 @@ def build_materials(out, iwad, pwad, include_gallery):
     definitions = walls.definitions(lookup)
     by_key = {(row["kind"], row["name"]): row for row in rows}
     shared = {}
+    doomii_overrides = {}
+    heights = {}
+    relief_profiles = []
+    relief_fallbacks = []
+    emission_profiles = []
     entries = []
     gallery_entries = []
     for ordinal, row in enumerate(rows, 1):
@@ -128,13 +214,35 @@ def build_materials(out, iwad, pwad, include_gallery):
         entry.update(id=ordinal, family=family)
         entries.append(entry)
         if not entry["placeholder"] or include_gallery:
-            maps, info = wall_maps(
-                row, family, walls.context(row, by_key, definitions, wad)
-            )
+            context = walls.context(row, by_key, definitions, wad)
+            maps, info = wall_maps(row, family, context)
             shared[key] = {
                 channel: sprites.png(base.np.asarray(maps[channel]))
                 for channel in CHANNELS
             }
+            if include_emitters or include_emissive:
+                brightmap = fixture_brightmap(row, complete_animation=include_emissive)
+                if include_emissive:
+                    from emissive_surfaces import build_mask
+                    brightmap, emission_info = build_mask(row, context, brightmap)
+                    if brightmap is not None:
+                        emission_profiles.append(dict(kind=kind, name=name, **emission_info))
+                if brightmap is not None:
+                    doomii_overrides[key] = dict(shared[key], brightmap=sprites.png(brightmap))
+        if include_relief:
+            if entry["placeholder"]:
+                relief_fallbacks.append(
+                    dict(kind=kind, name=name, reason="IWAD placeholder")
+                )
+            else:
+                data, profile, method = world_relief(row, info["family"], context)
+                if data is None:
+                    relief_fallbacks.append(dict(kind=kind, name=name, reason=profile))
+                else:
+                    heights[key] = sprites.png(data)
+                    relief_profiles.append(
+                        dict(kind=kind, name=name, profile=profile, method=method)
+                    )
         if include_gallery:
             folder = out / "gallery-art" / f"{ordinal:04}"
             folder.mkdir(parents=True)
@@ -161,36 +269,102 @@ def build_materials(out, iwad, pwad, include_gallery):
             )
 
     report = {}
-    count = write_wall_pack("DoomII", entries, shared, {})
-    manifest = sprites.build(out, "DoomII", stock_sprites, palette, set())
+    count = write_wall_pack(out, "DoomII", entries, shared, doomii_overrides, heights,
+                            material_profile)
+    manifest = sprites.build(out, "DoomII", stock_sprites, palette, set(), include_relief=include_sprite_relief)
     report["DoomII"] = {
+        "material_profile": material_profile,
         "world_bindings": count,
         "sprite_bindings": len(manifest["bindings"]),
     }
+    if material_profile == "renaissance":
+        report["DoomII"]["unlit_artwork"] = unlit_artwork(entries, material_profile)
+    if include_emissive:
+        report["DoomII"]["emissive_profiles"] = emission_profiles
+    if include_relief:
+        from capture_relief import prepare, preview_scenes
+
+        preview = out / "DoomII-Relief-Preview.pk3"
+        prepare(preview, preview_scenes(), playable=True)
+        report["DoomII"]["relief_profiles"] = relief_profiles
+        report["DoomII"]["relief_fallbacks"] = relief_fallbacks
+    if include_sprite_relief:
+        from capture_sprite_relief import prepare as prepare_sprite_preview
+
+        prepare_sprite_preview(out / "DoomII-Sprite-Relief-Preview.pk3", playable=True)
+        report["DoomII"]["sprite_relief_bindings"] = len(manifest["relief_bindings"])
+        report["DoomII"]["sprite_relief_fallbacks"] = len(manifest["relief_fallbacks"])
+
+    if include_emitters:
+        from stageb_lighting import build as build_emitter_layout
+
+        build_emitter_layout(out / "DoomII-Emitter-Lighting.pk3", iwad=iwad)
 
     if pwad:
-        effective_rows = dbp.effective_rows(iwad, pwad, entries)
+        effective_rows = dbp.effective_rows(iwad, pwad, entries, include_custom=include_relief)
         mod_lookup = dbp._lumps(pwad, dbp.PWAD_SHA256, b"PWAD")
         overrides = {}
-        for row, context in dbp50_material_inputs(effective_rows, lookup, mod_lookup):
-            maps, _ = wall_maps(row, row["family"], context)
-            overrides[row["kind"], row["name"]] = {
-                channel: sprites.png(base.np.asarray(maps[channel]))
-                for channel in CHANNELS
-            }
-        count = write_wall_pack("DBP50", entries, shared, overrides)
+        contexts = {}
+        dbp_emission_profiles = []
+        for row, context in dbp50_material_inputs(effective_rows, lookup, mod_lookup,
+                                                include_relief or include_emissive,
+                                                wall_context=walls.context):
+            key = row["kind"], row["name"]
+            contexts[key] = context
+            if row["rgba_changed"] or row.get("custom", False):
+                maps, _ = wall_maps(row, row["family"], context)
+                overrides[key] = {
+                    channel: sprites.png(base.np.asarray(maps[channel]))
+                    for channel in CHANNELS
+                }
+            if include_emissive:
+                from emissive_surfaces import build_mask
+                fixture = fixture_brightmap(row, complete_animation=True) if not row["pattern_changed"] else None
+                brightmap, emission_info = build_mask(row, context, fixture)
+                if brightmap is not None:
+                    channels = overrides[key] if key in overrides else shared[key]
+                    overrides[key] = dict(channels, brightmap=sprites.png(brightmap))
+                    dbp_emission_profiles.append(dict(kind=key[0], name=key[1], **emission_info))
+        dbp_heights = {}
+        dbp_profiles = []
+        dbp_fallbacks = []
+        if include_relief:
+            from dbp50_structural_relief import height_profiles
+
+            for key, (data, label, method) in height_profiles(effective_rows, contexts, world_relief).items():
+                kind, name = key
+                if data is None:
+                    dbp_fallbacks.append(dict(kind=kind, name=name, reason=label))
+                else:
+                    dbp_heights[key] = sprites.png(data)
+                    dbp_profiles.append(dict(kind=kind, name=name, profile=label, method=method))
+
+        count = write_wall_pack(out, "DBP50", effective_rows, shared, overrides, dbp_heights,
+                                material_profile)
         manifest = sprites.build(
             out,
             "DBP50",
             stock_sprites | mod_sprites,
             mod_palette or palette,
             set(mod_sprites),
+            include_relief=include_sprite_relief,
         )
         report["DBP50"] = {
+            "material_profile": material_profile,
             "world_bindings": count,
             "sprite_bindings": len(manifest["bindings"]),
             "adapted_world_bindings": len(overrides),
         }
+        if material_profile == "renaissance":
+            report["DBP50"]["unlit_artwork"] = unlit_artwork(effective_rows, material_profile)
+        if include_emissive:
+            report["DBP50"]["emissive_profiles"] = dbp_emission_profiles
+        if include_relief:
+            report["DBP50"]["relief_profiles"] = dbp_profiles
+            report["DBP50"]["relief_fallbacks"] = dbp_fallbacks
+        if include_sprite_relief:
+            report["DBP50"]["sprite_relief_bindings"] = len(manifest["relief_bindings"])
+            report["DBP50"]["sprite_relief_fallbacks"] = len(manifest["relief_fallbacks"])
 
     if include_gallery:
         import gallery
@@ -208,7 +382,14 @@ def build_materials(out, iwad, pwad, include_gallery):
     (out / "material-build.json").write_text(
         json.dumps(report, indent=2) + "\n", encoding="utf-8"
     )
-    print(json.dumps(report, indent=2))
+    if include_relief:
+        print(f"Built {len(relief_profiles)} Doom II height maps and recorded "
+              f"{len(relief_fallbacks)} neutral entries in material-build.json.")
+        if pwad:
+            print(f"Built {len(dbp_profiles)} DBP50 height maps and recorded "
+                  f"{len(dbp_fallbacks)} neutral entries in material-build.json.")
+    else:
+        print(json.dumps(report, indent=2))
 
 
 def main():
@@ -221,9 +402,26 @@ def main():
         action="store_true",
         help="also build the wall and flat comparison gallery",
     )
+    parser.add_argument(
+        "--relief",
+        action="store_true",
+        help="build structural-height materials for Doom II and the supplied DBP50 WAD",
+    )
+    parser.add_argument(
+        "--sprite-relief",
+        action="store_true",
+        help="build sprite lighting relief for Doom II and the supplied DBP50 WAD",
+    )
+    parser.add_argument("--emitter-lighting", action="store_true",
+                        help="build emitter lighting for the Doom II campaign and comparison rooms")
+    parser.add_argument("--material-profile", choices=("original", "renaissance"),
+                        help="original preserves PR190 maps; enhancement flags otherwise select renaissance")
+    parser.add_argument("--emissive-surfaces", action="store_true",
+                        help="derive restrained source lamp, display and switch self-emission masks")
     args = parser.parse_args()
-    if (args.dbp50 or args.gallery) and not args.doom2:
-        parser.error("--dbp50 and --gallery require --doom2")
+    if (args.dbp50 or args.gallery or args.relief or args.sprite_relief or args.emitter_lighting or
+            args.emissive_surfaces or args.material_profile) and not args.doom2:
+        parser.error("material, relief, emission and DBP50 options require --doom2")
     out = args.out.resolve()
     if out.exists():
         parser.error("--out must name a new directory")
@@ -234,7 +432,9 @@ def main():
             prepared.mkdir()
             build_flashlight(prepared)
             if args.doom2:
-                build_materials(prepared, args.doom2, args.dbp50, args.gallery)
+                build_materials(prepared, args.doom2, args.dbp50, args.gallery,
+                                args.relief, args.sprite_relief, args.emitter_lighting,
+                                args.material_profile, args.emissive_surfaces)
             prepared.rename(out)
     except (OSError, ValueError, ImportError) as error:
         parser.exit(1, f"{error}\n")

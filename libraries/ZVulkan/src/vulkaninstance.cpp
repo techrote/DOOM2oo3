@@ -214,6 +214,7 @@ void VulkanInstance::CreateInstance()
 		CheckVulkanError(result, "vkCreateDebugUtilsMessengerEXT failed");
 
 		DebugLayerActive = true;
+		VulkanPrintLog("vulkan info", "VK_LAYER_KHRONOS_validation enabled; debug messenger active");
 	}
 
 	// INFO/address messages are a distinct stream, independent of validation and

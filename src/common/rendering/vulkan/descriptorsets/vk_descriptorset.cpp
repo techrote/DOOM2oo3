@@ -91,6 +91,12 @@ void VkDescriptorSetManager::Init()
 		.AddBuffer(RSBuffer.Set.get(), 4, VK_DESCRIPTOR_TYPE_UNIFORM_BUFFER_DYNAMIC, rsbuffers->Fogballbuffer.UBO.get(), 0, sizeof(FogballBufferUBO))
 		.AddBuffer(RSBuffer.Set.get(), 5, VK_DESCRIPTOR_TYPE_STORAGE_BUFFER, rsbuffers->Bonebuffer.SSO.get())
 		.Execute(fb->GetDevice());
+
+	// These shader-visible slots belong to the device, not to map precaching.
+	// Classic-input playback deliberately skips precaching, and startup sampler
+	// CVAR callbacks may be suppressed. Queue the live null/BRDF/palette owners
+	// now so the first normal submission publishes them in either startup path.
+	UpdateFixedTextureDescriptors();
 }
 
 void VkDescriptorSetManager::Deinit()

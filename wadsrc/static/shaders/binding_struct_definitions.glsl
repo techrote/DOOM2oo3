@@ -119,15 +119,18 @@ struct SurfaceUniforms
 	vec3 uActorCenter;
 	float uDepthFadeThreshold;
 	int uHeightTextureIndex;
-	int uMaterialSemanticPad0;
-	int uMaterialSemanticPad1;
-	int uMaterialSemanticPad2;
+	int uStageBWorld;
+	float uPBRReliefDepth;
+	int uShadowPuppetReceiver;
 	vec4 uSpriteTangent;
 	vec4 uSpriteNormal;
 	vec4 uSpriteReliefParams;
 	vec4 uSpriteReliefBounds;
 	vec4 uViewmodelSample;
 	vec4 uViewmodelMode;
+	vec4 uWorldReliefParams;
+	vec4 uPBRMaterialFactors;
+	vec4 uPBRAdditionalFactors; // self-emission, reserved; matches SurfaceUniforms
 };
 
 struct SurfaceLightUniforms
@@ -152,6 +155,10 @@ struct Fogball
 #define LIGHTINFO_SPOT 4
 #define LIGHTINFO_TRACE 8
 #define LIGHTINFO_SUN 16
+#define LIGHTINFO_FLASHLIGHT 32
+#define LIGHTINFO_STAGE_B_EMITTER 64
+#define LIGHTINFO_STAGE_B_DIRECTIONAL 128
+#define LIGHTINFO_SHADOW_PUPPET 256
 
 struct DynLightInfo
 {

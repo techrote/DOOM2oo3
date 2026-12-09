@@ -1,0 +1,286 @@
+{
+  "schema": 1,
+  "status": "PASS_SOURCE_MASK_REVIEW_ONLY",
+  "scope": "Native-size owner-IWAD source and emission masks; not gameplay capture, auxiliary-pack equivalence, native Vulkan appearance or physical GPU acceptance.",
+  "baseline_commit": "b33ff31c03a94878ed449fd305ee8d7152516aca",
+  "before_generator_blob": "132d67ef0efc60f9cf52df049954ab863742f4dc",
+  "after_generator_blob": "3082d15c4bcc2d19e167a4a0d3c9009f65314cf0",
+  "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+  "coordinate_format": "x0,y0,x1,y1; exclusive right and lower bounds",
+  "rgba_unchanged_count": 10,
+  "findings": [
+    {
+      "name": "COMPTALL",
+      "extent": [
+        256,
+        128
+      ],
+      "source_rgba_sha256": "f5e45db4c511f62730f00b233b8586b369a20993d4e3b82be43d5fbe21fe55f1",
+      "before": {
+        "has_mask": true,
+        "luminous_pixels": 678,
+        "maximum_mask": 112,
+        "coverage": 0.020691,
+        "raw_uint8_mask_sha256": "5d0319e030068f9f3a98107a9a06f44b48f2d7a8aab9b17909f8c78127a2c759"
+      },
+      "after": {
+        "has_mask": true,
+        "luminous_pixels": 327,
+        "maximum_mask": 111,
+        "coverage": 0.009979,
+        "raw_uint8_mask_sha256": "26660d033e5e66f15ff89d74140d33373af9db7c80c860810b6a7693d2bf512d"
+      },
+      "before_windows": [
+        [
+          134,
+          5,
+          182,
+          42
+        ],
+        [
+          194,
+          5,
+          247,
+          42
+        ],
+        [
+          134,
+          72,
+          182,
+          109
+        ],
+        [
+          194,
+          72,
+          247,
+          109
+        ]
+      ],
+      "after_windows": [
+        [
+          208,
+          8,
+          244,
+          33
+        ],
+        [
+          209,
+          67,
+          228,
+          73
+        ],
+        [
+          160,
+          96,
+          177,
+          110
+        ]
+      ],
+      "hazard_rectangle": [
+        112,
+        10,
+        146,
+        24
+      ],
+      "hazard_luminous_pixels_before": 73,
+      "hazard_luminous_pixels_after": 0
+    },
+    {
+      "name": "SPACEW3",
+      "extent": [
+        64,
+        128
+      ],
+      "source_rgba_sha256": "5a3c4cd729137ea7f5502b1e8577cc7471c63a28923d843c9789e205f685a223",
+      "before": {
+        "has_mask": true,
+        "luminous_pixels": 1,
+        "maximum_mask": 46,
+        "coverage": 0.000122,
+        "raw_uint8_mask_sha256": "a13d0e37564f9fd13f6dc6fa5e53b36d0b9f0f4182f438161b325bcfbb8f7b19"
+      },
+      "after": {
+        "has_mask": false,
+        "luminous_pixels": 0,
+        "maximum_mask": 0,
+        "coverage": 0,
+        "raw_uint8_mask_sha256": null
+      },
+      "before_windows": [
+        [
+          3,
+          3,
+          27,
+          22
+        ],
+        [
+          36,
+          3,
+          60,
+          22
+        ],
+        [
+          3,
+          27,
+          27,
+          46
+        ],
+        [
+          36,
+          27,
+          60,
+          46
+        ],
+        [
+          3,
+          68,
+          27,
+          87
+        ],
+        [
+          36,
+          68,
+          60,
+          87
+        ],
+        [
+          3,
+          92,
+          27,
+          111
+        ],
+        [
+          36,
+          92,
+          60,
+          111
+        ]
+      ],
+      "after_windows": []
+    }
+  ],
+  "unchanged_controls": [
+    {
+      "name": "COMPSTA1",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "b46583f45b9a6edcfb5985c7106096bc47ae55786d54a8a0a92618792e85f357",
+      "mask": {
+        "has_mask": true,
+        "luminous_pixels": 1328,
+        "maximum_mask": 112,
+        "coverage": 0.081055,
+        "raw_uint8_mask_sha256": "7a612d144c8724057b6eedb772ccbe7a6e525c72f0de0308fa7e323d0113f028"
+      }
+    },
+    {
+      "name": "COMPSTA2",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "6fed9d2ecbbf29950c12f609012e9791be513e39383a572891281c0f694418a8",
+      "mask": {
+        "has_mask": true,
+        "luminous_pixels": 1385,
+        "maximum_mask": 112,
+        "coverage": 0.084534,
+        "raw_uint8_mask_sha256": "18c7bec933945669762cb75f45b3445f3e2a64bbb63d25693c6406996f111e4a"
+      }
+    },
+    {
+      "name": "SW1METAL",
+      "extent": [
+        64,
+        128
+      ],
+      "source_rgba_sha256": "84067fbe61c222c68997637e298e5d938f7b54e2960af7c87b6da43aad443199",
+      "mask": {
+        "has_mask": false,
+        "luminous_pixels": 0,
+        "maximum_mask": 0,
+        "coverage": 0,
+        "raw_uint8_mask_sha256": null
+      }
+    },
+    {
+      "name": "SW2METAL",
+      "extent": [
+        64,
+        128
+      ],
+      "source_rgba_sha256": "027df4f67811bacb9101c704d05a41e6f09ce1e5f12121652939958ed914ef90",
+      "mask": {
+        "has_mask": true,
+        "luminous_pixels": 81,
+        "maximum_mask": 147,
+        "coverage": 0.009888,
+        "raw_uint8_mask_sha256": "7ff2930b3bd5b97556d6463d6dd83e9b6d57e0c5ea1d6754caad53547ee2d0b5"
+      }
+    },
+    {
+      "name": "SW1BRCOM",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "3f31b1c385a190a7b5d6e172fc7e26907395ea1eea583117cf0e1287f0a977cb",
+      "mask": {
+        "has_mask": true,
+        "luminous_pixels": 74,
+        "maximum_mask": 148,
+        "coverage": 0.004517,
+        "raw_uint8_mask_sha256": "34250c795feec9e55ab657f7a5b69746e3903d3316a43ab289cd0e81dc755fd6"
+      }
+    },
+    {
+      "name": "SW2BRCOM",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "ebdf35d2e2e82b61525e3c6b33cdc5dcef53c6dd4268e21a883c091f76021fe5",
+      "mask": {
+        "has_mask": true,
+        "luminous_pixels": 52,
+        "maximum_mask": 147,
+        "coverage": 0.003174,
+        "raw_uint8_mask_sha256": "4ff7ad55b5ff33ba750cd5e7060efd9153462f6399e4e815380d7f1da923a80e"
+      }
+    },
+    {
+      "name": "TEKGREN5",
+      "extent": [
+        64,
+        128
+      ],
+      "source_rgba_sha256": "ce0cbc1c0c4d84d172c3f235f09e3110b257973acbac1244d14373a6713afec5",
+      "mask": {
+        "has_mask": true,
+        "luminous_pixels": 440,
+        "maximum_mask": 190,
+        "coverage": 0.053711,
+        "raw_uint8_mask_sha256": "b0bf98f4efef175624a7fac447b15a66b4a3b3c49fe565abeaf4bd573a4d1528"
+      }
+    },
+    {
+      "name": "FLAT2",
+      "extent": [
+        64,
+        64
+      ],
+      "source_rgba_sha256": "67bf4721283b3b2bfc5e7f805ada47e9a9f2f6c2c4c706c8b9cb7e75ae259739",
+      "mask": {
+        "has_mask": true,
+        "luminous_pixels": 700,
+        "maximum_mask": 119,
+        "coverage": 0.170898,
+        "raw_uint8_mask_sha256": "6b0d670e3393866f3234991c9970c2d159856e4afb2a18b4c5a08719011763ee"
+      }
+    }
+  ],
+  "emitter_coherence": "SPACEW3 is absent from both fixture catalogs. wall_emitters rejects it; a same-geometry TEKGREN5 positive control emits. Entryway authored wall strips require TEKGREN5, and ceiling fixtures require FLAT2.",
+  "native_validation": "Pending regeneration and original-map captures with the corrected profile. COMPSTA1 native fixture is unchanged."
+}

@@ -1,0 +1,532 @@
+{
+  "schema": "doom2oo3-animated-source-emission-003-v1",
+  "status": "PASS_SOURCE_MASKS_ONLY",
+  "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+  "animated_lump_sha256": "f93a6f9306132457f71f9945d80ffb26eb2d05a7d8f59b15fea70b2ccb467655",
+  "implementation_sha256": {
+    "build.py": "544d4986bb713f1c0b31ad81788208d1aacbb16c3079d970ad09f97a4e50319f",
+    "emissive_surfaces.py": "7f86eab262fb07b85b9bee80730d94bb59d38d72b4d70f030d9ebc80cb46b5ac",
+    "stageb_layout.py": "0afe79c6a859d8c8a574cb494c6a2b7f23a380a29024ab0a5942f33cb507ada0",
+    "material_generator.py": "f9c03601dd4fc811120c9bfdcf302e03556784b15cb5345d23f91a3b4c622a0c",
+    "wall_materials.py": "a61fde666f52b377161640dd8ea4b21af43c7d5d58861c6732e26f8ee2f07174"
+  },
+  "scope": "Fourteen native source frames; no artwork files are written. This is not a rendered animation qualification.",
+  "families": [
+    {
+      "kind": "flat",
+      "frames": [
+        "LAVA1",
+        "LAVA2",
+        "LAVA3",
+        "LAVA4"
+      ],
+      "ticks_per_frame": 8
+    },
+    {
+      "kind": "wall",
+      "frames": [
+        "FIREWALA",
+        "FIREWALB",
+        "FIREWALL"
+      ],
+      "ticks_per_frame": 8
+    },
+    {
+      "kind": "wall",
+      "frames": [
+        "FIRELAV3",
+        "FIRELAVA"
+      ],
+      "ticks_per_frame": 8
+    },
+    {
+      "kind": "wall",
+      "frames": [
+        "FIREMAG1",
+        "FIREMAG2",
+        "FIREMAG3"
+      ],
+      "ticks_per_frame": 8
+    },
+    {
+      "kind": "wall",
+      "frames": [
+        "FIREBLU1",
+        "FIREBLU2"
+      ],
+      "ticks_per_frame": 8
+    }
+  ],
+  "frames": [
+    {
+      "kind": "flat",
+      "name": "LAVA1",
+      "extent": [
+        64,
+        64
+      ],
+      "source_rgba_sha256": "318c9791bcf7c77d46d1f6a4c908049feedd41c6af3d485867a4e750e33d88dd",
+      "before": {
+        "present": false,
+        "luminous_pixels": 0
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 1582,
+        "maximum_mask": 124,
+        "mask_sha256": "399547794684ac2186fb24a6920f117e8de6f88ba6e8f20ea3afee0835dff681"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 1582,
+        "coverage": 0.38623,
+        "maximum_mask": 124,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "flat",
+      "name": "LAVA2",
+      "extent": [
+        64,
+        64
+      ],
+      "source_rgba_sha256": "c1f43bdb6f5bd9f560aabc3c2dbecc1db4cc964198bcea81aaa34f172364cb68",
+      "before": {
+        "present": false,
+        "luminous_pixels": 0
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 1749,
+        "maximum_mask": 154,
+        "mask_sha256": "f7627bc449e1e59d6b47ec1a8555ed4888664df3794eafd48b2c996e1d726c23"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 1749,
+        "coverage": 0.427002,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "flat",
+      "name": "LAVA3",
+      "extent": [
+        64,
+        64
+      ],
+      "source_rgba_sha256": "5d1a2aa8cdf986882427385f622fffb5fe2eb2414043ea6d0e80401e13083154",
+      "before": {
+        "present": true,
+        "luminous_pixels": 1690,
+        "maximum_mask": 146,
+        "mask_sha256": "050e4e518753b5ce47eab4c2ba45b3c03ba25695ba47efe121cd2fb0fc7fba31"
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 1690,
+        "maximum_mask": 146,
+        "mask_sha256": "050e4e518753b5ce47eab4c2ba45b3c03ba25695ba47efe121cd2fb0fc7fba31"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 1690,
+        "coverage": 0.412598,
+        "maximum_mask": 146,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "flat",
+      "name": "LAVA4",
+      "extent": [
+        64,
+        64
+      ],
+      "source_rgba_sha256": "28ac6bb4a794318aac64568897fe399d2a34c1f7cf8dab2271e30bd2a84818e0",
+      "before": {
+        "present": true,
+        "luminous_pixels": 1590,
+        "maximum_mask": 154,
+        "mask_sha256": "1c95d0907f60cee7f2f13afcb69df4d3e8f614d665055cf9c2c529b2239eee6d"
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 1590,
+        "maximum_mask": 154,
+        "mask_sha256": "1c95d0907f60cee7f2f13afcb69df4d3e8f614d665055cf9c2c529b2239eee6d"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 1590,
+        "coverage": 0.388184,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "wall",
+      "name": "FIREWALA",
+      "extent": [
+        128,
+        112
+      ],
+      "source_rgba_sha256": "33b5aaf78910805b3d8d6b220965747d67efe2efd4b3d5bc8049afe1e945be52",
+      "before": {
+        "present": false,
+        "luminous_pixels": 0
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 12022,
+        "maximum_mask": 154,
+        "mask_sha256": "bb302d2b9f24df85620b9ff851c0a453387be124bfdd7a7b7e7187f0e4dd0ac3"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          128,
+          112
+        ],
+        "luminous_pixels": 12022,
+        "coverage": 0.838588,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "wall",
+      "name": "FIREWALB",
+      "extent": [
+        128,
+        112
+      ],
+      "source_rgba_sha256": "0b0cef5b633f6bb6e8cba3d4f17af996cd55174c0f102a44c124f0f241be6fe6",
+      "before": {
+        "present": false,
+        "luminous_pixels": 0
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 12062,
+        "maximum_mask": 154,
+        "mask_sha256": "280eab8ff8969386cfae8a6b0a619ec3fcfb9dc502519fdca19b37786d52adec"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          128,
+          112
+        ],
+        "luminous_pixels": 12062,
+        "coverage": 0.841378,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "wall",
+      "name": "FIREWALL",
+      "extent": [
+        128,
+        112
+      ],
+      "source_rgba_sha256": "2a75b8c852fa0f280bfa71dfef89a9eaedc8f37b035cc2d2145805df46172949",
+      "before": {
+        "present": true,
+        "luminous_pixels": 12120,
+        "maximum_mask": 154,
+        "mask_sha256": "ce45cee2bea03a239054a8e1b38412a1460597e0bbd11f15baf54b0793174f44"
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 12120,
+        "maximum_mask": 154,
+        "mask_sha256": "ce45cee2bea03a239054a8e1b38412a1460597e0bbd11f15baf54b0793174f44"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          112
+        ],
+        "luminous_pixels": 12120,
+        "coverage": 0.845424,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "wall",
+      "name": "FIRELAV3",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "6b4a597cacee7d65e2bfe04f3a3994568057767f4dca4abf8a682f36a4a709bf",
+      "before": {
+        "present": true,
+        "luminous_pixels": 11491,
+        "maximum_mask": 151,
+        "mask_sha256": "62ad7530a9d16251eba98f9c9379419d15d76516d0ccf65ac5872e2928ce4e42"
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 11491,
+        "maximum_mask": 151,
+        "mask_sha256": "62ad7530a9d16251eba98f9c9379419d15d76516d0ccf65ac5872e2928ce4e42"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 11491,
+        "coverage": 0.701355,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "wall",
+      "name": "FIRELAVA",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "95afb53a914b0fa2f38f957fbdb473910871189784c70692c24b98d9d4d7fbad",
+      "before": {
+        "present": true,
+        "luminous_pixels": 11499,
+        "maximum_mask": 151,
+        "mask_sha256": "ae425a4449e8119da6a365b971fee8fa689a913a513a9d2c655b84396b22057c"
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 11499,
+        "maximum_mask": 151,
+        "mask_sha256": "ae425a4449e8119da6a365b971fee8fa689a913a513a9d2c655b84396b22057c"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 11499,
+        "coverage": 0.701843,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "wall",
+      "name": "FIREMAG1",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "f0f58538a147c657bec9f3c9621e5afe13d565361f3196e9adf4f26a1382fc9d",
+      "before": {
+        "present": false,
+        "luminous_pixels": 0
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 10172,
+        "maximum_mask": 151,
+        "mask_sha256": "13a396cf22f2f711b36526eb00ff85a39d68ac67a8a8ea3934fbc0130546230e"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 10172,
+        "coverage": 0.62085,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "wall",
+      "name": "FIREMAG2",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "32f8c7d9d9696c4a70bc60412d27d6e7762f9d42eec56bec20da5219889cab7c",
+      "before": {
+        "present": true,
+        "luminous_pixels": 9938,
+        "maximum_mask": 151,
+        "mask_sha256": "5572a1f586f51bf42a41585a20827ce1f56a8d77d9e1da6e292c339392112a10"
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 9938,
+        "maximum_mask": 151,
+        "mask_sha256": "5572a1f586f51bf42a41585a20827ce1f56a8d77d9e1da6e292c339392112a10"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 9938,
+        "coverage": 0.606567,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "wall",
+      "name": "FIREMAG3",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "41030df125ba7fcfde3182fe044ef328d86f3a47f5560cb3aa3d6838e6d49c01",
+      "before": {
+        "present": true,
+        "luminous_pixels": 10344,
+        "maximum_mask": 151,
+        "mask_sha256": "f0bc64b118a3d74018a12f0db6ee00b247ef311e6c8cbb58d779fa3bcc8098ca"
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 10344,
+        "maximum_mask": 151,
+        "mask_sha256": "f0bc64b118a3d74018a12f0db6ee00b247ef311e6c8cbb58d779fa3bcc8098ca"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 10344,
+        "coverage": 0.631348,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "wall",
+      "name": "FIREBLU1",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "32d19628fcbb335a9ee8dc634feed04c546fa04077ad807ccf07e1cf98fe9de5",
+      "before": {
+        "present": false,
+        "luminous_pixels": 0
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 8939,
+        "maximum_mask": 154,
+        "mask_sha256": "1234947bff403ec0348fcb523f4286a0dfafb0f252037d76ef46b46c82714164"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 8939,
+        "coverage": 0.545593,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    },
+    {
+      "kind": "wall",
+      "name": "FIREBLU2",
+      "extent": [
+        128,
+        128
+      ],
+      "source_rgba_sha256": "72ce7574c73efcde2b9edd0d29ba7ef9cb301d7e6a22cc394819e6293510ed80",
+      "before": {
+        "present": true,
+        "luminous_pixels": 12052,
+        "maximum_mask": 154,
+        "mask_sha256": "430fd393625ab8e50c2dc4fd28cd648ba523e82546f3bb2773abb3129cdf712d"
+      },
+      "after": {
+        "present": true,
+        "luminous_pixels": 12052,
+        "maximum_mask": 154,
+        "mask_sha256": "430fd393625ab8e50c2dc4fd28cd648ba523e82546f3bb2773abb3129cdf712d"
+      },
+      "source_unchanged": true,
+      "profile": {
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 12052,
+        "coverage": 0.735596,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    }
+  ],
+  "previous_mask_count": 8,
+  "completed_mask_count": 14,
+  "new_mask_names": [
+    "LAVA1",
+    "LAVA2",
+    "FIREWALA",
+    "FIREWALB",
+    "FIREMAG1",
+    "FIREBLU1"
+  ],
+  "palette_fullbright_indices": [],
+  "fallback_scope": "Source COLORMAP only, without extra brightmap packs; a translated frame has its own FGameTexture brightmap.",
+  "unchanged": [
+    "All source RGBA bytes",
+    "All eight existing reviewed masks",
+    "Native ANIMATED timing",
+    "Room-light emitter catalogue",
+    "Original and emitter-only generator paths"
+  ],
+  "pending": "Native resolved-frame binding and ON/OFF/restored pixel qualification; no physical-GPU acceptance."
+}
