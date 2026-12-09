@@ -1,0 +1,1281 @@
+{
+  "schema": "doom2oo3-material-final-native-review/v1",
+  "source_sha": "4f3498758848afb309c7513375b65bc800cf912f",
+  "scope": "Actual material and ambient subresults only. The whole focused-native job remains failed from another gate; this receipt does not override it.",
+  "status": "MATERIAL_AND_AMBIENT_SOFTWARE_VULKAN_CHECKS_COMPLETE",
+  "native_execution_performed_by_this_review": false,
+  "physical_gpu_acceptance": false,
+  "owner_appearance_acceptance": false,
+  "evidence": {
+    "commit": "3929d71c9ba41d4bfb4d754108524692c1a04193",
+    "run": 48216528240,
+    "directory": "run-48216528240-attempt-1",
+    "artifact": {
+      "id": 16244431619,
+      "bytes": 202213999,
+      "sha256": "205daf93114e192971fa34ad95500fc73415453885edd2165824314d2fb2b68c"
+    }
+  },
+  "engine": {
+    "commit": "4f3498758848afb309c7513375b65bc800cf912f",
+    "working_tree": "clean",
+    "description": "4f34987",
+    "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 4f3498758848afb309c7513375b65bc800cf912f\nWorking tree: clean\nGit description: 4f34987\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+    "backend": "vulkan",
+    "renderer": "hardware",
+    "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "vulkan": {
+      "available": true,
+      "vendor_id": 65541,
+      "device_id": 0,
+      "driver_version_raw": 104865800,
+      "driver": "104865800",
+      "device_type": 4,
+      "ray_query_enabled": false,
+      "graphics_pipeline_library": true
+    },
+    "application_cache": {
+      "available": false,
+      "reason": "no isolated application cache was requested"
+    }
+  },
+  "inputs": {
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "846221880e25e1aff0a3202250204e679ddc901b3f14f2bdcb19464e57013add",
+    "DoomII-SpritePBR.pk3": "ec235e60f345583f34488d7b5cd16e52788f2506d36fcc42672876589695a7e1",
+    "DoomII-Emitter-Lighting.pk3": "9a91c18eb9e0cf0444a16dc8e86d69e82f857b4e3c782a977122e72035471610",
+    "engine_sha256": "5324643f21b21dfa41012ff63bfffe173978925365927e894250875001188793",
+    "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab"
+  },
+  "ambient": {
+    "status": "COMPLETE_SOFTWARE_VULKAN_COMPARISON",
+    "failures": [],
+    "report": {
+      "path": "run-48216528240-attempt-1/ambient/ambient-comparison.json",
+      "git_blob_sha": "7aea7e8e762e0862f7f0a90877c8b4f614a9d115"
+    },
+    "images": {
+      "entryway": {
+        "commit": "3929d71c9ba41d4bfb4d754108524692c1a04193",
+        "path": "run-48216528240-attempt-1/ambient/stills/entryway-ambient.png",
+        "git_blob_sha": "947b4c8952134acb1845a802cfd8a9c03ad056a5"
+      },
+      "underhalls": {
+        "commit": "3929d71c9ba41d4bfb4d754108524692c1a04193",
+        "path": "run-48216528240-attempt-1/ambient/stills/underhalls-ambient.png",
+        "git_blob_sha": "4bbebdbc3d04ca660963d59788150d94765c4b18"
+      },
+      "factory": {
+        "commit": "3929d71c9ba41d4bfb4d754108524692c1a04193",
+        "path": "run-48216528240-attempt-1/ambient/stills/factory-ambient.png",
+        "git_blob_sha": "6157b68ef3e7026c0551709fcb02db3963e79c6b"
+      }
+    },
+    "cases": {
+      "entryway-ambient-035": {
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          58,
+          60
+        ],
+        "static_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "requested_ambient": 0.35,
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.3499999940395355,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_requested": [
+          0
+        ],
+        "shadow_active": [
+          0
+        ],
+        "verified_nearest_albedo_draws": 112,
+        "image": "stills/entryway-ambient-035.png"
+      },
+      "entryway-ambient-050": {
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          57,
+          60
+        ],
+        "static_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "requested_ambient": 0.5,
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.5,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_requested": [
+          0
+        ],
+        "shadow_active": [
+          0
+        ],
+        "verified_nearest_albedo_draws": 112,
+        "image": "stills/entryway-ambient-050.png"
+      },
+      "entryway-ambient-065": {
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          57,
+          59
+        ],
+        "static_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "requested_ambient": 0.65,
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_requested": [
+          0
+        ],
+        "shadow_active": [
+          0
+        ],
+        "verified_nearest_albedo_draws": 112,
+        "image": "stills/entryway-ambient-065.png"
+      },
+      "underhalls-ambient-035": {
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          59,
+          62
+        ],
+        "static_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "requested_ambient": 0.35,
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.3499999940395355,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_requested": [
+          0
+        ],
+        "shadow_active": [
+          0
+        ],
+        "verified_nearest_albedo_draws": 54,
+        "image": "stills/underhalls-ambient-035.png"
+      },
+      "underhalls-ambient-050": {
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          59,
+          62
+        ],
+        "static_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "requested_ambient": 0.5,
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.5,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_requested": [
+          0
+        ],
+        "shadow_active": [
+          0
+        ],
+        "verified_nearest_albedo_draws": 54,
+        "image": "stills/underhalls-ambient-050.png"
+      },
+      "underhalls-ambient-065": {
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          58,
+          61
+        ],
+        "static_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "requested_ambient": 0.65,
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_requested": [
+          0
+        ],
+        "shadow_active": [
+          0
+        ],
+        "verified_nearest_albedo_draws": 54,
+        "image": "stills/underhalls-ambient-065.png"
+      },
+      "factory-ambient-035": {
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          56,
+          60
+        ],
+        "static_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "requested_ambient": 0.35,
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.3499999940395355,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_requested": [
+          0
+        ],
+        "shadow_active": [
+          0
+        ],
+        "verified_nearest_albedo_draws": 252,
+        "image": "stills/factory-ambient-035.png"
+      },
+      "factory-ambient-050": {
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          55,
+          59
+        ],
+        "static_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "requested_ambient": 0.5,
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.5,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_requested": [
+          0
+        ],
+        "shadow_active": [
+          0
+        ],
+        "verified_nearest_albedo_draws": 252,
+        "image": "stills/factory-ambient-050.png"
+      },
+      "factory-ambient-065": {
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          55,
+          59
+        ],
+        "static_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "requested_ambient": 0.65,
+        "stage_b": {
+          "requested": true,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_requested": [
+          0
+        ],
+        "shadow_active": [
+          0
+        ],
+        "verified_nearest_albedo_draws": 252,
+        "image": "stills/factory-ambient-065.png"
+      },
+      "factory-original-reference": {
+        "level_tics": [
+          18,
+          18
+        ],
+        "gametics": [
+          45,
+          46
+        ],
+        "static_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "requested_ambient": 0.65,
+        "stage_b": {
+          "requested": false,
+          "ambient": 0.6499999761581421,
+          "intensity": 1,
+          "ambient_specular": 0.3499999940395355
+        },
+        "shadow_requested": [
+          0
+        ],
+        "shadow_active": [
+          0
+        ],
+        "verified_nearest_albedo_draws": 252,
+        "image": "stills/factory-original-reference.png"
+      }
+    },
+    "scenes": {
+      "entryway": {
+        "controlled_level_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "controlled_submitted_state": {
+          "materials": {
+            "count": 56,
+            "sha256": "d8d74f86312208cc6d922aef80b027085c2ed38ad03ea8f506e4520995da9cc4"
+          },
+          "pipelines": {
+            "count": 56,
+            "sha256": "8ce1c03e1afb424b0beb8479bdae1a9964206df31a8f3e67497d05f2c347acf1"
+          },
+          "sprites": {
+            "count": 8,
+            "sha256": "277137ae45f97dec4815973785769ad82724ebb3de91bf117036c05b74564549"
+          },
+          "actors": {
+            "count": 8,
+            "sha256": "1ae89f9e5b30890b578c8d6f5fc147abee3ff8f047085008fc0fa1120669d6a9"
+          },
+          "lights": {
+            "count": 15,
+            "sha256": "a6d6dbed9ea171da46a421ca2a9f563ce0971812f7dcfa1094f891e3785ced47"
+          }
+        },
+        "region_samples": [
+          {
+            "ambient": 0.35,
+            "regions": {
+              "left_wall": {
+                "rectangle_xyxy": [
+                  24,
+                  144,
+                  180,
+                  288
+                ],
+                "pixels": 22464,
+                "mean_encoded_rgb": [
+                  6.841479700854701,
+                  5.527199074074074,
+                  3.9701745014245016
+                ],
+                "fraction_max_rgb_at_most_8": 0.7376246438746439,
+                "fraction_max_rgb_at_most_16": 0.9200053418803419,
+                "rgb_sha256": "29c19b3dbefa573048e78ff2a5ab500485f57b75830487d91b10162660f53779"
+              },
+              "steps": {
+                "rectangle_xyxy": [
+                  64,
+                  352,
+                  560,
+                  456
+                ],
+                "pixels": 51584,
+                "mean_encoded_rgb": [
+                  21.015276054590572,
+                  16.468614299007445,
+                  12.049569633995038
+                ],
+                "fraction_max_rgb_at_most_8": 0.0010274503722084367,
+                "fraction_max_rgb_at_most_16": 0.1667377481389578,
+                "rgb_sha256": "a9e69fcaa9f5bd2c38b000f58f535ec753c617600f368476bfe3a5c4f207eda7"
+              }
+            }
+          },
+          {
+            "ambient": 0.5,
+            "regions": {
+              "left_wall": {
+                "rectangle_xyxy": [
+                  24,
+                  144,
+                  180,
+                  288
+                ],
+                "pixels": 22464,
+                "mean_encoded_rgb": [
+                  8.540998931623932,
+                  6.954015313390314,
+                  4.977742165242165
+                ],
+                "fraction_max_rgb_at_most_8": 0.6286057692307693,
+                "fraction_max_rgb_at_most_16": 0.8746883903133903,
+                "rgb_sha256": "b6a829108732c3e8b258a1528ba729c226c2557402d51ba299bf45a017b9471a"
+              },
+              "steps": {
+                "rectangle_xyxy": [
+                  64,
+                  352,
+                  560,
+                  456
+                ],
+                "pixels": 51584,
+                "mean_encoded_rgb": [
+                  29.219098945409428,
+                  22.883917493796528,
+                  16.73040089950372
+                ],
+                "fraction_max_rgb_at_most_8": 0,
+                "fraction_max_rgb_at_most_16": 0.02673309553349876,
+                "rgb_sha256": "2f40c27baa7455d28276814f7ea829d831f2022e9710fc3660168cc880452bc6"
+              }
+            }
+          },
+          {
+            "ambient": 0.65,
+            "regions": {
+              "left_wall": {
+                "rectangle_xyxy": [
+                  24,
+                  144,
+                  180,
+                  288
+                ],
+                "pixels": 22464,
+                "mean_encoded_rgb": [
+                  10.266337250712251,
+                  8.346331908831909,
+                  6.025551994301995
+                ],
+                "fraction_max_rgb_at_most_8": 0.5556000712250713,
+                "fraction_max_rgb_at_most_16": 0.8150373931623932,
+                "rgb_sha256": "15f5e05792f17a8439daf3caab5be5c3f662e2a8a34e1c48b936c51b63a12458"
+              },
+              "steps": {
+                "rectangle_xyxy": [
+                  64,
+                  352,
+                  560,
+                  456
+                ],
+                "pixels": 51584,
+                "mean_encoded_rgb": [
+                  37.44027217741935,
+                  29.318121898263026,
+                  21.43001705955335
+                ],
+                "fraction_max_rgb_at_most_8": 0,
+                "fraction_max_rgb_at_most_16": 0.0035863833746898263,
+                "rgb_sha256": "a2422eb1f9d3be32513be183039d7e3fea3ff67da756ab72b3aa83a6ad80439c"
+              }
+            }
+          }
+        ]
+      },
+      "underhalls": {
+        "controlled_level_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "controlled_submitted_state": {
+          "materials": {
+            "count": 27,
+            "sha256": "64c5f0e6b1761d6d648138b76fb23fa9533c6950d91cb8b36659482020eafba0"
+          },
+          "pipelines": {
+            "count": 27,
+            "sha256": "73e06b78f61f6a8c9a0af15f79be0c67451411771cf07072598b6a4bcd937806"
+          },
+          "sprites": {
+            "count": 15,
+            "sha256": "b7ce9298817055c65a5c269ee797eec32a635512cae385873f148bca8e8a8cb2"
+          },
+          "actors": {
+            "count": 15,
+            "sha256": "bac6dd6b53390b83ee26b4fd06d192214b1a37517fd94b2bba38cb8a896c8a24"
+          },
+          "lights": {
+            "count": 11,
+            "sha256": "48c878ecd7f72aea8886c1b1488a47296b3740e1cde9fcd374e34558487bef7c"
+          }
+        },
+        "region_samples": [
+          {
+            "ambient": 0.35,
+            "regions": {
+              "left_corner": {
+                "rectangle_xyxy": [
+                  8,
+                  240,
+                  200,
+                  400
+                ],
+                "pixels": 30720,
+                "mean_encoded_rgb": [
+                  4.379947916666667,
+                  4.162858072916666,
+                  4.02177734375
+                ],
+                "fraction_max_rgb_at_most_8": 0.913671875,
+                "fraction_max_rgb_at_most_16": 0.9892578125,
+                "rgb_sha256": "6552732c10f1303e7ae71c4f01f88c6be0d61400cf5ecc515b52241d0abd1b90"
+              },
+              "lamp_ceiling": {
+                "rectangle_xyxy": [
+                  124,
+                  64,
+                  276,
+                  168
+                ],
+                "pixels": 15808,
+                "mean_encoded_rgb": [
+                  79.76284159919028,
+                  79.57205212550608,
+                  79.00069585020243
+                ],
+                "fraction_max_rgb_at_most_8": 0,
+                "fraction_max_rgb_at_most_16": 0.00025303643724696357,
+                "rgb_sha256": "df5ab078b415060435d2f626c9383dee85a0da5111f97f9c65f07e1844ec7266"
+              }
+            }
+          },
+          {
+            "ambient": 0.5,
+            "regions": {
+              "left_corner": {
+                "rectangle_xyxy": [
+                  8,
+                  240,
+                  200,
+                  400
+                ],
+                "pixels": 30720,
+                "mean_encoded_rgb": [
+                  5.774869791666666,
+                  5.4998046875,
+                  5.340494791666667
+                ],
+                "fraction_max_rgb_at_most_8": 0.8306640625,
+                "fraction_max_rgb_at_most_16": 0.9809244791666667,
+                "rgb_sha256": "b6fc6a9dae69678c3b2a5971990ad0695c20f1a8f41d0032f9fbbc5d6d04cb4f"
+              },
+              "lamp_ceiling": {
+                "rectangle_xyxy": [
+                  124,
+                  64,
+                  276,
+                  168
+                ],
+                "pixels": 15808,
+                "mean_encoded_rgb": [
+                  80.23399544534414,
+                  80.03808198380567,
+                  79.46843370445345
+                ],
+                "fraction_max_rgb_at_most_8": 0,
+                "fraction_max_rgb_at_most_16": 0,
+                "rgb_sha256": "b96546e33564f89f10816282bd718873839d1d7177096c609779819081962783"
+              }
+            }
+          },
+          {
+            "ambient": 0.65,
+            "regions": {
+              "left_corner": {
+                "rectangle_xyxy": [
+                  8,
+                  240,
+                  200,
+                  400
+                ],
+                "pixels": 30720,
+                "mean_encoded_rgb": [
+                  7.245149739583334,
+                  6.911328125,
+                  6.732421875
+                ],
+                "fraction_max_rgb_at_most_8": 0.75009765625,
+                "fraction_max_rgb_at_most_16": 0.9686197916666667,
+                "rgb_sha256": "25aef42f1be59c1871633fe8c1361df7a1ab5363a8cc7fe25411612caa5b7fd8"
+              },
+              "lamp_ceiling": {
+                "rectangle_xyxy": [
+                  124,
+                  64,
+                  276,
+                  168
+                ],
+                "pixels": 15808,
+                "mean_encoded_rgb": [
+                  80.70780617408907,
+                  80.51587803643724,
+                  79.93813259109312
+                ],
+                "fraction_max_rgb_at_most_8": 0,
+                "fraction_max_rgb_at_most_16": 0,
+                "rgb_sha256": "ab581546f49e75a3b294db2c53ad4e675a74a0687d923de94b2cd5c1ecc711be"
+              }
+            }
+          }
+        ]
+      },
+      "factory": {
+        "controlled_level_clock": {
+          "method": "ordinary-console-pause",
+          "delay_console_ticks": 8,
+          "level_tic": 18,
+          "retained_frames": 2
+        },
+        "controlled_submitted_state": {
+          "materials": {
+            "count": 126,
+            "sha256": "7cfb8f25639755205a3475329c2aeb75075dd25c366fb198ef6e6e84f3154f3e"
+          },
+          "pipelines": {
+            "count": 126,
+            "sha256": "607e07a63fdb2c57c0066dfd52b4f74442ab0fa42143e44b430451326bbc61c4"
+          },
+          "sprites": {
+            "count": 32,
+            "sha256": "49640e1fd1d730dd99629d16f114204e6be5493d2c5f4776d300da568834a566"
+          },
+          "actors": {
+            "count": 31,
+            "sha256": "8512188b8a15aab3f8bdcafa865cea97e38a77f60e5748135513991b6292cf93"
+          },
+          "lights": {
+            "count": 79,
+            "sha256": "c13d5a84415842ca37d13db08daed849f908e527278e6addb96eaa986f7f40ca"
+          }
+        },
+        "region_samples": [
+          {
+            "ambient": 0.35,
+            "regions": {
+              "courtyard": {
+                "rectangle_xyxy": [
+                  64,
+                  272,
+                  576,
+                  448
+                ],
+                "pixels": 90112,
+                "mean_encoded_rgb": [
+                  7.244395862926137,
+                  6.424149946732954,
+                  5.2550048828125
+                ],
+                "fraction_max_rgb_at_most_8": 0.7840798117897727,
+                "fraction_max_rgb_at_most_16": 0.9267134232954546,
+                "rgb_sha256": "d1df03c1143654f4eb33e6f6127096d198bbaa4f83cc0aa935e631ce5d8483e3"
+              },
+              "right_building": {
+                "rectangle_xyxy": [
+                  400,
+                  120,
+                  624,
+                  236
+                ],
+                "pixels": 25984,
+                "mean_encoded_rgb": [
+                  5.389085591133005,
+                  4.434113300492611,
+                  2.765932881773399
+                ],
+                "fraction_max_rgb_at_most_8": 0.9276862684729064,
+                "fraction_max_rgb_at_most_16": 0.999384236453202,
+                "rgb_sha256": "1a40e89b00234e2c9edf39746217835e7e63a69c25254b5c44c582134416aeb3"
+              },
+              "sky": {
+                "rectangle_xyxy": [
+                  420,
+                  8,
+                  600,
+                  48
+                ],
+                "pixels": 7200,
+                "mean_encoded_rgb": [
+                  148.73652777777778,
+                  127.97763888888889,
+                  113.84208333333333
+                ],
+                "fraction_max_rgb_at_most_8": 0,
+                "fraction_max_rgb_at_most_16": 0,
+                "rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf"
+              }
+            }
+          },
+          {
+            "ambient": 0.5,
+            "regions": {
+              "courtyard": {
+                "rectangle_xyxy": [
+                  64,
+                  272,
+                  576,
+                  448
+                ],
+                "pixels": 90112,
+                "mean_encoded_rgb": [
+                  9.356134588068182,
+                  8.325572620738637,
+                  6.859929865056818
+                ],
+                "fraction_max_rgb_at_most_8": 0.5970126065340909,
+                "fraction_max_rgb_at_most_16": 0.8981378728693182,
+                "rgb_sha256": "dc444f33231ff250b7c46243d95e23f02e652a1f57b8440cfcb3369d036057b9"
+              },
+              "right_building": {
+                "rectangle_xyxy": [
+                  400,
+                  120,
+                  624,
+                  236
+                ],
+                "pixels": 25984,
+                "mean_encoded_rgb": [
+                  6.644858374384237,
+                  5.435267857142857,
+                  3.4817580049261085
+                ],
+                "fraction_max_rgb_at_most_8": 0.7745535714285714,
+                "fraction_max_rgb_at_most_16": 0.9992302955665024,
+                "rgb_sha256": "9985bb143ea003e10206811e808b5e2642485acfbe47207864756e643968772d"
+              },
+              "sky": {
+                "rectangle_xyxy": [
+                  420,
+                  8,
+                  600,
+                  48
+                ],
+                "pixels": 7200,
+                "mean_encoded_rgb": [
+                  148.73652777777778,
+                  127.97763888888889,
+                  113.84208333333333
+                ],
+                "fraction_max_rgb_at_most_8": 0,
+                "fraction_max_rgb_at_most_16": 0,
+                "rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf"
+              }
+            }
+          },
+          {
+            "ambient": 0.65,
+            "regions": {
+              "courtyard": {
+                "rectangle_xyxy": [
+                  64,
+                  272,
+                  576,
+                  448
+                ],
+                "pixels": 90112,
+                "mean_encoded_rgb": [
+                  11.470114968039773,
+                  10.229303533380682,
+                  8.4429931640625
+                ],
+                "fraction_max_rgb_at_most_8": 0.3698508522727273,
+                "fraction_max_rgb_at_most_16": 0.8515403053977273,
+                "rgb_sha256": "79d321ecb33d7065f35395467bed780a66fe48415722d267c9ee45559e2874e6"
+              },
+              "right_building": {
+                "rectangle_xyxy": [
+                  400,
+                  120,
+                  624,
+                  236
+                ],
+                "pixels": 25984,
+                "mean_encoded_rgb": [
+                  7.925261699507389,
+                  6.47340671182266,
+                  4.047760160098522
+                ],
+                "fraction_max_rgb_at_most_8": 0.6330434113300493,
+                "fraction_max_rgb_at_most_16": 0.9989993842364532,
+                "rgb_sha256": "c674983a54d80d005f9f7232f795fb80e351ee4ccac9c414775b00843b2a4059"
+              },
+              "sky": {
+                "rectangle_xyxy": [
+                  420,
+                  8,
+                  600,
+                  48
+                ],
+                "pixels": 7200,
+                "mean_encoded_rgb": [
+                  148.73652777777778,
+                  127.97763888888889,
+                  113.84208333333333
+                ],
+                "fraction_max_rgb_at_most_8": 0,
+                "fraction_max_rgb_at_most_16": 0,
+                "rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf"
+              }
+            }
+          }
+        ],
+        "matched_original_sky": [
+          {
+            "rectangle_xyxy": [
+              420,
+              8,
+              600,
+              48
+            ],
+            "reference_mean_rgb": [
+              148.73652777777778,
+              127.97763888888889,
+              113.84208333333333
+            ],
+            "enhanced_mean_rgb": [
+              148.73652777777778,
+              127.97763888888889,
+              113.84208333333333
+            ],
+            "mean_absolute_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "scope": "Matched native unlit skyline, original source albedo and nearest sampling"
+          },
+          {
+            "rectangle_xyxy": [
+              420,
+              8,
+              600,
+              48
+            ],
+            "reference_mean_rgb": [
+              148.73652777777778,
+              127.97763888888889,
+              113.84208333333333
+            ],
+            "enhanced_mean_rgb": [
+              148.73652777777778,
+              127.97763888888889,
+              113.84208333333333
+            ],
+            "mean_absolute_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "scope": "Matched native unlit skyline, original source albedo and nearest sampling"
+          },
+          {
+            "rectangle_xyxy": [
+              420,
+              8,
+              600,
+              48
+            ],
+            "reference_mean_rgb": [
+              148.73652777777778,
+              127.97763888888889,
+              113.84208333333333
+            ],
+            "enhanced_mean_rgb": [
+              148.73652777777778,
+              127.97763888888889,
+              113.84208333333333
+            ],
+            "mean_absolute_rgb_delta": [
+              0,
+              0,
+              0
+            ],
+            "scope": "Matched native unlit skyline, original source albedo and nearest sampling"
+          }
+        ]
+      }
+    },
+    "visual_review": {
+      "selected_fresh_default": 0.65,
+      "unchanged_specular_fill": 0.35,
+      "entryway": "The full controlled comparison now confirms the readable source step/wall details and actors at 0.65. Source artwork and colour relationships remain recognizable.",
+      "underhalls": "The 0.65 view exposes more stone and actor detail while maintaining local ceiling-lamp and monitor contrast. The back-left corner remains dark.",
+      "factory": "The 0.65 view exposes more courtyard texels. Original fiery sky pixels are exact at all three fills. The large right building remains quite dark."
+    },
+    "statistics_scope": "Fixed encoded-RGB regions; not calibrated luminance, a performance measurement or an appearance acceptance score.",
+    "prior_failures": {
+      "initial_pulse_mismatch": "1dd5a78: Entryway light radius/strength changed at level tic 55 versus 56 despite frozen actors. Retained in material-ambient-1dd-native-review.json.",
+      "reader_deadline": "9b6d2b3: all nine native captures paused at tic 18, but reader falsely demanded <= 12. Retained in material-ambient-9b6-clock-review.json and evidence-only review b6b004099ae5e6c1759026a9537521d87c23cbec.",
+      "current_resolution": "Exact 4f native collection completes all ten captures with stopped level time, advancing game tics, full unchanged light/material signatures and a fresh original Factory reference."
+    }
+  },
+  "emission": {
+    "status": "PASS_SOFTWARE_VULKAN_ONLY",
+    "default_frames": 4,
+    "sequence_frames": 128,
+    "comparisons": {
+      "phases": [
+        {
+          "strength": 1,
+          "master_enabled": true,
+          "frames": 25
+        },
+        {
+          "strength": 0,
+          "master_enabled": true,
+          "frames": 24
+        },
+        {
+          "strength": 1,
+          "master_enabled": true,
+          "frames": 24
+        },
+        {
+          "strength": 0,
+          "master_enabled": false,
+          "frames": 24
+        },
+        {
+          "strength": 1,
+          "master_enabled": true,
+          "frames": 31
+        }
+      ],
+      "off_vs_default": {
+        "changed_pixels": 10760,
+        "pixels_over_2": 7715,
+        "maximum_channel_delta": 77
+      },
+      "restore_vs_default": {
+        "changed_pixels": 0,
+        "pixels_over_2": 0,
+        "maximum_channel_delta": 0
+      },
+      "master_off_vs_default": {
+        "changed_pixels": 10760,
+        "pixels_over_2": 7715,
+        "maximum_channel_delta": 77
+      },
+      "master_restore_vs_default": {
+        "changed_pixels": 0,
+        "pixels_over_2": 0,
+        "maximum_channel_delta": 0
+      },
+      "unrelated_floor_changed_pixels": 0,
+      "master_vs_selected_off_changed_pixels": 0
+    },
+    "report": {
+      "path": "run-48216528240-attempt-1/materials/emission-qualification.json",
+      "git_blob_sha": "4ee83ce3c0f51ba7ebc7bb25bc4c64308639f9ae"
+    }
+  },
+  "animation": {
+    "status": "PASS_SOFTWARE_VULKAN_ONLY",
+    "frames": 128,
+    "phases": [
+      {
+        "strength": 1,
+        "frames": 28
+      },
+      {
+        "strength": 0,
+        "frames": 30
+      },
+      {
+        "strength": 1,
+        "frames": 70
+      }
+    ],
+    "coverage": {
+      "floor": [
+        "LAVA1",
+        "LAVA2",
+        "LAVA3",
+        "LAVA4"
+      ],
+      "wall": [
+        "FIREBLU1",
+        "FIREBLU2"
+      ]
+    },
+    "states": [
+      {
+        "animation": {
+          "floor": "LAVA1",
+          "wall": "FIREBLU1"
+        },
+        "phase_frame_counts": [
+          7,
+          8,
+          14
+        ],
+        "images": [
+          "frame.frame-15.png",
+          "frame.frame-45.png",
+          "frame.frame-75.png"
+        ],
+        "off_vs_on": {
+          "changed_pixels": 84832,
+          "pixels_over_2": 61956,
+          "maximum_channel_delta": 106
+        },
+        "restored_vs_on": {
+          "changed_pixels": 0,
+          "pixels_over_2": 0,
+          "maximum_channel_delta": 0
+        },
+        "surface_off_vs_on": {
+          "floor": {
+            "rectangle_xyxy": [
+              200,
+              430,
+              440,
+              470
+            ],
+            "changed_pixels": 4163,
+            "pixels_over_2": 3414,
+            "maximum_channel_delta": 71
+          },
+          "wall": {
+            "rectangle_xyxy": [
+              240,
+              200,
+              400,
+              320
+            ],
+            "changed_pixels": 13444,
+            "pixels_over_2": 9888,
+            "maximum_channel_delta": 106
+          }
+        },
+        "unrelated_ceiling_changed_pixels": 0
+      },
+      {
+        "animation": {
+          "floor": "LAVA2",
+          "wall": "FIREBLU2"
+        },
+        "phase_frame_counts": [
+          7,
+          6,
+          16
+        ],
+        "images": [
+          "frame.frame-22.png",
+          "frame.frame-53.png",
+          "frame.frame-59.png"
+        ],
+        "off_vs_on": {
+          "changed_pixels": 103348,
+          "pixels_over_2": 82399,
+          "maximum_channel_delta": 106
+        },
+        "restored_vs_on": {
+          "changed_pixels": 0,
+          "pixels_over_2": 0,
+          "maximum_channel_delta": 0
+        },
+        "surface_off_vs_on": {
+          "floor": {
+            "rectangle_xyxy": [
+              200,
+              430,
+              440,
+              470
+            ],
+            "changed_pixels": 4451,
+            "pixels_over_2": 3627,
+            "maximum_channel_delta": 71
+          },
+          "wall": {
+            "rectangle_xyxy": [
+              240,
+              200,
+              400,
+              320
+            ],
+            "changed_pixels": 16770,
+            "pixels_over_2": 13522,
+            "maximum_channel_delta": 106
+          }
+        },
+        "unrelated_ceiling_changed_pixels": 0
+      },
+      {
+        "animation": {
+          "floor": "LAVA3",
+          "wall": "FIREBLU1"
+        },
+        "phase_frame_counts": [
+          7,
+          8,
+          21
+        ],
+        "images": [
+          "frame.frame-1.png",
+          "frame.frame-29.png",
+          "frame.frame-61.png"
+        ],
+        "off_vs_on": {
+          "changed_pixels": 85265,
+          "pixels_over_2": 62961,
+          "maximum_channel_delta": 106
+        },
+        "restored_vs_on": {
+          "changed_pixels": 0,
+          "pixels_over_2": 0,
+          "maximum_channel_delta": 0
+        },
+        "surface_off_vs_on": {
+          "floor": {
+            "rectangle_xyxy": [
+              200,
+              430,
+              440,
+              470
+            ],
+            "changed_pixels": 4356,
+            "pixels_over_2": 3453,
+            "maximum_channel_delta": 68
+          },
+          "wall": {
+            "rectangle_xyxy": [
+              240,
+              200,
+              400,
+              320
+            ],
+            "changed_pixels": 13444,
+            "pixels_over_2": 9888,
+            "maximum_channel_delta": 106
+          }
+        },
+        "unrelated_ceiling_changed_pixels": 0
+      },
+      {
+        "animation": {
+          "floor": "LAVA4",
+          "wall": "FIREBLU2"
+        },
+        "phase_frame_counts": [
+          7,
+          8,
+          19
+        ],
+        "images": [
+          "frame.frame-8.png",
+          "frame.frame-37.png",
+          "frame.frame-68.png"
+        ],
+        "off_vs_on": {
+          "changed_pixels": 102338,
+          "pixels_over_2": 81109,
+          "maximum_channel_delta": 106
+        },
+        "restored_vs_on": {
+          "changed_pixels": 0,
+          "pixels_over_2": 0,
+          "maximum_channel_delta": 0
+        },
+        "surface_off_vs_on": {
+          "floor": {
+            "rectangle_xyxy": [
+              200,
+              430,
+              440,
+              470
+            ],
+            "changed_pixels": 4130,
+            "pixels_over_2": 3317,
+            "maximum_channel_delta": 106
+          },
+          "wall": {
+            "rectangle_xyxy": [
+              240,
+              200,
+              400,
+              320
+            ],
+            "changed_pixels": 16770,
+            "pixels_over_2": 13522,
+            "maximum_channel_delta": 106
+          }
+        },
+        "unrelated_ceiling_changed_pixels": 0
+      }
+    ],
+    "report": {
+      "path": "run-48216528240-attempt-1/animation/animation-qualification.json",
+      "git_blob_sha": "e55a7df8c7b05211e66628743f06e7e07c2e04ce"
+    },
+    "limits": "Native image coverage is LAVA1-4 and FIREBLU1-2 in a synthetic original-texture fixture; remaining reviewed fire families have source-mask evidence."
+  },
+  "remaining_limits": [
+    "The separate overall focused job result is not a material-lane success claim.",
+    "Dark Underhalls corners and Factory exterior walls remain visible.",
+    "Original-map gameplay/performance and Windows qualification have separate receipts.",
+    "Physical-GPU flashlight correction and owner acceptance remain unestablished."
+  ]
+}
