@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 from zipfile import ZipFile
 import package as delivery
-from qualify_frozen_materials import compare_archives
+from qualify_frozen_materials import compare_archives, isolated_windows_environment
 
 
 def pe64():
@@ -22,6 +22,24 @@ def pe64():
 
 
 class DeliveryTests(unittest.TestCase):
+    def test_frozen_environment_preserves_windows_case_insensitivity_without_host_paths(self):
+        for root_key in ("SYSTEMROOT", "SystemRoot", "systemroot"):
+            source = {root_key: r"C:\Windows", "Path": r"C:\Python311;C:\VisualStudio",
+                      "pythonhome": r"C:\Python311", "PythonPath": r"C:\hosted\modules",
+                      "TEMP": r"C:\scratch"}
+            result = isolated_windows_environment(source)
+            self.assertEqual(result["PATH"], r"C:\Windows\System32;C:\Windows")
+            self.assertEqual(result["SYSTEMROOT"], r"C:\Windows")
+            self.assertEqual(result["TEMP"], source["TEMP"])
+            self.assertNotIn("PYTHONHOME", result)
+            self.assertNotIn("PYTHONPATH", result)
+            self.assertIn("Path", source)
+
+    def test_frozen_environment_rejects_missing_system_root(self):
+        for source in ({}, {"SYSTEMROOT": ""}, {"PATH": r"C:\Python311"}):
+            with self.assertRaisesRegex(ValueError, "SYSTEMROOT"):
+                isolated_windows_environment(source)
+
     def test_frozen_comparison_checks_decompressed_members_and_member_set(self):
         with tempfile.TemporaryDirectory() as temporary:
             source, frozen = Path(temporary) / "source.pk3", Path(temporary) / "frozen.pk3"
