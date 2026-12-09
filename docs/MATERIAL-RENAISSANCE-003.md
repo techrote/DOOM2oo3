@@ -88,6 +88,12 @@ engine; its rejected native capture remains adverse evidence.
 The independent emitter-lighting add-on places real point/directional sources.
 Those sources, the flashlight and projectile lights retain their own controls.
 A brighter monitor mask alone does not cast light or shadows onto other objects.
+Switch indicators likewise use the material belonging to the current SW1/SW2
+texture selected by Doom's existing switch handling. For example, MAP02's
+reviewed SW1COMM/SW2COMM pair has separate source-device masks. Added room
+emitters are installed from the authored/inferred layout; they do not monitor
+switch textures or implement switch-controlled electrical circuits. Existing
+door, floor and sector-light actions retain their original gameplay handling.
 
 The five existing saved material controls remain available: roughness,
 metallicity, normal strength, ambient occlusion and relief depth. Existing
