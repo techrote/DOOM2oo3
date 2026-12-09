@@ -1,0 +1,149 @@
+{
+  "schema": "doom2oo3-renaissance-captures/v1",
+  "source_sha": "b33ff31c03a94878ed449fd305ee8d7152516aca",
+  "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+  "software_vulkan": true,
+  "physical_gpu_acceptance": false,
+  "status": "FAIL",
+  "cases": {},
+  "failures": [
+    {
+      "case": "entryway-original",
+      "error": "Unsupported setting or script; see entryway-original.log"
+    },
+    {
+      "case": "entryway-off",
+      "error": "Unsupported setting or script; see entryway-off.log"
+    },
+    {
+      "case": "entryway-stencil",
+      "error": "Unsupported setting or script; see entryway-stencil.log"
+    },
+    {
+      "case": "entryway-depth",
+      "error": "Unsupported setting or script; see entryway-depth.log"
+    },
+    {
+      "case": "corridor-original",
+      "error": "Unsupported setting or script; see corridor-original.log"
+    },
+    {
+      "case": "corridor-depth",
+      "error": "Unsupported setting or script; see corridor-depth.log"
+    },
+    {
+      "case": "underhalls-original",
+      "error": "Unsupported setting or script; see underhalls-original.log"
+    },
+    {
+      "case": "underhalls-depth",
+      "error": "Unsupported setting or script; see underhalls-depth.log"
+    },
+    {
+      "case": "factory-original",
+      "error": "Unsupported setting or script; see factory-original.log"
+    },
+    {
+      "case": "factory-depth",
+      "error": "Unsupported setting or script; see factory-depth.log"
+    },
+    {
+      "case": "entryway-roam-original",
+      "error": "Unsupported setting or script; see entryway-roam-original.log"
+    },
+    {
+      "case": "entryway-roam-depth",
+      "error": "Engine returned -9; see entryway-roam-depth.log"
+    },
+    {
+      "case": "entryway-door-original",
+      "error": "Command '['/home/runner/work/DOOM2oo3/DOOM2oo3/build/runtime/vkdoom', '-iwad', '/home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad', '-file', '/home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3', '/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-door-original/input.pk3', '-stdout', '-nostartup', '-noautoload', '-noautoexec', '-nosound', '-nojoy', '-rngseed', '2003', '-config', '/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-door-original/clean.ini', '-savedir', '/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-door-original', '-window', '-width', '640', '-height', '480', '-sdvkobserve', '/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-door-original/view', '-sdvkobservemode', 'state', '-sdvkobservewarmup', '4', '-sdvkobserveframes', '96', '-sdvkobservequit', '+vid_rendermode', '4', '+vid_setsize', '640', '480', '+gl_levelmesh', 'false', '+gl_ubershaders', 'false', '+gl_raytrace', 'false', '+gl_multisample', '0', '+gl_light_shadows', '0', '+gl_ssao', '0', '+gl_bloom', 'false', '+gl_texture_filter', '0', '+gl_lights', 'false', '+gl_brightmaps', 'false', '+gl_spritelight', '0', '+r_actorspriteshadow', '0', '+gl_world_relief', 'false', '+gl_sprite_lighting_relief', 'false', '+gl_emitter_lighting', 'false', '+gl_emitter_ambient', '0.38', '+gl_emitter_ambient_specular', '0.35', '+gl_shadow_puppets', '0', '+gl_shadow_puppet_softness', '1', '+sdvk_fl_offset_x', '16', '+sdvk_fl_offset_y', '0', '+sdvk_fl_offset_z', '12', '+sdvk_fl_horizontal', '68', '+sdvk_fl_vertical', '56', '+sdvk_fl_range', '540', '+cl_capfps', 'true', '+vid_maxfps', '0', '+vid_vsync', 'false', '+r_drawplayersprites', 'true', '+crosshair', '0', '+screenblocks', '12', '+con_notifylines', '0', '+show_messages', 'false', '+screenshot_type', 'png', '+screenshot_quiet', 'true', '-sdvkobservepngs', '-playclassicinput', '/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-renaissance/work/entryway-door-original/input.lmp']' timed out after 119.999985617 seconds"
+    },
+    {
+      "case": "entryway-door-depth",
+      "error": "Engine returned -9; see entryway-door-depth.log"
+    },
+    {
+      "case": "underhalls-switch-original",
+      "error": "Unsupported setting or script; see underhalls-switch-original.log"
+    },
+    {
+      "case": "underhalls-switch-depth",
+      "error": "Engine returned -11; see underhalls-switch-depth.log"
+    },
+    {
+      "case": "factory-roam-original",
+      "error": "Unsupported setting or script; see factory-roam-original.log"
+    },
+    {
+      "case": "factory-roam-depth",
+      "error": "Engine returned -11; see factory-roam-depth.log"
+    },
+    {
+      "case": "timing-entryway-1-original",
+      "error": "Unsupported setting or script; see timing-entryway-1-original.log"
+    },
+    {
+      "case": "timing-entryway-1-off",
+      "error": "Unsupported setting or script; see timing-entryway-1-off.log"
+    },
+    {
+      "case": "timing-entryway-1-stencil",
+      "error": "Unsupported setting or script; see timing-entryway-1-stencil.log"
+    },
+    {
+      "case": "timing-entryway-1-depth",
+      "error": "Unsupported setting or script; see timing-entryway-1-depth.log"
+    },
+    {
+      "case": "timing-entryway-2-depth",
+      "error": "Unsupported setting or script; see timing-entryway-2-depth.log"
+    },
+    {
+      "case": "timing-entryway-2-stencil",
+      "error": "Unsupported setting or script; see timing-entryway-2-stencil.log"
+    },
+    {
+      "case": "timing-entryway-2-off",
+      "error": "Unsupported setting or script; see timing-entryway-2-off.log"
+    },
+    {
+      "case": "timing-entryway-2-original",
+      "error": "Unsupported setting or script; see timing-entryway-2-original.log"
+    },
+    {
+      "case": "timing-underhalls-1-original",
+      "error": "Unsupported setting or script; see timing-underhalls-1-original.log"
+    },
+    {
+      "case": "timing-underhalls-1-off",
+      "error": "Unsupported setting or script; see timing-underhalls-1-off.log"
+    },
+    {
+      "case": "timing-underhalls-1-stencil",
+      "error": "Unsupported setting or script; see timing-underhalls-1-stencil.log"
+    },
+    {
+      "case": "timing-underhalls-1-depth",
+      "error": "Unsupported setting or script; see timing-underhalls-1-depth.log"
+    },
+    {
+      "case": "timing-underhalls-2-depth",
+      "error": "Unsupported setting or script; see timing-underhalls-2-depth.log"
+    },
+    {
+      "case": "timing-underhalls-2-stencil",
+      "error": "Unsupported setting or script; see timing-underhalls-2-stencil.log"
+    },
+    {
+      "case": "timing-underhalls-2-off",
+      "error": "Unsupported setting or script; see timing-underhalls-2-off.log"
+    },
+    {
+      "case": "timing-underhalls-2-original",
+      "error": "Unsupported setting or script; see timing-underhalls-2-original.log"
+    }
+  ],
+  "performance_scope": "Matched frozen-view CPU RenderView samples, not display FPS or hardware-GPU performance.",
+  "motion_scope": "Native frames in order at a fixed preview rate; live original gameplay. Tic-capped input replay does not qualify between-tic flashlight interpolation."
+}
