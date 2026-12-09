@@ -1,0 +1,116 @@
+{
+  "status": "PASS_FULL_FROZEN_GENERATION",
+  "source_commit": "4f3498758848afb309c7513375b65bc800cf912f",
+  "scope": "Original and renaissance full supported-IWAD PK3 payloads from source versus frozen Windows executable",
+  "physical_gpu_acceptance": "PENDING",
+  "runs": [
+    {
+      "implementation": "source",
+      "profile": "original",
+      "log": "source-original.log",
+      "returncode": 0,
+      "seconds": 48.03100000000006
+    },
+    {
+      "implementation": "frozen",
+      "profile": "original",
+      "log": "frozen-original.log",
+      "returncode": 0,
+      "seconds": 47.84399999999994
+    },
+    {
+      "implementation": "source",
+      "profile": "renaissance",
+      "log": "source-renaissance.log",
+      "returncode": 0,
+      "seconds": 52.297000000000025
+    },
+    {
+      "implementation": "frozen",
+      "profile": "renaissance",
+      "log": "frozen-renaissance.log",
+      "returncode": 0,
+      "seconds": 52.452999999999975
+    }
+  ],
+  "profiles": {
+    "original": {
+      "DoomII-NormalPBR.pk3": {
+        "members": 2309,
+        "uncompressed_bytes": 92830622,
+        "payload_manifest_sha256": "74514aca47c18e4c7feb12a25dd513963402be6ef661cf1fef8f099ac78e1f25",
+        "source_archive_sha256": "68ca1c91ad600ca43cd826ae61e92a862ea234bb0b62df36624a397b92c4355a",
+        "frozen_archive_sha256": "6dc4ff38db94c0dbf555e82dfe434fe9bc907db519f53c29f846b791b7932130"
+      },
+      "DoomII-SpritePBR.pk3": {
+        "members": 4669,
+        "uncompressed_bytes": 10773361,
+        "payload_manifest_sha256": "771e7ca320f4e467fe57bf95655947a6da1b4d4bd745897f5cb8a56988bc3614",
+        "source_archive_sha256": "fdfe61207c915d3ea40fbcff8e1d954c54b26b48a80a1f2254bb9a478367c4ba",
+        "frozen_archive_sha256": "f9f50bf41c414916069eb50e8d37ca38a1da697a00bbf18e9db9ce4bbd30d6be"
+      },
+      "Local-Flashlight.pk3": {
+        "members": 6,
+        "uncompressed_bytes": 12712,
+        "payload_manifest_sha256": "741ed97be87496a65ca60be4911aa963ae8c296bbe3d2ac648698211d54dd276",
+        "source_archive_sha256": "3407e60f80591d7c501341d901a01f6de06a6558a72f6837fa2a4451ba810dfc",
+        "frozen_archive_sha256": "3407e60f80591d7c501341d901a01f6de06a6558a72f6837fa2a4451ba810dfc"
+      }
+    },
+    "renaissance": {
+      "DoomII-Emitter-Lighting.pk3": {
+        "members": 7,
+        "uncompressed_bytes": 214098,
+        "payload_manifest_sha256": "141bfe6109131458665c3539d5e5e56882cb0e28da15719d027076315af7dd5c",
+        "source_archive_sha256": "01d7b2aa4c106780647fa47946568563a8dbe2442743f22b2cdeca1124b9eed4",
+        "frozen_archive_sha256": "01d7b2aa4c106780647fa47946568563a8dbe2442743f22b2cdeca1124b9eed4"
+      },
+      "DoomII-NormalPBR.pk3": {
+        "members": 2842,
+        "uncompressed_bytes": 78694906,
+        "payload_manifest_sha256": "ed5cba352876422e8ac1c78844c8e471e499e4b00ae9d68fde8ecad88617f68b",
+        "source_archive_sha256": "c9af6cb50246f6d59735934810f780a08a15c4009682bf6cc2c57d65c2251d76",
+        "frozen_archive_sha256": "f0ebd954986750c8f43031d0680b820e36f118e9e8d3863101cc16341fa0de36"
+      },
+      "DoomII-Relief-Preview.pk3": {
+        "members": 34,
+        "uncompressed_bytes": 34664,
+        "payload_manifest_sha256": "d1dfa7036d0897489c4adee4acaa3e224c14cf33fc2e776d6d8c31213d454ac9",
+        "source_archive_sha256": "55c2a8c7be01c8fa6e3717dc724e260579d2303b9d392fa1f623b387ba2c2adf",
+        "frozen_archive_sha256": "55c2a8c7be01c8fa6e3717dc724e260579d2303b9d392fa1f623b387ba2c2adf"
+      },
+      "DoomII-Sprite-Relief-Preview.pk3": {
+        "members": 18,
+        "uncompressed_bytes": 22954,
+        "payload_manifest_sha256": "1482bbb81f693f19aa7bc2bb0ff036c34840a3793a4896133fd6770eb0a23e42",
+        "source_archive_sha256": "75185f4fcd06376ade1a4811450ebea112621ff257cc3bb2b9ffcbbdf8bc81d3",
+        "frozen_archive_sha256": "75185f4fcd06376ade1a4811450ebea112621ff257cc3bb2b9ffcbbdf8bc81d3"
+      },
+      "DoomII-SpritePBR.pk3": {
+        "members": 5922,
+        "uncompressed_bytes": 12260409,
+        "payload_manifest_sha256": "1872f3ef2041f211d2303b1a4cb044c9a9e925c50459992c3267e0a3c250b6df",
+        "source_archive_sha256": "0b8928ae056a3ee385b7315c19d861e4407912565d77809fc6873ab84e532cb3",
+        "frozen_archive_sha256": "74db8bc51c7c74300688852fa24b9363c5f4a9237f40c96507c8c2e1d06a8a1f"
+      },
+      "Local-Flashlight.pk3": {
+        "members": 6,
+        "uncompressed_bytes": 12712,
+        "payload_manifest_sha256": "741ed97be87496a65ca60be4911aa963ae8c296bbe3d2ac648698211d54dd276",
+        "source_archive_sha256": "3407e60f80591d7c501341d901a01f6de06a6558a72f6837fa2a4451ba810dfc",
+        "frozen_archive_sha256": "3407e60f80591d7c501341d901a01f6de06a6558a72f6837fa2a4451ba810dfc"
+      }
+    }
+  },
+  "input_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+  "source": {
+    "commit": "4f3498758848afb309c7513375b65bc800cf912f",
+    "tree": "aa88882ee52e7f86481d23d91410a59991bab4f0"
+  },
+  "frozen_executable_sha256": "279ca552f08045c79809da1981f0c66d97cabc1e1486bb62aeff9d27f97741c2",
+  "frozen_environment": {
+    "PATH": "Windows/System32 and Windows only",
+    "external_python_paths_cleared": true
+  },
+  "seconds": 202.6719999999999
+}
