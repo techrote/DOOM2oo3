@@ -121,16 +121,25 @@ def run_case(args, label, changes, observer_mode, pose, work):
                 and build["vulkan"]["device_type"] == 4 and not build["vulkan"]["ray_query_enabled"],
                 "Debugger replay produced unexpected renderer identity")
         observed = {key: raw[key] for key in ("status", "observed_frames", "dropped_records")}
-    completed = observed and observed["status"] == "COLLECTED_PENDING_VALIDATION" and observed["observed_frames"] == 4
-    result = {"status": "TIMEOUT" if timed_out else "STOPPED_" + fault[1] if fault else
-                        "COMPLETED_4_FRAMES" if completed else "INCOMPLETE",
+    backtrace = re.findall(r"^#\d+[^\n]*", log, flags=re.MULTILINE)
+    debugger_stop = bool(fault and "D2K3_GDB_INFERIOR_STOP" in log and backtrace)
+    engine_fatal = "*** Fatal Error ***" in log and "signal 11" in log
+    completed = (observed and observed["status"] == "COLLECTED_PENDING_VALIDATION"
+                 and observed["observed_frames"] == 4 and observed["dropped_records"] == 0)
+    result = {"status": "TIMEOUT" if timed_out else "STOPPED_" + fault[1] if debugger_stop else
+                        "COMPLETED_4_FRAMES" if completed else
+                        "ENGINE_FATAL_WITHOUT_DEBUGGER_STACK" if engine_fatal else "INCOMPLETE",
         "native_identity_verified": native_identity, "gdb_returncode": process.returncode,
+        "debugger_stop_with_backtrace": debugger_stop, "backtrace_lines": len(backtrace),
+        "engine_reported_sigsegv": engine_fatal,
         "elapsed_seconds": elapsed, "observation": observed, "changes": changes,
         "observer_mode": observer_mode, "log": label + "/gdb.log"}
     (folder / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(label, result["status"], flush=True)
-    for line in re.findall(r"^#\d+[^\n]*", log, flags=re.MULTILINE)[:12]:
+    for line in backtrace[:12]:
         print(line, flush=True)
+    if not debugger_stop and not completed:
+        print("\n".join(log.splitlines()[-24:]), flush=True)
     return result
 
 
@@ -183,6 +192,11 @@ def main():
                 (args.out / "report.json").write_text(json.dumps(report, indent=2) + "\n")
         require(all(case.get("native_identity_verified") for case in report["cases"].values()),
                 "One or more debugger subruns did not establish the expected CPU renderer identity")
+        require(all(case["status"] == "COMPLETED_4_FRAMES" or
+                    (case["status"] in ("STOPPED_SIGSEGV", "STOPPED_SIGABRT")
+                     and case.get("debugger_stop_with_backtrace"))
+                    for case in report["cases"].values()),
+                "One or more debugger subruns neither completed four frames nor retained a fault stack")
         report["status"] = "COLLECTED_DIAGNOSTIC_ONLY"
     finally:
         report["files"] = {path.relative_to(args.out).as_posix(): sha256(path)
