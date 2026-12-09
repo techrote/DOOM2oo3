@@ -598,6 +598,7 @@ jobs:
           FOCUSED: ${{ needs.focused-native.result }}
         run: |
           printf 'Linux build: %s\n\nVulkan matrix: %s\n' "$BUILD" "$VULKAN" >> "$GITHUB_STEP_SUMMARY"
-          test "$BUILD" = success && test "$VULKAN" = success
+          test "$BUILD" = success
+          test "$VULKAN" = success
           test "$RENAISSANCE" = success || test "$RENAISSANCE" = skipped
           test "$FOCUSED" = success || test "$FOCUSED" = skipped

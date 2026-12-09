@@ -29,8 +29,12 @@ class FlashlightFrameTests(unittest.TestCase):
                 str(Path(__file__).with_name("flashlight_frame_fixture.cpp")),
                 "-o", str(executable),
             ]
-            subprocess.run(command, check=True, text=True, capture_output=True, timeout=30)
-            result = subprocess.run([str(executable)], check=True, text=True, capture_output=True, timeout=10)
+            compiled = subprocess.run(command, text=True, capture_output=True, timeout=30)
+            self.assertEqual(compiled.returncode, 0,
+                             "Native fixture compile failed:\n" + compiled.stdout + compiled.stderr)
+            result = subprocess.run([str(executable)], text=True, capture_output=True, timeout=10)
+            self.assertEqual(result.returncode, 0,
+                             "Native fixture execution failed:\n" + result.stdout + result.stderr)
             receipt = json.loads(result.stdout)
             self.assertEqual(receipt["status"], "PASS")
             self.assertGreater(receipt["checks"], 60000)
