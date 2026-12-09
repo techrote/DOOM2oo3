@@ -108,14 +108,34 @@ def world_relief(row, family, context):
     return data, label, "material profile" if data is not None else "neutral"
 
 
-def write_wall_pack(out, game, entries, shared, overrides, heights):
+def unlit_artwork(entries, material_profile):
+    """Keep sky art on the renderer's existing unlit texture path.
+
+    A flat normal map still selects the PBR shader, but a sky dome has no
+    world-surface normal. Its distant artwork must not become a lit material.
+    The frozen original profile keeps its historic archive contents exactly.
+    """
+    if material_profile != "renaissance":
+        return []
+    return [dict(kind=entry["kind"], name=entry["name"],
+                 reason="Sky artwork retains the original unlit material")
+            for entry in entries
+            if not entry["placeholder"] and entry["family"] == "sky / static artwork"]
+
+
+def write_wall_pack(out, game, entries, shared, overrides, heights,
+                    material_profile="original"):
     definitions = []
     restriction = "iwad " if game == "DoomII" else ""
+    unlit = {(entry["kind"], entry["name"])
+             for entry in unlit_artwork(entries, material_profile)}
     with ZipFile(out / f"{game}-NormalPBR.pk3", "w", ZIP_DEFLATED) as package:
         for entry in entries:
             if entry["placeholder"]:
                 continue
             key = entry["kind"], entry["name"]
+            if key in unlit:
+                continue
             target = "texture" if key[0] == "wall" else "flat"
             data = overrides[key] if key in overrides else shared[key]
             if key in heights:
@@ -246,13 +266,16 @@ def build_materials(out, iwad, pwad, include_gallery, include_relief=False, incl
             )
 
     report = {}
-    count = write_wall_pack(out, "DoomII", entries, shared, doomii_overrides, heights)
+    count = write_wall_pack(out, "DoomII", entries, shared, doomii_overrides, heights,
+                            material_profile)
     manifest = sprites.build(out, "DoomII", stock_sprites, palette, set(), include_relief=include_sprite_relief)
     report["DoomII"] = {
         "material_profile": material_profile,
         "world_bindings": count,
         "sprite_bindings": len(manifest["bindings"]),
     }
+    if material_profile == "renaissance":
+        report["DoomII"]["unlit_artwork"] = unlit_artwork(entries, material_profile)
     if include_emissive:
         report["DoomII"]["emissive_profiles"] = emission_profiles
     if include_relief:
@@ -313,7 +336,8 @@ def build_materials(out, iwad, pwad, include_gallery, include_relief=False, incl
                     dbp_heights[key] = sprites.png(data)
                     dbp_profiles.append(dict(kind=kind, name=name, profile=label, method=method))
 
-        count = write_wall_pack(out, "DBP50", effective_rows, shared, overrides, dbp_heights)
+        count = write_wall_pack(out, "DBP50", effective_rows, shared, overrides, dbp_heights,
+                                material_profile)
         manifest = sprites.build(
             out,
             "DBP50",
@@ -328,6 +352,8 @@ def build_materials(out, iwad, pwad, include_gallery, include_relief=False, incl
             "sprite_bindings": len(manifest["bindings"]),
             "adapted_world_bindings": len(overrides),
         }
+        if material_profile == "renaissance":
+            report["DBP50"]["unlit_artwork"] = unlit_artwork(effective_rows, material_profile)
         if include_emissive:
             report["DBP50"]["emissive_profiles"] = dbp_emission_profiles
         if include_relief:

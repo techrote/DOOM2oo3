@@ -25,6 +25,22 @@ enhancement option is requested; an explicit profile always wins. Height,
 emission and room-light options remain separate from the normal/roughness
 interpretation. Loading no material packs provides original presentation.
 
+The Renaissance pack leaves classified sky artwork on the original unlit
+texture path. Doom II's SKY1, SKY2, SKY3 and F_SKY1 receive no generated PBR
+binding; effective replacement and custom sky entries follow the same rule.
+This matters because even a flat normal map selects the PBR shader, while the
+sky dome has no world-surface normal. The material build report lists these
+entries under `unlit_artwork`. The frozen original profile retains its historic
+archive contents, including those bindings, for exact reproducibility.
+
+The retained candidate `193173dc` Factory comparison exposed a near-black
+enhanced SKY2 despite an unchanged source albedo. Its submitted dome shader was
+PBR, whereas the original case used the unlit texture path. The compact
+`docs/evidence/material-sky-artwork-193-adverse.json` receipt keeps the evidence
+paths, actual binding difference and a fixed sky-region pixel measurement.
+The generator correction requires a fresh native Factory capture before it
+can be called a rendered sky restoration.
+
 ## Self-emission and nearby light
 
 `--emissive-surfaces` adds native-resolution lighting masks for reviewed lamps,
