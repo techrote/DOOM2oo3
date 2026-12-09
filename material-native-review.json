@@ -1,0 +1,632 @@
+{
+  "schema": "doom2oo3-material-native-review/v1",
+  "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "scope": "Evidence-only review of exact 9b6 native material subresults, original-map images, and retained ambient clock-reader failure. This is not an overall focused-job PASS.",
+  "native_execution_performed_by_this_review": false,
+  "physical_gpu_acceptance": false,
+  "owner_appearance_acceptance": false,
+  "engine": {
+    "commit": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+    "working_tree": "clean",
+    "description": "9b6d2b3",
+    "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 9b6d2b3fad3af63a522fbefee589c1ef1942d6ab\nWorking tree: clean\nGit description: 9b6d2b3\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+    "backend": "vulkan",
+    "renderer": "hardware",
+    "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "vulkan": {
+      "available": true,
+      "vendor_id": 65541,
+      "device_id": 0,
+      "driver_version_raw": 104865800,
+      "driver": "104865800",
+      "device_type": 4,
+      "ray_query_enabled": false,
+      "graphics_pipeline_library": true
+    },
+    "application_cache": {
+      "available": false,
+      "reason": "no isolated application cache was requested"
+    }
+  },
+  "inputs": {
+    "engine_sha256": "19c275c99cb4766fc369de7ff628f79bf05e00fe8112a434153ed5b739164579",
+    "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "materials_sha256": "0b97868019fe4b3960b3d101e66d9ada29a38c44f4fda97ce8fd7f90d66863ff"
+  },
+  "original_profile": {
+    "status": "PASS",
+    "baseline_source": "844b06b7a63f105a0b7bb6f98b57fcb636256149",
+    "candidate_source": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+    "comparison": "Every decompressed PNG and GLDEFS payload; ZIP timestamps are excluded",
+    "packages": {
+      "DoomII-NormalPBR.pk3": {
+        "status": "PASS",
+        "baseline_members": 2309,
+        "candidate_members": 2309,
+        "matched_payloads": 2309,
+        "missing": [],
+        "added": [],
+        "different": []
+      },
+      "DoomII-SpritePBR.pk3": {
+        "status": "PASS",
+        "baseline_members": 4669,
+        "candidate_members": 4669,
+        "matched_payloads": 4669,
+        "missing": [],
+        "added": [],
+        "different": []
+      },
+      "DBP50-NormalPBR.pk3": {
+        "status": "PASS",
+        "baseline_members": 2309,
+        "candidate_members": 2309,
+        "matched_payloads": 2309,
+        "missing": [],
+        "added": [],
+        "different": []
+      },
+      "DBP50-SpritePBR.pk3": {
+        "status": "PASS",
+        "baseline_members": 4669,
+        "candidate_members": 4669,
+        "matched_payloads": 4669,
+        "missing": [],
+        "added": [],
+        "different": []
+      }
+    },
+    "total_identical_payloads": 13956,
+    "evidence": {
+      "commit": "6f247ff101c4e65183958ace630e70c8cb00e25b",
+      "path": "run-48213681700-attempt-1/timings/original-profile-comparison.json",
+      "git_blob_sha": "58d4d2c2eb9ad504149856dc14a1d468cbd32b00"
+    }
+  },
+  "self_emission": {
+    "status": "PASS_SOFTWARE_VULKAN_ONLY",
+    "default_frames": 4,
+    "sequence_frames": 128,
+    "comparisons": {
+      "phases": [
+        {
+          "strength": 1,
+          "master_enabled": true,
+          "frames": 23
+        },
+        {
+          "strength": 0,
+          "master_enabled": true,
+          "frames": 23
+        },
+        {
+          "strength": 1,
+          "master_enabled": true,
+          "frames": 22
+        },
+        {
+          "strength": 0,
+          "master_enabled": false,
+          "frames": 23
+        },
+        {
+          "strength": 1,
+          "master_enabled": true,
+          "frames": 37
+        }
+      ],
+      "off_vs_default": {
+        "changed_pixels": 10760,
+        "pixels_over_2": 7715,
+        "maximum_channel_delta": 77
+      },
+      "restore_vs_default": {
+        "changed_pixels": 0,
+        "pixels_over_2": 0,
+        "maximum_channel_delta": 0
+      },
+      "master_off_vs_default": {
+        "changed_pixels": 10760,
+        "pixels_over_2": 7715,
+        "maximum_channel_delta": 77
+      },
+      "master_restore_vs_default": {
+        "changed_pixels": 0,
+        "pixels_over_2": 0,
+        "maximum_channel_delta": 0
+      },
+      "unrelated_floor_changed_pixels": 0,
+      "master_vs_selected_off_changed_pixels": 0
+    },
+    "evidence": {
+      "commit": "c93c53c3e2232052c5449aa0e2f97e137bfcc1ea",
+      "path": "run-48213681700-attempt-1/materials/emission-qualification.json",
+      "git_blob_sha": "cfa3d688977cace7adbbf6c245f4afaca2d971d7",
+      "image_path": "run-48213681700-attempt-1/materials/emission-default-off-restored.png"
+    }
+  },
+  "animation": {
+    "status": "PASS_SOFTWARE_VULKAN_ONLY",
+    "frames": 128,
+    "phases": [
+      {
+        "strength": 1,
+        "frames": 21
+      },
+      {
+        "strength": 0,
+        "frames": 23
+      },
+      {
+        "strength": 1,
+        "frames": 84
+      }
+    ],
+    "coverage": {
+      "floor": [
+        "LAVA1",
+        "LAVA2",
+        "LAVA3",
+        "LAVA4"
+      ],
+      "wall": [
+        "FIREBLU1",
+        "FIREBLU2"
+      ]
+    },
+    "states": [
+      {
+        "animation": {
+          "floor": "LAVA1",
+          "wall": "FIREBLU1"
+        },
+        "phase_frame_counts": [
+          5,
+          6,
+          20
+        ],
+        "images": [
+          "frame.frame-11.png",
+          "frame.frame-33.png",
+          "frame.frame-55.png"
+        ],
+        "off_vs_on": {
+          "changed_pixels": 84832,
+          "pixels_over_2": 61956,
+          "maximum_channel_delta": 106
+        },
+        "restored_vs_on": {
+          "changed_pixels": 0,
+          "pixels_over_2": 0,
+          "maximum_channel_delta": 0
+        },
+        "surface_off_vs_on": {
+          "floor": {
+            "rectangle_xyxy": [
+              200,
+              430,
+              440,
+              470
+            ],
+            "changed_pixels": 4163,
+            "pixels_over_2": 3414,
+            "maximum_channel_delta": 71
+          },
+          "wall": {
+            "rectangle_xyxy": [
+              240,
+              200,
+              400,
+              320
+            ],
+            "changed_pixels": 13444,
+            "pixels_over_2": 9888,
+            "maximum_channel_delta": 106
+          }
+        },
+        "unrelated_ceiling_changed_pixels": 0
+      },
+      {
+        "animation": {
+          "floor": "LAVA2",
+          "wall": "FIREBLU2"
+        },
+        "phase_frame_counts": [
+          5,
+          6,
+          20
+        ],
+        "images": [
+          "frame.frame-16.png",
+          "frame.frame-39.png",
+          "frame.frame-60.png"
+        ],
+        "off_vs_on": {
+          "changed_pixels": 103348,
+          "pixels_over_2": 82399,
+          "maximum_channel_delta": 106
+        },
+        "restored_vs_on": {
+          "changed_pixels": 0,
+          "pixels_over_2": 0,
+          "maximum_channel_delta": 0
+        },
+        "surface_off_vs_on": {
+          "floor": {
+            "rectangle_xyxy": [
+              200,
+              430,
+              440,
+              470
+            ],
+            "changed_pixels": 4451,
+            "pixels_over_2": 3627,
+            "maximum_channel_delta": 71
+          },
+          "wall": {
+            "rectangle_xyxy": [
+              240,
+              200,
+              400,
+              320
+            ],
+            "changed_pixels": 16770,
+            "pixels_over_2": 13522,
+            "maximum_channel_delta": 106
+          }
+        },
+        "unrelated_ceiling_changed_pixels": 0
+      },
+      {
+        "animation": {
+          "floor": "LAVA3",
+          "wall": "FIREBLU1"
+        },
+        "phase_frame_counts": [
+          6,
+          5,
+          24
+        ],
+        "images": [
+          "frame.frame-1.png",
+          "frame.frame-22.png",
+          "frame.frame-45.png"
+        ],
+        "off_vs_on": {
+          "changed_pixels": 85265,
+          "pixels_over_2": 62961,
+          "maximum_channel_delta": 106
+        },
+        "restored_vs_on": {
+          "changed_pixels": 0,
+          "pixels_over_2": 0,
+          "maximum_channel_delta": 0
+        },
+        "surface_off_vs_on": {
+          "floor": {
+            "rectangle_xyxy": [
+              200,
+              430,
+              440,
+              470
+            ],
+            "changed_pixels": 4356,
+            "pixels_over_2": 3453,
+            "maximum_channel_delta": 68
+          },
+          "wall": {
+            "rectangle_xyxy": [
+              240,
+              200,
+              400,
+              320
+            ],
+            "changed_pixels": 13444,
+            "pixels_over_2": 9888,
+            "maximum_channel_delta": 106
+          }
+        },
+        "unrelated_ceiling_changed_pixels": 0
+      },
+      {
+        "animation": {
+          "floor": "LAVA4",
+          "wall": "FIREBLU2"
+        },
+        "phase_frame_counts": [
+          5,
+          6,
+          20
+        ],
+        "images": [
+          "frame.frame-6.png",
+          "frame.frame-27.png",
+          "frame.frame-50.png"
+        ],
+        "off_vs_on": {
+          "changed_pixels": 102338,
+          "pixels_over_2": 81109,
+          "maximum_channel_delta": 106
+        },
+        "restored_vs_on": {
+          "changed_pixels": 0,
+          "pixels_over_2": 0,
+          "maximum_channel_delta": 0
+        },
+        "surface_off_vs_on": {
+          "floor": {
+            "rectangle_xyxy": [
+              200,
+              430,
+              440,
+              470
+            ],
+            "changed_pixels": 4130,
+            "pixels_over_2": 3317,
+            "maximum_channel_delta": 106
+          },
+          "wall": {
+            "rectangle_xyxy": [
+              240,
+              200,
+              400,
+              320
+            ],
+            "changed_pixels": 16770,
+            "pixels_over_2": 13522,
+            "maximum_channel_delta": 106
+          }
+        },
+        "unrelated_ceiling_changed_pixels": 0
+      }
+    ],
+    "evidence": {
+      "commit": "c93c53c3e2232052c5449aa0e2f97e137bfcc1ea",
+      "path": "run-48213681700-attempt-1/animation/animation-qualification.json",
+      "git_blob_sha": "68bc09bb6ac24802e47ca812c00186254d773ad4",
+      "image_path": "run-48213681700-attempt-1/animation/animation-on-off-restored.png"
+    },
+    "limits": "The native fixture covers LAVA1-4 and FIREBLU1-2; remaining reviewed fire families retain source-mask evidence."
+  },
+  "original_maps": {
+    "status": "PASS",
+    "report": {
+      "commit": "6f247ff101c4e65183958ace630e70c8cb00e25b",
+      "path": "run-48213681700-attempt-1/report.json",
+      "git_blob_sha": "d54e6c467fb77ff4609f6dc747043c65b22becf0"
+    },
+    "images": {
+      "entryway": {
+        "evidence_commit": "6f247ff101c4e65183958ace630e70c8cb00e25b",
+        "path": "run-48213681700-attempt-1/stills/entryway-comparison.png",
+        "git_blob_sha": "eb09f608f9951468318989da9d14ce376740e394",
+        "reviewed": true
+      },
+      "underhalls": {
+        "evidence_commit": "6f247ff101c4e65183958ace630e70c8cb00e25b",
+        "path": "run-48213681700-attempt-1/stills/underhalls-comparison.png",
+        "git_blob_sha": "8861793d62b3624756a249c73baad7e4ffec1f29",
+        "reviewed": true
+      },
+      "factory": {
+        "evidence_commit": "6f247ff101c4e65183958ace630e70c8cb00e25b",
+        "path": "run-48213681700-attempt-1/stills/factory-comparison.png",
+        "git_blob_sha": "09f38b29db095c268e0ed183bd8c36c60460378a",
+        "reviewed": true
+      }
+    },
+    "ambient_submitted": {
+      "requested": true,
+      "ambient": 0.6499999761581421,
+      "intensity": 1,
+      "ambient_specular": 0.3499999940395355
+    },
+    "sky": {
+      "rectangle_xyxy": [
+        420,
+        8,
+        600,
+        48
+      ],
+      "reference_mean_rgb": [
+        148.73652777777778,
+        127.97763888888889,
+        113.84208333333333
+      ],
+      "enhanced_mean_rgb": [
+        148.73652777777778,
+        127.97763888888889,
+        113.84208333333333
+      ],
+      "mean_absolute_rgb_delta": [
+        0,
+        0,
+        0
+      ],
+      "scope": "Matched native unlit skyline, original source albedo and nearest sampling"
+    },
+    "gameplay_common_tics": 623,
+    "gameplay_mismatch_tics": [],
+    "visual_findings": {
+      "entryway": "Original wall/step artwork and foreground actor remain recognizable; local material response is stronger and step detail stays readable.",
+      "underhalls": "Original monitor colours and fixture shapes remain; ceiling-lamp bevel and metal response are clear. The back-left actor/corner remains dark.",
+      "factory": "Courtyard texels remain readable, and the fiery sky matches original pixels exactly. The large right exterior wall remains substantially darker than original presentation."
+    },
+    "factory_shadow_scope": {
+      "requested": [
+        2
+      ],
+      "active": [
+        0
+      ],
+      "meaning": "The shown Factory pose supplies no active Depth-shadow evidence."
+    }
+  },
+  "ambient_adverse": {
+    "native_status": "INCOMPLETE",
+    "evidence": {
+      "commit": "c93c53c3e2232052c5449aa0e2f97e137bfcc1ea",
+      "path": "run-48213681700-attempt-1/ambient/ambient-comparison.json",
+      "git_blob_sha": "fcff81541b74ab1315af7fd26a2951829d13d3e1"
+    },
+    "raw_summary": {
+      "commit": "13d735cb82593055653efb90b9f6a0135d4e2386",
+      "path": "run-48215857018-attempt-1/raw-frame-summary.json",
+      "git_blob_sha": "be8f2b81a4682b02602b0db73f442bd7b7d3d20a"
+    },
+    "actual_clock": "All nine captures held level_tic 18 for two native frames while gametic advanced 4-5. No records dropped.",
+    "independent_state_reanalysis": {
+      "entryway": {
+        "within": [
+          true,
+          true,
+          true
+        ],
+        "across": true,
+        "counts": {
+          "materials": 56,
+          "pipelines": 56,
+          "sprites": 8,
+          "actors": 8,
+          "lights": 15
+        },
+        "clocks": [
+          [
+            [
+              18,
+              65
+            ],
+            [
+              18,
+              69
+            ]
+          ],
+          [
+            [
+              18,
+              65
+            ],
+            [
+              18,
+              69
+            ]
+          ],
+          [
+            [
+              18,
+              66
+            ],
+            [
+              18,
+              70
+            ]
+          ]
+        ]
+      },
+      "underhalls": {
+        "within": [
+          true,
+          true,
+          true
+        ],
+        "across": true,
+        "counts": {
+          "materials": 27,
+          "pipelines": 27,
+          "sprites": 15,
+          "actors": 15,
+          "lights": 11
+        },
+        "clocks": [
+          [
+            [
+              18,
+              67
+            ],
+            [
+              18,
+              71
+            ]
+          ],
+          [
+            [
+              18,
+              67
+            ],
+            [
+              18,
+              71
+            ]
+          ],
+          [
+            [
+              18,
+              67
+            ],
+            [
+              18,
+              71
+            ]
+          ]
+        ]
+      },
+      "factory": {
+        "within": [
+          true,
+          true,
+          true
+        ],
+        "across": true,
+        "counts": {
+          "materials": 126,
+          "pipelines": 126,
+          "sprites": 32,
+          "actors": 31,
+          "lights": 79
+        },
+        "clocks": [
+          [
+            [
+              18,
+              64
+            ],
+            [
+              18,
+              69
+            ]
+          ],
+          [
+            [
+              18,
+              62
+            ],
+            [
+              18,
+              66
+            ]
+          ],
+          [
+            [
+              18,
+              62
+            ],
+            [
+              18,
+              67
+            ]
+          ]
+        ]
+      }
+    },
+    "cause": "Reader assumed level_tic <= 12 after wait 8; native pause actually worked. The console command delay is not a level-tic deadline.",
+    "reader_correction_commit": "9f5e9a83b21e815d5f0bd06b5a3364689977b9b8",
+    "reference_missing": true,
+    "original_failure_preserved": true
+  },
+  "remaining_limits": [
+    "Physical-GPU flashlight correction and owner appearance acceptance are not established.",
+    "Underhalls' dark corner and Factory's dark exterior remain visible appearance limitations.",
+    "The revised ambient reader still needs a complete native comparison including the original Factory reference.",
+    "This review does not reclassify the overall failed focused-native job or other specialist gates."
+  ]
+}
