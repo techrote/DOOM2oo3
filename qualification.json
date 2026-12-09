@@ -1,0 +1,176 @@
+{
+  "schema": 1,
+  "status": "PASS_FLASHLIGHT_COMPONENT",
+  "source_commit": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "containing_focused_job_status": "FAIL",
+  "containing_focused_job_outcomes": {
+    "flashlight": "success",
+    "materials": "success",
+    "animation": "success",
+    "validation": "success",
+    "shader_audit": "success",
+    "save_load_lifecycle": "success",
+    "resources": "failure",
+    "ambient": "failure"
+  },
+  "run_id": 48213681700,
+  "job_id": 147998993931,
+  "manifest_git_blob": "568dccd5ebdbd18f4d1e0aa0fe6d6622a66358bd",
+  "authoritative_manifest": "https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003-focused/9b6d2b3fad3af63a522fbefee589c1ef1942d6ab/run-48213681700-attempt-1/flashlight/manifest.json",
+  "source_identity": {
+    "clean": true,
+    "backend": "vulkan",
+    "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "device_type": 4,
+    "ray_query_enabled": false,
+    "input_sha256": {
+      "engine": "19c275c99cb4766fc369de7ff628f79bf05e00fe8112a434153ed5b739164579",
+      "iwad": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+      "flashlight": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+      "fixture": "3b1069d0a01c09d6cd6fbc61d792098fe4b369c143b058cb1ab10ba20168363c",
+      "harness": "ca6d531d60e28c6a4591ce37cb01846ffdc977c913d1686be0e6f73f362c2269",
+      "fixture_source": "754bf845266a36d7884bcfc6742baceb76a08182d3cafb0c09909dc52e0739bb"
+    }
+  },
+  "native_subruns": 14,
+  "native_completed_frames": 186,
+  "comparisons": {
+    "offscreen_negative": {
+      "pixels": 76800,
+      "max_channel_delta": 0
+    },
+    "stencil": {
+      "source_opaque": {
+        "samples": 15089,
+        "matched": 15089
+      },
+      "source_clear": {
+        "samples": 53317,
+        "matched": 53317
+      },
+      "independent_blue_fill": {
+        "samples": 12373,
+        "matched": 12373
+      },
+      "darkened_pixels_over_2": 17629
+    },
+    "depth": {
+      "source_opaque": {
+        "samples": 15089,
+        "matched": 15089
+      },
+      "source_clear": {
+        "samples": 53317,
+        "matched": 53317
+      },
+      "independent_blue_fill": {
+        "samples": 12373,
+        "matched": 12373
+      },
+      "darkened_pixels_over_2": 17619
+    },
+    "visible_caster_control": {
+      "pixels": 76800,
+      "max_channel_delta": 0
+    },
+    "closed_door_negative": {
+      "pixels": 76800,
+      "max_channel_delta": 0
+    },
+    "independent_fill_negative": {
+      "pixels": 76800,
+      "max_channel_delta": 0
+    }
+  },
+  "motion": {
+    "frames_with_presented_pose": 32,
+    "max_position_error": 0.0000068980742077779305,
+    "max_direction_error": 3.4491578543162835e-7,
+    "max_up_error": 3.4482782012744355e-7,
+    "distinct_camera_poses": 32,
+    "distinct_actor_light_query_centers": 26,
+    "actor_light_query_space": "simulation center sampled during each completed rendered frame",
+    "frames_with_actor_light_query": 32,
+    "distinct_actor_tick_poses": 26,
+    "distinct_submitted_caster_centers": 32,
+    "max_submitted_caster_center_error": 0.000006329393654173259,
+    "max_light_relative_card_basis_error": 4.164663691565017e-8,
+    "game_tics_with_multiple_submitted_caster_centers": 6,
+    "game_tics_with_multiple_presented_poses": 6,
+    "between_tic_coverage": "PASS",
+    "preview": "motion/motion-preview.gif",
+    "preview_frame_duration_ms": 100,
+    "preview_is_realtime": false
+  },
+  "lifecycle": {
+    "frames_with_presented_pose": 48,
+    "max_position_error": 6.845708355740499e-7,
+    "max_direction_error": 3.422854177870249e-8,
+    "max_up_error": 3.422854177870249e-8,
+    "status": "PASS",
+    "sampled_destroy_recreate_transitions": 2,
+    "identity_basis": "fixture generation and actual submitted caster TID; no pointer reuse assumption",
+    "phase_samples": {
+      "0": 8,
+      "1": 14,
+      "2": 16,
+      "3": 10
+    },
+    "all_48_frames_match_static_control": true,
+    "pixels_per_frame": 76800
+  },
+  "steep": {
+    "frames_with_presented_pose": 48,
+    "max_position_error": 0.000004271596608800154,
+    "max_direction_error": 2.1390335069697344e-7,
+    "max_up_error": 2.1390335069697344e-7,
+    "status": "PASS",
+    "scope": "48 capped native frames across the former 78.52-degree axis switch; no subtic cadence claim",
+    "old_axis_threshold_degrees": 78.52165904546642,
+    "threshold_crossings": 3,
+    "frames_with_accepted_projection": 48,
+    "min_adjacent_native_up_dot": 0.9997158665695032,
+    "retained_donor_min_adjacent_up_dot": -0.9997159650767379,
+    "max_projection_up_error": 0.0000037271659817706605,
+    "max_projection_right_error": 6.123233995736767e-17,
+    "max_projection_forward_error": 0.000003726702734361891,
+    "max_projection_origin_error": 0.000023102443386583206,
+    "receiver_shadow_observed_below_and_above_threshold": true,
+    "all_48_frames_have_matched_off_pose_and_visible_shadow": true
+  },
+  "all_submitted_caster_snapshots_complete": true,
+  "integrated_cpp": {
+    "checks": 68811,
+    "status": "PASS",
+    "source": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+    "showcase_discovered": 98,
+    "showcase_passed": 96,
+    "showcase_skipped": 2,
+    "log_excerpt": "9b-integrated-preflight-excerpt.log",
+    "excerpt": {
+      "first_line_1_based": 1244,
+      "last_line_1_based": 1394,
+      "source_job_id": 147995997385,
+      "source_run_id": 48213681700
+    },
+    "old_bound_radius": 41.7297096252,
+    "corrected_bound_radius": 49.9229621887,
+    "inside_range_corner": 355.112237176,
+    "retained_adverse_and_repair": "https://github.com/techrote/DOOM2oo3/tree/evidence/dynamic-lighting-003-card-bounds/fbc2a9040d8790eed0864e19196d5fe1c7ac2962"
+  },
+  "raw_artifact": {
+    "id": 16243231380,
+    "bytes": 98313454,
+    "actions_reported_digest": "sha256:879bfb3871f635a2b98e17436110dc9963a017acf4765cb292c226d9332bbaa0",
+    "byte_verification_by_this_reviewer": false,
+    "note": "The full ZIP was not downloaded in the unavailable executor. The fetched manifest and decoded job logs are retained unchanged."
+  },
+  "physical_gpu_acceptance": false,
+  "limits": [
+    "CPU lavapipe only; the existing physical-GPU stop and owner acceptance remain unchanged.",
+    "The native fixture uses upright cards. Rolled/sheared-card containment is a separate CPU geometry proof.",
+    "The retained donor discontinuity value is a mathematical negative control, not a native old-renderer capture.",
+    "Preview GIFs use 100 ms per sampled frame; neither these nor the capped steep sequence establish hardware frame cadence.",
+    "The component PASS does not erase the focused job's resource/ambient failures or qualify unobserved original-map cases."
+  ]
+}

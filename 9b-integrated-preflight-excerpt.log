@@ -1,0 +1,151 @@
+2026-12-09T02:31:38.3953154Z ##[group]Run /usr/bin/python3 -m unittest discover -s tools/doom2_showcase -p 'test_*.py' -v
+2026-12-09T02:31:38.3953720Z [36;1m/usr/bin/python3 -m unittest discover -s tools/doom2_showcase -p 'test_*.py' -v[0m
+2026-12-09T02:31:38.3954418Z [36;1m/usr/bin/python3 -m unittest discover -s tools/windows_evaluator -p 'test_*.py' -v[0m
+2026-12-09T02:31:38.3954902Z [36;1m/usr/bin/python3 -m unittest discover -s tools/ci -p 'test_*.py' -v[0m
+2026-12-09T02:31:38.3983866Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-09T02:31:38.3984315Z env:
+2026-12-09T02:31:38.3984580Z   SOURCE_SHA: 9b6d2b3fad3af63a522fbefee589c1ef1942d6ab
+2026-12-09T02:31:38.3984901Z   CXX: g++
+2026-12-09T02:31:38.3985106Z ##[endgroup]
+2026-12-09T02:31:38.7739430Z test_binary32_table_preserves_original_offset_order (test_aperture_variant.ApertureVariantTests.test_binary32_table_preserves_original_offset_order) ... ok
+2026-12-09T02:31:38.7761005Z test_private_archive_changes_one_member_and_rejects_wrong_source (test_aperture_variant.ApertureVariantTests.test_private_archive_changes_one_member_and_rejects_wrong_source) ... ok
+2026-12-09T02:31:38.7765975Z test_source_drift_and_noop_variants_are_rejected (test_aperture_variant.ApertureVariantTests.test_source_drift_and_noop_variants_are_rejected) ... ok
+2026-12-09T02:31:38.7771700Z test_actual_art_shader_actor_light_or_draw_changes_are_detected (test_capture_material_ambient.AmbientComparisonTests.test_actual_art_shader_actor_light_or_draw_changes_are_detected) ... ok
+2026-12-09T02:31:38.7772693Z test_pause_stops_level_time_but_keeps_the_native_frame_clock_running (test_capture_material_ambient.AmbientComparisonTests.test_pause_stops_level_time_but_keeps_the_native_frame_clock_running) ... ok
+2026-12-09T02:31:38.7776259Z test_paused_packet_still_rejects_any_light_pulse_or_material_drift (test_capture_material_ambient.AmbientComparisonTests.test_paused_packet_still_rejects_any_light_pulse_or_material_drift) ... ok
+2026-12-09T02:31:38.7883652Z test_pixel_statistics_name_their_encoded_threshold_and_bounds (test_capture_material_ambient.AmbientComparisonTests.test_pixel_statistics_name_their_encoded_threshold_and_bounds) ... ok
+2026-12-09T02:31:38.7885062Z test_process_identity_and_repeated_queries_do_not_fake_a_scene_change (test_capture_material_ambient.AmbientComparisonTests.test_process_identity_and_repeated_queries_do_not_fake_a_scene_change) ... ok
+2026-12-09T02:31:38.7893695Z test_requested_ambient_alone_cannot_pass_a_confounded_comparison (test_capture_material_ambient.AmbientComparisonTests.test_requested_ambient_alone_cannot_pass_a_confounded_comparison) ... ok
+2026-12-09T02:31:38.7907073Z test_animated_fixture_references_original_frames_without_embedding_art (test_capture_material_animation.MaterialAnimationTests.test_animated_fixture_references_original_frames_without_embedding_art) ... ok
+2026-12-09T02:31:39.0564315Z test_complete_native_frame_pairs_preserve_original_animation_images (test_capture_material_animation.MaterialAnimationTests.test_complete_native_frame_pairs_preserve_original_animation_images) ... ok
+2026-12-09T02:31:39.0566043Z test_each_resolved_frame_requires_its_own_native_emission_binding (test_capture_material_animation.MaterialAnimationTests.test_each_resolved_frame_requires_its_own_native_emission_binding) ... ok
+2026-12-09T02:31:39.2624413Z test_missing_animation_state_and_wrong_cycle_order_are_rejected (test_capture_material_animation.MaterialAnimationTests.test_missing_animation_state_and_wrong_cycle_order_are_rejected) ... ok
+2026-12-09T02:31:39.6304307Z test_one_working_surface_cannot_conceal_another_missing_effect (test_capture_material_animation.MaterialAnimationTests.test_one_working_surface_cannot_conceal_another_missing_effect) ... ok
+2026-12-09T02:31:40.0551047Z test_restoration_is_matched_by_resolved_frame_and_control_pixels (test_capture_material_animation.MaterialAnimationTests.test_restoration_is_matched_by_resolved_frame_and_control_pixels) ... ok
+2026-12-09T02:31:40.2410158Z test_absent_effect_restore_drift_and_unrelated_floor_change_are_rejected (test_capture_material_emission.EmissionCaptureTests.test_absent_effect_restore_drift_and_unrelated_floor_change_are_rejected) ... ok
+2026-12-09T02:31:40.2411295Z test_actual_albedo_sampler_must_match_nearest_request (test_capture_material_emission.EmissionCaptureTests.test_actual_albedo_sampler_must_match_nearest_request) ... ok
+2026-12-09T02:31:40.3512104Z test_bounded_toggle_and_exact_restoration (test_capture_material_emission.EmissionCaptureTests.test_bounded_toggle_and_exact_restoration) ... ok
+2026-12-09T02:31:40.3524801Z test_fixture_references_source_art_and_contains_only_synthetic_images (test_capture_material_emission.EmissionCaptureTests.test_fixture_references_source_art_and_contains_only_synthetic_images) ... ok
+2026-12-09T02:31:40.5106931Z test_global_leakage_or_absent_master_toggle_is_rejected (test_capture_material_emission.EmissionCaptureTests.test_global_leakage_or_absent_master_toggle_is_rejected) ... ok
+2026-12-09T02:31:40.5841294Z test_missing_initial_on_phase_remains_incomplete (test_capture_material_emission.EmissionCaptureTests.test_missing_initial_on_phase_remains_incomplete) ... ok
+2026-12-09T02:31:40.5861497Z test_missing_or_physical_icd_is_rejected_before_renderer_execution (test_capture_material_emission.EmissionCaptureTests.test_missing_or_physical_icd_is_rejected_before_renderer_execution) ... ok
+2026-12-09T02:31:40.5863753Z test_stale_dirty_or_physical_runtime_cannot_validate_as_software_evidence (test_capture_material_emission.EmissionCaptureTests.test_stale_dirty_or_physical_runtime_cannot_validate_as_software_evidence) ... ok
+2026-12-09T02:31:40.5865198Z test_completed_wall_is_separate_and_paired_by_native_frame (test_capture_renaissance.CompletedViewTimingTests.test_completed_wall_is_separate_and_paired_by_native_frame) ... ok
+2026-12-09T02:31:40.5867743Z test_missing_duplicate_stale_or_wrong_mode_endpoints_fail (test_capture_renaissance.CompletedViewTimingTests.test_missing_duplicate_stale_or_wrong_mode_endpoints_fail) ... ok
+2026-12-09T02:31:40.5868908Z test_negative_nonfinite_or_truncated_wall_duration_fails (test_capture_renaissance.CompletedViewTimingTests.test_negative_nonfinite_or_truncated_wall_duration_fails) ... ok
+2026-12-09T02:31:40.5870425Z test_actual_switch_probe_preserves_empty_upper_and_lower_textures (test_capture_renaissance.EvidenceInputTests.test_actual_switch_probe_preserves_empty_upper_and_lower_textures) ... ok
+2026-12-09T02:31:40.6058997Z test_black_sky_cannot_pass_a_matched_original_reference (test_capture_renaissance.EvidenceInputTests.test_black_sky_cannot_pass_a_matched_original_reference) ... ok
+2026-12-09T02:31:40.6059807Z test_exact_cpu_observation_is_accepted (test_capture_renaissance.EvidenceInputTests.test_exact_cpu_observation_is_accepted) ... ok
+2026-12-09T02:31:40.6062130Z test_gameplay_actor_order_is_not_identity_and_incomplete_lists_fail (test_capture_renaissance.EvidenceInputTests.test_gameplay_actor_order_is_not_identity_and_incomplete_lists_fail) ... ok
+2026-12-09T02:31:40.6064874Z test_input_transport_is_deterministic_and_bounded (test_capture_renaissance.EvidenceInputTests.test_input_transport_is_deterministic_and_bounded) ... ok
+2026-12-09T02:31:40.6066032Z test_source_and_physical_substitutions_rejected (test_capture_renaissance.EvidenceInputTests.test_source_and_physical_substitutions_rejected) ... ok
+2026-12-09T02:31:40.6066851Z test_valid_empty_lump_and_duplicate_names_retained (test_capture_renaissance.EvidenceInputTests.test_valid_empty_lump_and_duplicate_names_retained) ... ok
+2026-12-09T02:31:40.6067641Z test_wad_bounds_rejected_before_native_execution (test_capture_renaissance.EvidenceInputTests.test_wad_bounds_rejected_before_native_execution) ... ok
+2026-12-09T02:31:40.6068776Z test_lit_sky_missing_geometry_and_unexpected_paths_are_rejected (test_capture_renaissance.FactorySkyPipelineTests.test_lit_sky_missing_geometry_and_unexpected_paths_are_rejected) ... ok
+2026-12-09T02:31:40.6069832Z test_original_textured_strips_caps_and_stencil_are_distinguished (test_capture_renaissance.FactorySkyPipelineTests.test_original_textured_strips_caps_and_stencil_are_distinguished) ... ok
+2026-12-09T02:31:40.6142519Z test_dbp50_authored_floor_tracks_center_and_wrap (test_dbp50_structural_relief.DBP50StructuralReliefTests.test_dbp50_authored_floor_tracks_center_and_wrap) ... ok
+2026-12-09T02:31:40.6147654Z test_full_namespace_uses_each_texture_tables_own_pnames (test_dbp50_structural_relief.DBP50StructuralReliefTests.test_full_namespace_uses_each_texture_tables_own_pnames) ... ok
+2026-12-09T02:31:40.6165502Z test_switch_phases_share_structure_and_water_frames_are_neutral (test_dbp50_structural_relief.DBP50StructuralReliefTests.test_switch_phases_share_structure_and_water_frames_are_neutral) ... ok
+2026-12-09T02:31:44.1924717Z test_native_optical_frame_and_retained_pole_negative (test_flashlight_frame.FlashlightFrameTests.test_native_optical_frame_and_retained_pole_negative) ... ok
+2026-12-09T02:31:44.4687147Z test_legacy_new_invalid_and_round_trip_rows (test_material_profile_io.MaterialProfileIOTests.test_legacy_new_invalid_and_round_trip_rows) ... ok
+2026-12-09T02:31:44.5953643Z test_production_surface_layout_matches_every_glsl_member (test_material_profile_io.MaterialProfileIOTests.test_production_surface_layout_matches_every_glsl_member) ... ok
+2026-12-09T02:31:44.9113142Z test_production_surface_stream_crosses_blocks_and_recycles (test_material_profile_io.MaterialProfileIOTests.test_production_surface_stream_crosses_blocks_and_recycles) ... ok
+2026-12-09T02:31:44.9118349Z test_animation_aliases_reject_changed_art_wrong_extent_and_transparency (test_material_renaissance.MaterialRenaissanceTests.test_animation_aliases_reject_changed_art_wrong_extent_and_transparency) ... ok
+2026-12-09T02:31:44.9173525Z test_comptall_hazard_paint_and_keys_do_not_emit (test_material_renaissance.MaterialRenaissanceTests.test_comptall_hazard_paint_and_keys_do_not_emit) ... ok
+2026-12-09T02:31:44.9191285Z test_display_mask_uses_source_windows_and_keeps_art (test_material_renaissance.MaterialRenaissanceTests.test_display_mask_uses_source_windows_and_keeps_art) ... ok
+2026-12-09T02:31:44.9217303Z test_existing_animation_masks_and_room_emitters_are_unchanged (test_material_renaissance.MaterialRenaissanceTests.test_existing_animation_masks_and_room_emitters_are_unchanged) ... ok
+2026-12-09T02:31:44.9222988Z test_existing_fixture_mask_keeps_native_values (test_material_renaissance.MaterialRenaissanceTests.test_existing_fixture_mask_keeps_native_values) ... ok
+2026-12-09T02:31:44.9225854Z test_frozen_original_profile_sources (test_material_renaissance.MaterialRenaissanceTests.test_frozen_original_profile_sources) ... ok
+2026-12-09T02:31:44.9234443Z test_inactive_spacew3_stray_pixel_and_room_emission_are_rejected (test_material_renaissance.MaterialRenaissanceTests.test_inactive_spacew3_stray_pixel_and_room_emission_are_rejected) ... ok
+2026-12-09T02:31:44.9264822Z test_masks_are_repeatable_and_bounds_are_checked (test_material_renaissance.MaterialRenaissanceTests.test_masks_are_repeatable_and_bounds_are_checked) ... ok
+2026-12-09T02:31:44.9348274Z test_missing_animation_frames_use_their_reviewed_family_geometry (test_material_renaissance.MaterialRenaissanceTests.test_missing_animation_frames_use_their_reviewed_family_geometry) ... ok
+2026-12-09T02:31:44.9381629Z test_renaissance_pack_keeps_sky_unlit_and_other_payloads_identical (test_material_renaissance.MaterialRenaissanceTests.test_renaissance_pack_keeps_sky_unlit_and_other_payloads_identical) ... ok
+2026-12-09T02:31:44.9383219Z test_replacement_art_does_not_inherit_stock_emission (test_material_renaissance.MaterialRenaissanceTests.test_replacement_art_does_not_inherit_stock_emission) ... ok
+2026-12-09T02:31:44.9429002Z test_switch_light_follows_current_state_and_device_ownership (test_material_renaissance.MaterialRenaissanceTests.test_switch_light_follows_current_state_and_device_ownership) ... ok
+2026-12-09T02:31:44.9480058Z test_switch_requires_source_pair_and_device_mask (test_material_renaissance.MaterialRenaissanceTests.test_switch_requires_source_pair_and_device_mask) ... ok
+2026-12-09T02:31:44.9495359Z test_transparent_display_pixels_do_not_emit (test_material_renaissance.MaterialRenaissanceTests.test_transparent_display_pixels_do_not_emit) ... ok
+2026-12-09T02:31:44.9496938Z test_unlit_sky_policy_respects_effective_art_classification (test_material_renaissance.MaterialRenaissanceTests.test_unlit_sky_policy_respects_effective_art_classification) ... ok
+2026-12-09T02:31:44.9545370Z test_wrong_size_or_unknown_surface_stays_nonemissive (test_material_renaissance.MaterialRenaissanceTests.test_wrong_size_or_unknown_surface_stays_nonemissive) ... ok
+2026-12-09T02:31:44.9564024Z test_comparison_keeps_both_native_panes_byte_identical (test_pair_native_motion.MatchedMotionTests.test_comparison_keeps_both_native_panes_byte_identical) ... ok
+2026-12-09T02:31:44.9565309Z test_equal_indices_do_not_substitute_for_equal_game_tics (test_pair_native_motion.MatchedMotionTests.test_equal_indices_do_not_substitute_for_equal_game_tics) ... ok
+2026-12-09T02:31:45.0969761Z test_exact_restore_and_visible_effect_image_controls (test_resource_lifecycle.ResourceLifecycleTests.test_exact_restore_and_visible_effect_image_controls) ... ok
+2026-12-09T02:31:45.1016420Z test_explicit_emission_sampler_is_not_replaced_by_global_policy (test_resource_lifecycle.ResourceLifecycleTests.test_explicit_emission_sampler_is_not_replaced_by_global_policy) ... ok
+2026-12-09T02:31:45.1043699Z test_failed_inactive_layer_or_partial_capture_is_rejected (test_resource_lifecycle.ResourceLifecycleTests.test_failed_inactive_layer_or_partial_capture_is_rejected) ... ok
+2026-12-09T02:31:45.1125251Z test_fixture_contains_original_wall_name_and_ordinary_commands (test_resource_lifecycle.ResourceLifecycleTests.test_fixture_contains_original_wall_name_and_ordinary_commands) ... ok
+2026-12-09T02:31:45.1202177Z test_real_owner_sampler_phase_and_validation_gate (test_resource_lifecycle.ResourceLifecycleTests.test_real_owner_sampler_phase_and_validation_gate) ... ok
+2026-12-09T02:31:45.1306694Z test_stale_sampler_owner_or_missed_size_is_rejected (test_resource_lifecycle.ResourceLifecycleTests.test_stale_sampler_owner_or_missed_size_is_rejected) ... ok
+2026-12-09T02:31:45.1370778Z test_unchanged_counter_or_foreign_resource_is_rejected (test_resource_lifecycle.ResourceLifecycleTests.test_unchanged_counter_or_foreign_resource_is_rejected) ... ok
+2026-12-09T02:31:45.1380469Z test_completed_save_restore_map_and_ownership (test_save_load_lifecycle.LifecycleTests.test_completed_save_restore_map_and_ownership) ... ok
+2026-12-09T02:31:45.1386932Z test_dirty_hardware_or_dropped_observation_is_rejected (test_save_load_lifecycle.LifecycleTests.test_dirty_hardware_or_dropped_observation_is_rejected) ... ok
+2026-12-09T02:31:45.1399584Z test_foreign_beam_or_restored_gameplay_drift_is_rejected (test_save_load_lifecycle.LifecycleTests.test_foreign_beam_or_restored_gameplay_drift_is_rejected) ... ok
+2026-12-09T02:31:45.1407592Z test_missing_load_or_wrong_saved_time_is_rejected (test_save_load_lifecycle.LifecycleTests.test_missing_load_or_wrong_saved_time_is_rejected) ... ok
+2026-12-09T02:31:45.1415827Z test_saved_content_gate_checks_actual_map_and_clock (test_save_load_lifecycle.LifecycleTests.test_saved_content_gate_checks_actual_map_and_clock) ... ok
+2026-12-09T02:31:45.1507405Z test_stale_mesh_or_resource_map_is_rejected (test_save_load_lifecycle.LifecycleTests.test_stale_mesh_or_resource_map_is_rejected) ... ok
+2026-12-09T02:31:45.1508182Z test_counts_only_named_helper_functions (test_shadow_aperture_spirv.ShadowApertureSpirvTests.test_counts_only_named_helper_functions) ... ok
+2026-12-09T02:31:45.1522073Z test_native_identity_cache_path_and_include_hash_are_bound (test_shadow_aperture_spirv.ShadowApertureSpirvTests.test_native_identity_cache_path_and_include_hash_are_bound) ... ok
+2026-12-09T02:31:45.1523644Z test_truncated_cache_and_spirv_are_rejected (test_shadow_aperture_spirv.ShadowApertureSpirvTests.test_truncated_cache_and_spirv_are_rejected) ... ok
+2026-12-09T02:31:45.1620132Z test_carved_switch_states_use_their_own_patch_ownership (test_showcase.ShowcaseTests.test_carved_switch_states_use_their_own_patch_ownership) ... ok
+2026-12-09T02:31:45.1625002Z test_dbp50_material_pack_accepts_mod_only_flat (test_showcase.ShowcaseTests.test_dbp50_material_pack_accepts_mod_only_flat) ... ok
+2026-12-09T02:31:45.1711138Z test_entryway_tile_relief_matches_authored_source_joints (test_showcase.ShowcaseTests.test_entryway_tile_relief_matches_authored_source_joints) ... ok
+2026-12-09T02:31:45.1937641Z test_entryway_wall_relief_follows_trim_and_fasteners (test_showcase.ShowcaseTests.test_entryway_wall_relief_follows_trim_and_fasteners) ... ok
+2026-12-09T02:31:45.1946370Z test_flashlight_package_contains_only_addon_sources (test_showcase.ShowcaseTests.test_flashlight_package_contains_only_addon_sources) ... ok
+2026-12-09T02:31:45.3655901Z test_gallery_archive_resources_and_navigation (test_showcase.ShowcaseTests.test_gallery_archive_resources_and_navigation) ... ok
+2026-12-09T02:31:45.4158512Z test_material_semantics (test_showcase.ShowcaseTests.test_material_semantics) ... ok
+2026-12-09T02:31:45.5424151Z test_painted_door_marks_do_not_warp_the_metal_normal (test_showcase.ShowcaseTests.test_painted_door_marks_do_not_warp_the_metal_normal) ... ok
+2026-12-09T02:31:45.5425467Z test_palette_only_change_selects_override (test_showcase.ShowcaseTests.test_palette_only_change_selects_override) ... ok
+2026-12-09T02:31:45.5426711Z test_relief_capture_controls_match_stock_height_profiles (test_showcase.ShowcaseTests.test_relief_capture_controls_match_stock_height_profiles) ... skipped 'requires the local Doom II IWAD'
+2026-12-09T02:31:45.5470349Z test_relief_preview_cycles_and_links_all_rooms (test_showcase.ShowcaseTests.test_relief_preview_cycles_and_links_all_rooms) ... ok
+2026-12-09T02:31:45.5474852Z test_sprite_loop_retains_height_at_shared_origin_with_changing_bounds (test_showcase.ShowcaseTests.test_sprite_loop_retains_height_at_shared_origin_with_changing_bounds) ... ok
+2026-12-09T02:31:45.5729596Z test_stock_relief_profiles_match_their_surface_features (test_showcase.ShowcaseTests.test_stock_relief_profiles_match_their_surface_features) ... ok
+2026-12-09T02:31:45.5801277Z test_structural_height_uses_authored_joints_and_wraps (test_showcase.ShowcaseTests.test_structural_height_uses_authored_joints_and_wraps) ... ok
+2026-12-09T02:31:45.5803929Z test_switch_patch_uses_inherited_definition (test_showcase.ShowcaseTests.test_switch_patch_uses_inherited_definition) ... ok
+2026-12-09T02:31:45.5892301Z test_switch_phase_keeps_relief_on_the_same_backing (test_showcase.ShowcaseTests.test_switch_phase_keeps_relief_on_the_same_backing) ... ok
+2026-12-09T02:31:45.8246940Z test_switch_plate_replaces_the_wall_seam_in_both_states (test_showcase.ShowcaseTests.test_switch_plate_replaces_the_wall_seam_in_both_states) ... ok
+2026-12-09T02:31:45.8262807Z test_tekgren_lamp_stripes_share_a_plane (test_showcase.ShowcaseTests.test_tekgren_lamp_stripes_share_a_plane) ... ok
+2026-12-09T02:31:45.9260652Z test_wrong_iwad_leaves_no_output (test_showcase.ShowcaseTests.test_wrong_iwad_leaves_no_output) ... ok
+2026-12-09T02:31:45.9263313Z test_fixture_script_without_iwad_retains_entryway (test_stageb_layout.StageBLayoutTests.test_fixture_script_without_iwad_retains_entryway) ... ok
+2026-12-09T02:31:45.9264738Z test_stock_campaign_infers_underhalls_fixtures_and_keeps_sewer_dark (test_stageb_layout.StageBLayoutTests.test_stock_campaign_infers_underhalls_fixtures_and_keeps_sewer_dark) ... skipped 'requires the local Doom II IWAD'
+2026-12-09T02:31:45.9265363Z 
+2026-12-09T02:31:45.9265503Z ----------------------------------------------------------------------
+2026-12-09T02:31:45.9265863Z Ran 98 tests in 7.160s
+2026-12-09T02:31:45.9266014Z 
+2026-12-09T02:31:45.9266100Z OK (skipped=2)
+2026-12-09T02:31:45.9266825Z {"status":"PASS","checks":68811,"pole_adjacent_dot_min":0.999999984769,"donor_pole_adjacent_dot_min":-0.724450097297,"card_bound_old_radius":41.7297096252,"card_bound_radius":49.9229621887,"card_bound_nearest_corner":355.112237176,"physical_gpu_acceptance":false}
+2026-12-09T02:31:45.9267617Z {
+2026-12-09T02:31:45.9267804Z   "source": {
+2026-12-09T02:31:45.9268108Z     "iwad": "synthetic",
+2026-12-09T02:31:45.9268332Z     "sha256": "synthetic"
+2026-12-09T02:31:45.9268545Z   },
+2026-12-09T02:31:45.9268769Z   "materials": 1,
+2026-12-09T02:31:45.9268979Z   "pages": 3,
+2026-12-09T02:31:45.9269328Z   "pk3_sha256": "3a77e63fd5fa3e561554f20d8144289bec6578c30d1e1b0af508e430844a52a8",
+2026-12-09T02:31:45.9269895Z   "interpretation": "procedural material art; local derived IWAD artwork; side-by-side material treatments, not historical renderer modes"
+2026-12-09T02:31:45.9270329Z }
+2026-12-09T02:31:46.0126814Z test_existing_evaluation_is_never_replaced (test_delivery.DeliveryTests.test_existing_evaluation_is_never_replaced) ... ok
+2026-12-09T02:31:46.0142173Z test_frozen_comparison_checks_decompressed_members_and_member_set (test_delivery.DeliveryTests.test_frozen_comparison_checks_decompressed_members_and_member_set) ... ok
+2026-12-09T02:31:46.0143137Z test_frozen_environment_preserves_windows_case_insensitivity_without_host_paths (test_delivery.DeliveryTests.test_frozen_environment_preserves_windows_case_insensitivity_without_host_paths) ... ok
+2026-12-09T02:31:46.0144102Z test_frozen_environment_rejects_missing_system_root (test_delivery.DeliveryTests.test_frozen_environment_rejects_missing_system_root) ... ok
+2026-12-09T02:31:46.0148925Z test_native_architecture_rejects_truncated_and_x86_payloads (test_delivery.DeliveryTests.test_native_architecture_rejects_truncated_and_x86_payloads) ... ok
+2026-12-09T02:31:46.0150502Z test_native_identity_rejects_other_source_or_dirty_tree (test_delivery.DeliveryTests.test_native_identity_rejects_other_source_or_dirty_tree) ... ok
+2026-12-09T02:31:46.0167823Z test_required_runtime_and_stale_generator_block_publication (test_delivery.DeliveryTests.test_required_runtime_and_stale_generator_block_publication) ... ok
+2026-12-09T02:31:46.0173238Z test_source_export_never_collects_local_wads_or_generated_art (test_delivery.DeliveryTests.test_source_export_never_collects_local_wads_or_generated_art) ... ok
+2026-12-09T02:31:46.0185102Z test_bootloader_cannot_use_internal_runtime_before_starting (test_windows_imports.ImportTests.test_bootloader_cannot_use_internal_runtime_before_starting) ... ok
+2026-12-09T02:31:46.0192892Z test_frozen_extensions_require_module_local_or_internal_runtime (test_windows_imports.ImportTests.test_frozen_extensions_require_module_local_or_internal_runtime) ... ok
+2026-12-09T02:31:46.0196241Z test_frozen_tool_runtime_does_not_satisfy_native_engine_import (test_windows_imports.ImportTests.test_frozen_tool_runtime_does_not_satisfy_native_engine_import) ... ok
+2026-12-09T02:31:46.0200153Z test_invalid_rva_truncation_or_path_import_is_rejected (test_windows_imports.ImportTests.test_invalid_rva_truncation_or_path_import_is_rejected) ... ok
+2026-12-09T02:31:46.0205058Z test_normal_and_delay_imports_and_transitive_local_runtime (test_windows_imports.ImportTests.test_normal_and_delay_imports_and_transitive_local_runtime) ... ok
+2026-12-09T02:31:46.0205604Z 
+2026-12-09T02:31:46.0205842Z ----------------------------------------------------------------------
+2026-12-09T02:31:46.0206165Z Ran 13 tests in 0.009s
+2026-12-09T02:31:46.0206299Z 
+2026-12-09T02:31:46.0206579Z OK
+2026-12-09T02:31:46.1263299Z test_focused_keyframes_use_native_numeric_order_and_keep_failed_logs (test_capture_publication.CapturePublicationTests.test_focused_keyframes_use_native_numeric_order_and_keep_failed_logs) ... ok
+2026-12-09T02:31:46.1265610Z test_foreign_source_cannot_be_relabelled_for_publication (test_capture_publication.CapturePublicationTests.test_foreign_source_cannot_be_relabelled_for_publication) ... ok
+2026-12-09T02:31:46.1314150Z test_selected_frames_only_and_failed_evidence_is_retained (test_capture_publication.CapturePublicationTests.test_selected_frames_only_and_failed_evidence_is_retained) ... ok
+2026-12-09T02:31:46.1319028Z test_actual_activation_is_required (test_vulkan_validation.ValidationLogTests.test_actual_activation_is_required) ... ok
+2026-12-09T02:31:46.1320182Z test_vuid_sync_and_engine_error_are_retained_as_failure (test_vulkan_validation.ValidationLogTests.test_vuid_sync_and_engine_error_are_retained_as_failure) ... ok
+2026-12-09T02:31:46.1321401Z 
+2026-12-09T02:31:46.1321582Z ----------------------------------------------------------------------
+2026-12-09T02:31:46.1321999Z Ran 5 tests in 0.009s
+2026-12-09T02:31:46.1322268Z 
+2026-12-09T02:31:46.1322371Z OK
