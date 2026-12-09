@@ -7,9 +7,11 @@ import argparse
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import statistics
 import struct
 import subprocess
@@ -136,7 +138,7 @@ def fixture(path, pose, *, flashlight=True, freeze=True, probe=None):
     if probe:
         s, side = probe["sector"], probe["side"]
         sample = f'''
-        Console.Printf("D2K3_PROBE %d %.6f %s %s %s",
+        Console.Printf("D2K3_PROBE %d %.6f [%s] [%s] [%s]",
             level.time, level.sectors[{s}].ceilingplane.ZatPoint(({x},{y})),
             TexMan.GetName(level.sides[{side}].GetTexture(Side.top)),
             TexMan.GetName(level.sides[{side}].GetTexture(Side.mid)),
@@ -204,6 +206,11 @@ def gameplay_records(messages):
         require(len(snapshot) == int(ends[tic]), "Incomplete gameplay actor list at tic " + tic)
         snapshot.sort()
     return players, actors
+
+
+def probe_records(messages):
+    # Missing upper/lower textures are real empty names, not missing fields.
+    return re.findall(r"D2K3_PROBE (\d+) ([-\d.]+) \[([^\]]*)\] \[([^\]]*)\] \[([^\]]*)\]", messages)
 
 
 def validate_observation(data, sha, map_name, count, software):
@@ -278,12 +285,52 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
     else:
         argv += ["+map", map_name]
     log = args.out / "logs" / (label + ".log")
-    (args.out / "logs" / (label + ".invocation.json")).write_text(json.dumps({"arguments": argv}, indent=2) + "\n")
+    environment = os.environ.copy()
+    if args.require_software:
+        environment["LP_NUM_THREADS"] = "2"
+    launch = argv
+    if sys.platform.startswith("linux"):
+        stdbuf = shutil.which("stdbuf")
+        require(stdbuf, "Line-buffered native crash evidence requires stdbuf")
+        launch = [stdbuf, "-oL", "-eL", *argv]
+    (args.out / "logs" / (label + ".invocation.json")).write_text(json.dumps({
+        "arguments": launch, "cwd": str(folder), "software_render_threads": environment.get("LP_NUM_THREADS")}, indent=2) + "\n")
     start = time.monotonic()
+    timed_out = False
     with log.open("wb") as stream:
-        result = subprocess.run(argv, cwd=args.engine.parent, stdout=stream, stderr=subprocess.STDOUT,
-                                timeout=120, check=False)
-    require(result.returncode == 0, f"Engine returned {result.returncode}; see {log.name}")
+        process = subprocess.Popen(launch, cwd=folder, env=environment, stdout=stream,
+                                   stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            process.wait(timeout=120)
+        except subprocess.TimeoutExpired:
+            timed_out = True
+        finally:
+            # The SDL crash catcher forks a debugger/report UI and can kill
+            # its parent. Retire the entire owned group before the next case.
+            try:
+                os.killpg(process.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            if process.poll() is None:
+                try:
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                    process.wait(timeout=5)
+            try:
+                os.killpg(process.pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+    for crash in folder.glob("*-crash.log"):
+        shutil.copyfile(crash, args.out / "logs" / (label + "-" + crash.name))
+    (args.out / "logs" / (label + ".process.json")).write_text(json.dumps({
+        "returncode": process.returncode, "timed_out": timed_out,
+        "elapsed_seconds": time.monotonic() - start}, indent=2) + "\n")
+    require(not timed_out, f"Native subrun exceeded 120 seconds; see {log.name}")
+    require(process.returncode == 0, f"Engine returned {process.returncode}; see {log.name}")
     messages = log.read_text(encoding="utf-8", errors="replace")
     require("Unknown command" not in messages and "Script error" not in messages,
             "Unsupported setting or script; see " + log.name)
@@ -329,7 +376,7 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
                         "-i", str(destination / "%03d.png"), "-an", "-c:v", "libx264",
                         "-pix_fmt", "yuv420p", str(args.out / "motion" / (label + ".mp4"))],
                        check=True, timeout=60)
-        probe_rows = re.findall(r"D2K3_PROBE (\d+) ([-\d.]+) (\S+) (\S+) (\S+)", messages)
+        probe_rows = probe_records(messages)
         record["gameplay_state"], actors = gameplay_records(messages)
         record["gameplay_actor_sha256"] = {
             tic: hashlib.sha256(json.dumps(snapshot, separators=(",", ":")).encode()).hexdigest()
@@ -497,6 +544,7 @@ def main():
     parser.add_argument("--motion-frames", type=int, default=96)
     parser.add_argument("--timing-frames", type=int, default=32)
     args = parser.parse_args()
+    require(os.name == "posix", "This capture driver requires POSIX process groups")
     require(re.fullmatch(r"[0-9a-f]{40}", args.source_sha), "Expected full source SHA")
     require(16 <= args.motion_frames <= 128 and 16 <= args.timing_frames <= 120,
             "Frame request outside bounded capture budgets")

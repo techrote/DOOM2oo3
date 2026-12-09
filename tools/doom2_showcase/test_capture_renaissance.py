@@ -4,7 +4,7 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
-from capture_renaissance import wad_directory, input_demo, validate_observation, gameplay_records
+from capture_renaissance import wad_directory, input_demo, validate_observation, gameplay_records, probe_records
 
 
 class EvidenceInputTests(unittest.TestCase):
@@ -72,6 +72,13 @@ class EvidenceInputTests(unittest.TestCase):
         for missing in (player + a + end, player + a + b, a + b + end):
             with self.assertRaises(RuntimeError):
                 gameplay_records(missing)
+
+    def test_actual_switch_probe_preserves_empty_upper_and_lower_textures(self):
+        rows = probe_records("D2K3_PROBE 23 104.000000 [] [SW1COMM] []\n"
+                             "D2K3_PROBE 24 104.000000 [] [SW2COMM] []\n")
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0][2:], ("", "SW1COMM", ""))
+        self.assertEqual(rows[1][2:], ("", "SW2COMM", ""))
 
 
 if __name__ == "__main__":
