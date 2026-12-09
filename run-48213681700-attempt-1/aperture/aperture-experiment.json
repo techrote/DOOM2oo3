@@ -1,0 +1,71 @@
+{
+  "schema": "doom2oo3/aperture-resource-experiment/v1",
+  "status": "FAIL",
+  "engine_source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "production_shader_modified": false,
+  "physical_gpu_acceptance": false,
+  "scope": "Same executable, explicit experimental base-archive A/B on CPU Vulkan",
+  "software": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "icd_sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398",
+    "threads": "2"
+  },
+  "numerical_reference": {
+    "binary32_offset_components": 14680288,
+    "radii": 65537,
+    "radius_range": [
+      0,
+      24
+    ],
+    "texture_sizes": [
+      64,
+      128,
+      256,
+      512,
+      1024,
+      2048,
+      4096
+    ],
+    "max_absolute_delta": 0.0,
+    "scope": "Host sin/cos rounded to binary32 at binary32 input angles; preserves multiplication order. GPU intrinsic approximations require native pixel checks."
+  },
+  "engine_sha256": "19c275c99cb4766fc369de7ff628f79bf05e00fe8112a434153ed5b739164579",
+  "unchanged_runtime_files": {
+    "game_support.pk3": "2b725f7bdadf83415f65d6d19110eb2966274249e1a370e51746c0172b8830a1",
+    "vkdoom": "19c275c99cb4766fc369de7ff628f79bf05e00fe8112a434153ed5b739164579",
+    "brightmaps.pk3": "96720ea4e5311b8022c94fe6b72c090cf7221f98ccc9bfb9cbd425d1275dd383",
+    "lights.pk3": "1011cd83884ca73a526cd66e4bd23b1cd6ff290051533151c0a5b2c835a0d54a",
+    "game_widescreen_gfx.pk3": "80d06332cab441a5818ad2a35bc34692a62ec05acbf53d22380a33dcb28124f4",
+    "source-sha": "baf0bd521ba2687f64f4b235517635edfdcfb915e97ef73d04a8b1f7397cbece",
+    "lib/libzmusiclite.so.1": "3fc3a426ff29d5b4472e615dc7b856c2d36141b5408cc272684bda0e67bbced4",
+    "lib/libzmusic.so": "a074d67ff23a70d28ad5d692fc149e55588a1964c8eac4ce91e71a04193c8774",
+    "lib/libzmusic.so.1": "a074d67ff23a70d28ad5d692fc149e55588a1964c8eac4ce91e71a04193c8774",
+    "lib/libzmusiclite.so": "3fc3a426ff29d5b4472e615dc7b856c2d36141b5408cc272684bda0e67bbced4"
+  },
+  "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+  "flashlight_sha256": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+  "archive_difference": {
+    "unchanged_decompressed_members": 720,
+    "changed_members": [
+      "shaders/scene/shadowpuppet_depth.glsl"
+    ],
+    "original_shader_sha256": "261dc08d495cc7a4b761c56b0daf3a9d98ec0494ebc31de82c1fa98699b267a1",
+    "variant_shader_sha256": "fd2901c1627445f29314e7b684c9f5e0460129f0d2b6eb1434a02cbc1081bd8c"
+  },
+  "variants": {
+    "original": {
+      "base_archive_sha256": "89e69d3b4f486616fda67fba5b8f43f6bf59a59feadb863cc76e4c2fa58c13e1",
+      "shader_sha1": "9c28f4ea1d3ee8eb9905cd8f943ff82e43f0d527",
+      "shader_sha256": "261dc08d495cc7a4b761c56b0daf3a9d98ec0494ebc31de82c1fa98699b267a1"
+    },
+    "table": {
+      "base_archive_sha256": "970b325e34969b431fdeb2e45d047c37db908b4db429222d713526423dcb7881",
+      "shader_sha1": "bafaafe2c0df5b8f18d0358c713c38df26568b41",
+      "shader_sha256": "fd2901c1627445f29314e7b684c9f5e0460129f0d2b6eb1434a02cbc1081bd8c"
+    }
+  },
+  "fixture_sha256": "3b1069d0a01c09d6cd6fbc61d792098fe4b369c143b058cb1ab10ba20168363c",
+  "pixels": [],
+  "error": "Unsupported input or native diagnostic error"
+}

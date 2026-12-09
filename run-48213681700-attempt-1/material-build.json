@@ -1,0 +1,4319 @@
+{
+  "DoomII": {
+    "material_profile": "renaissance",
+    "world_bindings": 570,
+    "sprite_bindings": 1167,
+    "unlit_artwork": [
+      {
+        "kind": "flat",
+        "name": "F_RSKY1",
+        "reason": "Sky artwork retains the original unlit material"
+      },
+      {
+        "kind": "flat",
+        "name": "F_RSKY2",
+        "reason": "Sky artwork retains the original unlit material"
+      },
+      {
+        "kind": "flat",
+        "name": "F_RSKY3",
+        "reason": "Sky artwork retains the original unlit material"
+      },
+      {
+        "kind": "flat",
+        "name": "F_SKY1",
+        "reason": "Sky artwork retains the original unlit material"
+      },
+      {
+        "kind": "wall",
+        "name": "SKY1",
+        "reason": "Sky artwork retains the original unlit material"
+      },
+      {
+        "kind": "wall",
+        "name": "SKY2",
+        "reason": "Sky artwork retains the original unlit material"
+      },
+      {
+        "kind": "wall",
+        "name": "SKY3",
+        "reason": "Sky artwork retains the original unlit material"
+      }
+    ],
+    "emissive_profiles": [
+      {
+        "kind": "flat",
+        "name": "CEIL1_2",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 530,
+        "coverage": 0.129395,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL1_3",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 530,
+        "coverage": 0.129395,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT2",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 700,
+        "coverage": 0.170898,
+        "maximum_mask": 119,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "flat",
+        "name": "LAVA1",
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 1582,
+        "coverage": 0.38623,
+        "maximum_mask": 124,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "flat",
+        "name": "LAVA2",
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 1749,
+        "coverage": 0.427002,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "flat",
+        "name": "LAVA3",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 1690,
+        "coverage": 0.412598,
+        "maximum_mask": 146,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "flat",
+        "name": "LAVA4",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 1590,
+        "coverage": 0.388184,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "flat",
+        "name": "TLITE6_1",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 372,
+        "coverage": 0.09082,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "flat",
+        "name": "TLITE6_4",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 372,
+        "coverage": 0.09082,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "flat",
+        "name": "TLITE6_5",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 548,
+        "coverage": 0.133789,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "flat",
+        "name": "TLITE6_6",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          64
+        ],
+        "luminous_pixels": 580,
+        "coverage": 0.141602,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICKLIT",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 154,
+        "coverage": 0.018799,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "COMPSTA1",
+        "profile": "reviewed display window; source colour coverage",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 1328,
+        "coverage": 0.081055,
+        "maximum_mask": 112,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "COMPSTA2",
+        "profile": "reviewed display window; source colour coverage",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 1385,
+        "coverage": 0.084534,
+        "maximum_mask": 112,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "COMPTALL",
+        "profile": "reviewed display window; source colour coverage",
+        "extent": [
+          256,
+          128
+        ],
+        "luminous_pixels": 327,
+        "coverage": 0.009979,
+        "maximum_mask": 111,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "EXITSIGN",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          16
+        ],
+        "luminous_pixels": 242,
+        "coverage": 0.236328,
+        "maximum_mask": 128,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREBLU1",
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 8939,
+        "coverage": 0.545593,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREBLU2",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 12052,
+        "coverage": 0.735596,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "FIRELAV3",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 11491,
+        "coverage": 0.701355,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "FIRELAVA",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 11499,
+        "coverage": 0.701843,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREMAG1",
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 10172,
+        "coverage": 0.62085,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREMAG2",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 9938,
+        "coverage": 0.606567,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREMAG3",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 10344,
+        "coverage": 0.631348,
+        "maximum_mask": 151,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREWALA",
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          128,
+          112
+        ],
+        "luminous_pixels": 12022,
+        "coverage": 0.838588,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREWALB",
+        "profile": "reviewed animation-frame lamp region",
+        "extent": [
+          128,
+          112
+        ],
+        "luminous_pixels": 12062,
+        "coverage": 0.841378,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREWALL",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          128,
+          112
+        ],
+        "luminous_pixels": 12120,
+        "coverage": 0.845424,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "LITE3",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          32,
+          128
+        ],
+        "luminous_pixels": 2304,
+        "coverage": 0.5625,
+        "maximum_mask": 142,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "LITE5",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          16,
+          128
+        ],
+        "luminous_pixels": 960,
+        "coverage": 0.46875,
+        "maximum_mask": 142,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "LITEBLU1",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          8,
+          128
+        ],
+        "luminous_pixels": 144,
+        "coverage": 0.140625,
+        "maximum_mask": 154,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "LITEBLU4",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          16,
+          128
+        ],
+        "luminous_pixels": 1152,
+        "coverage": 0.5625,
+        "maximum_mask": 137,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1BRCOM",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.004517,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1BRIK",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.009033,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1BRN1",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.004517,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1COMM",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          72
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.016059,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1COMP",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 34,
+        "coverage": 0.00415,
+        "maximum_mask": 104,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1DIRT",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.009033,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1EXIT",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          32,
+          72
+        ],
+        "luminous_pixels": 34,
+        "coverage": 0.014757,
+        "maximum_mask": 104,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1GRAY",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 34,
+        "coverage": 0.00415,
+        "maximum_mask": 104,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1MET2",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.009033,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STARG",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.004517,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STON1",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.009033,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STON2",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.004517,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STON6",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 34,
+        "coverage": 0.00415,
+        "maximum_mask": 104,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STONE",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.004517,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STRTN",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 74,
+        "coverage": 0.009033,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BRCOM",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.003174,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BRIK",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.006348,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BRN1",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.003174,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BRN2",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 81,
+        "coverage": 0.009888,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BRNGN",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 81,
+        "coverage": 0.009888,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2COMM",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          72
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.011285,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2COMP",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 132,
+        "coverage": 0.016113,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2DIRT",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.006348,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2EXIT",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          32,
+          72
+        ],
+        "luminous_pixels": 132,
+        "coverage": 0.057292,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2GRAY",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 132,
+        "coverage": 0.016113,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2GRAY1",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 81,
+        "coverage": 0.009888,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2MET2",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.006348,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2METAL",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 81,
+        "coverage": 0.009888,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2MOD1",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 81,
+        "coverage": 0.009888,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STARG",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.003174,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STON1",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.006348,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STON2",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.003174,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STON6",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 132,
+        "coverage": 0.016113,
+        "maximum_mask": 148,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STONE",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          128,
+          128
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.003174,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STRTN",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 52,
+        "coverage": 0.006348,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2TEK",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 81,
+        "coverage": 0.009888,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2VINE",
+        "profile": "paired switch state within source device alpha",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 81,
+        "coverage": 0.009888,
+        "maximum_mask": 147,
+        "light_transport": "self-emission only; room illumination is independent"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKGREN5",
+        "profile": "reviewed source lamp region",
+        "extent": [
+          64,
+          128
+        ],
+        "luminous_pixels": 440,
+        "coverage": 0.053711,
+        "maximum_mask": 190,
+        "light_transport": "self-emission only; room illumination is independent"
+      }
+    ],
+    "relief_profiles": [
+      {
+        "kind": "flat",
+        "name": "CEIL1_1",
+        "profile": "Framed timber ceiling",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL1_2",
+        "profile": "Slotted ceiling lamp",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL1_3",
+        "profile": "Slotted ceiling lamp",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL3_1",
+        "profile": "Ceiling coffers",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL3_2",
+        "profile": "Ceiling coffers",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL3_3",
+        "profile": "Ceiling panels",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL3_4",
+        "profile": "Framed ceiling coffer",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL3_5",
+        "profile": "Ceiling frame tracks",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL3_6",
+        "profile": "Ceiling frame tracks",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL4_1",
+        "profile": "Dark ceiling coating",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL4_2",
+        "profile": "Coated ceiling screen ribs",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL4_3",
+        "profile": "Coated ceiling screen ribs",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL5_1",
+        "profile": "Fine pits in a coated surface",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CEIL5_2",
+        "profile": "Fine pits in a coated surface",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "COMP01",
+        "profile": "Pair of framed plates",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CONS1_1",
+        "profile": "Console panel housings",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CONS1_5",
+        "profile": "Console panel housings",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CONS1_7",
+        "profile": "Console panel housings",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CRATOP1",
+        "profile": "Shallow diagonal crate grain",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "CRATOP2",
+        "profile": "Shallow diagonal crate grain",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "DEM1_1",
+        "profile": "Marble carving and surface structure",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "DEM1_2",
+        "profile": "Marble carving and surface structure",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "DEM1_3",
+        "profile": "Marble carving and surface structure",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "DEM1_4",
+        "profile": "Marble carving and surface structure",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "DEM1_5",
+        "profile": "Weathered marble valleys",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "DEM1_6",
+        "profile": "Weathered marble valleys",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT1",
+        "profile": "Folded diagonal seam with shallow wear",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT10",
+        "profile": "Rock and aggregate relief",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT14",
+        "profile": "Granular blue coating",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT17",
+        "profile": "Framed ceiling lamp",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT18",
+        "profile": "Concrete expansion joint",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT19",
+        "profile": "Fine stipple in concrete",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT1_1",
+        "profile": "Cobblestone banks and mortar joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT1_2",
+        "profile": "Cobblestone banks and mortar joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT1_3",
+        "profile": "Stone grille apertures",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT2",
+        "profile": "Framed ceiling lamp",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT20",
+        "profile": "Square tile grout",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT22",
+        "profile": "Circular hatch rim",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT23",
+        "profile": "Long, shallow brushed-steel grooves",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT3",
+        "profile": "Steel panel seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT4",
+        "profile": "Metal lattice beams",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT5",
+        "profile": "Staggered flagstone joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT5_1",
+        "profile": "Timber grain and worn grooves",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT5_2",
+        "profile": "plank floor",
+        "method": "hand-authored"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT5_3",
+        "profile": "Directional worn grain and grooves",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT5_4",
+        "profile": "Directional worn grain and grooves",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT5_5",
+        "profile": "Aggregate pits and raised fragments",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT5_6",
+        "profile": "Organic folds and cavities",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT5_7",
+        "profile": "Aggregate pits and raised fragments",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT5_8",
+        "profile": "Aggregate pits and raised fragments",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT8",
+        "profile": "Paving block joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLAT9",
+        "profile": "Rounded inset panels",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR0_1",
+        "profile": "Parquet board seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR0_2",
+        "profile": "Parquet board seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR0_3",
+        "profile": "Parquet board seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR0_5",
+        "profile": "Concrete slab joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR0_6",
+        "profile": "Concrete slab joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR0_7",
+        "profile": "Concrete slab joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR1_1",
+        "profile": "Grain in the dyed flooring below the UAC mark",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR1_6",
+        "profile": "Fine grain in red flooring",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR1_7",
+        "profile": "Framed floor lamp",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR3_3",
+        "profile": "Directional worn grain and grooves",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR4_1",
+        "profile": "Vent slots in cast panels",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR4_5",
+        "profile": "Vent slots in cast panels",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR4_6",
+        "profile": "Interlocking paver joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR4_8",
+        "profile": "Chamfered floor plates",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR5_1",
+        "profile": "Chamfered floor plates",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR5_2",
+        "profile": "Chamfered floor plates",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR5_3",
+        "profile": "Chamfered floor plates",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR5_4",
+        "profile": "brick floor",
+        "method": "hand-authored"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR6_1",
+        "profile": "Rock and aggregate relief",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR6_2",
+        "profile": "Rock and aggregate relief",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR7_1",
+        "profile": "Directional worn grain and grooves",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "FLOOR7_2",
+        "profile": "Weathered marble valleys",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "GATE1",
+        "profile": "Gate plate rim",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "GATE2",
+        "profile": "Gate plate rim",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "GATE3",
+        "profile": "Recessed seal inside a cast frame",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "GATE4",
+        "profile": "Gate plate rim",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "GRASS1",
+        "profile": "Low grass clumps and exposed soil",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "GRASS2",
+        "profile": "Low grass clumps and exposed soil",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "GRNLITE1",
+        "profile": "Molded circular ceiling panel rims",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "GRNROCK",
+        "profile": "Irregular mortar and flagstone valleys",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "MFLR8_1",
+        "profile": "Overhead metal frame",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "MFLR8_2",
+        "profile": "Rock and aggregate relief",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "MFLR8_3",
+        "profile": "Rock and aggregate relief",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "MFLR8_4",
+        "profile": "Rock and aggregate relief",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK02",
+        "profile": "Crust plates and exposed cracks",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK03",
+        "profile": "Exposed pits in coarse aggregate",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK04",
+        "profile": "Crust plates and exposed cracks",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK09",
+        "profile": "Compacted gravel ridges and pits",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK10",
+        "profile": "Cobblestone banks and mortar joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK11",
+        "profile": "Irregular mortar and flagstone valleys",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK12",
+        "profile": "Cobblestone banks and mortar joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK13",
+        "profile": "Irregular mortar and flagstone valleys",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK14",
+        "profile": "Large masonry block joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK15",
+        "profile": "Cobblestone banks and mortar joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK16",
+        "profile": "Rock and aggregate relief",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK17",
+        "profile": "Aggregate pits and raised fragments",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK18",
+        "profile": "Aggregate pits and raised fragments",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK19",
+        "profile": "Rock and aggregate relief",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK20",
+        "profile": "Irregular weathering in mossy stone",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "SFLR6_1",
+        "profile": "Organic folds and cavities",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "SFLR6_4",
+        "profile": "Organic folds and cavities",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "SFLR7_1",
+        "profile": "Organic folds and cavities",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "SFLR7_4",
+        "profile": "Organic folds and cavities",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME13",
+        "profile": "Metal floor plate joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME14",
+        "profile": "Riveted floor plate joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME15",
+        "profile": "Riveted floor plate joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME16",
+        "profile": "Riveted floor plate joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "STEP1",
+        "profile": "Recessed metal step grilles",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "STEP2",
+        "profile": "Recessed metal step grilles",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "TLITE6_1",
+        "profile": "Diamond lamp housing",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "TLITE6_4",
+        "profile": "Diamond lamp housing",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "TLITE6_5",
+        "profile": "Four circular lamp bezels",
+        "method": "material profile"
+      },
+      {
+        "kind": "flat",
+        "name": "TLITE6_6",
+        "profile": "Four circular lamp bezels",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ASHWALL2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ASHWALL3",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ASHWALL4",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ASHWALL6",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ASHWALL7",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BIGBRIK1",
+        "profile": "staggered brick faces and recessed mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BIGBRIK2",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BIGBRIK3",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BIGDOOR1",
+        "profile": "stamped steel surround and planar UAC logo",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BIGDOOR2",
+        "profile": "stamped door frame, guide bands and planar warning paint",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BIGDOOR3",
+        "profile": "stamped door frame, guide bands and planar warning paint",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BIGDOOR4",
+        "profile": "stamped door frame, guide bands and planar warning paint",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BIGDOOR5",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BIGDOOR6",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BIGDOOR7",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BLAKWAL1",
+        "profile": "raised perimeter and center rails on flat black inserts",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BLAKWAL2",
+        "profile": "raised perimeter and center rails on flat black inserts",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK1",
+        "profile": "thin brick courses",
+        "method": "hand-authored"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK10",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK11",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK12",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK2",
+        "profile": "weathered mineral clusters and worn joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK3",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK4",
+        "profile": "fractured masonry",
+        "method": "hand-authored"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK5",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK6",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK7",
+        "profile": "brick and mortar",
+        "method": "hand-authored"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK8",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICK9",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRICKLIT",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRNPOIS",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRONZE1",
+        "profile": "crowned bronze plates and stamped ribs",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRONZE2",
+        "profile": "crowned bronze plates and stamped ribs",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRONZE3",
+        "profile": "crowned bronze plates and stamped ribs",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRONZE4",
+        "profile": "crowned bronze plates and stamped ribs",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BROVINE2",
+        "profile": "relief from the original vine patch silhouette",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BROWN1",
+        "profile": "pressed wall panels and folded horizontal trim",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BROWN144",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BROWN96",
+        "profile": "folded brown wall faces and raised brackets",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BROWNGRN",
+        "profile": "folded brown wall faces and raised brackets",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BROWNHUG",
+        "profile": "weathered mineral clusters and worn joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BROWNPIP",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BRWINDOW",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BSTONE1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BSTONE2",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "BSTONE3",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CEMENT1",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CEMENT2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CEMENT3",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CEMENT4",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CEMENT5",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CEMENT6",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CEMENT7",
+        "profile": "concrete blocks",
+        "method": "hand-authored"
+      },
+      {
+        "kind": "wall",
+        "name": "CEMENT8",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CEMENT9",
+        "profile": "staggered cement block faces and recessed mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "COMPBLUE",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "COMPSPAN",
+        "profile": "authored panel joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "COMPSTA1",
+        "profile": "beveled equipment housings with planar displays",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "COMPSTA2",
+        "profile": "beveled equipment housings with planar displays",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "COMPTALL",
+        "profile": "authored computer housings and vents",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "COMPWERD",
+        "profile": "separate equipment plates, recessed housings and level display faces",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CRACKLE2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CRACKLE4",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CRATE1",
+        "profile": "authored crate frames",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CRATE2",
+        "profile": "authored crate frames",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CRATE3",
+        "profile": "authored crate frames",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CRATELIT",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CRATINY",
+        "profile": "authored small crate joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "CRATWIDE",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "DOOR1",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "DOOR3",
+        "profile": "straight door folds and separate inset latch",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "DOORBLU",
+        "profile": "recessed key indicator lenses in repeatable metal frames",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "DOORBLU2",
+        "profile": "sculpted skull key indicators and separate metal rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "DOORRED",
+        "profile": "recessed key indicator lenses in repeatable metal frames",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "DOORRED2",
+        "profile": "sculpted skull key indicators and separate metal rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "DOORSTOP",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "DOORTRAK",
+        "profile": "straight pressed channels in dry guide rail",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "DOORYEL",
+        "profile": "recessed key indicator lenses in repeatable metal frames",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "DOORYEL2",
+        "profile": "sculpted skull key indicators and separate metal rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "EXITDOOR",
+        "profile": "rounded exit-door cables and inset indicators",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "EXITSIGN",
+        "profile": "beveled exit-sign casing and flat lettering",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "EXITSTON",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GRAY1",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GRAY2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GRAY4",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GRAY5",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GRAY7",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GRAYBIG",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GRAYPOIS",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GRAYTALL",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GRAYVINE",
+        "profile": "raised vine overlay on stone backing",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GSTFONT1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GSTFONT2",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GSTFONT3",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GSTGARG",
+        "profile": "authored raised face and recessed features",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GSTLION",
+        "profile": "authored raised face and recessed features",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GSTONE1",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GSTONE2",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GSTSATYR",
+        "profile": "authored raised face and recessed features",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GSTVINE1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "GSTVINE2",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ICKWALL1",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ICKWALL2",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ICKWALL3",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ICKWALL4",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ICKWALL5",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ICKWALL7",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "LITE3",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "LITE5",
+        "profile": "repeated lamp bezels and level lenses",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "LITEBLU1",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "LITEBLU4",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MARBFAC2",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MARBFAC3",
+        "profile": "carved stone",
+        "method": "hand-authored"
+      },
+      {
+        "kind": "wall",
+        "name": "MARBFAC4",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MARBFACE",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MARBGRAY",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MARBLE1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MARBLE2",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MARBLE3",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MARBLOD1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "METAL",
+        "profile": "authored panel joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "METAL1",
+        "profile": "authored hexagonal plate joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "METAL2",
+        "profile": "metal panel control",
+        "method": "hand-authored"
+      },
+      {
+        "kind": "wall",
+        "name": "METAL3",
+        "profile": "formed service panels with separate electrical fittings",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "METAL4",
+        "profile": "formed service panels with separate electrical fittings",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "METAL5",
+        "profile": "authored panel joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "METAL6",
+        "profile": "authored metal joints and light frame",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "METAL7",
+        "profile": "authored metal joints and light frame",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MODWALL1",
+        "profile": "authored modular wall rails and bays",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MODWALL2",
+        "profile": "authored modular wall rails and bays",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MODWALL3",
+        "profile": "authored modular wall rails and bays",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "MODWALL4",
+        "profile": "authored modular wall rails and bays",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "NUKEPOIS",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANBLACK",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANBLUE",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANBOOK",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANBORD1",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANBORD2",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANCASE1",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANCASE2",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANEL1",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANEL2",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANEL3",
+        "profile": "authored beveled wood frames and insets",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANEL4",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANEL5",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANEL6",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANEL7",
+        "profile": "authored beveled wood frames and insets",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANEL8",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANEL9",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PANRED",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PIPE1",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PIPE2",
+        "profile": "rounded pipe runs, raised collars and recessed faceplates",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PIPE4",
+        "profile": "rounded pipe runs, raised collars and recessed faceplates",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PIPE6",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PIPES",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PIPEWAL1",
+        "profile": "rounded pipe banks and independently formed controls",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PIPEWAL2",
+        "profile": "rounded pipe banks and independently formed controls",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "PLAT1",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "REDWALL",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ROCK1",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ROCK2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ROCK3",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ROCK4",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ROCK5",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ROCKRED1",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ROCKRED2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ROCKRED3",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SHAWN1",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SHAWN2",
+        "profile": "brushed metal grain independent of baked lighting",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SHAWN3",
+        "profile": "pressed perimeter and center joins around planar logos",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SILVER1",
+        "profile": "brushed metal grain independent of baked lighting",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SILVER2",
+        "profile": "authored recessed light housings",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SILVER3",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKIN2",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKINCUT",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKINFACE",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKINLOW",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKINMET1",
+        "profile": "authored metal braces and recessed skin panels",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKINMET2",
+        "profile": "authored metal braces and recessed skin panels",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKINSCAB",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKINSYMB",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKSNAKE1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKSNAKE2",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKSPINE1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SKSPINE2",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SK_LEFT",
+        "profile": "shallow seams and formed surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SK_RIGHT",
+        "profile": "shallow seams and formed surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SLADPOIS",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SLADSKUL",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SLADWALL",
+        "profile": "authored panel joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SLOPPY1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SLOPPY2",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SPACEW2",
+        "profile": "beveled equipment housings with planar displays",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SPACEW3",
+        "profile": "separate equipment plates, recessed housings and level display faces",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SPACEW4",
+        "profile": "beveled plate joins and recessed fasteners",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SPCDOOR1",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SPCDOOR2",
+        "profile": "stamped door hardware and inset lens",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SPCDOOR3",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SPCDOOR4",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SP_DUDE1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SP_DUDE2",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SP_DUDE4",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SP_DUDE5",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SP_DUDE7",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SP_DUDE8",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SP_FACE1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SP_FACE2",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SP_HOT1",
+        "profile": "original red masonry courses and staggered mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SP_ROCK1",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STARBR2",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STARG1",
+        "profile": "pressed wall panels and raised divider strips",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STARG2",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STARG3",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STARGR1",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STARGR2",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STARTAN2",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STARTAN3",
+        "profile": "pressed wall panels and raised divider strips",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STEP1",
+        "profile": "formed riser trim and recessed fittings",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STEP2",
+        "profile": "source-aligned step nose and riser bevel",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STEP3",
+        "profile": "source-aligned step nose and riser bevel",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STEP4",
+        "profile": "formed riser trim and recessed fittings",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STEP5",
+        "profile": "formed riser trim and recessed fittings",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STEP6",
+        "profile": "source-aligned step nose and riser bevel",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STEPLAD1",
+        "profile": "formed riser trim and recessed fittings",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STEPTOP",
+        "profile": "source-aligned step nose and riser bevel",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STONE",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STONE2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STONE3",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STONE4",
+        "profile": "traced stone fractures and damaged joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STONE5",
+        "profile": "traced stone fractures and damaged joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STONE6",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STONE7",
+        "profile": "traced fractures and deep pits in the exposed stone",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STUCCO",
+        "profile": "weathered mineral clusters and worn joints",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STUCCO1",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STUCCO2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "STUCCO3",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SUPPORT2",
+        "profile": "straight reinforcement ribs and mounting slots",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SUPPORT3",
+        "profile": "perforated steel reinforcement rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1BLUE",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1BRCOM",
+        "profile": "independent switch face on the original brown wall trim",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1BRIK",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1BRN1",
+        "profile": "independent switch face on the original brown wall trim",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1BRN2",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1BRNGN",
+        "profile": "independent switch face on the original brown wall trim",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1BROWN",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1CMT",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1COMM",
+        "profile": "independent switch housing on brushed metal backing",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1COMP",
+        "profile": "separate equipment plates, recessed housings and level display faces",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1DIRT",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1EXIT",
+        "profile": "independent switch housing on brushed metal backing",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1GARG",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1GRAY",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1GRAY1",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1GSTON",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1HOT",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1LION",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1MARB",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1MET2",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1METAL",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1MOD1",
+        "profile": "switch plate on modular rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1PANEL",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1PIPE",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1ROCK",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1SATYR",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1SKIN",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1SKULL",
+        "profile": "authored raised skull and recessed sockets",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1SLAD",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STARG",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STON1",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STON2",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STON6",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STONE",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1STRTN",
+        "profile": "independent switch housing on stamped wall panels",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1TEK",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1VINE",
+        "profile": "raised vine overlay on stone backing",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1WDMET",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1WOOD",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW1ZIM",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BLUE",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BRCOM",
+        "profile": "independent switch face on the original brown wall trim",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BRIK",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BRN1",
+        "profile": "independent switch face on the original brown wall trim",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BRN2",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BRNGN",
+        "profile": "independent switch face on the original brown wall trim",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2BROWN",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2CMT",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2COMM",
+        "profile": "independent switch housing on brushed metal backing",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2COMP",
+        "profile": "separate equipment plates, recessed housings and level display faces",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2DIRT",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2EXIT",
+        "profile": "independent switch housing on brushed metal backing",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2GARG",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2GRAY",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2GRAY1",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2GSTON",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2HOT",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2LION",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2MARB",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2MET2",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2METAL",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2MOD1",
+        "profile": "switch plate on modular rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2PANEL",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2PIPE",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2ROCK",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2SATYR",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2SKIN",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2SKULL",
+        "profile": "authored raised skull and recessed sockets",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2SLAD",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STARG",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STON1",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STON2",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STON6",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STONE",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2STRTN",
+        "profile": "independent switch housing on stamped wall panels",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2TEK",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2VINE",
+        "profile": "raised vine overlay on stone backing",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2WDMET",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2WOOD",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "SW2ZIM",
+        "profile": "switch plate and backing seams",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TANROCK2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TANROCK3",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TANROCK4",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TANROCK5",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TANROCK7",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TANROCK8",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKBRON1",
+        "profile": "shallow coherent seams in painted machinery",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKBRON2",
+        "profile": "shallow coherent seams in painted machinery",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKGREN1",
+        "profile": "painted steel trays, folded seams and planar lamp glass",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKGREN2",
+        "profile": "painted steel trays, folded seams and planar lamp glass",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKGREN3",
+        "profile": "painted steel trays, folded seams and planar lamp glass",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKGREN4",
+        "profile": "painted steel trays, folded seams and planar lamp glass",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKGREN5",
+        "profile": "painted steel trays, folded seams and planar lamp glass",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKLITE",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKLITE2",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKWALL1",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKWALL4",
+        "profile": "raised conduit and inset circuit housings",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "TEKWALL6",
+        "profile": "raised conduit and inset circuit housings",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOOD1",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOOD10",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOOD12",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOOD3",
+        "profile": "authored beveled wood frames and insets",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOOD4",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOOD5",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOOD6",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOOD7",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOOD8",
+        "profile": "split planks",
+        "method": "hand-authored"
+      },
+      {
+        "kind": "wall",
+        "name": "WOOD9",
+        "profile": "split planks",
+        "method": "hand-authored"
+      },
+      {
+        "kind": "wall",
+        "name": "WOODGARG",
+        "profile": "authored raised face and recessed features",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOODMET1",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOODMET2",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOODMET3",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOODMET4",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "WOODVERT",
+        "profile": "board joints and crossbars",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZDOORB1",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZDOORF1",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZELDOOR",
+        "profile": "shallow coherent seams in painted machinery",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZIMMER1",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZIMMER2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZIMMER3",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZIMMER4",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZIMMER5",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZIMMER7",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZIMMER8",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF1",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF10",
+        "profile": "masonry courses and mortar",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF11",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF12",
+        "profile": "shallow seams and formed surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF13",
+        "profile": "shallow seams and formed surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF2",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF5",
+        "profile": "shallow seams and formed surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF9",
+        "profile": "mineral blocks and surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZZFACE1",
+        "profile": "shallow seams and formed surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZZFACE2",
+        "profile": "shallow seams and formed surface contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZZFACE4",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZZFACE5",
+        "profile": "rounded carved or organic contours",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZZFACE6",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZZFACE7",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZZFACE8",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZZFACE9",
+        "profile": "fitted panels, channels and rails",
+        "method": "material profile"
+      }
+    ],
+    "relief_fallbacks": [
+      {
+        "kind": "flat",
+        "name": "BLOOD1",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "BLOOD2",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "BLOOD3",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "FWATER1",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "FWATER2",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "FWATER3",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "FWATER4",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "F_RSKY1",
+        "reason": "Sky flat"
+      },
+      {
+        "kind": "flat",
+        "name": "F_RSKY2",
+        "reason": "Sky flat"
+      },
+      {
+        "kind": "flat",
+        "name": "F_RSKY3",
+        "reason": "Sky flat"
+      },
+      {
+        "kind": "flat",
+        "name": "F_SKY1",
+        "reason": "Sky flat"
+      },
+      {
+        "kind": "flat",
+        "name": "LAVA1",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "LAVA2",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "LAVA3",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "LAVA4",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "NUKAGE1",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "NUKAGE2",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "NUKAGE3",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK01",
+        "reason": "Animated molten crust without a stable authored height"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK05",
+        "reason": "Animated molten crust without a stable authored height"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK06",
+        "reason": "Animated molten crust without a stable authored height"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK07",
+        "reason": "Animated molten crust without a stable authored height"
+      },
+      {
+        "kind": "flat",
+        "name": "RROCK08",
+        "reason": "Animated molten crust without a stable authored height"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME01",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME02",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME03",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME04",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME05",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME06",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME07",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME08",
+        "reason": "Liquid surface"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME09",
+        "reason": "Animated molten crust without a stable authored height"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME10",
+        "reason": "Animated molten crust without a stable authored height"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME11",
+        "reason": "Animated molten crust without a stable authored height"
+      },
+      {
+        "kind": "flat",
+        "name": "SLIME12",
+        "reason": "Animated molten crust without a stable authored height"
+      },
+      {
+        "kind": "wall",
+        "name": "AASHITTY",
+        "reason": "IWAD placeholder"
+      },
+      {
+        "kind": "wall",
+        "name": "BFALL1",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "BFALL2",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "BFALL3",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "BFALL4",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "BLODRIP1",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "BLODRIP2",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "BLODRIP3",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "BLODRIP4",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "BRNSMAL1",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "BRNSMAL2",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "BRNSMALC",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "BRNSMALL",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "BRNSMALR",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "DBRAIN1",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "DBRAIN2",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "DBRAIN3",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "DBRAIN4",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREBLU1",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREBLU2",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIRELAV2",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIRELAV3",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIRELAVA",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREMAG1",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREMAG2",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREMAG3",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREWALA",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREWALB",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "FIREWALL",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "MIDBARS1",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "MIDBARS3",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "MIDBRN1",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "MIDBRONZ",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "MIDGRATE",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "MIDSPACE",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "NUKE24",
+        "reason": "no confident structural features"
+      },
+      {
+        "kind": "wall",
+        "name": "NUKEDGE1",
+        "reason": "no confident structural features"
+      },
+      {
+        "kind": "wall",
+        "name": "SFALL1",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "SFALL2",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "SFALL3",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "SFALL4",
+        "reason": "animated liquid, flame or flesh imagery"
+      },
+      {
+        "kind": "wall",
+        "name": "SKINEDGE",
+        "reason": "masked wall silhouette"
+      },
+      {
+        "kind": "wall",
+        "name": "SKY1",
+        "reason": "sky image"
+      },
+      {
+        "kind": "wall",
+        "name": "SKY2",
+        "reason": "sky image"
+      },
+      {
+        "kind": "wall",
+        "name": "SKY3",
+        "reason": "sky image"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF3",
+        "reason": "printed sign or mural"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF4",
+        "reason": "printed sign or mural"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF6",
+        "reason": "printed sign or mural"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZWOLF7",
+        "reason": "printed sign or mural"
+      },
+      {
+        "kind": "wall",
+        "name": "ZZZFACE3",
+        "reason": "masked wall silhouette"
+      }
+    ],
+    "sprite_relief_bindings": 1253,
+    "sprite_relief_fallbacks": 128
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "status": "PASS_COMPILER_INSPECTION_ONLY",
+  "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "cache_sha256": "3387d2bcda018aceb503221a077de4b2ac9e18000a454ad0bb59a1287e5343a9",
+  "observation_sha256": "b06022c8278172640980f52542f672706dbdd79149283836e187952eaf16f5ca",
+  "production_shader": "shaders/scene/shadowpuppet_depth.glsl",
+  "production_shader_sha1": "9c28f4ea1d3ee8eb9905cd8f943ff82e43f0d527",
+  "cache_entries": 30,
+  "entries_including_helper": 2,
+  "modules_with_compiled_helper": 2,
+  "modules": [
+    {
+      "cache_key": "4-1ea2f22260a1469e79f9e3889e4e441a6a6dc396-3044",
+      "spirv_bytes": 184100,
+      "spirv_sha256": "6506ac0ca299e1137b184fe06248cbc7046de135b5e11f38a2d1b700842e687c",
+      "functions": {
+        "PuppetNearestDepth": {
+          "transcendentals": {
+            "Sin": 0,
+            "Cos": 0,
+            "Sqrt": 0
+          },
+          "loop_merges": 0,
+          "image_gathers": 1,
+          "image_fetches": 0,
+          "helper_call_sites": {
+            "ShadowPuppetDepthVisibility": 0,
+            "PuppetNearestDepth": 0,
+            "PuppetDiskVisibility": 0
+          }
+        },
+        "PuppetDiskVisibility": {
+          "transcendentals": {
+            "Sin": 0,
+            "Cos": 0,
+            "Sqrt": 0
+          },
+          "loop_merges": 0,
+          "image_gathers": 1,
+          "image_fetches": 0,
+          "helper_call_sites": {
+            "ShadowPuppetDepthVisibility": 0,
+            "PuppetNearestDepth": 0,
+            "PuppetDiskVisibility": 0
+          }
+        },
+        "ShadowPuppetDepthVisibility": {
+          "transcendentals": {
+            "Sin": 1,
+            "Cos": 1,
+            "Sqrt": 1
+          },
+          "loop_merges": 2,
+          "image_gathers": 0,
+          "image_fetches": 1,
+          "helper_call_sites": {
+            "ShadowPuppetDepthVisibility": 0,
+            "PuppetNearestDepth": 2,
+            "PuppetDiskVisibility": 3
+          }
+        }
+      }
+    },
+    {
+      "cache_key": "4-deb944c6d317018a5b5631ed3b900a9aa8aef889-3044",
+      "spirv_bytes": 184288,
+      "spirv_sha256": "f218f9cd74046fb81356cbdeefa622a73c8b81ca2a85e32fab3f10531294f376",
+      "functions": {
+        "PuppetNearestDepth": {
+          "transcendentals": {
+            "Sin": 0,
+            "Cos": 0,
+            "Sqrt": 0
+          },
+          "loop_merges": 0,
+          "image_gathers": 1,
+          "image_fetches": 0,
+          "helper_call_sites": {
+            "ShadowPuppetDepthVisibility": 0,
+            "PuppetNearestDepth": 0,
+            "PuppetDiskVisibility": 0
+          }
+        },
+        "PuppetDiskVisibility": {
+          "transcendentals": {
+            "Sin": 0,
+            "Cos": 0,
+            "Sqrt": 0
+          },
+          "loop_merges": 0,
+          "image_gathers": 1,
+          "image_fetches": 0,
+          "helper_call_sites": {
+            "ShadowPuppetDepthVisibility": 0,
+            "PuppetNearestDepth": 0,
+            "PuppetDiskVisibility": 0
+          }
+        },
+        "ShadowPuppetDepthVisibility": {
+          "transcendentals": {
+            "Sin": 1,
+            "Cos": 1,
+            "Sqrt": 1
+          },
+          "loop_merges": 2,
+          "image_gathers": 0,
+          "image_fetches": 1,
+          "helper_call_sites": {
+            "ShadowPuppetDepthVisibility": 0,
+            "PuppetNearestDepth": 2,
+            "PuppetDiskVisibility": 3
+          }
+        }
+      }
+    }
+  ],
+  "count_scope": "Static instructions/call sites inside named functions in production bundled-compiler SPIR-V",
+  "limits": [
+    "SPIR-V instructions may be transformed by the final device driver",
+    "Static operation counts are not frame-time or physical-GPU performance measurements",
+    "Compiled function presence alone does not prove every branch executed"
+  ]
+}

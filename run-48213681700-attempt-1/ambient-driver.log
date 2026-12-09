@@ -1,0 +1,19 @@
+entryway-ambient-035 INCOMPLETE: Ordinary pause did not hold the level clock while native game tics advanced
+entryway-ambient-050 INCOMPLETE: Ordinary pause did not hold the level clock while native game tics advanced
+entryway-ambient-065 INCOMPLETE: Ordinary pause did not hold the level clock while native game tics advanced
+underhalls-ambient-035 INCOMPLETE: Ordinary pause did not hold the level clock while native game tics advanced
+underhalls-ambient-050 INCOMPLETE: Ordinary pause did not hold the level clock while native game tics advanced
+underhalls-ambient-065 INCOMPLETE: Ordinary pause did not hold the level clock while native game tics advanced
+factory-ambient-035 INCOMPLETE: Ordinary pause did not hold the level clock while native game tics advanced
+factory-ambient-050 INCOMPLETE: Ordinary pause did not hold the level clock while native game tics advanced
+factory-ambient-065 INCOMPLETE: Ordinary pause did not hold the level clock while native game tics advanced
+Traceback (most recent call last):
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_material_ambient.py", line 244, in <module>
+    main()
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_material_ambient.py", line 240, in main
+    run(parser.parse_args())
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_material_ambient.py", line 232, in run
+    require(not report["failures"], "Ambient comparison is incomplete; retained report lists every failure")
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_renaissance.py", line 38, in require
+    raise RuntimeError(message)
+RuntimeError: Ambient comparison is incomplete; retained report lists every failure

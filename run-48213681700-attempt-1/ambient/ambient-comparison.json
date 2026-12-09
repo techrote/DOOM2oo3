@@ -1,0 +1,79 @@
+{
+  "schema": "doom2oo3-ambient-comparison/v2",
+  "status": "INCOMPLETE",
+  "started_utc": "2026-12-09T02:42:24.378589+00:00",
+  "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "software_driver": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398"
+  },
+  "inputs": {
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "0b97868019fe4b3960b3d101e66d9ada29a38c44f4fda97ce8fd7f90d66863ff",
+    "DoomII-SpritePBR.pk3": "3afdf8ac75c814275bc5b98e33249390299bfb7a4232b85e6b05fa0440347f16",
+    "DoomII-Emitter-Lighting.pk3": "9a91c18eb9e0cf0444a16dc8e86d69e82f857b4e3c782a977122e72035471610",
+    "engine_sha256": "19c275c99cb4766fc369de7ff628f79bf05e00fe8112a434153ed5b739164579",
+    "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab"
+  },
+  "ambient_values": [
+    0.35,
+    0.5,
+    0.65
+  ],
+  "cases": {},
+  "scenes": {},
+  "failures": [
+    {
+      "case": "entryway-ambient-035",
+      "error": "Ordinary pause did not hold the level clock while native game tics advanced"
+    },
+    {
+      "case": "entryway-ambient-050",
+      "error": "Ordinary pause did not hold the level clock while native game tics advanced"
+    },
+    {
+      "case": "entryway-ambient-065",
+      "error": "Ordinary pause did not hold the level clock while native game tics advanced"
+    },
+    {
+      "scene": "entryway",
+      "error": "Incomplete three-way ambient comparison"
+    },
+    {
+      "case": "underhalls-ambient-035",
+      "error": "Ordinary pause did not hold the level clock while native game tics advanced"
+    },
+    {
+      "case": "underhalls-ambient-050",
+      "error": "Ordinary pause did not hold the level clock while native game tics advanced"
+    },
+    {
+      "case": "underhalls-ambient-065",
+      "error": "Ordinary pause did not hold the level clock while native game tics advanced"
+    },
+    {
+      "scene": "underhalls",
+      "error": "Incomplete three-way ambient comparison"
+    },
+    {
+      "case": "factory-ambient-035",
+      "error": "Ordinary pause did not hold the level clock while native game tics advanced"
+    },
+    {
+      "case": "factory-ambient-050",
+      "error": "Ordinary pause did not hold the level clock while native game tics advanced"
+    },
+    {
+      "case": "factory-ambient-065",
+      "error": "Ordinary pause did not hold the level clock while native game tics advanced"
+    },
+    {
+      "scene": "factory",
+      "error": "Incomplete three-way ambient comparison"
+    }
+  ],
+  "physical_gpu_acceptance": false,
+  "scope": "Ten bounded native stills, each verified by two ordinary paused-clock frames: three ambient choices on three original maps and one matched Factory sky reference. No appearance acceptance or renderer performance measurement.",
+  "completed_utc": "2026-12-09T02:44:17.079371+00:00"
+}

@@ -1,0 +1,51 @@
+{
+  "phases": [
+    {
+      "strength": 1,
+      "master_enabled": true,
+      "frames": 23
+    },
+    {
+      "strength": 0,
+      "master_enabled": true,
+      "frames": 23
+    },
+    {
+      "strength": 1,
+      "master_enabled": true,
+      "frames": 22
+    },
+    {
+      "strength": 0,
+      "master_enabled": false,
+      "frames": 23
+    },
+    {
+      "strength": 1,
+      "master_enabled": true,
+      "frames": 37
+    }
+  ],
+  "off_vs_default": {
+    "changed_pixels": 10760,
+    "pixels_over_2": 7715,
+    "maximum_channel_delta": 77
+  },
+  "restore_vs_default": {
+    "changed_pixels": 0,
+    "pixels_over_2": 0,
+    "maximum_channel_delta": 0
+  },
+  "master_off_vs_default": {
+    "changed_pixels": 10760,
+    "pixels_over_2": 7715,
+    "maximum_channel_delta": 77
+  },
+  "master_restore_vs_default": {
+    "changed_pixels": 0,
+    "pixels_over_2": 0,
+    "maximum_channel_delta": 0
+  },
+  "unrelated_floor_changed_pixels": 0,
+  "master_vs_selected_off_changed_pixels": 0
+}

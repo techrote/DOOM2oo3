@@ -1,0 +1,24 @@
+{
+  "schema": "doom2oo3-resource-lifecycle/v1",
+  "status": "FAIL",
+  "source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "physical_gpu_acceptance": false,
+  "performance_samples": false,
+  "scope": "Ordinary filter 0/6/0, Off/Stencil/Depth and 640x480/800x600/640x480, static source-derived PBR wall",
+  "synchronization_validation_requested": true,
+  "inputs": {
+    "doom2.wad": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "vkdoom": "19c275c99cb4766fc369de7ff628f79bf05e00fe8112a434153ed5b739164579",
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "0b97868019fe4b3960b3d101e66d9ada29a38c44f4fda97ce8fd7f90d66863ff"
+  },
+  "software_preflight": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "icd_sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398",
+    "threads": "2"
+  },
+  "fixture_sha256": "e704029cfa88c22b163d3e06241fbd61a7e299f96cc49eac229188cfcf383969",
+  "console_commands": "echo D2R_PHASE initial; wait 48; gl_texture_filter 6; echo D2R_PHASE filtered; wait 6; gl_texture_filter 0; echo D2R_PHASE filter-restored; wait 6; gl_shadow_puppets 1; echo D2R_PHASE stencil; wait 6; gl_shadow_puppets 2; echo D2R_PHASE depth; wait 6; vid_setsize 800 600; echo D2R_PHASE resized; wait 6; vid_setsize 640 480; echo D2R_PHASE size-restored; wait 6; gl_shadow_puppets 1; echo D2R_PHASE stencil-restored; wait 6; gl_shadow_puppets 0; echo D2R_PHASE off-restored\n",
+  "error": "run_native() got an unexpected keyword argument 'screen_size'"
+}

@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_resource_lifecycle.py", line 328, in <module>
+    main()
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_resource_lifecycle.py", line 313, in main
+    report["process"] = run_native(command, args.out, environment, screen_size=(1024, 768))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: run_native() got an unexpected keyword argument 'screen_size'

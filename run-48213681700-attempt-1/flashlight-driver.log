@@ -1,0 +1,51 @@
+Captured narrow-off on CPU Vulkan
+Captured narrow-legacy on CPU Vulkan
+Captured narrow-stencil on CPU Vulkan
+Captured narrow-depth on CPU Vulkan
+Captured wide-legacy on CPU Vulkan
+Captured wide-on on CPU Vulkan
+Captured door-legacy on CPU Vulkan
+Captured door-on on CPU Vulkan
+Captured beam-off on CPU Vulkan
+Captured beam-off-depth on CPU Vulkan
+{
+  "status": "PASS",
+  "motion": {
+    "frames_with_presented_pose": 32,
+    "max_position_error": 6.8980742077779305e-06,
+    "max_direction_error": 3.4491578543162835e-07,
+    "max_up_error": 3.4482782012744355e-07,
+    "distinct_camera_poses": 32,
+    "distinct_actor_light_query_centers": 26,
+    "actor_light_query_space": "simulation center sampled during each completed rendered frame",
+    "frames_with_actor_light_query": 32,
+    "distinct_actor_tick_poses": 26,
+    "distinct_submitted_caster_centers": 32,
+    "max_submitted_caster_center_error": 6.329393654173259e-06,
+    "max_light_relative_card_basis_error": 4.164663691565017e-08,
+    "game_tics_with_multiple_submitted_caster_centers": 6,
+    "game_tics_with_multiple_presented_poses": 6,
+    "between_tic_coverage": "PASS",
+    "preview": "motion/motion-preview.gif",
+    "preview_frame_duration_ms": 100,
+    "preview_is_realtime": false
+  },
+  "steep": {
+    "frames_with_presented_pose": 48,
+    "max_position_error": 4.271596608800154e-06,
+    "max_direction_error": 2.1390335069697344e-07,
+    "max_up_error": 2.1390335069697344e-07,
+    "status": "PASS",
+    "scope": "48 capped native frames across the former 78.52-degree axis switch; no subtic cadence claim",
+    "old_axis_threshold_degrees": 78.52165904546642,
+    "threshold_crossings": 3,
+    "frames_with_accepted_projection": 48,
+    "min_adjacent_native_up_dot": 0.9997158665695032,
+    "retained_donor_min_adjacent_up_dot": -0.9997159650767379,
+    "max_projection_up_error": 3.7271659817706605e-06,
+    "max_projection_right_error": 6.123233995736767e-17,
+    "max_projection_forward_error": 3.726702734361891e-06,
+    "max_projection_origin_error": 2.3102443386583206e-05,
+    "receiver_shadow_observed_below_and_above_threshold": true
+  }
+}
