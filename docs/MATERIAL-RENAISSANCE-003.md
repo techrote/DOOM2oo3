@@ -153,7 +153,11 @@ The oracle requires a clean build of the requested commit,
 a CPU Vulkan device, submitted emission factors, a fixed camera, no active lights, a visible bounded
 OFF difference, unchanged unrelated floor pixels and exact default/restored
 image equality. All frame PNGs, renderer observations, command lines, logs and
-input hashes are retained, including failures. The generated comparison sheet
+input hashes are retained, including failures. Nearest albedo sampling is set
+in the fresh INI before Vulkan sampler creation and verified against each
+submitted source/control albedo sampler; a requested CVAR value alone is not
+accepted as evidence. Explicit auxiliary-layer filters remain unchanged.
+The generated comparison sheet
 is a fixture qualification, not a substitute for original-map gameplay.
 
 The retained `193173d` attempt completed four default and 128 sequence frames,

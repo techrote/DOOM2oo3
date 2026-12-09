@@ -10,10 +10,27 @@ from zipfile import ZipFile
 
 from PIL import Image
 
-from capture_material_emission import SIZE, compare, prepare, software_driver, validate_build
+from capture_material_emission import (CONTROL, MATERIAL, SIZE, compare, prepare, software_driver,
+                                       validate_albedo_sampling, validate_build)
 
 
 class EmissionCaptureTests(unittest.TestCase):
+    def test_actual_albedo_sampler_must_match_nearest_request(self):
+        sampler = {"available": True, "min_filter": 0, "mag_filter": 0,
+                   "mipmap_mode": 0, "max_lod": 0.25, "anisotropy": False}
+        material = {"layers": [{"semantic": "albedo", "sampler": sampler},
+                               {"semantic": "normal", "sampler": {"min_filter": 1, "mag_filter": 1}}]}
+        submitted = {MATERIAL: [deepcopy(material)], CONTROL: [deepcopy(material)]}
+        self.assertEqual(validate_albedo_sampling(submitted), 2)
+        # A requested CVAR value alone does not establish the selected sampler.
+        # Preserve explicit smooth auxiliary layers while rejecting stale albedo.
+        for key, value in (("min_filter", 1), ("mag_filter", 1), ("mipmap_mode", 1),
+                           ("max_lod", 100), ("anisotropy", True), ("available", False)):
+            candidate = deepcopy(submitted)
+            candidate[MATERIAL][0]["layers"][0]["sampler"][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(RuntimeError, "nearest sampler"):
+                validate_albedo_sampling(candidate)
+
     def example(self, root, *, off_changes=True, restored_matches=True, floor_changes=False):
         default = root / "default"
         sequence = root / "sequence"
