@@ -461,6 +461,26 @@ jobs:
           mkdir -p build/evidence-focused
           if test -f build/capture-addons/material-build.json; then cp build/capture-addons/material-build.json build/evidence-focused/; fi
           if test -f build/runtime/vkdoom-crash.log; then cp build/runtime/vkdoom-crash.log build/evidence-focused/runtime-last-crash.log; fi
+      - name: Compare an experimental aperture table without changing production shaders
+        id: aperture
+        if: always() && steps.flashlight.outcome == 'success' && steps.validation.outcome == 'success' && steps.lifecycle.outcome == 'success'
+        continue-on-error: true
+        run: |
+          doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
+          test -n "$doom_lvp_icd"
+          test "$(printf '%s\n' "$doom_lvp_icd" | wc -l)" -eq 1
+          export VK_DRIVER_FILES="$doom_lvp_icd"
+          export LP_NUM_THREADS=2
+          xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' timeout --kill-after=10s 360s \
+            /usr/bin/python3 tools/doom2_showcase/capture_aperture_experiment.py \
+            --engine build/runtime/vkdoom --iwad build/input/doom2.wad --addons build/capture-addons \
+            --out build/evidence-focused/aperture --work build/aperture-work \
+            --shader wadsrc/static/shaders/scene/shadowpuppet_depth.glsl --source-sha "$SOURCE_SHA" \
+            > build/evidence-focused/aperture-driver.log 2>&1
+      - name: Label the non-shipping aperture experiment outcome
+        if: always()
+        run: |
+          printf 'Aperture resource experiment: %s. Production GLSL is unchanged; this result does not grant physical acceptance or establish GPU speedup.\n' '${{ steps.aperture.outcome }}' >> "$GITHUB_STEP_SUMMARY"
       - name: Retain all successful and adverse focused evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -472,6 +492,7 @@ jobs:
             build/evidence-focused/**/*.json
             build/evidence-focused/**/*.log
             build/evidence-focused/validation/application-cache/shadercache.zdsc
+            build/evidence-focused/aperture/**/shadercache.zdsc
           if-no-files-found: warn
           compression-level: 0
           retention-days: 14

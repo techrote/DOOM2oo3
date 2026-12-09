@@ -41,6 +41,7 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
     status = {}
     for label, report in (("flashlight", "manifest.json"), ("materials", "emission-qualification.json"),
                           ("animation", "animation-qualification.json"),
+                          ("aperture", "aperture-experiment.json"),
                           ("validation", "validation-qualification.json"), ("lifecycle", "lifecycle-qualification.json")):
         path = source / label / report
         status[label] = json.loads(path.read_text()).get("status", "INCOMPLETE") if path.is_file() else "MISSING"
