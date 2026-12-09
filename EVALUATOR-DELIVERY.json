@@ -1,0 +1,155 @@
+{
+  "schema": "doom2oo3/retained-evaluator-delivery/v1",
+  "status": "QUALIFIED_PACKAGE_RETAINED",
+  "source": {
+    "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+    "tree": "f6126a3076f7065d5f5ae73ce25cfbf1ee40f7e4"
+  },
+  "pull_request": 216,
+  "pull_request_draft": true,
+  "physical_gpu_acceptance": "PENDING",
+  "delivery_harness": {
+    "commit": "454475d307d5084f2d3045e6357d3bd2011b4c8d",
+    "run_id": 48222747460
+  },
+  "runs": {
+    "windows": {
+      "id": 48220248785,
+      "url": "https://github.com/techrote/DOOM2oo3/actions/runs/48220248785",
+      "path": ".github/workflows/windows-build.yml",
+      "head_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "run_attempt": 1,
+      "conclusion": "success",
+      "required_jobs": [
+        {
+          "id": 148018291586,
+          "name": "build",
+          "url": "https://github.com/techrote/DOOM2oo3/actions/runs/48220248785/job/148018291586",
+          "run_attempt": 1,
+          "conclusion": "success"
+        }
+      ]
+    },
+    "linux": {
+      "id": 48220248803,
+      "url": "https://github.com/techrote/DOOM2oo3/actions/runs/48220248803",
+      "path": ".github/workflows/linux-vulkan.yml",
+      "head_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+      "run_attempt": 1,
+      "conclusion": "success",
+      "required_jobs": [
+        {
+          "id": 148018291352,
+          "name": "Build Linux runtime",
+          "url": "https://github.com/techrote/DOOM2oo3/actions/runs/48220248803/job/148018291352",
+          "run_attempt": 1,
+          "conclusion": "success"
+        },
+        {
+          "id": 148021676805,
+          "name": "Vulkan smoke (MAP01)",
+          "url": "https://github.com/techrote/DOOM2oo3/actions/runs/48220248803/job/148021676805",
+          "run_attempt": 1,
+          "conclusion": "success"
+        },
+        {
+          "id": 148021676734,
+          "name": "Vulkan smoke (MAP02)",
+          "url": "https://github.com/techrote/DOOM2oo3/actions/runs/48220248803/job/148021676734",
+          "run_attempt": 1,
+          "conclusion": "success"
+        },
+        {
+          "id": 148021676738,
+          "name": "Original-map captures and matched CPU measurements",
+          "url": "https://github.com/techrote/DOOM2oo3/actions/runs/48220248803/job/148021676738",
+          "run_attempt": 1,
+          "conclusion": "success"
+        },
+        {
+          "id": 148021676731,
+          "name": "Native flashlight continuity and material emission",
+          "url": "https://github.com/techrote/DOOM2oo3/actions/runs/48220248803/job/148021676731",
+          "run_attempt": 1,
+          "conclusion": "success"
+        },
+        {
+          "id": 148025530007,
+          "name": "Linux Vulkan result",
+          "url": "https://github.com/techrote/DOOM2oo3/actions/runs/48220248803/job/148025530007",
+          "run_attempt": 1,
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "source_artifact": {
+    "id": 16245746755,
+    "bytes": 58392729,
+    "digest": "sha256:62c1a928c9a8fada6dfed40d43a233517b79ff5c5ec09377b0277843c13f9f2a",
+    "name": "Doom2OO3-Windows-c8da081c6fd121dbf7638d66bb9c460f709c4436"
+  },
+  "verified_package_files": 203,
+  "matching_generated_members": 15813,
+  "renderer_executions_by_delivery": 0,
+  "release_created": false,
+  "retention_days_requested": 90,
+  "retained_artifact": {
+    "id": 16246083252,
+    "url": "https://github.com/techrote/DOOM2oo3/actions/runs/48222747460/artifacts/16246083252",
+    "name": "Doom2OO3-Windows-evaluator-c8da081c6fd121dbf7638d66bb9c460f709c4436",
+    "bytes": 58426849,
+    "digest": "sha256:6f61b85b2b3ad932555dc286002d93f99fe23a8958abaf5fc5c01a945c7c3b25",
+    "expires_at": "2027-03-09T03:41:11Z",
+    "delivery_run": 48222747460,
+    "files": {
+      "Doom2OO3-Windows-c8da081c6fd1.zip": {
+        "bytes": 58369313,
+        "sha256": "c9a0bfa7e94b8fe916dffd7030d7ee67ce77b6cf5bf0badddcf82cee0e22fae3"
+      },
+      "Doom2OO3-Windows-c8da081c6fd1.zip.sha256": {
+        "bytes": 101,
+        "sha256": "f11f466b786698c4b9a2fd77b1aa31aa881a39601c028527a348558645cc4f6c"
+      },
+      "EVALUATOR-README.md": {
+        "bytes": 2193,
+        "sha256": "f95e8f00978e783cf48e6cbf6a023a8cb17f49dae4cdf7c32e4a824d5eadd000"
+      },
+      "PACKAGE-SHA256.json": {
+        "bytes": 27109,
+        "sha256": "5d489b590ed369e95befcb9d3ce4ae611b6937af52f7028ee36340be55f9023f"
+      },
+      "WINDOWS-MATERIAL-QUALIFICATION.json": {
+        "bytes": 5321,
+        "sha256": "fb4b0962fd4a1f54be08dc616b793801b6ff3082de1b6d582d5653428f69ef7f"
+      },
+      "windows-launcher.json": {
+        "bytes": 815,
+        "sha256": "bcea5178594e66649da1a846794c06dd61a7e92e39f215d271b076f43b101ada"
+      },
+      "windows-launcher.png": {
+        "bytes": 16399,
+        "sha256": "b9df058ba25750ac5e929ab321b01fe6456408da8ee5bf761f6570043d8e3d59"
+      },
+      "EVALUATOR-VERIFICATION.json": {
+        "bytes": 4412,
+        "sha256": "29c129575b4d199b39e40725657040ca6349662826b17d671a5641d07363b217"
+      }
+    },
+    "includes_delivery_receipt": false
+  },
+  "published_readme": {
+    "evidence_path": "README.md",
+    "receipt_artifact_path": "EVALUATOR-README.md",
+    "bytes": 2763,
+    "sha256": "0f8b0a4a9ddfb61dd213d2a51ae857a2c58d4d3a693a1db1a794235addc3db1a"
+  },
+  "delivery_receipt_scope": {
+    "file": "EVALUATOR-DELIVERY.json",
+    "locations": [
+      "evidence branch",
+      "evaluator-delivery-receipt artifact"
+    ],
+    "inside_retained_evaluator_artifact": false
+  }
+}
