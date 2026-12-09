@@ -15,6 +15,7 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
         raise ValueError("Evidence publication must be a new directory")
     output.mkdir(parents=True)
     selected = set(source.rglob("*.log")) | set(source.rglob("*.gif"))
+    selected.update((source / "ambient" / "stills").glob("*-ambient.png"))
     selected.update(path for path in source.rglob("*.json") if not path.name.endswith(".renderer.json"))
     folders = {source, *(p for p in source.rglob("*") if p.is_dir() and not p.is_symlink())}
     for folder in folders:
@@ -41,6 +42,8 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
     status = {}
     for label, report in (("flashlight", "manifest.json"), ("materials", "emission-qualification.json"),
                           ("animation", "animation-qualification.json"),
+                          ("aperture", "aperture-experiment.json"),
+                          ("ambient", "ambient-comparison.json"),
                           ("validation", "validation-qualification.json"), ("lifecycle", "lifecycle-qualification.json")):
         path = source / label / report
         status[label] = json.loads(path.read_text()).get("status", "INCOMPLETE") if path.is_file() else "MISSING"

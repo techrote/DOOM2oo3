@@ -38,8 +38,16 @@ enhanced SKY2 despite an unchanged source albedo. Its submitted dome shader was
 PBR, whereas the original case used the unlit texture path. The compact
 `docs/evidence/material-sky-artwork-193-adverse.json` receipt keeps the evidence
 paths, actual binding difference and a fixed sky-region pixel measurement.
-The generator correction requires a fresh native Factory capture before it
-can be called a rendered sky restoration.
+The later native `d6abd7c0` Factory images restore that 7,200-pixel sky region
+exactly: original and enhanced RGB pixels are identical. Both use the same
+source albedo, nearest sampler, original textured sky strips and untextured
+sky caps. The first capture reader incorrectly required effect 0 even for
+the caps, which deliberately use `SHADER_NoTexture` (6). Its FAIL report is
+retained. The corrected reader distinguishes strips, caps and stencil helpers;
+`docs/evidence/material-sky-d6-native-review.json` binds its successful
+reanalysis to the original observations, image hashes and artifact. This is
+a recorded software-Vulkan sky restoration, not a fresh run or qualification
+of the separately failing enhanced motion captures.
 
 ## Self-emission and nearby light
 
@@ -64,7 +72,7 @@ checked-in `docs/evidence/material-animation-source-review-003.json` receipt
 records source RGBA and mask hashes, all eight preserved masks, six added
 masks, the engine ANIMATED ranges and their eight-tic frame interval. The
 source COLORMAP supplies no automatic fullbright palette fallback for these
-inputs. Actual native animation still needs its separate pixel check.
+inputs. Actual native animation has its separate two-family pixel check below.
 
 The reviewed display textures are COMPSTA1, COMPSTA2 and COMPTALL. COMPTALL's
 yellow hazard stripe and keyboard paint remain reflective. SPACEW3's inactive
@@ -229,6 +237,37 @@ fixture comparison, not original-map gameplay or physical-GPU acceptance.
 The other reviewed fire families retain their fourteen-frame source-mask
 receipt; this two-family fixture does not claim native coverage of all fire
 textures.
+
+Candidate `08d53a2d` passes that native two-family check on software Vulkan:
+all six source frames appear in each phase, each matched animation state
+restores exactly, and the unrelated ceiling stays unchanged. The independent
+surface gates pass within that same native run: the floor region changes
+3,317–3,627 pixels above a two-level channel delta and the wall region changes
+9,888 or 13,522. The source, driver, image hashes, retained native result and
+independent surface measurements are in
+`docs/evidence/material-animation-08d-native.json`.
+
+## Compare ambient readability
+
+The bounded comparison driver records ambient fill 0.35, 0.50 and 0.65 in
+Entryway, Underhalls and The Factory. It keeps shadows Off, matching the fresh
+evaluator's initial enhanced preset, and holds the other material and lighting
+controls fixed. A fourth Factory shot with original presentation verifies that
+the skyline pixels remain exactly equal. Each process has a fresh configuration
+and shader cache and the existing 120-second process limit.
+
+```text
+python tools/doom2_showcase/capture_material_ambient.py --engine /path/to/vkdoom --source-sha FULL_BUILD_COMMIT --iwad /path/to/doom2.wad --addons /path/to/renaissance --out /path/to/new-ambient-comparison
+```
+
+`ambient-comparison.json` records actual Stage B settings, source/package
+hashes, matched submitted material/pipeline/actor/light samples and fixed
+pixel regions. The three comparison sheets retain actual native images.
+Region statistics describe encoded RGB values and explicitly named dark-pixel
+thresholds; they are not calibrated scene luminance or an appearance score.
+Completion means the controlled comparison was collected, with appearance
+left for review. This driver changes no production default, and the existing
+original-map capture default remains 0.38.
 
 These controls do not establish physical-GPU flashlight correction. PR #215's
 adverse Windows evidence and the physical test stop remain in force.

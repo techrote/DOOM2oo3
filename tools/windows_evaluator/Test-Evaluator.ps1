@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)] [string]$Package)
+param([Parameter(Mandatory)] [string]$Package, [string]$UiCapture)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 $root = (Get-Item -LiteralPath $Package).FullName
@@ -41,12 +41,25 @@ try {
             $version -notmatch '(?m)^Working tree: clean\r?$') { throw "Extracted native identity failed: $binary" }
     }
 } finally { $env:PATH = $originalPath }
-$uiText = & powershell.exe -STA -NoLogo -NoProfile -ExecutionPolicy Bypass -File $play -UiProbe
+$uiArgs = @('-STA', '-NoLogo', '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', $play, '-UiProbe')
+if ($UiCapture) {
+    $UiCapture = [IO.Path]::GetFullPath($UiCapture)
+    $uiArgs += @('-UiProbeImage', $UiCapture)
+}
+$uiText = & powershell.exe @uiArgs
 if ($LASTEXITCODE -ne 0) { throw 'Native WinForms launcher construction failed.' }
 $ui = ($uiText -join [Environment]::NewLine) | ConvertFrom-Json
 if ($ui.shadows -ne 'Off' -or $ui.modes.Original.effects_enabled -or $ui.modes.Original.shadows_enabled -or
     !$ui.modes.Enhanced.effects_enabled -or !$ui.modes.Enhanced.shadows_enabled) {
     throw 'Launcher effect controls do not follow presentation mode.'
+}
+if ($UiCapture) {
+    if (!(Test-Path -LiteralPath $UiCapture -PathType Leaf) -or $ui.image.source_commit -ne $manifest.source.commit -or
+        $ui.image.width -lt 620 -or $ui.image.height -lt 426 -or
+        $ui.image.sha256 -ne (Get-FileHash -LiteralPath $UiCapture -Algorithm SHA256).Hash.ToLowerInvariant()) {
+        throw 'The native launcher image is absent or does not match its source-bound receipt.'
+    }
+    $ui | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath ([IO.Path]::ChangeExtension($UiCapture, '.json')) -Encoding UTF8
 }
 $scratch = Join-Path (Split-Path -Parent $root) 'delivery-checks'
 New-Item -ItemType Directory -Path $scratch | Out-Null

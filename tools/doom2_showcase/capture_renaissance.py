@@ -259,7 +259,9 @@ def completed_view_wall_summary(data):
             "measurement": "CPU wall elapsed through normal graphics-fence completion; not GPU time or game FPS"}
 
 
-def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timing=False):
+def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timing=False,
+            ambient=0.38):
+    require(math.isfinite(ambient) and 0 <= ambient <= 1, "Invalid requested ambient fill")
     folder = args.out / "work" / label
     folder.mkdir(parents=True)
     packet = folder / "input.pk3"
@@ -296,7 +298,7 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
             "+gl_world_relief", str(not original).lower(),
             "+gl_sprite_lighting_relief", str(not original).lower(),
             "+gl_emitter_lighting", str(not original).lower(),
-            "+gl_emitter_ambient", "0.38", "+gl_emitter_ambient_specular", "0.35",
+            "+gl_emitter_ambient", format(ambient, ".9g"), "+gl_emitter_ambient_specular", "0.35",
             "+gl_shadow_puppets", str(MODES[mode]), "+gl_shadow_puppet_softness", "1",
             "+sdvk_fl_offset_x", "16", "+sdvk_fl_offset_y", "0", "+sdvk_fl_offset_z", "12",
             "+sdvk_fl_horizontal", "68", "+sdvk_fl_vertical", "56", "+sdvk_fl_range", "540",
@@ -383,6 +385,7 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
         "shadow_active": sorted({f["shadow_puppets"]["active"] for f in frames}),
         "physical_gpu_acceptance": False,
         "settings": frames[0]["settings"],
+        "stage_b": frames[0]["stage_b"],
         "application_cache": data["build"]["application_cache"],
     }
     if not motion:
@@ -472,8 +475,30 @@ def validate_submitted_art(data, map_name):
                     for layer in material["layers"]) for material in skies),
                 "Original sky artwork was promoted into a generated PBR material")
         effects = sorted({row["key"]["shader"]["EffectState"] for row in pipelines})
-        require(effects == [0], "Factory sky did not use its unlit pipeline effect")
+        roles = {"textured_strips": 0, "untextured_caps": 0, "stencil_helpers": 0}
+        for row in pipelines:
+            shader = row["key"]["shader"]
+            if shader["SpecialEffect"] == 3:  # EFF_STENCIL retains the bound material name.
+                roles["stencil_helpers"] += 1
+                continue
+            require(shader["SpecialEffect"] == -1 and row["draw_count"] > 0,
+                    "Unexpected Factory sky special effect or empty geometry")
+            # DoRenderDome draws two untextured triangle-fan caps, then
+            # textured triangle strips. SHADER_NoTexture is 6, not PBR.
+            if row["key"]["DrawType"] == 3:  # DT_TriangleFan
+                require(shader["EffectState"] == 6,
+                        "Factory sky cap did not use its untextured effect")
+                roles["untextured_caps"] += 1
+            elif row["key"]["DrawType"] == 4:  # DT_TriangleStrip
+                require(shader["EffectState"] == 0,
+                        "Factory textured sky did not use its original effect")
+                roles["textured_strips"] += 1
+            else:
+                require(False, "Unexpected Factory sky geometry primitive")
+        require(roles["textured_strips"] and roles["untextured_caps"],
+                "Missing Factory textured sky strips or untextured caps")
         result["sky"] = {"name": "SKY2", "pipeline_effects": effects,
+                         "draw_roles": roles,
                          "albedo_sources": [layer["source"] for material in skies
                                             for layer in material["layers"] if layer["semantic"] == "albedo"]}
     return result
