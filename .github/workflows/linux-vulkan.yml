@@ -187,6 +187,7 @@ jobs:
         run: |
           mkdir -p build/evidence-renaissance/logs build/evidence-renaissance/timings
           if test -f build/material-generation.log; then cp build/material-generation.log build/evidence-renaissance/logs/; fi
+          if test -f build/capture-addons/material-build.json; then cp build/capture-addons/material-build.json build/evidence-renaissance/timings/; fi
           if test -d build/original-materials; then
             cp build/original-materials/*.log build/evidence-renaissance/logs/ 2>/dev/null || true
             if test -f build/original-materials/original-profile-comparison.json; then
@@ -274,7 +275,7 @@ jobs:
       - name: Install software Vulkan and image tools
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y mesa-vulkan-drivers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy
+          sudo apt-get install -y mesa-vulkan-drivers vulkan-validationlayers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy
       - name: Prepare source-pinned private original input
         id: inputs
         run: |
@@ -313,6 +314,25 @@ jobs:
             --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
             --addons build/capture-addons --out build/evidence-focused/materials \
             --source-sha "$SOURCE_SHA" > build/evidence-focused/material-driver.log 2>&1
+      - name: Validate one native depth-shadow capture with Khronos layers
+        id: validation
+        continue-on-error: true
+        run: |
+          doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
+          test -n "$doom_lvp_icd"
+          test "$(printf '%s\n' "$doom_lvp_icd" | wc -l)" -eq 1
+          export VK_DRIVER_FILES="$doom_lvp_icd"
+          export LD_LIBRARY_PATH="$PWD/build/runtime/lib"
+          xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' timeout --kill-after=10s 150s \
+            /usr/bin/python3 tools/ci/capture_vulkan_validation.py \
+            --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
+            --addons build/capture-addons --out build/evidence-focused/validation \
+            --source-sha "$SOURCE_SHA" > build/evidence-focused/validation-driver.log 2>&1
+      - name: Retain actual generated material coverage
+        if: always()
+        run: |
+          mkdir -p build/evidence-focused
+          if test -f build/capture-addons/material-build.json; then cp build/capture-addons/material-build.json build/evidence-focused/; fi
       - name: Retain all successful and adverse focused evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -355,9 +375,11 @@ jobs:
         env:
           FLASHLIGHT: ${{ steps.flashlight.outcome }}
           MATERIALS: ${{ steps.materials.outcome }}
+          VALIDATION: ${{ steps.validation.outcome }}
         run: |
           test "$FLASHLIGHT" = success
           test "$MATERIALS" = success
+          test "$VALIDATION" = success
 
   result:
     name: Linux Vulkan result

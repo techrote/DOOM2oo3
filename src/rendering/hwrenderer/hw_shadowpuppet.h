@@ -5,6 +5,7 @@
 #include "hw_shadowpuppetbudget.h"
 #include <array>
 #include <unordered_set>
+#include <vector>
 
 class AActor;
 struct FDynamicLight;
@@ -27,6 +28,12 @@ struct HWShadowPuppetLightSet
 
 struct HWShadowPuppetScene
 {
+	struct CasterSnapshot
+	{
+		const AActor* Actor;
+		FVector3 TopLeft, Across, Down;
+	};
+	static constexpr unsigned MaxCasterSnapshots = 16;
 	HWShadowPuppetLightSet Flashlight;
 	FVector3 Origin;
 	VSMatrix LightProjection = VSMatrix::identity();
@@ -34,6 +41,8 @@ struct HWShadowPuppetScene
 	HWShadowPuppetBudget Budget;
 	unsigned OffscreenCasters = 0;
 	std::unordered_set<const AActor*> Casters;
+	// Populated only by the explicit state observer, from the accepted mesh card.
+	std::vector<CasterSnapshot> CasterSnapshots;
 };
 
 bool BuildShadowPuppetScene(HWDrawInfo& di, HWShadowPuppetScene& scene, bool stencil);

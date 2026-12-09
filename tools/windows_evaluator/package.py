@@ -15,7 +15,7 @@ import struct
 import subprocess
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
-from windows_imports import audit_native_runtime
+from windows_imports import audit_frozen_msvc, audit_native_runtime
 
 ROOT = Path(__file__).resolve().parents[2]
 ENGINE_PK3 = (
@@ -116,6 +116,7 @@ def package(build: Path, generator: Path, flashlight: Path, output: Path,
     # packaged DLLs are audited, so an indirect dependency cannot be hidden by
     # Visual Studio or by the frozen Python tool's separate DLL directory.
     import_audit = audit_native_runtime(inputs)
+    import_audit["frozen_material_tool_msvc"] = audit_frozen_msvc(generator)
     versions = {}
     for name in ("vkdoom.exe", "vktool.exe"):
         result = subprocess.run([str(inputs[name]), "--version"], check=True,

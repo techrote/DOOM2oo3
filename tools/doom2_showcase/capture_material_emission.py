@@ -102,7 +102,7 @@ def capture(args, folder, fixture, sequence, identity):
     width, height = map(str, SIZE)
     command = [
         str(args.exe), "-iwad", str(args.iwad), "-file", str(args.addons / "DoomII-NormalPBR.pk3"),
-        str(fixture), "-stdout", "-nostartup", "-noautoload", "-noautoexec", "-nosound", "-nojoy",
+        str(fixture), "-stdout", "-nostartup", "-noautoload", "-noautoexec", "-noextras", "-nosound", "-nojoy",
         "-rngseed", "2003", "-config", str(config), "-savedir", str(folder), "-window",
         "-width", width, "-height", height, "-sdvkobserve", str(prefix), "-sdvkobservemode", "state",
         "-sdvkobservewarmup", "2" if sequence else "6", "-sdvkobserveframes", str(frames),
@@ -111,7 +111,7 @@ def capture(args, folder, fixture, sequence, identity):
         "+gl_light_shadows", "0", "+gl_shadow_puppets", "0", "+gl_lights", "false",
         "+gl_lightprobe", "false", "+gl_ssao", "0", "+gl_bloom", "false", "+gl_tonemap", "0",
         "+gl_multisample", "0", "+cl_capfps", "true", "+vid_vsync", "false", "+gl_precache", "true",
-        "+gl_brightmaps", "true", "+r_drawplayersprites", "false", "+screenblocks", "12",
+        "+gl_pbr_emission", "true", "+r_drawplayersprites", "false", "+screenblocks", "12",
         "+fov", "90", "+crosshair", "0", "+use_mouse", "false", "+con_notifylines", "0",
         "+show_messages", "false", "+screenshot_quiet", "true", "+screenshot_type", "png",
         "+gl_world_relief", "false", "+gl_sprite_lighting_relief", "false",
@@ -123,9 +123,14 @@ def capture(args, folder, fixture, sequence, identity):
         commands = folder / "emission-sequence.cfg"
         commands.write_text(
             f"pbr_material select wall:{MATERIAL}; pbr_material set emission 1; "
-            "wait 36; pbr_material set emission 0; wait 36; "
-            "pbr_material set emission 1; pbr_material show\n", encoding="ascii")
+            "wait 24; pbr_material set emission 0; wait 24; "
+            "pbr_material set emission 1; wait 24; gl_pbr_emission false; wait 24; "
+            "gl_pbr_emission true; pbr_material show\n", encoding="ascii")
         command += ["+exec", str(commands)]
+    (folder / "invocation.json").write_text(json.dumps({
+        "argv": command, "cwd": str(args.exe.parent), "source_sha": identity,
+        "requested_frames": frames, "sequence": sequence, "physical_gpu_acceptance": False,
+    }, indent=2) + "\n", encoding="utf-8")
     with (folder / "engine.log").open("wb") as log:
         subprocess.run(command, cwd=args.exe.parent, stdout=log, stderr=subprocess.STDOUT,
                        timeout=120, check=True)
@@ -159,13 +164,14 @@ def capture(args, folder, fixture, sequence, identity):
                 f"The display and unrelated PBR control were not both submitted at frame {ordinal}")
         values = {row["pbr_tuning"]["self_emission_strength"] for row in submitted[MATERIAL]}
         require(len(values) == 1 and values <= {0, 1}, f"Incorrect submitted emission at frame {ordinal}")
-        require(all(row["pbr_tuning"]["self_emission_strength"] == 1 for row in submitted[CONTROL]),
-                f"Selected material tuning leaked into the unrelated control at frame {ordinal}")
+        control = {row["pbr_tuning"]["self_emission_strength"] for row in submitted[CONTROL]}
+        require(len(control) == 1 and control <= {0, 1},
+                f"Incorrect effective emission on the unrelated control at frame {ordinal}")
         filename = png_rows[ordinal]["image"]
         require(filename == Path(filename).name and (folder / filename).is_file(),
                 f"Missing owned frame image at frame {ordinal}")
         observed.append({"frame": ordinal, "image": filename, "strength": values.pop(),
-                         "camera": pose, "level_tic": frame["level_tic"]})
+                         "master_enabled": bool(control.pop()), "camera": pose, "level_tic": frame["level_tic"]})
     require(observed, f"No complete fixed-pose material frames in {folder}")
     return {"folder": folder, "argv": command, "build": build, "observed": observed}
 
@@ -188,12 +194,16 @@ def compare(out, default, sequence):
     require(default["build"] == sequence["build"], "Renderer/device changed between emission captures")
     reference_row = default["observed"][-1]
     reference = load_image(default, reference_row)
-    require(all(row["strength"] == 1 for row in default["observed"]), "Default emission was not unit strength")
+    require(all(row["strength"] == 1 and row["master_enabled"] for row in default["observed"]),
+            "Default emission was not enabled at unit strength")
+    require(all(differences(reference, load_image(default, row))["changed_pixels"] == 0
+                for row in default["observed"]), "Default emission frames were not stable")
     phases = []
     examples = {}
     for row in sequence["observed"]:
-        if not phases or phases[-1]["strength"] != row["strength"]:
-            phases.append({"strength": row["strength"], "frames": 0})
+        state = row["strength"], row["master_enabled"]
+        if not phases or (phases[-1]["strength"], phases[-1]["master_enabled"]) != state:
+            phases.append({"strength": state[0], "master_enabled": state[1], "frames": 0})
         phases[-1]["frames"] += 1
         require(row["camera"] == reference_row["camera"], "Camera changed during the emission toggle")
         image = load_image(sequence, row)
@@ -206,20 +216,28 @@ def compare(out, default, sequence):
             floor = (0, SIZE[1] - 16, SIZE[0], SIZE[1])
             require(differences(reference.crop(floor), image.crop(floor))["changed_pixels"] == 0,
                     "Changing display emission altered the unrelated foreground floor")
-        examples[row["strength"]] = (image, delta)
-    require([phase["strength"] for phase in phases] == [1, 0, 1] and
+        examples[len(phases) - 1] = (image, delta)
+    require([(phase["strength"], phase["master_enabled"]) for phase in phases] ==
+            [(1, True), (0, True), (1, True), (0, False), (1, True)] and
             all(phase["frames"] >= 2 for phase in phases),
-            "Missing a complete native unit/off/restored emission sequence")
-    sheet = Image.new("RGB", (SIZE[0] * 3, SIZE[1] + 30), "#15191f")
+            "Missing selected and master OFF/restored emission phases or leaked material ownership")
+    require(differences(examples[1][0], examples[3][0])["changed_pixels"] == 0,
+            "Master OFF changed more than the selected emissive source")
+    sheet = Image.new("RGB", (SIZE[0] * 3, (SIZE[1] + 30) * 2), "#15191f")
     draw = ImageDraw.Draw(sheet)
-    for column, (image, label) in enumerate(((reference, "Default 1"),
-                                           (examples[0][0], "Selected display emission 0"),
-                                           (examples[1][0], "Restored 1: exact default pixels"))):
-        draw.text((column * SIZE[0] + 8, 8), label, fill="white")
-        sheet.paste(image, (column * SIZE[0], 30))
+    for index, (image, label) in enumerate(((reference, "Default 1"),
+                                          (examples[1][0], "Selected display emission 0"),
+                                          (examples[2][0], "Selected restored: exact default"),
+                                          (examples[3][0], "PBR master emission OFF"),
+                                          (examples[4][0], "Master restored: exact default"))):
+        x, y = (index % 3) * SIZE[0], (index // 3) * (SIZE[1] + 30)
+        draw.text((x + 8, y + 8), label, fill="white")
+        sheet.paste(image, (x, y + 30))
     sheet.save(out / "emission-default-off-restored.png")
-    return {"phases": phases, "off_vs_default": examples[0][1],
-            "restore_vs_default": examples[1][1], "unrelated_floor_changed_pixels": 0}
+    return {"phases": phases, "off_vs_default": examples[1][1],
+            "restore_vs_default": examples[2][1], "master_off_vs_default": examples[3][1],
+            "master_restore_vs_default": examples[4][1], "unrelated_floor_changed_pixels": 0,
+            "master_vs_selected_off_changed_pixels": 0}
 
 
 def main():
@@ -252,10 +270,10 @@ def main():
         fixture = args.out / "emission-fixture.pk3"
         prepare(fixture)
         default = capture(args, args.out / "default", fixture, False, identity.group(1))
+        report["captures"]["default"] = {**default, "folder": default["folder"].name}
         sequence = capture(args, args.out / "sequence", fixture, True, identity.group(1))
+        report["captures"]["sequence"] = {**sequence, "folder": sequence["folder"].name}
         report["comparisons"] = compare(args.out, default, sequence)
-        report["captures"] = {name: {**shot, "folder": shot["folder"].name}
-                              for name, shot in (("default", default), ("sequence", sequence))}
         report["status"] = "PASS_SOFTWARE_VULKAN_ONLY"
         print(json.dumps(report["comparisons"], indent=2))
     except (OSError, ValueError, KeyError, RuntimeError, subprocess.SubprocessError) as error:

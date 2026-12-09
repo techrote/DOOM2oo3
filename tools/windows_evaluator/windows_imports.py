@@ -142,3 +142,43 @@ def audit_native_runtime(paths: dict[str, Path]) -> dict:
             "host_PATH_used": False, "generator_internal_used": False,
             "dynamic_LoadLibrary_dependencies": "not represented by PE imports; Vulkan driver remains a host requirement",
             "binaries": records}
+
+
+def audit_frozen_msvc(root: Path) -> dict:
+    """Check MSVC dependencies against PyInstaller's actual application folders.
+
+    The bootloader's imports must resolve before it can establish _internal as
+    its DLL directory. Python extension modules can also use that directory.
+    """
+    root = root.resolve()
+    binaries = [p for p in sorted(root.rglob("*")) if p.is_file()
+                and p.suffix.lower() in (".exe", ".dll", ".pyd")]
+    index = {p.relative_to(root).as_posix().lower(): p for p in binaries}
+    dependencies = {}
+    missing = []
+    family = re.compile(r"(?:vcruntime|msvcp|msvcr|concrt|vcomp)\d[a-z0-9_]*\.dll")
+    for binary in binaries:
+        imports = pe_imports(binary)
+        required = sorted(name for name in set(imports["normal"] + imports["delay"]) if family.fullmatch(name))
+        resolved = {}
+        for name in required:
+            directories = [binary.parent]
+            if binary.suffix.lower() != ".exe":
+                directories.append(root / "_internal")
+            match = next((index.get((directory / name).relative_to(root).as_posix().lower())
+                          for directory in directories
+                          if (directory / name).relative_to(root).as_posix().lower() in index), None)
+            if match is None:
+                missing.append(f"{binary.relative_to(root).as_posix()} -> {name}")
+            else:
+                resolved[name] = match.relative_to(root).as_posix()
+        if required:
+            dependencies[binary.relative_to(root).as_posix()] = resolved
+    if not binaries:
+        raise ValueError("Frozen material tool contains no native files")
+    if missing:
+        raise ValueError("Missing bundled frozen-tool MSVC dependencies (worker System32 does not count): "
+                         + "; ".join(missing))
+    return {"status": "PASS", "checked_native_files": len(binaries),
+            "scope": "MSVC-family normal/delay imports in every frozen EXE, DLL and PYD",
+            "worker_System32_or_PATH_used": False, "dependencies": dependencies}

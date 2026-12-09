@@ -3,6 +3,9 @@
 Extract the entire archive into a writable folder, then double-click **RUN-WINDOWS.cmd**.
 Choose your own IWAD, presentation, starting map and resolution, then Play. Python,
 Visual Studio and administrator access are not needed. Do not run from inside a ZIP.
+The native engine requires 64-bit Windows, an AVX2-capable CPU and a working Vulkan
+driver. Texture filtering starts at the crisp nearest setting; later choices in
+the ordinary video options are preserved.
 
 ## Presentation choices
 
@@ -28,7 +31,7 @@ generated original-game textures, telemetry or captures are uploaded by this pac
 | J | Cycle flashlight shadow modes. |
 | F1 / Options → PBR Material Editor | Pick a material and adjust its saved response, including self emission. |
 | R / V / B in Enhanced | Compare world relief, sprite relief and fixture lighting independently. |
-| Options / console gl_brightmaps | Toggle source surface emission without switching fixture lights. |
+| F1 material menu / console gl_pbr_emission | Toggle PBR self emission without switching fixture lights or changing saved per-material values. |
 
 The first launcher selection starts flashlight shadows **Off**. Depth and Stencil
 remain selectable in the launcher and the flashlight options. Rendering is initially

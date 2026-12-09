@@ -25,19 +25,20 @@ class EmissionCaptureTests(unittest.TestCase):
         pose = {"position": [0, -96, 41], "angles": [90, -10, 0],
                 "hardware_angles": [90, -10, 0], "fov": 90}
         original = {"folder": default, "build": {"commit": "test-image-oracle"},
-                    "observed": [{"image": "default.png", "strength": 1, "camera": pose}]}
+                    "observed": [{"image": "default.png", "strength": 1, "master_enabled": True, "camera": pose}]}
         series = {"folder": sequence, "build": original["build"], "observed": []}
-        for index, strength in enumerate((1, 1, 0, 0, 1, 1)):
+        for index, strength in enumerate((1, 1, 0, 0, 1, 1, 0, 0, 1, 1)):
             image = reference.copy()
             if strength == 0 and off_changes:
                 image.paste((6, 22, 46), (260, 130, 380, 210))
             if strength == 0 and floor_changes:
                 image.putpixel((5, SIZE[1] - 5), (0, 0, 0))
-            if index >= 4 and not restored_matches:
+            if index >= 4 and strength == 1 and not restored_matches:
                 image.putpixel((300, 160), (0, 0, 0))
             name = f"frame{index}.png"
             image.save(sequence / name)
-            series["observed"].append({"image": name, "strength": strength, "camera": pose})
+            series["observed"].append({"image": name, "strength": strength,
+                                       "master_enabled": index not in (6, 7), "camera": pose})
         return original, series
 
     def test_bounded_toggle_and_exact_restoration(self):
@@ -46,7 +47,19 @@ class EmissionCaptureTests(unittest.TestCase):
             result = compare(root, *self.example(root))
             self.assertEqual(result["off_vs_default"]["pixels_over_2"], 120 * 80)
             self.assertEqual(result["restore_vs_default"]["changed_pixels"], 0)
-            self.assertEqual([phase["strength"] for phase in result["phases"]], [1, 0, 1])
+            self.assertEqual([phase["strength"] for phase in result["phases"]], [1, 0, 1, 0, 1])
+            self.assertEqual(result["master_restore_vs_default"]["changed_pixels"], 0)
+            self.assertEqual(result["master_vs_selected_off_changed_pixels"], 0)
+
+    def test_global_leakage_or_absent_master_toggle_is_rejected(self):
+        for altered_frames in ((2, 3), (6, 7)):
+            with self.subTest(frames=altered_frames), TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                default, sequence = self.example(root)
+                for index in altered_frames:
+                    sequence["observed"][index]["master_enabled"] = not sequence["observed"][index]["master_enabled"]
+                with self.assertRaisesRegex(RuntimeError, "leaked material ownership"):
+                    compare(root, default, sequence)
 
     def test_absent_effect_restore_drift_and_unrelated_floor_change_are_rejected(self):
         for arguments, reason in (({"off_changes": False}, "no bounded visible effect"),

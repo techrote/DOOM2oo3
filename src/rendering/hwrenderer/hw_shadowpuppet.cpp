@@ -7,6 +7,7 @@
 #include "hw_flashlight.h"
 #include "hw_flashlightframe.h"
 #include "hw_shadowpuppet.h"
+#include "hwrenderer/diagnostics/hw_sdvkdiagnostics.h"
 #include "hwrenderer/scene/hw_drawcontext.h"
 #include "hwrenderer/scene/hw_drawinfo.h"
 #include "hwrenderer/scene/hw_drawstructs.h"
@@ -359,6 +360,8 @@ namespace
 			mesh.StencilBatches.Last() = { mesh.Triangles.Size(), mesh.Edges.Size() };
 		}
 		scene.Casters.insert(card.Actor);
+		if (SdvkDiagnostics::StateEnabled() && scene.CasterSnapshots.size() < scene.MaxCasterSnapshots)
+			scene.CasterSnapshots.push_back({card.Actor, card.TopLeft, card.Across, card.Down});
 	}
 
 	FVector3 RenderPosition(const DVector3& point)

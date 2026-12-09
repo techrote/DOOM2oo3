@@ -50,6 +50,16 @@ def main() -> None:
     if not python_license.is_file():
         raise ValueError("Python redistributable license was not found")
     shutil.copyfile(python_license, license_root / "Python-LICENSE.txt")
+    (license_root / "Microsoft-Runtime-NOTICE.txt").write_text(
+        "Microsoft Visual C++ Runtime files\n\n"
+        "The unchanged application-local MSVC runtime DLLs collected with CPython and native Python "
+        "dependencies are copyright Microsoft Corporation. Their embedded version/copyright resources "
+        "are retained. The actual import/resolution inventory is in the evaluator's WINDOWS-IMPORTS.json.\n\n"
+        "Redistribution information and Microsoft Software License Terms:\n"
+        "https://learn.microsoft.com/en-us/cpp/windows/redistributing-visual-cpp-files\n"
+        "https://visualstudio.microsoft.com/license-terms/\n\n"
+        "Python and each collected dependency's license notices accompany this file.\n",
+        encoding="utf-8")
     sources = {p.relative_to(ROOT).as_posix(): sha256(p) for p in sorted(showcase.rglob("*"))
                if p.is_file() and "__pycache__" not in p.parts
                and (p.suffix in (".py", ".ps1") or "flashlight" in p.relative_to(showcase).parts)}

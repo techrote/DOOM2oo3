@@ -6,6 +6,7 @@
 #include "hw_material.h"
 #include "pbr_material_profile_io.h"
 #include "c_dispatch.h"
+#include "c_cvars.h"
 #include "printf.h"
 #include "texturemanager.h"
 #include "vm.h"
@@ -260,6 +261,14 @@ void RestorePreview(bool saved)
 }
 }
 
+CUSTOM_CVAR(Bool, gl_pbr_emission, true, CVAR_ARCHIVE | CVAR_GLOBALCONFIG | CVAR_NOINITCALL)
+{
+	// The master switch changes only effective uploads. Authored, preview and
+	// saved values stay intact, so enabling it restores the selected strengths.
+	++Revision;
+	InvalidatePBRLevelMesh(nullptr);
+}
+
 bool CanTunePBRMaterial(FGameTexture* texture)
 {
 	return texture && texture->isValid() && texture->GetName().IsNotEmpty() && !texture->isWarped() &&
@@ -271,7 +280,7 @@ bool CanTunePBRMaterial(FGameTexture* texture)
 const PBRMaterialTuning& GetPBRMaterialTuning(const FMaterial& material)
 {
 	LoadProfile();
-	if (SelectedKey.empty() && Saved.empty())
+	if (SelectedKey.empty() && Saved.empty() && gl_pbr_emission)
 		return Defaults;
 	if (material.mTuningRevision != Revision)
 	{
@@ -282,6 +291,7 @@ const PBRMaterialTuning& GetPBRMaterialTuning(const FMaterial& material)
 			const auto key = MaterialKey(*texture);
 			material.mTuning = key == SelectedKey ? Preview : SavedTuning(key);
 		}
+		material.mTuning = material.mTuning.WithEmissionEnabled(gl_pbr_emission);
 		material.mTuningRevision = Revision;
 	}
 	return material.mTuning;

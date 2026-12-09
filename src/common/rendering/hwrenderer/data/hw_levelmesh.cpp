@@ -119,7 +119,9 @@ void LevelMesh::InvalidateMaterialUniforms(const FGameTexture* texture)
 		for (; index < end; ++index)
 		{
 			auto* material = Mesh.Materials[index].mMaterial;
-			if (material && material->Source() == texture)
+			// A null selector invalidates every live material for a global
+			// upload-only tuning change; freed slots remain excluded below.
+			if (material && (!texture || material->Source() == texture))
 			{
 				UploadRanges.Uniforms.Add(index, 1);
 				changed = true;

@@ -218,12 +218,13 @@ if ($Presentation -in @('ClassicPBR', 'Enhanced')) {
 if (!$PlanOnly) {
     New-Item -ItemType Directory -Force -Path $saves | Out-Null
     if (!(Test-Path -LiteralPath $config)) {
-        @('[GlobalSettings]', 'vk_rayquery=false', 'gl_levelmesh=false', 'gl_shadow_puppets=0') |
+        @('[GlobalSettings]', 'vk_rayquery=false', 'gl_levelmesh=false', 'gl_shadow_puppets=0', 'gl_texture_filter=0') |
             Set-Content -LiteralPath $config -Encoding ascii
     }
 }
 $argv = @('-iwad', $iwadPath, '-noautoload', '-noautoexec', '-config', $config, '-savedir', $saves,
           '-window', '-width', [string]$Width, '-height', [string]$Height)
+if ($Presentation -eq 'Original' -or $Presentation -eq 'Flashlight') { $argv += '-noextras' }
 if ($addons.Count -gt 0) { $argv += @('-file') + $addons }
 $shadowIndex = if ($Presentation -eq 'Original') { 0 } else { @('Off', 'Stencil', 'Depth').IndexOf($Shadows) }
 $argv += @('+vid_rendermode', '4', '+vk_rayquery', 'false', '+gl_levelmesh', 'false',
@@ -231,7 +232,7 @@ $argv += @('+vid_rendermode', '4', '+vk_rayquery', 'false', '+gl_levelmesh', 'fa
     '+gl_world_relief', ([string]($enhanced -and !$NoWorldRelief)).ToLowerInvariant(),
     '+gl_sprite_lighting_relief', ([string]($enhanced -and !$NoSpriteRelief)).ToLowerInvariant(),
     '+gl_emitter_lighting', ([string]($enhanced -and !$NoEmitters)).ToLowerInvariant(),
-    '+gl_brightmaps', ([string]($Presentation -ne 'Original' -and (!$enhanced -or !$NoEmission))).ToLowerInvariant(),
+    '+gl_pbr_emission', ([string]($Presentation -ne 'Original' -and (!$enhanced -or !$NoEmission))).ToLowerInvariant(),
     '+cl_capfps', 'false', '+vid_maxfps', '144', '+map', $Map)
 if ($Presentation -eq 'Original') {
     $argv += @('+gl_lights', 'false', '+gl_light_sprites', 'false', '+gl_light_particles', 'false',
