@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import shutil
 
-PUBLIC_DIRS = ("stills", "motion", "timings", "logs")
+PUBLIC_DIRS = ("stills", "motion", "matched", "timings", "logs")
 
 
 def review_page(output: Path, report: dict, source_sha: str) -> str:
@@ -25,6 +25,24 @@ def review_page(output: Path, report: dict, source_sha: str) -> str:
             label = path.stem.removesuffix("-comparison").replace("-", " ").title()
             lines += [f"### {label}", "", f"![{label} native comparison](stills/{path.name})", ""]
     clips = sorted((output / "motion").glob("*.mp4"))
+    matched_path = output / "matched" / "matched-motion.json"
+    if matched_path.is_file():
+        matched = json.loads(matched_path.read_text())
+        lines += ["## Comparisons at the same game tic", "",
+                  "The left pane is Original and the right pane Enhanced. Native image panes "
+                  "are unchanged; labels are added above them. Both views use the whole-tic "
+                  "presentation and identical recorded input. These clips use a fixed **10 FPS "
+                  "preview rate**, not real-time playback or performance measurement. Exact "
+                  "source frame paths, game tics, hashes and active shadow modes are recorded "
+                  "in [matched-motion.json](matched/matched-motion.json).", "",
+                  f"Preview status: **{matched['status']}**. The parent capture status remains "
+                  f"**{report.get('status')}**.", ""]
+        for name, case in matched.get("scenarios", {}).items():
+            lines += [f"### {name.replace('-', ' ').title()}", "",
+                      f"![{name} matched native views](matched/{case['poster']})", "",
+                      f"[Play matched preview](matched/{case['video']}) — "
+                      f"{case['matched_game_tics']} paired frames; native active shadow modes "
+                      f"{case['native_shadow_active_modes']} (0 Off, 2 Depth).", ""]
     if clips:
         lines += ["## Native motion sequences", "",
                   "These MP4s play completed native frames in order at a fixed 20 FPS preview "
@@ -90,6 +108,16 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
         selected.add(report_path)
     selected.update((source / "stills").glob("*.png"))
     selected.update((source / "motion").glob("*.mp4"))
+    matched_path = source / "matched" / "matched-motion.json"
+    if matched_path.is_file():
+        matched = json.loads(matched_path.read_text())
+        if matched.get("renderer_source_sha") != source_sha:
+            raise ValueError("Matched motion source does not match the publication source")
+        if matched.get("parent_report_sha256") != hashlib.sha256(report_path.read_bytes()).hexdigest():
+            raise ValueError("Matched motion belongs to a different capture report")
+        selected.add(matched_path)
+        selected.update((source / "matched").glob("*.mp4"))
+        selected.update((source / "matched").glob("*.png"))
     if (source / "motion").is_dir():
         for sequence in sorted((source / "motion").iterdir()):
             if sequence.is_dir() and not sequence.is_symlink():

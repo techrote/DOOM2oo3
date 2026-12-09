@@ -36,6 +36,8 @@ def shared_frames(original, enhanced):
             "Expected the recorded Original/Depth pair")
     index_maps = []
     for case in (original, enhanced):
+        require(case["settings"]["cl_capfps"] is True,
+                "Matching game tics requires the captured whole-tic presentation")
         tics = case["level_tics"]
         require(len(tics) == case["observed_frames"] and len(tics) >= 2,
                 "Incomplete observed sequence")
@@ -89,6 +91,7 @@ def run(source, out, expected_source):
                "renderer_source_sha": expected_source, "parent_capture_status": report["status"],
                "parent_report_sha256": digest(report_path), "physical_gpu_acceptance": False,
                "preview_frames_per_second": PREVIEW_RATE,
+               "native_pose_scope": "Both native cases use cl_capfps=true, which fixes the renderer presentation fraction at 1.0; images are paired only at shared recorded game tics.",
                "scope": "Unchanged native image panes paired at equal game tics; added labels only. Fixed-rate preview, not real-time playback, renderer frame time or hardware acceptance.",
                "scenarios": {}, "failures": []}
     try:

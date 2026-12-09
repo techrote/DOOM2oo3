@@ -188,6 +188,14 @@ jobs:
             --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
             --addons build/capture-addons --out build/evidence-renaissance \
             --source-sha "$SOURCE_SHA" --require-software
+      - name: Pair native Original and Enhanced motion at shared game tics
+        id: matched
+        if: always() && steps.capture.outcome == 'success'
+        continue-on-error: true
+        run: |
+          /usr/bin/python3 tools/doom2_showcase/pair_native_motion.py \
+            --source build/evidence-renaissance --out build/evidence-renaissance/matched \
+            --source-sha "$SOURCE_SHA"
       - name: Retain input-generation and comparison receipts
         if: always()
         run: |
@@ -210,6 +218,7 @@ jobs:
             build/evidence-renaissance/report.json
             build/evidence-renaissance/stills/
             build/evidence-renaissance/motion/
+            build/evidence-renaissance/matched/
             build/evidence-renaissance/timings/
             build/evidence-renaissance/logs/
             build/evidence-renaissance/work/**/*.png
@@ -248,9 +257,11 @@ jobs:
         env:
           ORIGINAL: ${{ steps.original.outcome }}
           CAPTURE: ${{ steps.capture.outcome }}
+          MATCHED: ${{ steps.matched.outcome }}
         run: |
           test "$ORIGINAL" = success
           test "$CAPTURE" = success
+          test "$MATCHED" = success
 
 
   crash-replay:

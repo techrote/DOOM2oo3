@@ -13,6 +13,7 @@ class MatchedMotionTests(unittest.TestCase):
     def cases(self):
         original = {"map": "MAP01", "source_sha": "a" * 40, "resolution": [4, 2],
                     "input_sha256": "input", "mode": "original", "observed_frames": 4,
+                    "settings": {"cl_capfps": True},
                     "level_tics": [35, 36, 37, 38]}
         enhanced = {**deepcopy(original), "mode": "depth", "level_tics": [34, 35, 35, 38]}
         return original, enhanced
@@ -22,7 +23,7 @@ class MatchedMotionTests(unittest.TestCase):
         self.assertEqual(shared_frames(first, second), [
             {"level_tic": 35, "original_index": 0, "enhanced_index": 1},
             {"level_tic": 38, "original_index": 3, "enhanced_index": 3}])
-        for defect in ("source_sha", "map", "input_sha256", "resolution", "order", "count", "overlap"):
+        for defect in ("source_sha", "map", "input_sha256", "resolution", "order", "count", "overlap", "fraction"):
             candidate = deepcopy(second)
             if defect in ("source_sha", "map", "input_sha256", "resolution"):
                 candidate[defect] = "changed"
@@ -30,6 +31,8 @@ class MatchedMotionTests(unittest.TestCase):
                 candidate["level_tics"] = [35, 34, 35, 38]
             elif defect == "count":
                 candidate["observed_frames"] = 5
+            elif defect == "fraction":
+                candidate["settings"]["cl_capfps"] = False
             else:
                 candidate["level_tics"] = [40, 41, 42, 43]
             with self.subTest(defect=defect), self.assertRaises(ValueError):
