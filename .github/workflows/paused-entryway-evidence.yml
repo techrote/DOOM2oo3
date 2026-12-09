@@ -32,6 +32,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           artifact-ids: ${{ env.RUNTIME_ARTIFACT_ID }}
+          merge-multiple: true
           run-id: ${{ env.RUNTIME_RUN_ID }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: build/runtime-artifact
