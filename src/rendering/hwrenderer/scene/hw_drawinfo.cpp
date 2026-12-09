@@ -923,19 +923,30 @@ void HWDrawInfo::RenderScene(FRenderState &state)
 					// treating an allocator address as a durable actor identity.
 					std::string observedCasters = "[";
 					unsigned observedCount = 0;
-					for (const auto* actor : puppet.Casters)
+					const auto worldVector = [](const FVector3& value) {
+						return '[' + SdvkObservation::Number(value.X) + ',' + SdvkObservation::Number(value.Z) + ',' +
+							SdvkObservation::Number(value.Y) + ']';
+					};
+					for (const auto& card : puppet.CasterSnapshots)
 					{
-						if (observedCount == 64) break;
-						if (observedCount++) observedCasters += ',';
-						observedCasters += SdvkObservation::Object().Int("tid", actor->tid)
+						const auto* actor = card.Actor;
+						const auto record = SdvkObservation::Object().Int("tid", actor->tid)
 							.Str("class", actor->GetClass()->TypeName.GetChars()).Int("health", actor->health)
-							.Bool("solid", !!(actor->flags & MF_SOLID)).Json();
+							.Bool("solid", !!(actor->flags & MF_SOLID))
+							.Raw("top_left", worldVector(card.TopLeft)).Raw("across", worldVector(card.Across))
+							.Raw("down", worldVector(card.Down)).Json();
+						// Leave room under the observer's 16 KiB record bound even
+						// when an add-on supplies unusually long class names.
+						if (observedCasters.size() + record.size() > 12 * 1024) break;
+						if (observedCount++) observedCasters += ',';
+						observedCasters += record;
 					}
 					observedCasters += ']';
 					SdvkDiagnostics::Emit("flashlight-shadow", SdvkObservation::Object()
 						.Int("mode", puppetMode).Int("casters", puppet.Casters.size())
 						.Int("offscreen_casters", puppet.OffscreenCasters).Int("mask_pieces", puppet.Budget.Used)
 						.Raw("caster_snapshot", observedCasters)
+						.Str("caster_coordinates", "doom-xyz").Int("caster_snapshot_limit", puppet.MaxCasterSnapshots)
 						.Bool("caster_snapshot_complete", observedCount == puppet.Casters.size()).Json());
 				}
 			}

@@ -110,6 +110,12 @@ An additional 320-by-240 sequence runs uncapped with both camera and actor
 motion. The state observer records the accepted production flashlight pose
 even when there is no visible actor lighting query. Every completed frame is
 checked against that frame's camera position and orientation. The verifier
+also reads the actual submitted caster card, compares its center with the
+actor's previous/current simulation positions at the presented interpolation
+fraction, and checks its horizontal axis against the light-to-caster direction.
+Actor lighting-query origins are labeled as simulation centers. Caster
+observations are limited to 16 cards and a 12 KiB JSON body, with an explicit
+complete flag under the observer's 16 KiB record limit. The verifier
 reports whether distinct presented poses were actually observed within one
 game tic. If software rendering never achieves that cadence, between-tic
 coverage is explicitly unavailable and the overall result is partial. The
@@ -125,5 +131,25 @@ unshadowed pixels are compared with their static controls after every phase.
 The test requires a sampled destruction followed by a new actor generation;
 it makes no claim about allocator pointer reuse.
 
-The fixture and verifier are prepared native tests; their existence does not
-assert that any capture or image comparison has been executed.
+## Retained hosted native evidence
+
+Source `b33ff31c03a94878ed449fd305ee8d7152516aca` passed the first focused
+continuity run on CPU lavapipe. Its [immutable attempt manifest](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003-focused/b33ff31c03a94878ed449fd305ee8d7152516aca/run-48188777187-attempt-1/flashlight/manifest.json)
+records the exact engine, input hashes, controls and device. Both Stencil and
+Depth matched all 15,089 opaque, 53,317 clear and 12,373 independent-blue-fill
+receiver samples. The disabled off-screen, visible-caster, closed-door and
+flashlight-off comparisons each had zero channel difference across 76,800
+pixels. The new path submitted one off-screen caster with 12 mask pieces.
+
+The uncapped capture recorded 32 distinct camera poses; 13 game tics contained
+multiple distinct presented poses. Maximum flashlight position error against
+the displayed view was `6.55e-6` map units and direction error was `3.28e-7`.
+The [actual sampled motion preview](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003-focused/b33ff31c03a94878ed449fd305ee8d7152516aca/run-48188777187-attempt-1/flashlight/motion/motion-preview.gif)
+uses 100 ms per recorded frame. Full raw state and every PNG remain in
+[Actions artifact 16231779169](https://github.com/techrote/DOOM2oo3/actions/runs/48188777187/artifacts/16231779169).
+The containing job also retains an incomplete material probe and its overall
+failed status; the flashlight result is reported separately.
+
+That run predates the new lifecycle and submitted-card interpolation checks.
+Those checks need a new candidate build and native capture. This hosted result
+does not establish physical flashlight correction or owner acceptance.

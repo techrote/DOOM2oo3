@@ -265,21 +265,52 @@ def verify_motion(args, capture_result):
     poses = verify_presented_poses(raw)
     frames = [row for row in raw["records"] if row["kind"] == "frame"]
     by_tic = defaultdict(set)
+    caster_by_tic = defaultdict(set)
     all_poses = set()
     actor_frames = defaultdict(set)
+    caster_frames = defaultdict(list)
+    lamp_frames = defaultdict(list)
+    tick_positions = {int(tic): np.asarray(tuple(map(float, pose.split(","))))
+                      for tic, pose in re.findall(r"FLC_MOTION tic=(\d+) actor=\(([^)]+)\)", messages)}
+    maximum_caster_error = maximum_basis_error = 0.0
     for row in raw["records"]:
         if row["kind"] == "light-query" and row["data"].get("actor_tid") == 101 \
                 and row["data"].get("actor_class") == "SDVKContinuityBlocker":
             actor_frames[row["frame"]].add(tuple(round(float(v), 6) for v in row["data"]["query_position"]))
+        elif row["kind"] == "flashlight-pose":
+            lamp_frames[row["frame"]].append(row["data"]["position"])
+        elif row["kind"] == "flashlight-shadow":
+            require(row["data"].get("caster_snapshot_complete") and row["data"].get("caster_coordinates") == "doom-xyz",
+                    "Motion needs complete native light-card snapshots")
+            caster_frames[row["frame"]].extend(row["data"]["caster_snapshot"])
     for row in frames:
         frame = row["data"]
         pose = tuple(round(float(v), 6) for v in (*frame["camera"]["position"], *frame["camera"]["angles"]))
         all_poses.add(pose)
         by_tic[frame["level_tic"]].add(pose)
-        require(actor_frames[row["frame"]], f"No actual presented actor lighting query for motion frame {row['frame']}")
+        index, tic = row["frame"], frame["level_tic"]
+        require(len(actor_frames[index]) == 1, f"No unique simulation actor light-query origin for motion frame {index}")
+        require(len(caster_frames[index]) == 1 and len(lamp_frames[index]) == 1 and tic - 1 in tick_positions,
+                f"Missing actual card, lamp or previous actor tick position for motion frame {index}")
+        card = caster_frames[index][0]
+        require(card["tid"] == 101 and card["class"] == "SDVKContinuityBlocker", "Motion card belongs to the wrong actor")
+        across, down = (np.asarray(card[name]) for name in ("across", "down"))
+        center = np.asarray(card["top_left"]) + .5 * (across + down)
+        require(abs(np.linalg.norm(across) - 8) < .002 and np.linalg.norm(down - (0, 0, -64)) < .002,
+                "Motion card lost its source dimensions or gravity-aligned vertical axis")
+        simulation = np.asarray(next(iter(actor_frames[index])))
+        previous = tick_positions[tic - 1] + (0, 0, 32)
+        expected = previous + (simulation - previous) * frame["camera"]["fraction"]
+        maximum_caster_error = max(maximum_caster_error, float(np.linalg.norm(center - expected)))
+        relative = center[:2] - np.asarray(lamp_frames[index][0])[:2]
+        reference_right = np.asarray((relative[1], -relative[0], 0)) / np.linalg.norm(relative)
+        maximum_basis_error = max(maximum_basis_error, float(np.linalg.norm(across / 8 - reference_right)))
+        caster_by_tic[tic].add(tuple(round(float(v), 6) for v in center))
     require(len(all_poses) > 1, "The uncapped native camera did not actually move")
     actor_poses = set().union(*actor_frames.values())
-    require(len(actor_poses) > 1, "The native presented actor did not actually move during captured frames")
+    require(len(actor_poses) > 1, "The native actor simulation center did not move during captured frames")
+    require(maximum_caster_error < .0002 and maximum_basis_error < .0002,
+            f"Submitted caster interpolation/basis mismatch: center={maximum_caster_error}, right={maximum_basis_error}")
     observed_tics = {row["data"]["level_tic"] for row in frames}
     actor_tick_poses = {pose for tic, pose in re.findall(r"FLC_MOTION tic=(\d+) actor=\(([^)]+)\)", messages)
                        if int(tic) + 1 in observed_tics}
@@ -294,8 +325,15 @@ def verify_motion(args, capture_result):
         for picture in with_images:
             picture.close()
     same_tic = sum(len(group) > 1 for group in by_tic.values())
-    return {**poses, "distinct_camera_poses": len(all_poses), "distinct_presented_actor_poses": len(actor_poses),
-            "frames_with_presented_actor_query": len(actor_frames), "distinct_actor_tick_poses": len(actor_tick_poses),
+    caster_same_tic = sum(len(group) > 1 for group in caster_by_tic.values())
+    require(not same_tic or caster_same_tic, "Presented view interpolated, but no captured caster center did")
+    return {**poses, "distinct_camera_poses": len(all_poses), "distinct_actor_light_query_centers": len(actor_poses),
+            "actor_light_query_space": "simulation center sampled during each completed rendered frame",
+            "frames_with_actor_light_query": len(actor_frames), "distinct_actor_tick_poses": len(actor_tick_poses),
+            "distinct_submitted_caster_centers": len(set().union(*caster_by_tic.values())),
+            "max_submitted_caster_center_error": maximum_caster_error,
+            "max_light_relative_card_basis_error": maximum_basis_error,
+            "game_tics_with_multiple_submitted_caster_centers": caster_same_tic,
             "game_tics_with_multiple_presented_poses": same_tic,
             "between_tic_coverage": "PASS" if same_tic else "UNAVAILABLE_SOFTWARE_CADENCE",
             "preview": "motion/motion-preview.gif", "preview_frame_duration_ms": 100,
