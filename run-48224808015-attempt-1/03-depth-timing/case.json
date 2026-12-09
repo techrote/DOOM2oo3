@@ -1,0 +1,218 @@
+{
+  "mode": "depth",
+  "observation_mode": "timing",
+  "frames": 32,
+  "level_tic": 18,
+  "gametics": [
+    211,
+    214,
+    217,
+    220,
+    223,
+    226,
+    229,
+    232,
+    234,
+    237,
+    240,
+    244,
+    247,
+    250,
+    253,
+    256,
+    259,
+    261,
+    264,
+    267,
+    270,
+    273,
+    276,
+    278,
+    281,
+    284,
+    287,
+    290,
+    293,
+    295,
+    298,
+    301
+  ],
+  "camera": {
+    "position": [
+      -103,
+      1050,
+      57
+    ],
+    "angles": [
+      90,
+      5.999999977648258,
+      0
+    ],
+    "hardware_angles": [
+      180,
+      7.188478469848633,
+      0
+    ],
+    "fov": 90.0
+  },
+  "camera_raw_first": {
+    "position": [
+      -103,
+      1050,
+      57
+    ],
+    "angles": [
+      90,
+      5.999999977648258,
+      0
+    ],
+    "hardware_angles": [
+      180,
+      7.188478469848633,
+      0
+    ],
+    "fov": 90
+  },
+  "raw_fov_bounds": [
+    90,
+    90.00000000000001
+  ],
+  "raw_fov_variation_frames": 1,
+  "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+  "settings": {
+    "vid_rendermode": 4,
+    "gl_levelmesh": false,
+    "lm_dynlights": false,
+    "gl_ubershaders": false,
+    "gl_lightprobe": true,
+    "vk_rayquery": false,
+    "cl_capfps": false,
+    "r_nointerpolate": true,
+    "gl_texture_filter": 0,
+    "gl_texture_filter_anisotropic": 0,
+    "gl_multisample": 0,
+    "gl_light_shadows": 0,
+    "gl_light_shadow_filter": 1,
+    "effective_sprite_light_mode": 2,
+    "gl_bloom": false,
+    "gl_ssao": 0,
+    "gl_tonemap": 0
+  },
+  "stage_b": {
+    "requested": true,
+    "ambient": 0.6499999761581421,
+    "intensity": 1,
+    "ambient_specular": 0.3499999940395355
+  },
+  "build": {
+    "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+    "working_tree": "clean",
+    "description": "c8da081",
+    "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+    "backend": "vulkan",
+    "renderer": "hardware",
+    "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+    "vulkan": {
+      "available": true,
+      "vendor_id": 65541,
+      "device_id": 0,
+      "driver_version_raw": 104865800,
+      "driver": "104865800",
+      "device_type": 4,
+      "ray_query_enabled": false,
+      "graphics_pipeline_library": true
+    },
+    "application_cache": {
+      "available": true,
+      "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/03-depth-timing/application-cache",
+      "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+    }
+  },
+  "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+  "cpu_render_view_ms": {
+    "samples": [
+      0.385626,
+      0.408621,
+      0.368922,
+      0.375341,
+      0.41435,
+      0.405076,
+      0.400629,
+      0.391646,
+      0.373999,
+      0.380288,
+      0.391585,
+      0.404555,
+      0.370304,
+      0.40159,
+      0.404785,
+      0.378326,
+      0.398526,
+      0.387309,
+      0.386208,
+      0.396112,
+      0.424014,
+      0.413137,
+      0.403212,
+      0.407399,
+      0.395281,
+      0.379918,
+      0.403694,
+      0.409072,
+      0.38123,
+      0.410804,
+      0.399477,
+      0.376563
+    ],
+    "median": 0.397319,
+    "p95": 0.41435
+  },
+  "completed_view_wall_ms": {
+    "median": 81.164286,
+    "p95": 88.35478,
+    "samples": [
+      85.221256,
+      80.098689,
+      83.668735,
+      81.191382,
+      85.864468,
+      84.473979,
+      85.122819,
+      83.930717,
+      84.361691,
+      84.825915,
+      88.35478,
+      86.396813,
+      93.493012,
+      84.227971,
+      84.019199,
+      80.478547,
+      80.591205,
+      80.003056,
+      80.526558,
+      80.277015,
+      80.738255,
+      81.13719,
+      81.242398,
+      80.499167,
+      82.197055,
+      80.279859,
+      80.687769,
+      79.928144,
+      80.477575,
+      80.515241,
+      80.411546,
+      79.977797
+    ],
+    "scope": "timing-mode CPU wall interval from main-view start through normal Vulkan Update return, after submit/present and graphics-fence wait; includes HUD and observer end serialization, excludes simulation before RenderView, screenshots and display scan-out; not GPU time or game FPS",
+    "measurement": "CPU wall elapsed through normal graphics-fence completion; not GPU time or game FPS"
+  },
+  "label": "03-depth-timing",
+  "process": {
+    "returncode": 0,
+    "timed_out": false,
+    "wall_seconds": 18.80750026199999
+  },
+  "raw_observation_sha256": "8edefc52d0402c6b1b98f1ba8152057622d3120d921974a2af80a5b519c57a59",
+  "actual_invocation_sha256": "980d7d805c79d9fda88255a80cbece41edb6e55618c2eb0f3007917ebba42d8e"
+}

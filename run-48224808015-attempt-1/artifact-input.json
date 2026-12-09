@@ -1,0 +1,10 @@
+{
+  "renderer_and_generator_source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+  "sidecar_source_sha": "a1df535d7a20ddfb94552727e69af7b155b51d85",
+  "runtime_run_id": "48220248803",
+  "runtime_artifact_id": "16245039873",
+  "artifact_service_digest": "sha256:fd1eec0949538daa5785630170d5fbf5885b5fa3572492a0042d898ed3a97e1f",
+  "artifact_digest_scope": "Actions-reported outer digest; local runtime tar hash separately verified",
+  "local_tar_receipt": "8977523994d17d79ef9506d47400a62291d4d9b45ed96e15491b359a4f4d955e  linux-runtime.tar\n",
+  "physical_gpu_acceptance": false
+}

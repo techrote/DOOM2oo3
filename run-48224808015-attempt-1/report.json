@@ -1,0 +1,6060 @@
+{
+  "schema": "doom2oo3-paused-entryway-sidecar/v1",
+  "status": "PASS_PAUSED_STATIC_SOFTWARE_ONLY",
+  "engine_source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+  "generator_source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+  "harness_source_sha": "a1df535d7a20ddfb94552727e69af7b155b51d85",
+  "harness_sha256": "0888c4621697f777c8ee02f4d726f26d46cfd39cca6ae3a44c0f3b1500bb13da",
+  "physical_gpu_acceptance": false,
+  "production_source_or_shader_modified": false,
+  "scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+  "order": [
+    "off",
+    "stencil",
+    "depth",
+    "depth",
+    "stencil",
+    "off"
+  ],
+  "cases": [
+    {
+      "mode": "off",
+      "observation_mode": "state",
+      "frames": 2,
+      "level_tic": 18,
+      "gametics": [
+        172,
+        179
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        90,
+        90
+      ],
+      "raw_fov_variation_frames": 0,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/00-off-state/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "submitted_lights": {
+        "count": 17,
+        "sha256": "e2059c4ad492ec40e28d7ad4d934bd61bcd96f8bf4135a82be3baf066671a996",
+        "lights": [
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1375,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1503,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1631,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1377,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1505,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              225,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              31,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              328,
+              1447,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              415,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              440,
+              1441,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              97,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 25,
+            "green": 76,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              176,
+              1248,
+              18
+            ],
+            "radius": 36.358558654785156,
+            "red": 25,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 132.19448852539062,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1568,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1632,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          }
+        ],
+        "scope": "Observed queried-light subset, not the full native census. Receiver query reuse deduplicated by semantic key within each frame; physical multiplicity retained across distinct keys. All observed properties except process-local semantic key and census ordinal retained without rounding; unobserved cone parameters are not inferred."
+      },
+      "accepted_flashlight_poses": {
+        "count": 3,
+        "sha256": "b93c56e4ec79919a91d1077c79a0b64ec050e349c7d93764e8d95af8954b860a",
+        "poses": [
+          {
+            "direction": [
+              -0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0,
+              0.9945217813741244,
+              -0.10452844982705935
+            ],
+            "head_direction": [
+              1,
+              0,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              -0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          }
+        ],
+        "scope": "All accepted native optical-pose and owner fields, without rounding. Only process-local beam ordinal excluded after verifying unique ordinals 0, 1 and 2."
+      },
+      "native_light_census": {
+        "authored_lights": 55,
+        "active_lights": 55,
+        "spot_lights": 3,
+        "relief_flashlight_lights": 3,
+        "subtractive_lights": 0,
+        "additive_lights": 0
+      },
+      "flashlight_casters": [],
+      "label": "00-off-state",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 20.264222574
+      },
+      "raw_observation_sha256": "9e14406b221b04c378443000b765864be7cf6f20d30f1450dac34c903fbb5132",
+      "actual_invocation_sha256": "9639ad395c7008722151c2c2838e4a8e2d9e1ae41e44600fa9a0c6d136db8f49",
+      "images": {
+        "00-off-state/frame.frame-1.png": "1041aac50b39b6e5e63a1a246b44547431079a2547244e7daa0638348dde4805",
+        "00-off-state/frame.frame-2.png": "1041aac50b39b6e5e63a1a246b44547431079a2547244e7daa0638348dde4805"
+      }
+    },
+    {
+      "mode": "off",
+      "observation_mode": "timing",
+      "frames": 32,
+      "level_tic": 18,
+      "gametics": [
+        176,
+        178,
+        181,
+        183,
+        185,
+        187,
+        190,
+        192,
+        194,
+        196,
+        199,
+        201,
+        203,
+        206,
+        208,
+        210,
+        212,
+        215,
+        217,
+        219,
+        221,
+        223,
+        226,
+        228,
+        230,
+        232,
+        235,
+        237,
+        239,
+        241,
+        243,
+        246
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        90,
+        90
+      ],
+      "raw_fov_variation_frames": 0,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/00-off-timing/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "cpu_render_view_ms": {
+        "samples": [
+          0.412276,
+          0.427969,
+          0.451185,
+          0.43542,
+          0.413177,
+          0.403633,
+          0.409572,
+          0.396192,
+          0.389863,
+          0.4213,
+          0.402672,
+          0.453068,
+          0.439497,
+          0.391876,
+          0.385226,
+          0.386478,
+          0.36121,
+          0.35413,
+          0.346959,
+          0.351776,
+          0.355692,
+          0.354971,
+          0.376413,
+          0.35463,
+          0.355061,
+          0.354811,
+          0.351736,
+          0.349513,
+          0.370765,
+          0.349753,
+          0.353269,
+          0.38805
+        ],
+        "median": 0.385852,
+        "p95": 0.451185
+      },
+      "completed_view_wall_ms": {
+        "median": 63.26977050000001,
+        "p95": 66.369158,
+        "samples": [
+          63.593319,
+          63.400651,
+          63.551467,
+          63.583524,
+          66.369158,
+          63.424146,
+          63.542643,
+          63.13889,
+          63.133813,
+          65.688501,
+          64.789668,
+          64.319745,
+          68.357005,
+          63.5607,
+          63.684626,
+          65.266562,
+          62.636899,
+          62.651,
+          62.728266,
+          63.776854,
+          62.931369,
+          62.850598,
+          62.903178,
+          62.700203,
+          62.719432,
+          64.812723,
+          62.572162,
+          62.916998,
+          63.060773,
+          62.519213,
+          62.607175,
+          62.990357
+        ],
+        "scope": "timing-mode CPU wall interval from main-view start through normal Vulkan Update return, after submit/present and graphics-fence wait; includes HUD and observer end serialization, excludes simulation before RenderView, screenshots and display scan-out; not GPU time or game FPS",
+        "measurement": "CPU wall elapsed through normal graphics-fence completion; not GPU time or game FPS"
+      },
+      "label": "00-off-timing",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 17.155413002000017
+      },
+      "raw_observation_sha256": "ba99d963f38d37598ace83e8a7cd7e1f6a8cb9c17b381148a1961a6fd7cbf08f",
+      "actual_invocation_sha256": "0d0d4bbac8e9140f687403f8f6ec3b919e67caba9bc7a5c7ec7ce2516087d43d"
+    },
+    {
+      "mode": "stencil",
+      "observation_mode": "state",
+      "frames": 2,
+      "level_tic": 18,
+      "gametics": [
+        218,
+        225
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        90,
+        90
+      ],
+      "raw_fov_variation_frames": 0,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/01-stencil-state/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "submitted_lights": {
+        "count": 17,
+        "sha256": "e2059c4ad492ec40e28d7ad4d934bd61bcd96f8bf4135a82be3baf066671a996",
+        "lights": [
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1375,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1503,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1631,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1377,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1505,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              225,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              31,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              328,
+              1447,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              415,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              440,
+              1441,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              97,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 25,
+            "green": 76,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              176,
+              1248,
+              18
+            ],
+            "radius": 36.358558654785156,
+            "red": 25,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 132.19448852539062,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1568,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1632,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          }
+        ],
+        "scope": "Observed queried-light subset, not the full native census. Receiver query reuse deduplicated by semantic key within each frame; physical multiplicity retained across distinct keys. All observed properties except process-local semantic key and census ordinal retained without rounding; unobserved cone parameters are not inferred."
+      },
+      "accepted_flashlight_poses": {
+        "count": 3,
+        "sha256": "b93c56e4ec79919a91d1077c79a0b64ec050e349c7d93764e8d95af8954b860a",
+        "poses": [
+          {
+            "direction": [
+              -0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0,
+              0.9945217813741244,
+              -0.10452844982705935
+            ],
+            "head_direction": [
+              1,
+              0,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              -0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          }
+        ],
+        "scope": "All accepted native optical-pose and owner fields, without rounding. Only process-local beam ordinal excluded after verifying unique ordinals 0, 1 and 2."
+      },
+      "native_light_census": {
+        "authored_lights": 55,
+        "active_lights": 55,
+        "spot_lights": 3,
+        "relief_flashlight_lights": 3,
+        "subtractive_lights": 0,
+        "additive_lights": 0
+      },
+      "flashlight_casters": [
+        2
+      ],
+      "label": "01-stencil-state",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 19.061415631000017
+      },
+      "raw_observation_sha256": "f837490b4e994f6584686c164eced7d7a880019bb6c3fd27b71f4a9d8dcf9157",
+      "actual_invocation_sha256": "7f2f933cc36bf4ec10a9a90994e7f7774b57bc8f0f706013fd3ee7ad889700be",
+      "images": {
+        "01-stencil-state/frame.frame-1.png": "d93cec66dc3bb2ec58595de3436a95930dc34e1b3cfbf76460a136ee5527f9fd",
+        "01-stencil-state/frame.frame-2.png": "d93cec66dc3bb2ec58595de3436a95930dc34e1b3cfbf76460a136ee5527f9fd"
+      }
+    },
+    {
+      "mode": "stencil",
+      "observation_mode": "timing",
+      "frames": 32,
+      "level_tic": 18,
+      "gametics": [
+        218,
+        221,
+        224,
+        227,
+        230,
+        233,
+        236,
+        239,
+        241,
+        244,
+        247,
+        250,
+        253,
+        256,
+        259,
+        262,
+        265,
+        268,
+        271,
+        273,
+        276,
+        279,
+        282,
+        285,
+        288,
+        291,
+        294,
+        297,
+        300,
+        303,
+        305,
+        308
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        89.99999999999999,
+        90
+      ],
+      "raw_fov_variation_frames": 1,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/01-stencil-timing/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "cpu_render_view_ms": {
+        "samples": [
+          0.565986,
+          0.499437,
+          0.506628,
+          0.48145,
+          0.516361,
+          0.507659,
+          0.485506,
+          0.51524,
+          0.498575,
+          0.518556,
+          0.502781,
+          0.534439,
+          0.504274,
+          0.505546,
+          0.502451,
+          0.485947,
+          0.507328,
+          0.506567,
+          0.509201,
+          0.536131,
+          0.514059,
+          0.50814,
+          0.520558,
+          0.523393,
+          0.515571,
+          0.504554,
+          0.526377,
+          0.487899,
+          0.496472,
+          0.509692,
+          0.508621,
+          0.490353
+        ],
+        "median": 0.5074935,
+        "p95": 0.536131
+      },
+      "completed_view_wall_ms": {
+        "median": 82.51469449999999,
+        "p95": 85.512297,
+        "samples": [
+          83.016267,
+          83.027484,
+          82.396892,
+          82.1819,
+          82.518142,
+          82.201569,
+          82.153686,
+          82.138363,
+          82.464531,
+          85.906717,
+          83.380891,
+          82.97266,
+          82.482247,
+          82.511247,
+          82.410089,
+          82.203912,
+          82.750979,
+          82.435497,
+          82.609261,
+          82.894474,
+          82.565332,
+          85.512297,
+          83.004498,
+          82.55075,
+          82.742196,
+          82.439082,
+          82.561566,
+          82.32328,
+          82.223501,
+          82.766572,
+          82.440415,
+          82.375168
+        ],
+        "scope": "timing-mode CPU wall interval from main-view start through normal Vulkan Update return, after submit/present and graphics-fence wait; includes HUD and observer end serialization, excludes simulation before RenderView, screenshots and display scan-out; not GPU time or game FPS",
+        "measurement": "CPU wall elapsed through normal graphics-fence completion; not GPU time or game FPS"
+      },
+      "label": "01-stencil-timing",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 21.971675368999996
+      },
+      "raw_observation_sha256": "428356794261256a80fbbcf9d3636a6777e8fe4c0b9b664ab19917243a4da15e",
+      "actual_invocation_sha256": "6600abcee5fa5ff1486b32568bd292d9e2a712d104bc67167d79f5a633a8e58a"
+    },
+    {
+      "mode": "depth",
+      "observation_mode": "state",
+      "frames": 2,
+      "level_tic": 18,
+      "gametics": [
+        217,
+        224
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        90,
+        90
+      ],
+      "raw_fov_variation_frames": 0,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/02-depth-state/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "submitted_lights": {
+        "count": 17,
+        "sha256": "e2059c4ad492ec40e28d7ad4d934bd61bcd96f8bf4135a82be3baf066671a996",
+        "lights": [
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1375,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1503,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1631,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1377,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1505,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              225,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              31,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              328,
+              1447,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              415,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              440,
+              1441,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              97,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 25,
+            "green": 76,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              176,
+              1248,
+              18
+            ],
+            "radius": 36.358558654785156,
+            "red": 25,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 132.19448852539062,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1568,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1632,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          }
+        ],
+        "scope": "Observed queried-light subset, not the full native census. Receiver query reuse deduplicated by semantic key within each frame; physical multiplicity retained across distinct keys. All observed properties except process-local semantic key and census ordinal retained without rounding; unobserved cone parameters are not inferred."
+      },
+      "accepted_flashlight_poses": {
+        "count": 3,
+        "sha256": "b93c56e4ec79919a91d1077c79a0b64ec050e349c7d93764e8d95af8954b860a",
+        "poses": [
+          {
+            "direction": [
+              -0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0,
+              0.9945217813741244,
+              -0.10452844982705935
+            ],
+            "head_direction": [
+              1,
+              0,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              -0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          }
+        ],
+        "scope": "All accepted native optical-pose and owner fields, without rounding. Only process-local beam ordinal excluded after verifying unique ordinals 0, 1 and 2."
+      },
+      "native_light_census": {
+        "authored_lights": 55,
+        "active_lights": 55,
+        "spot_lights": 3,
+        "relief_flashlight_lights": 3,
+        "subtractive_lights": 0,
+        "additive_lights": 0
+      },
+      "flashlight_casters": [
+        2
+      ],
+      "label": "02-depth-state",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 17.660209235999986
+      },
+      "raw_observation_sha256": "51df3760194ecc5054b88b94b69a506e001ded6dbe5b170402057f5f156b2e29",
+      "actual_invocation_sha256": "e40c19ef6dce9e88d47915d6af1a1e96ae0a494a119bc411d2cf3e552f8a1a37",
+      "images": {
+        "02-depth-state/frame.frame-1.png": "448f34cf80b072d87d812913b813dff192eefc5947a880a3cf5b728be00287e2",
+        "02-depth-state/frame.frame-2.png": "448f34cf80b072d87d812913b813dff192eefc5947a880a3cf5b728be00287e2"
+      }
+    },
+    {
+      "mode": "depth",
+      "observation_mode": "timing",
+      "frames": 32,
+      "level_tic": 18,
+      "gametics": [
+        213,
+        216,
+        219,
+        222,
+        225,
+        228,
+        231,
+        233,
+        236,
+        239,
+        242,
+        245,
+        248,
+        251,
+        253,
+        256,
+        259,
+        262,
+        265,
+        268,
+        271,
+        274,
+        276,
+        279,
+        282,
+        285,
+        288,
+        291,
+        294,
+        296,
+        299,
+        302
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        90,
+        90
+      ],
+      "raw_fov_variation_frames": 0,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/02-depth-timing/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "cpu_render_view_ms": {
+        "samples": [
+          0.400028,
+          0.400949,
+          0.406367,
+          0.440869,
+          0.410253,
+          0.382271,
+          0.379778,
+          0.390063,
+          0.40843,
+          0.42153,
+          0.394119,
+          0.380509,
+          0.38775,
+          0.402772,
+          0.393709,
+          0.389793,
+          0.39473,
+          0.398806,
+          0.419757,
+          0.399708,
+          0.40866,
+          0.40791,
+          0.401561,
+          0.375131,
+          0.380399,
+          0.398546,
+          0.384775,
+          0.405165,
+          0.377875,
+          0.399687,
+          0.377534,
+          0.37438
+        ],
+        "median": 0.39867600000000003,
+        "p95": 0.42153
+      },
+      "completed_view_wall_ms": {
+        "median": 81.0842035,
+        "p95": 82.843102,
+        "samples": [
+          81.252094,
+          81.438662,
+          80.873277,
+          81.32966,
+          81.086507,
+          80.563955,
+          80.511036,
+          81.679663,
+          80.509985,
+          81.527356,
+          82.843102,
+          80.942151,
+          80.869222,
+          81.237923,
+          81.665272,
+          80.853293,
+          81.562498,
+          80.991494,
+          81.200206,
+          81.888866,
+          81.636228,
+          81.553114,
+          84.419088,
+          80.778216,
+          80.819137,
+          81.0819,
+          80.37335,
+          79.961695,
+          80.305299,
+          80.153792,
+          79.894124,
+          81.387737
+        ],
+        "scope": "timing-mode CPU wall interval from main-view start through normal Vulkan Update return, after submit/present and graphics-fence wait; includes HUD and observer end serialization, excludes simulation before RenderView, screenshots and display scan-out; not GPU time or game FPS",
+        "measurement": "CPU wall elapsed through normal graphics-fence completion; not GPU time or game FPS"
+      },
+      "label": "02-depth-timing",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 19.564254639000012
+      },
+      "raw_observation_sha256": "f01fcb14de92fb51268c4506612c4009beff19090b20a68d5b3d72ed79f4c4f6",
+      "actual_invocation_sha256": "4db20196c676798f919989692685b8b7b1ecad641a1e25decd0f92233b1d1abe"
+    },
+    {
+      "mode": "depth",
+      "observation_mode": "state",
+      "frames": 2,
+      "level_tic": 18,
+      "gametics": [
+        212,
+        219
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        90,
+        90
+      ],
+      "raw_fov_variation_frames": 0,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/03-depth-state/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "submitted_lights": {
+        "count": 17,
+        "sha256": "e2059c4ad492ec40e28d7ad4d934bd61bcd96f8bf4135a82be3baf066671a996",
+        "lights": [
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1375,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1503,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1631,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1377,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1505,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              225,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              31,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              328,
+              1447,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              415,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              440,
+              1441,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              97,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 25,
+            "green": 76,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              176,
+              1248,
+              18
+            ],
+            "radius": 36.358558654785156,
+            "red": 25,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 132.19448852539062,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1568,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1632,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          }
+        ],
+        "scope": "Observed queried-light subset, not the full native census. Receiver query reuse deduplicated by semantic key within each frame; physical multiplicity retained across distinct keys. All observed properties except process-local semantic key and census ordinal retained without rounding; unobserved cone parameters are not inferred."
+      },
+      "accepted_flashlight_poses": {
+        "count": 3,
+        "sha256": "b93c56e4ec79919a91d1077c79a0b64ec050e349c7d93764e8d95af8954b860a",
+        "poses": [
+          {
+            "direction": [
+              -0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0,
+              0.9945217813741244,
+              -0.10452844982705935
+            ],
+            "head_direction": [
+              1,
+              0,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              -0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          }
+        ],
+        "scope": "All accepted native optical-pose and owner fields, without rounding. Only process-local beam ordinal excluded after verifying unique ordinals 0, 1 and 2."
+      },
+      "native_light_census": {
+        "authored_lights": 55,
+        "active_lights": 55,
+        "spot_lights": 3,
+        "relief_flashlight_lights": 3,
+        "subtractive_lights": 0,
+        "additive_lights": 0
+      },
+      "flashlight_casters": [
+        2
+      ],
+      "label": "03-depth-state",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 16.501714929000002
+      },
+      "raw_observation_sha256": "8398cca50ebe0d3bc0671b145c47161cf51731ed62229a8fbeea96413a14b0d2",
+      "actual_invocation_sha256": "62c3e15ac4b7636480b40852b14b665c65c963f778b53cec9b2cb559a52d45f0",
+      "images": {
+        "03-depth-state/frame.frame-1.png": "448f34cf80b072d87d812913b813dff192eefc5947a880a3cf5b728be00287e2",
+        "03-depth-state/frame.frame-2.png": "448f34cf80b072d87d812913b813dff192eefc5947a880a3cf5b728be00287e2"
+      }
+    },
+    {
+      "mode": "depth",
+      "observation_mode": "timing",
+      "frames": 32,
+      "level_tic": 18,
+      "gametics": [
+        211,
+        214,
+        217,
+        220,
+        223,
+        226,
+        229,
+        232,
+        234,
+        237,
+        240,
+        244,
+        247,
+        250,
+        253,
+        256,
+        259,
+        261,
+        264,
+        267,
+        270,
+        273,
+        276,
+        278,
+        281,
+        284,
+        287,
+        290,
+        293,
+        295,
+        298,
+        301
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        90,
+        90.00000000000001
+      ],
+      "raw_fov_variation_frames": 1,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/03-depth-timing/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "cpu_render_view_ms": {
+        "samples": [
+          0.385626,
+          0.408621,
+          0.368922,
+          0.375341,
+          0.41435,
+          0.405076,
+          0.400629,
+          0.391646,
+          0.373999,
+          0.380288,
+          0.391585,
+          0.404555,
+          0.370304,
+          0.40159,
+          0.404785,
+          0.378326,
+          0.398526,
+          0.387309,
+          0.386208,
+          0.396112,
+          0.424014,
+          0.413137,
+          0.403212,
+          0.407399,
+          0.395281,
+          0.379918,
+          0.403694,
+          0.409072,
+          0.38123,
+          0.410804,
+          0.399477,
+          0.376563
+        ],
+        "median": 0.397319,
+        "p95": 0.41435
+      },
+      "completed_view_wall_ms": {
+        "median": 81.164286,
+        "p95": 88.35478,
+        "samples": [
+          85.221256,
+          80.098689,
+          83.668735,
+          81.191382,
+          85.864468,
+          84.473979,
+          85.122819,
+          83.930717,
+          84.361691,
+          84.825915,
+          88.35478,
+          86.396813,
+          93.493012,
+          84.227971,
+          84.019199,
+          80.478547,
+          80.591205,
+          80.003056,
+          80.526558,
+          80.277015,
+          80.738255,
+          81.13719,
+          81.242398,
+          80.499167,
+          82.197055,
+          80.279859,
+          80.687769,
+          79.928144,
+          80.477575,
+          80.515241,
+          80.411546,
+          79.977797
+        ],
+        "scope": "timing-mode CPU wall interval from main-view start through normal Vulkan Update return, after submit/present and graphics-fence wait; includes HUD and observer end serialization, excludes simulation before RenderView, screenshots and display scan-out; not GPU time or game FPS",
+        "measurement": "CPU wall elapsed through normal graphics-fence completion; not GPU time or game FPS"
+      },
+      "label": "03-depth-timing",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 18.80750026199999
+      },
+      "raw_observation_sha256": "8edefc52d0402c6b1b98f1ba8152057622d3120d921974a2af80a5b519c57a59",
+      "actual_invocation_sha256": "980d7d805c79d9fda88255a80cbece41edb6e55618c2eb0f3007917ebba42d8e"
+    },
+    {
+      "mode": "stencil",
+      "observation_mode": "state",
+      "frames": 2,
+      "level_tic": 18,
+      "gametics": [
+        213,
+        221
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        90,
+        90
+      ],
+      "raw_fov_variation_frames": 0,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/04-stencil-state/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "submitted_lights": {
+        "count": 17,
+        "sha256": "e2059c4ad492ec40e28d7ad4d934bd61bcd96f8bf4135a82be3baf066671a996",
+        "lights": [
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1375,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1503,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1631,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1377,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1505,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              225,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              31,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              328,
+              1447,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              415,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              440,
+              1441,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              97,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 25,
+            "green": 76,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              176,
+              1248,
+              18
+            ],
+            "radius": 36.358558654785156,
+            "red": 25,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 132.19448852539062,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1568,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1632,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          }
+        ],
+        "scope": "Observed queried-light subset, not the full native census. Receiver query reuse deduplicated by semantic key within each frame; physical multiplicity retained across distinct keys. All observed properties except process-local semantic key and census ordinal retained without rounding; unobserved cone parameters are not inferred."
+      },
+      "accepted_flashlight_poses": {
+        "count": 3,
+        "sha256": "b93c56e4ec79919a91d1077c79a0b64ec050e349c7d93764e8d95af8954b860a",
+        "poses": [
+          {
+            "direction": [
+              -0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0,
+              0.9945217813741244,
+              -0.10452844982705935
+            ],
+            "head_direction": [
+              1,
+              0,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              -0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          }
+        ],
+        "scope": "All accepted native optical-pose and owner fields, without rounding. Only process-local beam ordinal excluded after verifying unique ordinals 0, 1 and 2."
+      },
+      "native_light_census": {
+        "authored_lights": 55,
+        "active_lights": 55,
+        "spot_lights": 3,
+        "relief_flashlight_lights": 3,
+        "subtractive_lights": 0,
+        "additive_lights": 0
+      },
+      "flashlight_casters": [
+        2
+      ],
+      "label": "04-stencil-state",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 17.905463311000005
+      },
+      "raw_observation_sha256": "d37b3434bb3b30ea782a4ac2f93b7f05fef195f7ad55ae780a177405ade1577a",
+      "actual_invocation_sha256": "a5a010f078487d0ceb9b7cc6994336ad915dedbce21d2b9be5a6537e4f1df519",
+      "images": {
+        "04-stencil-state/frame.frame-1.png": "d93cec66dc3bb2ec58595de3436a95930dc34e1b3cfbf76460a136ee5527f9fd",
+        "04-stencil-state/frame.frame-2.png": "d93cec66dc3bb2ec58595de3436a95930dc34e1b3cfbf76460a136ee5527f9fd"
+      }
+    },
+    {
+      "mode": "stencil",
+      "observation_mode": "timing",
+      "frames": 32,
+      "level_tic": 18,
+      "gametics": [
+        215,
+        218,
+        221,
+        224,
+        227,
+        229,
+        232,
+        235,
+        238,
+        241,
+        244,
+        247,
+        249,
+        252,
+        255,
+        258,
+        261,
+        264,
+        267,
+        269,
+        272,
+        275,
+        278,
+        281,
+        284,
+        287,
+        289,
+        292,
+        295,
+        298,
+        301,
+        304
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        89.99999999999999,
+        90
+      ],
+      "raw_fov_variation_frames": 1,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/04-stencil-timing/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "cpu_render_view_ms": {
+        "samples": [
+          0.489922,
+          0.46878,
+          0.499948,
+          0.498265,
+          0.473418,
+          0.494249,
+          0.500218,
+          0.471975,
+          0.487909,
+          0.476362,
+          0.485146,
+          0.485456,
+          0.493097,
+          0.472286,
+          0.484574,
+          0.48165,
+          0.497684,
+          0.495891,
+          0.473468,
+          0.500388,
+          0.486868,
+          0.46138,
+          0.493037,
+          0.483432,
+          0.482021,
+          0.471184,
+          0.464254,
+          0.49169,
+          0.503993,
+          0.465867,
+          0.495511,
+          0.47456
+        ],
+        "median": 0.485301,
+        "p95": 0.500388
+      },
+      "completed_view_wall_ms": {
+        "median": 81.1536815,
+        "p95": 87.502136,
+        "samples": [
+          81.198648,
+          81.197046,
+          88.476478,
+          81.553178,
+          81.014468,
+          80.922766,
+          81.022055,
+          81.050607,
+          81.591516,
+          80.868585,
+          80.683509,
+          80.742286,
+          81.426599,
+          81.150026,
+          84.010812,
+          81.058539,
+          80.842326,
+          81.349514,
+          81.157337,
+          80.848475,
+          81.123907,
+          81.035304,
+          81.466519,
+          81.252339,
+          80.981815,
+          81.111899,
+          81.054343,
+          87.502136,
+          82.131333,
+          81.201418,
+          85.49757,
+          85.066611
+        ],
+        "scope": "timing-mode CPU wall interval from main-view start through normal Vulkan Update return, after submit/present and graphics-fence wait; includes HUD and observer end serialization, excludes simulation before RenderView, screenshots and display scan-out; not GPU time or game FPS",
+        "measurement": "CPU wall elapsed through normal graphics-fence completion; not GPU time or game FPS"
+      },
+      "label": "04-stencil-timing",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 20.411607034999975
+      },
+      "raw_observation_sha256": "8be97522f7ab0a7594b52294dfd07ad762f6eaee19e4e198d391ab4e0f567961",
+      "actual_invocation_sha256": "43542ad87d4283e67fc0c297b1426c2ce60b15dca07cfe6d7486200d5fb6b527"
+    },
+    {
+      "mode": "off",
+      "observation_mode": "state",
+      "frames": 2,
+      "level_tic": 18,
+      "gametics": [
+        174,
+        181
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        90,
+        90
+      ],
+      "raw_fov_variation_frames": 0,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/05-off-state/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "submitted_lights": {
+        "count": 17,
+        "sha256": "e2059c4ad492ec40e28d7ad4d934bd61bcd96f8bf4135a82be3baf066671a996",
+        "lights": [
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1375,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1503,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -120,
+              1631,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1377,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -8,
+              1505,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              225,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              31,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              328,
+              1447,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              415,
+              1656,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              440,
+              1441,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 205,
+            "green": 245,
+            "linearity": 0.8199999928474426,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              97,
+              1544,
+              120
+            ],
+            "radius": 192,
+            "red": 255,
+            "soft_shadow_radius": 0,
+            "spot": false,
+            "stage_b_kind": 1,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 25,
+            "green": 76,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              176,
+              1248,
+              18
+            ],
+            "radius": 36.358558654785156,
+            "red": 25,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 132.19448852539062,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 72,
+            "green": 80,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666908427999,
+              67.2618067613301
+            ],
+            "radius": 540,
+            "red": 85,
+            "soft_shadow_radius": 0,
+            "spot": true,
+            "stage_b_kind": 0,
+            "strength": 1500,
+            "subtractive": false,
+            "type": 0
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1568,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          },
+          {
+            "active": true,
+            "actor_tid": 0,
+            "additive": false,
+            "blue": 76,
+            "green": 0,
+            "linearity": 0,
+            "map": "MAP01",
+            "portal_group": 0,
+            "position": [
+              544,
+              1632,
+              66
+            ],
+            "radius": 39.9959716796875,
+            "red": 0,
+            "soft_shadow_radius": 5,
+            "spot": false,
+            "stage_b_kind": 0,
+            "strength": 159.9677734375,
+            "subtractive": false,
+            "type": 1
+          }
+        ],
+        "scope": "Observed queried-light subset, not the full native census. Receiver query reuse deduplicated by semantic key within each frame; physical multiplicity retained across distinct keys. All observed properties except process-local semantic key and census ordinal retained without rounding; unobserved cone parameters are not inferred."
+      },
+      "accepted_flashlight_poses": {
+        "count": 3,
+        "sha256": "b93c56e4ec79919a91d1077c79a0b64ec050e349c7d93764e8d95af8954b860a",
+        "poses": [
+          {
+            "direction": [
+              -0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0,
+              0.9945217813741244,
+              -0.10452844982705935
+            ],
+            "head_direction": [
+              1,
+              0,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          },
+          {
+            "direction": [
+              0.10452844283358326,
+              0.9890736285030632,
+              -0.10395582589393039
+            ],
+            "head_direction": [
+              0.9945218365519018,
+              -0.10452845483079498,
+              0
+            ],
+            "head_offset": [
+              16,
+              0,
+              12
+            ],
+            "light_actor_class": "SDVKLocalFlashlightBeam",
+            "light_actor_tid": 0,
+            "map": "MAP01",
+            "owner_tid": 0,
+            "portal_group": 0,
+            "position": [
+              -103,
+              1067.1666898999108,
+              67.26180617925654
+            ],
+            "up": [
+              0,
+              0.10452844982705935,
+              0.9945217813741244
+            ],
+            "view_fraction": 1
+          }
+        ],
+        "scope": "All accepted native optical-pose and owner fields, without rounding. Only process-local beam ordinal excluded after verifying unique ordinals 0, 1 and 2."
+      },
+      "native_light_census": {
+        "authored_lights": 55,
+        "active_lights": 55,
+        "spot_lights": 3,
+        "relief_flashlight_lights": 3,
+        "subtractive_lights": 0,
+        "additive_lights": 0
+      },
+      "flashlight_casters": [],
+      "label": "05-off-state",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 15.350274850999995
+      },
+      "raw_observation_sha256": "b8b867c4689268eafec62253bccc10c76123a8b914f1c8f4c3e24c3fde29ce35",
+      "actual_invocation_sha256": "ad7a1c8e0f61df0e7de461b0f37835e32250396f846defe0f9fbe79a23dacee5",
+      "images": {
+        "05-off-state/frame.frame-1.png": "1041aac50b39b6e5e63a1a246b44547431079a2547244e7daa0638348dde4805",
+        "05-off-state/frame.frame-2.png": "1041aac50b39b6e5e63a1a246b44547431079a2547244e7daa0638348dde4805"
+      }
+    },
+    {
+      "mode": "off",
+      "observation_mode": "timing",
+      "frames": 32,
+      "level_tic": 18,
+      "gametics": [
+        173,
+        175,
+        177,
+        180,
+        182,
+        184,
+        186,
+        188,
+        191,
+        193,
+        195,
+        197,
+        200,
+        202,
+        205,
+        207,
+        209,
+        211,
+        213,
+        216,
+        218,
+        220,
+        222,
+        224,
+        227,
+        229,
+        231,
+        233,
+        236,
+        238,
+        240,
+        242
+      ],
+      "camera": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90.0
+      },
+      "camera_raw_first": {
+        "position": [
+          -103,
+          1050,
+          57
+        ],
+        "angles": [
+          90,
+          5.999999977648258,
+          0
+        ],
+        "hardware_angles": [
+          180,
+          7.188478469848633,
+          0
+        ],
+        "fov": 90
+      },
+      "raw_fov_bounds": [
+        90,
+        90.00000000000001
+      ],
+      "raw_fov_variation_frames": 1,
+      "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. All raw camera values remain in native observations; no decimal tolerance.",
+      "settings": {
+        "vid_rendermode": 4,
+        "gl_levelmesh": false,
+        "lm_dynlights": false,
+        "gl_ubershaders": false,
+        "gl_lightprobe": true,
+        "vk_rayquery": false,
+        "cl_capfps": false,
+        "r_nointerpolate": true,
+        "gl_texture_filter": 0,
+        "gl_texture_filter_anisotropic": 0,
+        "gl_multisample": 0,
+        "gl_light_shadows": 0,
+        "gl_light_shadow_filter": 1,
+        "effective_sprite_light_mode": 2,
+        "gl_bloom": false,
+        "gl_ssao": 0,
+        "gl_tonemap": 0
+      },
+      "stage_b": {
+        "requested": true,
+        "ambient": 0.6499999761581421,
+        "intensity": 1,
+        "ambient_specular": 0.3499999940395355
+      },
+      "build": {
+        "commit": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+        "working_tree": "clean",
+        "description": "c8da081",
+        "identity": "ShadeDoomVK 0.1.0-dev\nCommit: c8da081c6fd121dbf7638d66bb9c460f709c4436\nWorking tree: clean\nGit description: c8da081\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+        "backend": "vulkan",
+        "renderer": "hardware",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+        "vulkan": {
+          "available": true,
+          "vendor_id": 65541,
+          "device_id": 0,
+          "driver_version_raw": 104865800,
+          "driver": "104865800",
+          "device_type": 4,
+          "ray_query_enabled": false,
+          "graphics_pipeline_library": true
+        },
+        "application_cache": {
+          "available": true,
+          "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-paused/05-off-timing/application-cache",
+          "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+        }
+      },
+      "performance_scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+      "cpu_render_view_ms": {
+        "samples": [
+          0.337675,
+          0.321801,
+          0.32771,
+          0.357084,
+          0.357424,
+          0.379648,
+          0.363454,
+          0.380309,
+          0.323965,
+          0.336513,
+          0.363794,
+          6.988927,
+          0.408872,
+          0.457804,
+          0.371996,
+          0.373348,
+          0.408821,
+          0.35487,
+          0.344825,
+          0.347219,
+          0.36819,
+          0.357063,
+          0.347519,
+          0.381891,
+          0.342122,
+          0.321631,
+          0.318727,
+          0.359388,
+          0.334781,
+          0.338556,
+          0.362222,
+          0.371996
+        ],
+        "median": 0.357254,
+        "p95": 0.457804
+      },
+      "completed_view_wall_ms": {
+        "median": 62.383575,
+        "p95": 69.471024,
+        "samples": [
+          62.129513,
+          61.9938,
+          61.952008,
+          62.266047,
+          62.551985,
+          62.646536,
+          63.301045,
+          62.089133,
+          61.942444,
+          62.594639,
+          63.463283,
+          80.735233,
+          67.612366,
+          63.072149,
+          62.770598,
+          63.180691,
+          62.69844,
+          61.843031,
+          62.209219,
+          62.314206,
+          62.595186,
+          62.111212,
+          61.953677,
+          62.452944,
+          63.669332,
+          61.541251,
+          69.471024,
+          68.585731,
+          61.862321,
+          61.958284,
+          62.016161,
+          62.271482
+        ],
+        "scope": "timing-mode CPU wall interval from main-view start through normal Vulkan Update return, after submit/present and graphics-fence wait; includes HUD and observer end serialization, excludes simulation before RenderView, screenshots and display scan-out; not GPU time or game FPS",
+        "measurement": "CPU wall elapsed through normal graphics-fence completion; not GPU time or game FPS"
+      },
+      "label": "05-off-timing",
+      "process": {
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 16.900688498999955
+      },
+      "raw_observation_sha256": "21c679a79920166cdeb8ac2f0945523557a282855510c8a2fc88c65d8cb2efed",
+      "actual_invocation_sha256": "6d20a5cd902d15d0136a7528a6b955cb8e8375d980a7adb5c5af681de698de4e"
+    }
+  ],
+  "software_preflight": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "icd_sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398",
+    "threads": "2"
+  },
+  "inputs": {
+    "vkdoom": "d3212d6cf3fe4c00e9ad4d1289f0f38b965e3928c2182bb8bfee62d515448427",
+    "vkdoom.pk3": "d856c07062bee927d36ccd92a3aeb414f1e197a0c4ad5af04620949f5ad9673d",
+    "doom2.wad": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "a0a2ddcb0493cf903581cc2a19829556106ebc5835b40b483ca04a6de98add87",
+    "DoomII-SpritePBR.pk3": "1e4e5e72625f80cbd8c3aa7162c3d753c3e168f216e2280e28339d47867fe871",
+    "DoomII-Emitter-Lighting.pk3": "9a91c18eb9e0cf0444a16dc8e86d69e82f857b4e3c782a977122e72035471610"
+  },
+  "production_shader_sha256": "261dc08d495cc7a4b761c56b0daf3a9d98ec0494ebc31de82c1fa98699b267a1",
+  "capture_helper_sha256": "9b705fb7aee7fc3bd93e2776fe08cc2fa302b70f065c65cbe47c37646be1cb82",
+  "private_fixture_sha256": "57d23a20a1a69e48c64b68589481dcff18a395399aff9118928607022e523b89",
+  "console_commands": "wait 8; pause\n",
+  "summary": {
+    "off": {
+      "cpu_render_view_ms": {
+        "samples": [
+          0.412276,
+          0.427969,
+          0.451185,
+          0.43542,
+          0.413177,
+          0.403633,
+          0.409572,
+          0.396192,
+          0.389863,
+          0.4213,
+          0.402672,
+          0.453068,
+          0.439497,
+          0.391876,
+          0.385226,
+          0.386478,
+          0.36121,
+          0.35413,
+          0.346959,
+          0.351776,
+          0.355692,
+          0.354971,
+          0.376413,
+          0.35463,
+          0.355061,
+          0.354811,
+          0.351736,
+          0.349513,
+          0.370765,
+          0.349753,
+          0.353269,
+          0.38805,
+          0.337675,
+          0.321801,
+          0.32771,
+          0.357084,
+          0.357424,
+          0.379648,
+          0.363454,
+          0.380309,
+          0.323965,
+          0.336513,
+          0.363794,
+          6.988927,
+          0.408872,
+          0.457804,
+          0.371996,
+          0.373348,
+          0.408821,
+          0.35487,
+          0.344825,
+          0.347219,
+          0.36819,
+          0.357063,
+          0.347519,
+          0.381891,
+          0.342122,
+          0.321631,
+          0.318727,
+          0.359388,
+          0.334781,
+          0.338556,
+          0.362222,
+          0.371996
+        ],
+        "median": 0.362838,
+        "p95": 0.451185
+      },
+      "completed_view_wall_ms": {
+        "samples": [
+          63.593319,
+          63.400651,
+          63.551467,
+          63.583524,
+          66.369158,
+          63.424146,
+          63.542643,
+          63.13889,
+          63.133813,
+          65.688501,
+          64.789668,
+          64.319745,
+          68.357005,
+          63.5607,
+          63.684626,
+          65.266562,
+          62.636899,
+          62.651,
+          62.728266,
+          63.776854,
+          62.931369,
+          62.850598,
+          62.903178,
+          62.700203,
+          62.719432,
+          64.812723,
+          62.572162,
+          62.916998,
+          63.060773,
+          62.519213,
+          62.607175,
+          62.990357,
+          62.129513,
+          61.9938,
+          61.952008,
+          62.266047,
+          62.551985,
+          62.646536,
+          63.301045,
+          62.089133,
+          61.942444,
+          62.594639,
+          63.463283,
+          80.735233,
+          67.612366,
+          63.072149,
+          62.770598,
+          63.180691,
+          62.69844,
+          61.843031,
+          62.209219,
+          62.314206,
+          62.595186,
+          62.111212,
+          61.953677,
+          62.452944,
+          63.669332,
+          61.541251,
+          69.471024,
+          68.585731,
+          61.862321,
+          61.958284,
+          62.016161,
+          62.271482
+        ],
+        "median": 62.876887999999994,
+        "p95": 68.357005
+      }
+    },
+    "stencil": {
+      "cpu_render_view_ms": {
+        "samples": [
+          0.565986,
+          0.499437,
+          0.506628,
+          0.48145,
+          0.516361,
+          0.507659,
+          0.485506,
+          0.51524,
+          0.498575,
+          0.518556,
+          0.502781,
+          0.534439,
+          0.504274,
+          0.505546,
+          0.502451,
+          0.485947,
+          0.507328,
+          0.506567,
+          0.509201,
+          0.536131,
+          0.514059,
+          0.50814,
+          0.520558,
+          0.523393,
+          0.515571,
+          0.504554,
+          0.526377,
+          0.487899,
+          0.496472,
+          0.509692,
+          0.508621,
+          0.490353,
+          0.489922,
+          0.46878,
+          0.499948,
+          0.498265,
+          0.473418,
+          0.494249,
+          0.500218,
+          0.471975,
+          0.487909,
+          0.476362,
+          0.485146,
+          0.485456,
+          0.493097,
+          0.472286,
+          0.484574,
+          0.48165,
+          0.497684,
+          0.495891,
+          0.473468,
+          0.500388,
+          0.486868,
+          0.46138,
+          0.493037,
+          0.483432,
+          0.482021,
+          0.471184,
+          0.464254,
+          0.49169,
+          0.503993,
+          0.465867,
+          0.495511,
+          0.47456
+        ],
+        "median": 0.497078,
+        "p95": 0.526377
+      },
+      "completed_view_wall_ms": {
+        "samples": [
+          83.016267,
+          83.027484,
+          82.396892,
+          82.1819,
+          82.518142,
+          82.201569,
+          82.153686,
+          82.138363,
+          82.464531,
+          85.906717,
+          83.380891,
+          82.97266,
+          82.482247,
+          82.511247,
+          82.410089,
+          82.203912,
+          82.750979,
+          82.435497,
+          82.609261,
+          82.894474,
+          82.565332,
+          85.512297,
+          83.004498,
+          82.55075,
+          82.742196,
+          82.439082,
+          82.561566,
+          82.32328,
+          82.223501,
+          82.766572,
+          82.440415,
+          82.375168,
+          81.198648,
+          81.197046,
+          88.476478,
+          81.553178,
+          81.014468,
+          80.922766,
+          81.022055,
+          81.050607,
+          81.591516,
+          80.868585,
+          80.683509,
+          80.742286,
+          81.426599,
+          81.150026,
+          84.010812,
+          81.058539,
+          80.842326,
+          81.349514,
+          81.157337,
+          80.848475,
+          81.123907,
+          81.035304,
+          81.466519,
+          81.252339,
+          80.981815,
+          81.111899,
+          81.054343,
+          87.502136,
+          82.131333,
+          81.201418,
+          85.49757,
+          85.066611
+        ],
+        "median": 82.2137065,
+        "p95": 85.512297
+      }
+    },
+    "depth": {
+      "cpu_render_view_ms": {
+        "samples": [
+          0.400028,
+          0.400949,
+          0.406367,
+          0.440869,
+          0.410253,
+          0.382271,
+          0.379778,
+          0.390063,
+          0.40843,
+          0.42153,
+          0.394119,
+          0.380509,
+          0.38775,
+          0.402772,
+          0.393709,
+          0.389793,
+          0.39473,
+          0.398806,
+          0.419757,
+          0.399708,
+          0.40866,
+          0.40791,
+          0.401561,
+          0.375131,
+          0.380399,
+          0.398546,
+          0.384775,
+          0.405165,
+          0.377875,
+          0.399687,
+          0.377534,
+          0.37438,
+          0.385626,
+          0.408621,
+          0.368922,
+          0.375341,
+          0.41435,
+          0.405076,
+          0.400629,
+          0.391646,
+          0.373999,
+          0.380288,
+          0.391585,
+          0.404555,
+          0.370304,
+          0.40159,
+          0.404785,
+          0.378326,
+          0.398526,
+          0.387309,
+          0.386208,
+          0.396112,
+          0.424014,
+          0.413137,
+          0.403212,
+          0.407399,
+          0.395281,
+          0.379918,
+          0.403694,
+          0.409072,
+          0.38123,
+          0.410804,
+          0.399477,
+          0.376563
+        ],
+        "median": 0.398536,
+        "p95": 0.419757
+      },
+      "completed_view_wall_ms": {
+        "samples": [
+          81.252094,
+          81.438662,
+          80.873277,
+          81.32966,
+          81.086507,
+          80.563955,
+          80.511036,
+          81.679663,
+          80.509985,
+          81.527356,
+          82.843102,
+          80.942151,
+          80.869222,
+          81.237923,
+          81.665272,
+          80.853293,
+          81.562498,
+          80.991494,
+          81.200206,
+          81.888866,
+          81.636228,
+          81.553114,
+          84.419088,
+          80.778216,
+          80.819137,
+          81.0819,
+          80.37335,
+          79.961695,
+          80.305299,
+          80.153792,
+          79.894124,
+          81.387737,
+          85.221256,
+          80.098689,
+          83.668735,
+          81.191382,
+          85.864468,
+          84.473979,
+          85.122819,
+          83.930717,
+          84.361691,
+          84.825915,
+          88.35478,
+          86.396813,
+          93.493012,
+          84.227971,
+          84.019199,
+          80.478547,
+          80.591205,
+          80.003056,
+          80.526558,
+          80.277015,
+          80.738255,
+          81.13719,
+          81.242398,
+          80.499167,
+          82.197055,
+          80.279859,
+          80.687769,
+          79.928144,
+          80.477575,
+          80.515241,
+          80.411546,
+          79.977797
+        ],
+        "median": 81.11184850000001,
+        "p95": 85.864468
+      }
+    }
+  },
+  "controlled_level_tic": 18,
+  "submitted_light_signature": {
+    "count": 17,
+    "sha256": "e2059c4ad492ec40e28d7ad4d934bd61bcd96f8bf4135a82be3baf066671a996",
+    "lights": [
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          -120,
+          1375,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          -120,
+          1503,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          -120,
+          1631,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          -8,
+          1377,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          -8,
+          1505,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          225,
+          1544,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          31,
+          1656,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          328,
+          1447,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          415,
+          1656,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          440,
+          1441,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 205,
+        "green": 245,
+        "linearity": 0.8199999928474426,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          97,
+          1544,
+          120
+        ],
+        "radius": 192,
+        "red": 255,
+        "soft_shadow_radius": 0,
+        "spot": false,
+        "stage_b_kind": 1,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 25,
+        "green": 76,
+        "linearity": 0,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          176,
+          1248,
+          18
+        ],
+        "radius": 36.358558654785156,
+        "red": 25,
+        "soft_shadow_radius": 5,
+        "spot": false,
+        "stage_b_kind": 0,
+        "strength": 132.19448852539062,
+        "subtractive": false,
+        "type": 1
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 72,
+        "green": 80,
+        "linearity": 0,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          -103,
+          1067.1666908427999,
+          67.2618067613301
+        ],
+        "radius": 540,
+        "red": 85,
+        "soft_shadow_radius": 0,
+        "spot": true,
+        "stage_b_kind": 0,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 72,
+        "green": 80,
+        "linearity": 0,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          -103,
+          1067.1666908427999,
+          67.2618067613301
+        ],
+        "radius": 540,
+        "red": 85,
+        "soft_shadow_radius": 0,
+        "spot": true,
+        "stage_b_kind": 0,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 72,
+        "green": 80,
+        "linearity": 0,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          -103,
+          1067.1666908427999,
+          67.2618067613301
+        ],
+        "radius": 540,
+        "red": 85,
+        "soft_shadow_radius": 0,
+        "spot": true,
+        "stage_b_kind": 0,
+        "strength": 1500,
+        "subtractive": false,
+        "type": 0
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 76,
+        "green": 0,
+        "linearity": 0,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          544,
+          1568,
+          66
+        ],
+        "radius": 39.9959716796875,
+        "red": 0,
+        "soft_shadow_radius": 5,
+        "spot": false,
+        "stage_b_kind": 0,
+        "strength": 159.9677734375,
+        "subtractive": false,
+        "type": 1
+      },
+      {
+        "active": true,
+        "actor_tid": 0,
+        "additive": false,
+        "blue": 76,
+        "green": 0,
+        "linearity": 0,
+        "map": "MAP01",
+        "portal_group": 0,
+        "position": [
+          544,
+          1632,
+          66
+        ],
+        "radius": 39.9959716796875,
+        "red": 0,
+        "soft_shadow_radius": 5,
+        "spot": false,
+        "stage_b_kind": 0,
+        "strength": 159.9677734375,
+        "subtractive": false,
+        "type": 1
+      }
+    ],
+    "scope": "Observed queried-light subset, not the full native census. Receiver query reuse deduplicated by semantic key within each frame; physical multiplicity retained across distinct keys. All observed properties except process-local semantic key and census ordinal retained without rounding; unobserved cone parameters are not inferred."
+  },
+  "accepted_flashlight_poses": {
+    "count": 3,
+    "sha256": "b93c56e4ec79919a91d1077c79a0b64ec050e349c7d93764e8d95af8954b860a",
+    "poses": [
+      {
+        "direction": [
+          -0.10452844283358326,
+          0.9890736285030632,
+          -0.10395582589393039
+        ],
+        "head_direction": [
+          0.9945218365519018,
+          0.10452845483079498,
+          0
+        ],
+        "head_offset": [
+          16,
+          0,
+          12
+        ],
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "light_actor_tid": 0,
+        "map": "MAP01",
+        "owner_tid": 0,
+        "portal_group": 0,
+        "position": [
+          -103,
+          1067.1666898999108,
+          67.26180617925654
+        ],
+        "up": [
+          0,
+          0.10452844982705935,
+          0.9945217813741244
+        ],
+        "view_fraction": 1
+      },
+      {
+        "direction": [
+          0,
+          0.9945217813741244,
+          -0.10452844982705935
+        ],
+        "head_direction": [
+          1,
+          0,
+          0
+        ],
+        "head_offset": [
+          16,
+          0,
+          12
+        ],
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "light_actor_tid": 0,
+        "map": "MAP01",
+        "owner_tid": 0,
+        "portal_group": 0,
+        "position": [
+          -103,
+          1067.1666898999108,
+          67.26180617925654
+        ],
+        "up": [
+          0,
+          0.10452844982705935,
+          0.9945217813741244
+        ],
+        "view_fraction": 1
+      },
+      {
+        "direction": [
+          0.10452844283358326,
+          0.9890736285030632,
+          -0.10395582589393039
+        ],
+        "head_direction": [
+          0.9945218365519018,
+          -0.10452845483079498,
+          0
+        ],
+        "head_offset": [
+          16,
+          0,
+          12
+        ],
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "light_actor_tid": 0,
+        "map": "MAP01",
+        "owner_tid": 0,
+        "portal_group": 0,
+        "position": [
+          -103,
+          1067.1666898999108,
+          67.26180617925654
+        ],
+        "up": [
+          0,
+          0.10452844982705935,
+          0.9945217813741244
+        ],
+        "view_fraction": 1
+      }
+    ],
+    "scope": "All accepted native optical-pose and owner fields, without rounding. Only process-local beam ordinal excluded after verifying unique ordinals 0, 1 and 2."
+  },
+  "native_light_census": {
+    "authored_lights": 55,
+    "active_lights": 55,
+    "spot_lights": 3,
+    "relief_flashlight_lights": 3,
+    "subtractive_lights": 0,
+    "additive_lights": 0
+  },
+  "sampling": "Two State frames precede each separate 32-frame timing process. Exact paused tic, pose, source, addons and settings bind their state. Timing mode itself does not record per-light state. Application caches are fresh; driver-global cache and hosted scheduling are uncontrolled."
+}
