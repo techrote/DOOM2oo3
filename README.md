@@ -12,7 +12,7 @@ The draft PR links source-bound original-map stills, native motion sequences, fo
 
 ## Portable Windows evaluator
 
-Use the source-identified Windows ZIP linked from PR #216 when its packaging checks have completed. Extract the entire archive and run **RUN-WINDOWS.cmd**. Choose your own supported Doom II WAD, select a presentation, and press Play. The package includes the engine, its required files and a standalone material builder; Python and a development environment are not needed on the evaluator's machine. Material packs are generated locally from the selected original WAD.
+Use the qualified, source-identified Windows ZIP and checksum linked from PR #216. Extract the entire archive and run **RUN-WINDOWS.cmd**. Choose your own supported Doom II WAD, select a presentation, and press Play. The package includes the engine, its required files and a standalone material builder; Python and a development environment are not needed on the evaluator's machine. Material packs are generated locally from the selected original WAD.
 
 | Presentation | What it loads |
 | --- | --- |
@@ -25,29 +25,32 @@ Press **L** to toggle the flashlight, **O** for its settings and **J** to cycle 
 
 The renderer retains the source diffuse image and sprite alpha. Generated normal, roughness, metallic, occlusion, height and emission channels describe how light interacts with that art. They do not replace the visible artwork or change collision, actor animation, damage or map semantics. See [material controls and preservation](docs/MATERIAL-RENAISSANCE-003.md) and [flashlight stability notes](docs/FLASHLIGHT_STABILITY.md) for implementation details and the limits of the recorded evidence.
 
-## Donor Doom II comparisons
+## Native comparisons from Renaissance 003
 
-These retained captures preview the donor changes in [PR #6 for materials and lighting](https://github.com/techronomicon-labs/Doom2OO3/pull/6) and [PR #7 for flashlight shadows](https://github.com/techronomicon-labs/Doom2OO3/pull/7). They predate the cumulative Renaissance 003 candidate; current-source capture evidence is linked separately from PR #216.
+These are actual native captures of the original maps from source `1dd5a78`, using software Vulkan at 640×480. Each image labels its actual presentation. This original-map run completed all still checks and eight 96-frame sequences, with no recorded player/monster differences across 616 shared game tics. Its separate focused job retained an ambient-comparison failure; no physical acceptance is implied.
 
-### Entryway (MAP01)
+### Underhalls (MAP02)
 
-| A · Stock assets and sector lighting | B · PBR relief, emitters and flashlight |
-| --- | --- |
-| ![Stock Entryway with two guards on the steps](docs/screenshots/doom2-entryway-stock.png) | ![The same steps with raised metal seams, local lighting and flashlight shadows](docs/screenshots/doom2-entryway-enhanced.png) |
+![Original and enhanced Underhalls, with original monitor art and actors](https://raw.githubusercontent.com/techrote/DOOM2oo3/evidence/dynamic-lighting-003/1dd5a78ac36a80b8203076237834939786061c96/run-48207540802-attempt-1/stills/underhalls-comparison.png)
 
 ### Entryway corridor (MAP01)
 
-| A · Sector lighting | B · Emitters with 38% ambient fill |
-| --- | --- |
-| ![Entryway corridor under sector lighting](docs/screenshots/doom2-corridor-sector-lighting.png) | ![The yellow wall bars light the surrounding panels and floor](docs/screenshots/doom2-corridor-emitter-lighting.png) |
+![Original and enhanced Entryway corridor, with source-derived panel relief and fixture emission](https://raw.githubusercontent.com/techrote/DOOM2oo3/evidence/dynamic-lighting-003/1dd5a78ac36a80b8203076237834939786061c96/run-48207540802-attempt-1/stills/corridor-comparison.png)
 
 ### The Factory (MAP12)
 
-| A · Flashlight shadows off | B · Depth flashlight shadows |
-| --- | --- |
-| ![A flashlight illuminates the brick wall behind an Imp](docs/screenshots/doom2-factory-shadows-off.png) | ![The Imp blocks the same beam and casts a silhouette on the brick wall and floor](docs/screenshots/doom2-factory-depth-shadows.png) |
+![Original and enhanced Factory architecture with preserved original sky](https://raw.githubusercontent.com/techrote/DOOM2oo3/evidence/dynamic-lighting-003/1dd5a78ac36a80b8203076237834939786061c96/run-48207540802-attempt-1/stills/factory-comparison.png)
 
-Each donor pair uses the same camera and framing in its Vulkan build. The corridor keeps PBR materials enabled in both shots, and the Factory keeps the same flashlight and ambient settings.
+The darker Factory view is retained. The subsequent matched ambient study compares 0.35, 0.50 and 0.65 while retaining the same sky and source artwork; appearance choices are documented with their native evidence in [material notes](docs/MATERIAL-RENAISSANCE-003.md).
+
+- [Complete stills, separate native motion sequences and both timing scopes](https://github.com/techrote/DOOM2oo3/tree/evidence/dynamic-lighting-003/1dd5a78ac36a80b8203076237834939786061c96/run-48207540802-attempt-1).
+- [Original/Enhanced gameplay previews paired at identical game tics](https://github.com/techrote/DOOM2oo3/tree/affc21f1ab970c517807cb929cec3b16d7482fa5). These earlier 08d previews contain 138 matched native frame pairs at a declared 10 FPS preview rate and preserve their parent capture's sky-oracle FAIL.
+- [Actual native lava/fire animation preview and provenance](https://github.com/techrote/DOOM2oo3/tree/372eb8d0d62a99872ccc31a6dbb6f86baad154a7). A synthetic room exercises the original animated source assets; the fixed preview rate is not performance.
+- [Actual extracted Windows chooser and qualification receipts](https://github.com/techrote/DOOM2oo3/tree/evidence/dynamic-lighting-003-diagnostics/1dd5a78ac36a80b8203076237834939786061c96/run-48210413237-attempt-1).
+
+## Retained donor comparisons
+
+Earlier captures from [fork #6](https://github.com/techronomicon-labs/Doom2OO3/pull/6) and [fork #7](https://github.com/techronomicon-labs/Doom2OO3/pull/7) remain separately labelled donor evidence: [Entryway](docs/screenshots/doom2-entryway-enhanced.png), [fixture-lit corridor](docs/screenshots/doom2-corridor-emitter-lighting.png), and [Factory depth shadows](docs/screenshots/doom2-factory-depth-shadows.png). They predate the cumulative candidate and do not qualify it.
 
 **Exact foundation:** [ShadeDoomVK PR #195 merged commit](https://github.com/techrote/ShadeDoomVK/commit/2cc70f33295881f73c7460364c6fa8e4e546efb3). Production engine/shaders, renderer crash/correctness/performance fixes, bundled assets and the #190 material/flashlight generator are preserved from that commit. The later legacy issue programme and its multi-hour verification infrastructure are intentionally *not* part of this checkout. The Git history remains available for targeted recovery.
 
