@@ -1,0 +1,37 @@
+name: Retention verification unit proof
+on:
+  push:
+    branches: [specialist/evaluator-retention-check-003]
+permissions:
+  contents: read
+env:
+  REVIEWED_SOURCE: c8c5802bb6efc28e781579e84ca875af8bbd122b
+jobs:
+  retention-unit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Bind the test proof to the reviewed source
+        run: |
+          python3 - <<'PY'
+          import os
+          import subprocess
+          source = os.environ["REVIEWED_SOURCE"]
+          current = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+          parent = subprocess.check_output(["git", "rev-parse", "HEAD^"], text=True).strip()
+          changed = subprocess.check_output(["git", "diff", "--name-only", source, "HEAD"], text=True).splitlines()
+          assert current == os.environ["GITHUB_SHA"]
+          assert parent == source
+          assert changed == [".github/workflows/renaissance-retention-check.yml"], changed
+          print("Reviewed retention source:", source)
+          print("Unit-proof workflow source:", current)
+          print("Only difference:", changed[0])
+          PY
+      - name: Compile the reviewed retention scripts and tests
+        run: python3 -m py_compile tools/windows_evaluator/retain_draft_evaluator.py tools/windows_evaluator/finalize_retained_evaluator.py tools/windows_evaluator/test_retention.py
+      - name: Run all fourteen synthetic retention tests
+        run: python3 -m unittest discover -s tools/windows_evaluator -p 'test_retention.py' -v
