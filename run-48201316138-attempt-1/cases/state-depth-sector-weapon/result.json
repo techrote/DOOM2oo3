@@ -1,0 +1,16 @@
+{
+  "status": "STOPPED_SIGSEGV",
+  "native_identity_verified": true,
+  "gdb_returncode": 0,
+  "debugger_reached_main": true,
+  "debugger_stop_with_backtrace": true,
+  "backtrace_lines": 76,
+  "engine_reported_sigsegv": false,
+  "elapsed_seconds": 3.8285683489999656,
+  "observation": null,
+  "changes": {
+    "gl_viewmodel_lighting": "1"
+  },
+  "observer_mode": "state",
+  "log": "state-depth-sector-weapon/gdb.log"
+}

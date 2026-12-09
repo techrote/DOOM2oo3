@@ -1,0 +1,12 @@
+{
+  "status": "INCOMPLETE",
+  "native_identity_verified": true,
+  "gdb_returncode": 1,
+  "elapsed_seconds": 3.3220857569999964,
+  "observation": null,
+  "changes": {
+    "r_drawplayersprites": "false"
+  },
+  "observer_mode": "state",
+  "log": "state-depth-hidden/gdb.log"
+}

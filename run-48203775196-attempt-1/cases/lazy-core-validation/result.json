@@ -1,0 +1,22 @@
+{
+  "status": "STOPPED_SIGSEGV",
+  "native_identity_verified": true,
+  "gdb_returncode": 0,
+  "debugger_reached_main": true,
+  "debugger_stop_with_backtrace": true,
+  "backtrace_lines": 119,
+  "engine_reported_sigsegv": false,
+  "startup": "classic-input",
+  "omitted_packages": [],
+  "core_validation": {
+    "requested": true,
+    "active": true,
+    "error_line_count": 0,
+    "first_error_lines": []
+  },
+  "elapsed_seconds": 5.377593782999952,
+  "observation": null,
+  "changes": {},
+  "observer_mode": "state",
+  "log": "lazy-core-validation/gdb.log"
+}

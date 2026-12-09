@@ -1,0 +1,4 @@
+Historical renderer: 193173dc952bbda06d527df20a570951cac7d026
+Current diagnostic harness: 08d53a2dfa401cc34306774b61361c7d378fbe7f
+This replay does not qualify the current renderer.
+Historical material generator: 193173dc952bbda06d527df20a570951cac7d026

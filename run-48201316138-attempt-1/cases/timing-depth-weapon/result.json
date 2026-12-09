@@ -1,0 +1,14 @@
+{
+  "status": "STOPPED_SIGSEGV",
+  "native_identity_verified": true,
+  "gdb_returncode": 0,
+  "debugger_reached_main": true,
+  "debugger_stop_with_backtrace": true,
+  "backtrace_lines": 76,
+  "engine_reported_sigsegv": false,
+  "elapsed_seconds": 3.8283845589999714,
+  "observation": null,
+  "changes": {},
+  "observer_mode": "timing",
+  "log": "timing-depth-weapon/gdb.log"
+}

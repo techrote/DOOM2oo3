@@ -1,0 +1,12 @@
+{
+  "status": "INCOMPLETE",
+  "native_identity_verified": true,
+  "gdb_returncode": 1,
+  "elapsed_seconds": 3.3713951560000055,
+  "observation": null,
+  "changes": {
+    "gl_shadow_puppets": "0"
+  },
+  "observer_mode": "state",
+  "log": "state-off-weapon/gdb.log"
+}

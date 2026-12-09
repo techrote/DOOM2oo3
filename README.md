@@ -1,96 +1,107 @@
-# Doom2OO3
+# Retained historical PBR startup crash diagnostics
 
-A **playable** Vulkan Doom II remaster built around the original crisp textures, sprites, maps and gameplay. The visual target is an imagined 2003 remaster: source-derived material relief, local fixture lighting, a configurable flashlight and light-relative actor silhouettes.
+Renderer under test throughout this branch: `193173dc952bbda06d527df20a570951cac7d026`.
 
-## Renaissance 003
+These are diagnostic replays of the historical renderer on CPU lavapipe. The
+three harness revisions, material-generator identities, command lines and
+artifact digests are retained separately. This branch contains reports,
+configuration and debugger logs. It contains no runtime, IWAD, private generated
+material packages or replacement game artwork.
 
-The cumulative implementation is under review in [draft PR #216](https://github.com/techrote/DOOM2oo3/pull/216). It combines the accepted renderer foundation with the owner's material and shadow source work, then adds continuous steep-pitch flashlight orientation, bounded optional off-screen casters, preserved original material profiles, reviewed source emission and a portable Windows evaluator.
+**The physical-GPU stop and owner-acceptance boundary remain unchanged.**
+These replays neither establish physical flashlight correction nor qualify
+the later candidate renderer.
 
-The owner's failed physical Windows flashlight playtest in [PR #215](https://github.com/techrote/DOOM2oo3/pull/215) remains unresolved by physical evidence. The [physical-GPU stop](docs/physical-gpu-stop.json) stays in force. Hosted software-Vulkan captures and package checks do not establish physical flashlight correction or owner acceptance. The evaluator initially selects flashlight shadows **Off** and applies the launcher's chosen mode. The standalone add-on's new default leaves earlier saved preferences intact.
+## Attempts and provenance
 
-The draft PR links source-bound original-map stills, native motion sequences, focused flashlight/material results, matched CPU-work measurements and Windows package receipts as they become available. Every attempt retains its failures. Fixed-rate motion previews are not display-FPS measurements, and software-Vulkan CPU timings are not hardware-GPU timings.
+| Attempt | Harness source | Material generator | Diagnostic interpretation |
+| --- | --- | --- | --- |
+| [48199781608](run-48199781608-attempt-1/cases/report.json) | `d6abd7c054d8217a5439d55ae247d8b8ca92b765` | Same `d6abd7c` checkout | All five native processes reported SIGSEGV, but GDB never completed its startup handshake. No fault stack survived. The original report's collection status was too permissive and is retained unchanged. |
+| [48201316138](run-48201316138-attempt-1/cases/report.json) | `12b99114e3ce13e4c9cc12c312d5f61a69d3ff01` | Detached exact `193173dc952bbda06d527df20a570951cac7d026` | All five controls stopped under GDB with native identity, main-breakpoint readiness and actual fault stacks. |
+| [48203775196](run-48203775196-attempt-1/cases/report.json) | `08d53a2dfa401cc34306774b61361c7d378fbe7f` | Detached exact `193173dc952bbda06d527df20a570951cac7d026` | Eight bounded controls isolate the PBR/startup dependency; two complete four frames and six reproduce SIGSEGV. |
 
-## Portable Windows evaluator
+The first attempt generated materials from the checked-out harness revision,
+as shown by its [generation step](https://github.com/techrote/DOOM2oo3/actions/runs/48199781608/job/147948838325).
+Its `SOURCE.txt` did not yet record a separate generator field. The following
+attempts record the detached historical generator explicitly in `SOURCE.txt`.
+Actual loaded package hashes are retained in the raw reports; they are not
+inferred from a package filename.
 
-Use the source-identified Windows ZIP linked from PR #216 when its packaging checks have completed. Extract the entire archive and run **RUN-WINDOWS.cmd**. Choose your own supported Doom II WAD, select a presentation, and press Play. The package includes the engine, its required files and a standalone material builder; Python and a development environment are not needed on the evaluator's machine. Material packs are generated locally from the selected original WAD.
+[artifact-index.json](artifact-index.json) records each downloaded ZIP's byte
+size and SHA-256, the run/job IDs, source identities, and byte counts and SHA-256
+for every retained original file. All three artifact digests were verified
+before extraction. Files copied from the artifacts are preserved byte for byte.
+The original case outcomes are not rewritten to match later interpretation.
 
-| Presentation | What it loads |
+## What the first attempt established
+
+The first harness used `startup-with-shell off` together with an exec wrapper.
+GDB remained in startup while the program reached the map. The engine's own
+crash handler then tried to attach another debugger to an already traced
+process; GDB ultimately reported termination during startup. Its five cases
+were correctly marked `INCOMPLETE`, but the top-level collection gate accepted
+native identity alone. That top-level status is **not usable crash collection**.
+
+The later harness enables shell startup for the wrapper, stops at `main`,
+records `D2K3_GDB_STARTUP_READY`, then continues. It only accepts a real
+SIGSEGV/SIGABRT stop with a retained backtrace, or four completed zero-drop
+frames. The original failed logs and permissive report remain in the first
+attempt directory.
+
+## Retained fault and initial controls
+
+The second attempt reproduces the fault with:
+
+- Depth shadows and the visible weapon.
+- The weapon hidden.
+- Flashlight shadows disabled.
+- The timing observer in place of the full state observer.
+- Sector-only viewmodel lighting.
+
+The fault occurs in an `llvmpipe` worker executing anonymous JIT code. In the
+[baseline log](run-48201316138-attempt-1/cases/state-depth-weapon/gdb.log),
+the instruction at `0x7ffff3fd4319` reads through `rcx=0`. The main thread is
+concurrently creating a texture image view through
+`VkMaterial::GetDescriptorEntry`. This localizes the observed fault to shader
+execution; it does not by itself distinguish invalid application descriptors
+from a driver defect.
+
+## Material and startup controls
+
+The third attempt keeps the renderer and material generator at the exact
+historical source. Each subrun is bounded to 60 seconds and requests four
+completed observed frames after four warmup frames.
+
+| Control | Actual result |
 | --- | --- |
-| Original | Original art and sector lighting, with bundled visual extras disabled |
-| Flashlight | Original presentation plus the configurable flashlight |
-| Classic PBR | The preserved original procedural material profile and flashlight |
-| Enhanced | Renaissance materials, structural relief, reviewed emissive surfaces, authored fixture lights and flashlight |
+| All PBR packages, classic input startup | SIGSEGV retained under GDB |
+| World PBR omitted, sprite PBR retained | SIGSEGV retained under GDB |
+| Sprite PBR omitted, world PBR retained | SIGSEGV retained under GDB |
+| Both PBR packages omitted | Four completed frames, zero dropped observer records |
+| World and sprite relief disabled | SIGSEGV retained under GDB |
+| Asynchronous texture loading disabled | SIGSEGV retained under GDB |
+| Ordinary `+map MAP01` startup with all PBR packages | Four completed frames, zero dropped observer records |
+| Baseline with actual Khronos core validation | Layer and debug messenger active; zero VUID/error lines; SIGSEGV retained under GDB |
 
-Press **L** to toggle the flashlight, **O** for its settings and **J** to cycle Off, Stencil and Depth shadows. Off-screen caster continuity is a separate opt-in control. The **PBR materials** menu edits the aimed wall, flat or sprite; changes remain previews until saved. Material interpretation, room lighting, surface self-emission and shadow mode have separate controls. See the [Windows evaluator guide](tools/windows_evaluator/README-WINDOWS.md) for controls, local files and package verification.
+See the [raw third report](run-48203775196-attempt-1/cases/report.json) and each
+case's `invocation.json`, `clean.ini`, debugger commands and `gdb.log`.
+The active core-validation case demonstrates that its absence of validation
+messages did not establish safe dynamic descriptor use.
 
-The renderer retains the source diffuse image and sprite alpha. Generated normal, roughness, metallic, occlusion, height and emission channels describe how light interacts with that art. They do not replace the visible artwork or change collision, actor animation, damage or map semantics. See [material controls and preservation](docs/MATERIAL-RENAISSANCE-003.md) and [flashlight stability notes](docs/FLASHLIGHT_STABILITY.md) for implementation details and the limits of the recorded evidence.
+## Source diagnosis and subsequent correction
 
-## Donor Doom II comparisons
+The historical [descriptor initializer](https://github.com/techrote/DOOM2oo3/blob/193173dc952bbda06d527df20a570951cac7d026/src/common/rendering/vulkan/descriptorsets/vk_descriptorset.cpp)
+does not publish the fixed bindless null texture, BRDF lookup texture or palette
+slots. Its only publication paths are a sampler/filter change and
+`StartPrecaching` in the [render device](https://github.com/techrote/DOOM2oo3/blob/193173dc952bbda06d527df20a570951cac7d026/src/common/rendering/vulkan/vk_renderdevice.cpp).
+The [classic-input import](https://github.com/techrote/DOOM2oo3/blob/193173dc952bbda06d527df20a570951cac7d026/src/g_game.cpp)
+deliberately disables precaching during map setup, while startup CVar callbacks
+can be suppressed. The [PBR shader](https://github.com/techrote/DOOM2oo3/blob/193173dc952bbda06d527df20a570951cac7d026/wadsrc/static/shaders/scene/lightmodel_pbr.glsl)
+samples the fixed BRDF lookup slot.
 
-These retained captures preview the donor changes in [PR #6 for materials and lighting](https://github.com/techronomicon-labs/Doom2OO3/pull/6) and [PR #7 for flashlight shadows](https://github.com/techronomicon-labs/Doom2OO3/pull/7). They predate the cumulative Renaissance 003 candidate; current-source capture evidence is linked separately from PR #216.
-
-### Entryway (MAP01)
-
-| A · Stock assets and sector lighting | B · PBR relief, emitters and flashlight |
-| --- | --- |
-| ![Stock Entryway with two guards on the steps](docs/screenshots/doom2-entryway-stock.png) | ![The same steps with raised metal seams, local lighting and flashlight shadows](docs/screenshots/doom2-entryway-enhanced.png) |
-
-### Entryway corridor (MAP01)
-
-| A · Sector lighting | B · Emitters with 38% ambient fill |
-| --- | --- |
-| ![Entryway corridor under sector lighting](docs/screenshots/doom2-corridor-sector-lighting.png) | ![The yellow wall bars light the surrounding panels and floor](docs/screenshots/doom2-corridor-emitter-lighting.png) |
-
-### The Factory (MAP12)
-
-| A · Flashlight shadows off | B · Depth flashlight shadows |
-| --- | --- |
-| ![A flashlight illuminates the brick wall behind an Imp](docs/screenshots/doom2-factory-shadows-off.png) | ![The Imp blocks the same beam and casts a silhouette on the brick wall and floor](docs/screenshots/doom2-factory-depth-shadows.png) |
-
-Each donor pair uses the same camera and framing in its Vulkan build. The corridor keeps PBR materials enabled in both shots, and the Factory keeps the same flashlight and ambient settings.
-
-**Exact foundation:** [ShadeDoomVK PR #195 merged commit](https://github.com/techrote/ShadeDoomVK/commit/2cc70f33295881f73c7460364c6fa8e4e546efb3). Production engine/shaders, renderer crash/correctness/performance fixes, bundled assets and the #190 material/flashlight generator are preserved from that commit. The later legacy issue programme and its multi-hour verification infrastructure are intentionally *not* part of this checkout. The Git history remains available for targeted recovery.
-
-That foundation does not establish that dynamic actor shadows were finished in #195. The engine executable is still named `vkdoom`, and internal `ShadeDoomVK` build-identity strings are retained for compatibility.
-
-## Windows build
-
-Open **Visual Studio 2022 Developer PowerShell** (Desktop development with C++, x64 Windows SDK) in the repository root:
-
-```powershell
-cmake -S . -B build/windows -G "Visual Studio 17 2022" -A x64 -DPK3_QUIET_ZIPDIR=ON
-cmake --build build/windows --config RelWithDebInfo --parallel 4
-& .\build\windows\RelWithDebInfo\vkdoom.exe --version
-```
-
-Play with your own Doom II WAD:
-
-```powershell
-& .\build\windows\RelWithDebInfo\vkdoom.exe -iwad "C:\doom2.wad"
-```
-
-## Original procedural PBR and flashlight (#190)
-
-Generate opt-in local materials from **your own** Doom II WAD (Python 3.11+, NumPy and Pillow):
-
-```powershell
-py -m pip install numpy pillow
-py tools/doom2_showcase/build.py --doom2 "C:\doom2.wad" --out ".\build\addons"
-.\tools\doom2_showcase\launch.ps1 -Game DoomII -Exe ".\build\windows\RelWithDebInfo\vkdoom.exe" -Doom2 "C:\doom2.wad" -Packages ".\build\addons"
-```
-
-Add `--dbp50 "C:\path\to\DBP50.wad"` and `--gallery` if desired; build into a fresh `--out` directory each time. The input-hash checks deliberately reject unsupported/repacked WADs; do not fabricate compatible hashes. No copyrighted game WADs or generated WAD-derived assets are distributed here.
-
-Press **L** for the flashlight and **O** for its options in the supported add-on configuration. See [building notes](docs/BUILDING.md) for dependencies and Linux compilation.
-
-## What is preserved / what is gone
-
-- **Preserved:** PR #195 renderer safety/correctness fixes, original game resource packages, GPL/third-party licensing, and the original procedural material profile and gallery. The current renderer adds the cumulative visual implementation described above.
-- **Removed from the working tree:** historical PF/SDVK programme documents, RAG/ledger and issue graph, multi-hour renderer-oracle/physical-forensic harnesses, obsolete checkers, and legacy CI.
-- **Current qualification:** native Windows compilation and portable-package checks; source-bound software-Vulkan scenes, original-map input replays, source-material equivalence and bounded Vulkan validation. Real graphical quality and physical flashlight correction still require owner evaluation.
-
-## Implementation priority
-
-Ship visible results first, with correctness safeguards. Actor shadows must affect the *right light* on real scene receivers; an easy floor-darkening decal is not an acceptable replacement. Follow [AGENTS.md](AGENTS.md) rather than any old ShadeDoomVK planning document found in Git history.
-
-Licensed under GPL-3.0 with retained upstream and third-party notices. See `LICENSE` and `docs/licenses/`.
+This source defect is consistent with the retained worker fault and the
+independent PBR/startup controls. Candidate
+`08d53a2dfa401cc34306774b61361c7d378fbe7f` queues those live fixed descriptors
+during device initialization, before the first normal submission. It does not
+change gameplay or force texture precaching. **Actual qualification of that
+candidate is separate from every historical replay retained here.**

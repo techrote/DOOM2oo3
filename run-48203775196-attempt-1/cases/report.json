@@ -1,0 +1,281 @@
+{
+  "status": "COLLECTED_DIAGNOSTIC_ONLY",
+  "physical_gpu_acceptance": false,
+  "renderer_source_sha": "193173dc952bbda06d527df20a570951cac7d026",
+  "harness_source_sha": "08d53a2dfa401cc34306774b61361c7d378fbe7f",
+  "control_set": "lazy",
+  "case_timeout_seconds": 60,
+  "harness_sha256": "8c59c1a70397b27f1a5be4d8bfc90a7abdf04327f89070d343bbf41b7ee61b46",
+  "fixture_source_sha256": "84cae27354db2aac26ef19a7ea1fb603f0c844893be55f06c81f2c6c866b1676",
+  "engine_sha256": "5dc222e454da7267b08363e4f6b273f53195b55171dbda45326506f38f76f471",
+  "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+  "package_sha256": {
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "923f0723b2e56697b30cdcc00ffb3c04ec8453b368b56e65d4163402a58392b9",
+    "DoomII-SpritePBR.pk3": "c47fa2de201e11b89b23a95d625e0dfbab579f93d333db9b90fa0ae83925ef2b",
+    "DoomII-Emitter-Lighting.pk3": "661c980c43926f34cc9bc39e396039dbdb97949738959f73f6315d49af507c81"
+  },
+  "software": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "icd_sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398",
+    "threads": "2"
+  },
+  "scope": "Old exact-source renderer under external debugger; diagnostic controls, not current-source qualification",
+  "cases": {
+    "lazy-baseline": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 125,
+      "engine_reported_sigsegv": false,
+      "startup": "classic-input",
+      "omitted_packages": [],
+      "core_validation": {
+        "requested": false,
+        "active": false,
+        "error_line_count": 0,
+        "first_error_lines": []
+      },
+      "elapsed_seconds": 12.89771327699998,
+      "observation": null,
+      "changes": {},
+      "observer_mode": "state",
+      "log": "lazy-baseline/gdb.log"
+    },
+    "lazy-no-world-pbr": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 109,
+      "engine_reported_sigsegv": false,
+      "startup": "classic-input",
+      "omitted_packages": [
+        "DoomII-NormalPBR.pk3"
+      ],
+      "core_validation": {
+        "requested": false,
+        "active": false,
+        "error_line_count": 0,
+        "first_error_lines": []
+      },
+      "elapsed_seconds": 4.427545905000102,
+      "observation": null,
+      "changes": {},
+      "observer_mode": "state",
+      "log": "lazy-no-world-pbr/gdb.log"
+    },
+    "lazy-no-sprite-pbr": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 124,
+      "engine_reported_sigsegv": false,
+      "startup": "classic-input",
+      "omitted_packages": [
+        "DoomII-SpritePBR.pk3"
+      ],
+      "core_validation": {
+        "requested": false,
+        "active": false,
+        "error_line_count": 0,
+        "first_error_lines": []
+      },
+      "elapsed_seconds": 29.133257643000093,
+      "observation": null,
+      "changes": {},
+      "observer_mode": "state",
+      "log": "lazy-no-sprite-pbr/gdb.log"
+    },
+    "lazy-no-pbr": {
+      "status": "COMPLETED_4_FRAMES",
+      "native_identity_verified": true,
+      "gdb_returncode": 1,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": false,
+      "backtrace_lines": 0,
+      "engine_reported_sigsegv": false,
+      "startup": "classic-input",
+      "omitted_packages": [
+        "DoomII-NormalPBR.pk3",
+        "DoomII-SpritePBR.pk3"
+      ],
+      "core_validation": {
+        "requested": false,
+        "active": false,
+        "error_line_count": 0,
+        "first_error_lines": []
+      },
+      "elapsed_seconds": 14.29917212099997,
+      "observation": {
+        "status": "COLLECTED_PENDING_VALIDATION",
+        "observed_frames": 4,
+        "dropped_records": 0
+      },
+      "changes": {},
+      "observer_mode": "state",
+      "log": "lazy-no-pbr/gdb.log"
+    },
+    "lazy-relief-off": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 109,
+      "engine_reported_sigsegv": false,
+      "startup": "classic-input",
+      "omitted_packages": [],
+      "core_validation": {
+        "requested": false,
+        "active": false,
+        "error_line_count": 0,
+        "first_error_lines": []
+      },
+      "elapsed_seconds": 4.7257911269999795,
+      "observation": null,
+      "changes": {
+        "gl_world_relief": "false",
+        "gl_sprite_lighting_relief": "false"
+      },
+      "observer_mode": "state",
+      "log": "lazy-relief-off/gdb.log"
+    },
+    "lazy-sync-textures": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 109,
+      "engine_reported_sigsegv": false,
+      "startup": "classic-input",
+      "omitted_packages": [],
+      "core_validation": {
+        "requested": false,
+        "active": false,
+        "error_line_count": 0,
+        "first_error_lines": []
+      },
+      "elapsed_seconds": 4.727278993000027,
+      "observation": null,
+      "changes": {
+        "gl_async_textures": "false"
+      },
+      "observer_mode": "state",
+      "log": "lazy-sync-textures/gdb.log"
+    },
+    "ordinary-map-startup": {
+      "status": "COMPLETED_4_FRAMES",
+      "native_identity_verified": true,
+      "gdb_returncode": 1,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": false,
+      "backtrace_lines": 0,
+      "engine_reported_sigsegv": false,
+      "startup": "ordinary-map",
+      "omitted_packages": [],
+      "core_validation": {
+        "requested": false,
+        "active": false,
+        "error_line_count": 0,
+        "first_error_lines": []
+      },
+      "elapsed_seconds": 10.989754824999977,
+      "observation": {
+        "status": "COLLECTED_PENDING_VALIDATION",
+        "observed_frames": 4,
+        "dropped_records": 0
+      },
+      "changes": {},
+      "observer_mode": "state",
+      "log": "ordinary-map-startup/gdb.log"
+    },
+    "lazy-core-validation": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 119,
+      "engine_reported_sigsegv": false,
+      "startup": "classic-input",
+      "omitted_packages": [],
+      "core_validation": {
+        "requested": true,
+        "active": true,
+        "error_line_count": 0,
+        "first_error_lines": []
+      },
+      "elapsed_seconds": 5.377593782999952,
+      "observation": null,
+      "changes": {},
+      "observer_mode": "state",
+      "log": "lazy-core-validation/gdb.log"
+    }
+  },
+  "files": {
+    "lazy-baseline/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "lazy-baseline/gdb.log": "ce41b627b5b99a8d50db3ed0187fe4ad90c146dd13a83cbdf8e6a62fd19b8a0b",
+    "lazy-baseline/invocation.json": "9f5daa54b4d8453333c49e231b86c8126b1da18f1c5967da06ad52a9fb8621af",
+    "lazy-baseline/result.json": "75d80e9fced2c3c0b6fa24d38419c1e6227baaf6bf0bd223bb82fd8f8f64d29b",
+    "lazy-baseline/stop-before-handler.gdb": "a17627d2e9e4ecf22df59120277cfe70ef80c0556dbcd9b500a9539f9c2c1a1b",
+    "lazy-core-validation/clean.ini": "c59cd3cf7e5714454be8b7406390804e73ce2a0c60c9251d26b561873bb6522f",
+    "lazy-core-validation/gdb.log": "fa110350946dd3449b6ff481d40c2cae1ea6b3c1422c49bebdce81781a85993c",
+    "lazy-core-validation/invocation.json": "ebcbccf5a6e3cbcc12819b480d18d3364c0bd2caec54b161eba56cfa685a54b0",
+    "lazy-core-validation/result.json": "1dcbc95c319fda9395c61db9a463b62f4e1561dbc8eac0192fea293ac8303c4a",
+    "lazy-core-validation/stop-before-handler.gdb": "a17627d2e9e4ecf22df59120277cfe70ef80c0556dbcd9b500a9539f9c2c1a1b",
+    "lazy-no-pbr/application-cache/pipelinecache.zdpc": "b6222fdc09df78be050f20328ced8329d0fe9161ac307999bea14063febd1c48",
+    "lazy-no-pbr/application-cache/shadercache.zdsc": "04574d9f282999784dfb4a2ce26eefb2483f6f239413db48188dfe7c833c2d8a",
+    "lazy-no-pbr/clean.ini": "4764dacb7a84bd0a702fc4464b55932afc07e742a110e613f795b3fd66796883",
+    "lazy-no-pbr/gdb.log": "92b3acb60fb068e10f3047f08573ae063674ff4ad410346a34239d3c08987cc7",
+    "lazy-no-pbr/invocation.json": "37305f6677e894b28c29eeadfd14bc1693d9161c0f3861ae755fd1ccf03aba63",
+    "lazy-no-pbr/result.json": "2bd4a9b3425157b1a80129bb9a12eec1cdd42d8e4b015f9edd0e5250a4508b85",
+    "lazy-no-pbr/stop-before-handler.gdb": "a17627d2e9e4ecf22df59120277cfe70ef80c0556dbcd9b500a9539f9c2c1a1b",
+    "lazy-no-pbr/view.frame-1.png": "eb7e3304b485560b5b3403029b8fcd04106526137776397c42d02cb8d94b885d",
+    "lazy-no-pbr/view.frame-2.png": "5fca5e329607f78cff251d7f93baf2a69b986def3859b00c72abf0ddb1e79a86",
+    "lazy-no-pbr/view.frame-3.png": "00f50a09bebfab388a3a2153f594d5c7d064cbe45c59c4cc3675f6092e779809",
+    "lazy-no-pbr/view.frame-4.png": "6d3bfefa87983b7fd732d5dbdbd0a87e881159cc02757d8b7cb79d0b8a83d53c",
+    "lazy-no-pbr/view.png": "e16f1b1bb6512074710167f135fc5aed57bf791fc92abeed7a0395526be00757",
+    "lazy-no-pbr/view.renderer.json": "af88678d2e44a7bc32332f66d5f6e663e376631a5a0823353d78cfbf00f7e019",
+    "lazy-no-sprite-pbr/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "lazy-no-sprite-pbr/gdb.log": "3ab6711de78127cfcbe10dd8e506cc935ea1ab07024231689f1d08b93ae4932f",
+    "lazy-no-sprite-pbr/invocation.json": "1d2d12e57815f9e3ef868cf4b40be64b08fafd8dd2da8f5d9698b1cb13b4c574",
+    "lazy-no-sprite-pbr/result.json": "8f82ddb04f9c1984a48876c5041876372a11f19b0ddbf7ba2357890f0b787fbf",
+    "lazy-no-sprite-pbr/stop-before-handler.gdb": "a17627d2e9e4ecf22df59120277cfe70ef80c0556dbcd9b500a9539f9c2c1a1b",
+    "lazy-no-world-pbr/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "lazy-no-world-pbr/gdb.log": "1f7a923155a1df3153e2df533bb825ed68f820a5966dcc2ba23f3ba816956e00",
+    "lazy-no-world-pbr/invocation.json": "3c3a33d6b995d8db6a206a6d3f95e2aaa96d16ecbfb74edf5896b343ac09b01d",
+    "lazy-no-world-pbr/result.json": "133e454ebf05a2804147af7d3486b0b5cbfdea73d14660fac9f5a0c13abab66b",
+    "lazy-no-world-pbr/stop-before-handler.gdb": "a17627d2e9e4ecf22df59120277cfe70ef80c0556dbcd9b500a9539f9c2c1a1b",
+    "lazy-relief-off/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "lazy-relief-off/gdb.log": "ca3a28a83fac6c4e3d093acda30658f19e826ed8945a0a9cc1bdab5a4067b1a8",
+    "lazy-relief-off/invocation.json": "cdaee58698e4eb939b8caedd74a8f2db815b5e90a80fe941cacd44c3086f40f1",
+    "lazy-relief-off/result.json": "279be0182edc3aec6bcfe1aa2824dd63880f95fc22dd5660e5ab8517873093b2",
+    "lazy-relief-off/stop-before-handler.gdb": "a17627d2e9e4ecf22df59120277cfe70ef80c0556dbcd9b500a9539f9c2c1a1b",
+    "lazy-sync-textures/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "lazy-sync-textures/gdb.log": "211d10c943c8a4a2c517779f32f2c94f09c9a64eed3e41fd8eb407f0375f860d",
+    "lazy-sync-textures/invocation.json": "769a2df3f79260daa23f517abb26d236335895762e0de578c262bea8a013016f",
+    "lazy-sync-textures/result.json": "5568857d47b5aa430b573fde467165f2db045e4910dd4d71eaefefaca86cce9e",
+    "lazy-sync-textures/stop-before-handler.gdb": "a17627d2e9e4ecf22df59120277cfe70ef80c0556dbcd9b500a9539f9c2c1a1b",
+    "ordinary-map-startup/application-cache/pipelinecache.zdpc": "b6222fdc09df78be050f20328ced8329d0fe9161ac307999bea14063febd1c48",
+    "ordinary-map-startup/application-cache/shadercache.zdsc": "b285ff0b2b11a6e9874d96bd5d40aadb0dd94cab19163ce80bcf67a72f6e0ebc",
+    "ordinary-map-startup/clean.ini": "a8ca833b51eaa9a7b25363042385a8366563a9ab11f66f576195e5c35f87eabc",
+    "ordinary-map-startup/gdb.log": "cd2e8a119e4db3d037b1e65650146d675628a0fd680df6c370b76839b1a3ede3",
+    "ordinary-map-startup/invocation.json": "cee486cadcb5685f364d106212e1c0dc10758cf7c7746778a5135a19597581a8",
+    "ordinary-map-startup/result.json": "088b18c6057b09012e5c6f8af3e3a76d2c7d510fcc008a5b047e2adf3c47f2b2",
+    "ordinary-map-startup/stop-before-handler.gdb": "a17627d2e9e4ecf22df59120277cfe70ef80c0556dbcd9b500a9539f9c2c1a1b",
+    "ordinary-map-startup/view.frame-1.png": "dd73e4b16f217554cfef4015d662ca3e8e99dc2e07be134f3bfb160d70f16711",
+    "ordinary-map-startup/view.frame-2.png": "24d8f2eb55382d56bd7345b5ec258dfabda6a41493fd5ad72968c35dbf665b61",
+    "ordinary-map-startup/view.frame-3.png": "2a3e10cc87268e8eaca95b2512e4b47d23b235d85d93c3c38c1f91c6aa9a4382",
+    "ordinary-map-startup/view.frame-4.png": "f33a8c5ffcbf72ac9bbd5fd182f781cda58093a3cafc5ffc796a8d05fe2fdacb",
+    "ordinary-map-startup/view.png": "1b293a67ae9fb01293e5bcd62c9f3f831c7c95e68f1a680dc80d969587390456",
+    "ordinary-map-startup/view.renderer.json": "4e92bea905250d87bd05c806482f4a16af609255d31d636e9e7041cae00f704e"
+  }
+}

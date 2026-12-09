@@ -1,0 +1,24 @@
+{
+  "status": "STOPPED_SIGSEGV",
+  "native_identity_verified": true,
+  "gdb_returncode": 0,
+  "debugger_reached_main": true,
+  "debugger_stop_with_backtrace": true,
+  "backtrace_lines": 109,
+  "engine_reported_sigsegv": false,
+  "startup": "classic-input",
+  "omitted_packages": [
+    "DoomII-NormalPBR.pk3"
+  ],
+  "core_validation": {
+    "requested": false,
+    "active": false,
+    "error_line_count": 0,
+    "first_error_lines": []
+  },
+  "elapsed_seconds": 4.427545905000102,
+  "observation": null,
+  "changes": {},
+  "observer_mode": "state",
+  "log": "lazy-no-world-pbr/gdb.log"
+}

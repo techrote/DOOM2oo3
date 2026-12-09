@@ -1,0 +1,128 @@
+{
+  "status": "COLLECTED_DIAGNOSTIC_ONLY",
+  "physical_gpu_acceptance": false,
+  "renderer_source_sha": "193173dc952bbda06d527df20a570951cac7d026",
+  "harness_source_sha": "12b99114e3ce13e4c9cc12c312d5f61a69d3ff01",
+  "harness_sha256": "d73adafdce91d9fc8542e626398c4602145c0200a357fddbbf91859b86a1d13e",
+  "fixture_source_sha256": "84cae27354db2aac26ef19a7ea1fb603f0c844893be55f06c81f2c6c866b1676",
+  "engine_sha256": "5dc222e454da7267b08363e4f6b273f53195b55171dbda45326506f38f76f471",
+  "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+  "package_sha256": {
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "66968dd002f28cc2eea23df2e38b0769c9ba086646d76875b770551eaccdc078",
+    "DoomII-SpritePBR.pk3": "13b2c1e01039e4d09a22c6f25a11bb80ecf5f3a6c20f4a6dbaadf34534e4c367",
+    "DoomII-Emitter-Lighting.pk3": "661c980c43926f34cc9bc39e396039dbdb97949738959f73f6315d49af507c81"
+  },
+  "software": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "icd_sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398",
+    "threads": "2"
+  },
+  "scope": "Old exact-source renderer under external debugger; diagnostic controls, not current-source qualification",
+  "cases": {
+    "state-depth-weapon": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 76,
+      "engine_reported_sigsegv": false,
+      "elapsed_seconds": 12.799438505000012,
+      "observation": null,
+      "changes": {},
+      "observer_mode": "state",
+      "log": "state-depth-weapon/gdb.log"
+    },
+    "state-depth-hidden": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 76,
+      "engine_reported_sigsegv": false,
+      "elapsed_seconds": 3.8268209700000284,
+      "observation": null,
+      "changes": {
+        "r_drawplayersprites": "false"
+      },
+      "observer_mode": "state",
+      "log": "state-depth-hidden/gdb.log"
+    },
+    "state-off-weapon": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 76,
+      "engine_reported_sigsegv": false,
+      "elapsed_seconds": 3.8255654490000097,
+      "observation": null,
+      "changes": {
+        "gl_shadow_puppets": "0"
+      },
+      "observer_mode": "state",
+      "log": "state-off-weapon/gdb.log"
+    },
+    "timing-depth-weapon": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 76,
+      "engine_reported_sigsegv": false,
+      "elapsed_seconds": 3.8283845589999714,
+      "observation": null,
+      "changes": {},
+      "observer_mode": "timing",
+      "log": "timing-depth-weapon/gdb.log"
+    },
+    "state-depth-sector-weapon": {
+      "status": "STOPPED_SIGSEGV",
+      "native_identity_verified": true,
+      "gdb_returncode": 0,
+      "debugger_reached_main": true,
+      "debugger_stop_with_backtrace": true,
+      "backtrace_lines": 76,
+      "engine_reported_sigsegv": false,
+      "elapsed_seconds": 3.8285683489999656,
+      "observation": null,
+      "changes": {
+        "gl_viewmodel_lighting": "1"
+      },
+      "observer_mode": "state",
+      "log": "state-depth-sector-weapon/gdb.log"
+    }
+  },
+  "files": {
+    "state-depth-hidden/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "state-depth-hidden/gdb.log": "cb376ef3174532179a1af94b6065d35d0b50891ecb7574a0393a72f9759c3166",
+    "state-depth-hidden/invocation.json": "ddc5c1bda43b17455781922687687cf029b109acf6610f826ce473db53cebe0c",
+    "state-depth-hidden/result.json": "65c4bea58563b3438c61cf816696bae3cf8ee8283ef858a5ba0f27962f3c4348",
+    "state-depth-hidden/stop-before-handler.gdb": "8252a6b763705ba437ee58fcfe5abafa1936ba9725b3fbd775ff4a858cfa0ad6",
+    "state-depth-sector-weapon/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "state-depth-sector-weapon/gdb.log": "d0d630a61ec33a97b51552f30fe6800e2576fd5286a2a1d487cf09ba72bf0e79",
+    "state-depth-sector-weapon/invocation.json": "ea3ba28ebe9b2bb9774df12c07a9a44cb6399298453a8e10c89cf5c06bc20581",
+    "state-depth-sector-weapon/result.json": "ed837667e856308a866d3d8f6099355eba6480b06d66ea5bae450ffc86a19315",
+    "state-depth-sector-weapon/stop-before-handler.gdb": "8252a6b763705ba437ee58fcfe5abafa1936ba9725b3fbd775ff4a858cfa0ad6",
+    "state-depth-weapon/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "state-depth-weapon/gdb.log": "1d74ba3c92e5d123138d391af5a6bdd5d8dc8b85f6ab52a4b0b8d0838adcee5b",
+    "state-depth-weapon/invocation.json": "68320595b41312a993f03cb05a0cf8dde1462c2ecb5947519877eb03846f165a",
+    "state-depth-weapon/result.json": "1e0fddd89222e880c9ea05a0193c5ec1edf00f59d3e054f6093a2e68bb906cfc",
+    "state-depth-weapon/stop-before-handler.gdb": "8252a6b763705ba437ee58fcfe5abafa1936ba9725b3fbd775ff4a858cfa0ad6",
+    "state-off-weapon/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "state-off-weapon/gdb.log": "f576ec7253a3fede915cec2ec99d15f83b96e20e3529947f97b50d2d9dfdd4b6",
+    "state-off-weapon/invocation.json": "f23d8d47ea185183f5ed9fb51d65a262bba704dad006dd7addf135d17097073b",
+    "state-off-weapon/result.json": "852cef59243c020828ba466eaefda0d496f909f2586d9fc5cfa10561bc8105e7",
+    "state-off-weapon/stop-before-handler.gdb": "8252a6b763705ba437ee58fcfe5abafa1936ba9725b3fbd775ff4a858cfa0ad6",
+    "timing-depth-weapon/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "timing-depth-weapon/gdb.log": "bdb45e9634009b048116b00794e4eff5f19681672d6761d04544629d471b3eb3",
+    "timing-depth-weapon/invocation.json": "020b6c6fc6081bb96aef15c95cac5420bbddc4ba54900271a0f00892e65b1b5f",
+    "timing-depth-weapon/result.json": "68cc0ee1cc7a07916e3cb7d8c7fa8deec9c447b4c473ae97ae33c58c31eede93",
+    "timing-depth-weapon/stop-before-handler.gdb": "8252a6b763705ba437ee58fcfe5abafa1936ba9725b3fbd775ff4a858cfa0ad6"
+  }
+}

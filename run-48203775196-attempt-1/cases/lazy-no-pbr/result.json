@@ -1,0 +1,29 @@
+{
+  "status": "COMPLETED_4_FRAMES",
+  "native_identity_verified": true,
+  "gdb_returncode": 1,
+  "debugger_reached_main": true,
+  "debugger_stop_with_backtrace": false,
+  "backtrace_lines": 0,
+  "engine_reported_sigsegv": false,
+  "startup": "classic-input",
+  "omitted_packages": [
+    "DoomII-NormalPBR.pk3",
+    "DoomII-SpritePBR.pk3"
+  ],
+  "core_validation": {
+    "requested": false,
+    "active": false,
+    "error_line_count": 0,
+    "first_error_lines": []
+  },
+  "elapsed_seconds": 14.29917212099997,
+  "observation": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "observed_frames": 4,
+    "dropped_records": 0
+  },
+  "changes": {},
+  "observer_mode": "state",
+  "log": "lazy-no-pbr/gdb.log"
+}

@@ -1,0 +1,81 @@
+lazy-baseline STOPPED_SIGSEGV
+#0  0x00007ffff3fd0c8f in ?? ()
+#1  0x00007fffe6bf1090 in ?? ()
+#2  0x00007fffeb99ff74 in llvm::allocate_buffer(unsigned long, unsigned long) () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#3  0x00007ffff3793db9 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#4  0x00007ffff379a022 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007ffff3793843 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff3793a97 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff357eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x55555818b630) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x55555818b630) at ./nptl/futex-internal.c:87
+lazy-no-world-pbr STOPPED_SIGSEGV
+#0  0x00007ffff3fd0c8f in ?? ()
+#1  0x0000000000000000 in ?? ()
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557927cb0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x555557927cb0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555557927cb0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555557927c60, cond=0x555557927c88) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555557927c88, mutex=0x555557927c60) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000555555a4bcd5 in VkRenderPassManager::WorkerThreadMain() ()
+#6  0x00007ffff6eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#8  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557c7a4a8) at ./nptl/futex-internal.c:57
+lazy-no-sprite-pbr STOPPED_SIGSEGV
+#0  0x00007fffea9b2ccf in ?? ()
+#1  0x00007fffea9bc000 in ?? ()
+#2  0x00007fffea9bc080 in ?? ()
+#3  0x000000000c080400 in ?? ()
+#4  0x0000000000000000 in ?? ()
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555572a91f2c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x555572a91f2c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555572a91f2c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555572a91ed8, cond=0x555572a91f00) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555572a91f00, mutex=0x555572a91ed8) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff354155d in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff3469d79 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+lazy-no-pbr COMPLETED_4_FRAMES
+lazy-relief-off STOPPED_SIGSEGV
+#0  0x00007ffff3fd0c8f in ?? ()
+#1  0x0000000000000000 in ?? ()
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x55555818b630) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x55555818b630) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x55555818b630, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x55555818b5e0, cond=0x55555818b608) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x55555818b608, mutex=0x55555818b5e0) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000555555a4bcd5 in VkRenderPassManager::WorkerThreadMain() ()
+#6  0x00007ffff6eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#8  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557a63978) at ./nptl/futex-internal.c:57
+lazy-sync-textures STOPPED_SIGSEGV
+#0  0x00007ffff3fd0c8f in ?? ()
+#1  0x0000000000000000 in ?? ()
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5555578964a0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x5555578964a0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5555578964a0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555557896450, cond=0x555557896478) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555557896478, mutex=0x555557896450) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000555555a4bcd5 in VkRenderPassManager::WorkerThreadMain() ()
+#6  0x00007ffff6eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#8  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557a64c58) at ./nptl/futex-internal.c:57
+ordinary-map-startup COMPLETED_4_FRAMES
+lazy-core-validation STOPPED_SIGSEGV
+#0  0x00007ffff3fd0c8f in ?? ()
+#1  0x0000000000000000 in ?? ()
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557caa39c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x555557caa39c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555557caa39c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555557caa348, cond=0x555557caa370) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555557caa370, mutex=0x555557caa348) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007fffe7d5e98f in ?? () from /lib/x86_64-linux-gnu/libVkLayer_khronos_validation.so
+#6  0x00007fffe7d5f11a in ?? () from /lib/x86_64-linux-gnu/libVkLayer_khronos_validation.so
+#7  0x00007ffff6eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#8  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+Core validation {"requested": true, "active": true, "error_line_count": 0, "first_error_lines": []}

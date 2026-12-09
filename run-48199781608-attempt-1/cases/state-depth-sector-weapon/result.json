@@ -1,0 +1,12 @@
+{
+  "status": "INCOMPLETE",
+  "native_identity_verified": true,
+  "gdb_returncode": 1,
+  "elapsed_seconds": 3.4219708079999975,
+  "observation": null,
+  "changes": {
+    "gl_viewmodel_lighting": "1"
+  },
+  "observer_mode": "state",
+  "log": "state-depth-sector-weapon/gdb.log"
+}

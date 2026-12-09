@@ -1,0 +1,243 @@
+Temporary breakpoint 1 at 0x30def0
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Thread 1 "vkdoom" hit Temporary breakpoint 1, 0x0000555555861ef0 in main ()
+
+D2K3_GDB_STARTUP_READY
+VKDoom 193173d - 2026-12-09 00:11:21 +0000 - SDL version
+Compiled on Dec  9 2026
+
+[Detaching after vfork from child process 4057]
+OS: Ubuntu 24.04.5 LTS, Linux 7.0.0-1018-aws on x86_64
+ShadeDoomVK 0.1.0-dev
+Commit: 193173dc952bbda06d527df20a570951cac7d026
+Working tree: clean
+Git description: 193173d
+VKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0
+PF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71
+D_DoomInit: Static RNGseed 2003 set.
+W_Init: Init WADfiles.
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/vkdoom.pk3, 721 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/game_support.pk3, 3308 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad, 2928 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/lights.pk3, 7 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/brightmaps.pk3, 499 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/game_widescreen_gfx.pk3, 214 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3, 6 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-NormalPBR.pk3, 2864 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-SpritePBR.pk3, 5922 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-Emitter-Lighting.pk3, 6 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-crash-replay/doom2oo3-crash-input-gn8qawtj/timing-depth-weapon.pk3, 2 lumps
+Using video driver x11
+Number of detected displays 1 .
+Creating window [512x384] on adapter 0
+Vulkan device: llvmpipe (LLVM 20.1.2, 256 bits)
+Vulkan device type: cpu
+Vulkan version: 1.4.318 (api) 25.2.8 (driver)
+Resolution: 640 x 480
+S_Init: Setting up sound.
+ALSA lib seq_hw.c:528:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
+I_Init: Setting up machine state.
+CPU Vendor ID: GenuineIntel
+  Name: Intel(R) Xeon(R) 6975P-C
+  Family 6, Model 173, Stepping 1
+  Features: SSE2 SSE3 SSSE3 SSE4.1 SSE4.2 AVX AVX2 AVX512 F16C FMA3 BMI1 BMI2 HyperThreading
+V_Init: allocate screen.
+ST_Init: Init startup screen.
+Checking cmd-line parameters...
+S_InitData: Load sound definitions.
+G_ParseMapInfo: Load map definitions.
+Texman.Init: Init texture manager.
+ParseTeamInfo: Load team definitions.
+LoadActors: Load actor definitions.
+script parsing took 385.83 ms
+R_Init: Init Doom refresh subsystem.
+DecalLibrary: Load decals.
+M_Init: Init menus.
+P_Init: Init Playloop state.
+ParseSBarInfo: Loading custom status bar definition.
+D_CheckNetGame: Checking network game status.
+player 1 of 1 (1 nodes)
+Playing demo /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-crash-replay/doom2oo3-crash-input-gn8qawtj/timing-depth-weapon.lmp
+CLASSIC INPUT IMPORT: version 109, 4096 tics, MAP01, skill=2 respawn=0 fast=0 nomonsters=0
+CURRENT ShadeDoomVK game rules and RNG policy. NOT faithful vanilla/Crispy/DSDA playback; speedrun sync is NOT supported.
+
+----------------------------------------
+
+MAP01 - Entryway
+
+D2K3_STATE 0 -96.000000 784.000000 56.000000 100 50 0 Pistol
+D2K3_ACTOR 0 DoomImp 32.000000 656.000000 152.000000 60 0 10
+D2K3_ACTOR 0 Zombieman -112.000000 1136.000000 24.000000 20 0 2
+D2K3_ACTOR 0 Zombieman -16.000000 1216.000000 40.000000 20 0 8
+D2K3_ACTOR 0 Zombieman 32.000000 2272.000000 112.000000 20 0 4
+D2K3_ACTOR 0 Zombieman 352.000000 2272.000000 112.000000 20 0 10
+D2K3_ACTOR 0 Zombieman 352.000000 2400.000000 112.000000 20 0 10
+D2K3_ACTOR 0 Zombieman 32.000000 2400.000000 112.000000 20 0 6
+D2K3_ACTOR 0 Zombieman 352.000000 1040.000000 56.000000 20 0 1
+D2K3_ACTOR 0 Zombieman 352.000000 1248.000000 56.000000 20 0 4
+D2K3_ACTOR 0 Zombieman 160.000000 1616.000000 56.000000 20 0 1
+D2K3_ACTOR 0 Zombieman 224.000000 1568.000000 56.000000 20 0 5
+D2K3_ACTOR 0 Zombieman 320.000000 1584.000000 56.000000 20 0 8
+D2K3_ACTOR 0 DoomImp 1200.000000 864.000000 40.000000 60 0 2
+D2K3_ACTOR 0 DoomImp 1200.000000 608.000000 40.000000 60 0 1
+D2K3_ACTOR 0 DoomImp 1248.000000 608.000000 40.000000 60 0 2
+D2K3_ACTOR 0 Zombieman 144.000000 656.000000 152.000000 20 0 2
+D2K3_ACTOR 0 DoomImp 320.000000 304.000000 -32.000000 60 0 10
+D2K3_ACTOR 0 DoomImp 256.000000 272.000000 -32.000000 60 0 4
+D2K3_ACTOR 0 DoomImp 320.000000 224.000000 -32.000000 60 0 5
+D2K3_ACTOR_END 0 19
+SDVK observation armed: timing frames=4 warmup=4; /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-crash-replay/cases/timing-depth-weapon/view.renderer.json
+
+Thread 4 "llvmpipe-0" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0x7fffdffff6c0 (LWP 4059)]
+0x00007ffff3fd4319 in ?? ()
+
+D2K3_GDB_INFERIOR_STOP
+Last stopped for thread 4 (Thread 0x7fffdffff6c0 (LWP 4059)).
+	Using the running image of child process 4053.
+Program stopped at 0x7ffff3fd4319.
+It stopped with signal SIGSEGV, Segmentation fault.
+#0  0x00007ffff3fd4319 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 10 (Thread 0x7fffc7fff6c0 (LWP 4065) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557897550) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x555557897550) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555557897550, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555557897500, cond=0x555557897528) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555557897528, mutex=0x555557897500) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000555555a4bcd5 in VkRenderPassManager::WorkerThreadMain() ()
+#6  0x00007ffff6eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+
+Thread 9 (Thread 0x7fffdd7fd6c0 (LWP 4064) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557a66548) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x555557a66548) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555557a66548, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555557a664f8, cond=0x555557a66520) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555557a66520, mutex=0x555557a664f8) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000555555ab407d in VkTextureManager::WorkerThreadMain() ()
+#6  0x00007ffff6eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+
+Thread 8 (Thread 0x7fffdeffe6c0 (LWP 4063) "vkdoom:disk$0"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x55555730af6c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x55555730af6c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x55555730af6c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x55555730af10, cond=0x55555730af40) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x55555730af40, mutex=0x55555730af10) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff357ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff354e50b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff357eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+
+Thread 7 (Thread 0x7fffe5bfc6c0 (LWP 4062) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557ce8480) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x555557ce8480) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555557ce8480, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555557ce8430, cond=0x555557ce8458) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555557ce8458, mutex=0x555557ce8430) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff357ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff379043b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff357eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+
+Thread 6 (Thread 0x7fffe6bfd6c0 (LWP 4061) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557ce8480) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x555557ce8480) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555557ce8480, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555557ce8430, cond=0x555557ce8458) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555557ce8458, mutex=0x555557ce8430) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff357ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff379043b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff357eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+
+Thread 5 (Thread 0x7fffe7bfe6c0 (LWP 4060) "llvmpipe-1"):
+#0  __memcmp_evex_movbe () at ../sysdeps/x86_64/multiarch/memcmp-evex-movbe.S:133
+#1  0x00007fffeb983b7f in llvm::FoldingSetNodeID::operator==(llvm::FoldingSetNodeID const&) const () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#2  0x00007fffeb984256 in llvm::FoldingSetBase::FindNodeOrInsertPos(llvm::FoldingSetNodeID const&, void*&, llvm::FoldingSetBase::FoldingSetInfo const&) () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#3  0x00007fffeba526a4 in llvm::Attribute::get(llvm::LLVMContext&, llvm::Attribute::AttrKind, unsigned long) () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#4  0x00007fffebb523a8 in ?? () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#5  0x00007fffebb4fc7b in llvm::Intrinsic::getAttributes(llvm::LLVMContext&, unsigned int) () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#6  0x00007fffebb46f77 in llvm::Function::Function(llvm::FunctionType*, llvm::GlobalValue::LinkageTypes, unsigned int, llvm::Twine const&, llvm::Module*) () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#7  0x00007fffebaccc30 in LLVMAddFunction () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+
+Thread 4 (Thread 0x7fffdffff6c0 (LWP 4059) "llvmpipe-0"):
+#0  0x00007ffff3fd4319 in ?? ()
+#1  0x0000000000000000 in ?? ()
+
+Thread 3 (Thread 0x7fffe8bff6c0 (LWP 4058) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=1716669089, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7fffe02800f0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=1716669089, abstime=0x0, clockid=0, expected=0, futex_word=0x7fffe02800f0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7fffe02800f0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7fffe02800a0, cond=0x7fffe02800c8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7fffe02800c8, mutex=0x7fffe02800a0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff357ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff379107b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff378c2a8 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+
+Thread 2 (Thread 0x7ffff5ff86c0 (LWP 4056) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=21845, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x55555666ac84 <renderPool+260>) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=21845, abstime=0x0, clockid=0, expected=0, futex_word=0x55555666ac84 <renderPool+260>) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x55555666ac84 <renderPool+260>, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x55555666ac30 <renderPool+176>, cond=0x55555666ac58 <renderPool+216>) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x55555666ac58 <renderPool+216>, mutex=0x55555666ac30 <renderPool+176>) at ./nptl/pthread_cond_wait.c:627
+#5  0x00005555559a90a7 in ctpl::thread_pool::set_thread(int)::{lambda()#1}::operator()() const ()
+#6  0x00007ffff6eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+
+Thread 1 (Thread 0x7ffff5ffbb80 (LWP 4053) "vkdoom"):
+#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+#1  0x00007ffff35451ba in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#2  0x00007ffff34f97c7 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#3  0x0000555555f864f7 in ImageViewBuilder::Create(VulkanDevice*) ()
+#4  0x0000555555a648ca in VkHardwareTexture::CreateTexture(VkTextureImage*, int, int, int, VkFormat, void const*, bool) ()
+#5  0x0000555555a64e7b in VkHardwareTexture::CreateImage(VkTextureImage*, FTexture*, int, int, bool) ()
+#6  0x0000555555a65207 in VkHardwareTexture::GetImage(FTexture*, int, int) ()
+#7  0x0000555555a66781 in VkMaterial::GetDescriptorEntry(FMaterialState const&) ()
+rax            0x7ffff43bc000      140737290944512
+rbx            0x0                 0
+rcx            0x0                 0
+rdx            0x7ffff43bc040      140737290944576
+rsi            0x1d4c00            1920000
+rdi            0x7fffe04800b0      140736956203184
+rbp            0x7fffdfffe6d0      0x7fffdfffe6d0
+rsp            0x7fffdfff3940      0x7fffdfff3940
+r8             0x0                 0
+r9             0x7ffff432b3e0      140737290351584
+r10            0x7fffe04800b0      140736956203184
+r11            0x7ffff432b180      140737290350976
+r12            0x100000000         4294967296
+r13            0x7ffff432b2f4      140737290351348
+r14            0x7ffff432b2f8      140737290351352
+r15            0x7ffff432b190      140737290350992
+rip            0x7ffff3fd4319      0x7ffff3fd4319
+eflags         0x10203             [ CF IF RF ]
+cs             0x33                51
+ss             0x2b                43
+ds             0x0                 0
+es             0x0                 0
+fs             0x0                 0
+gs             0x0                 0
+k0             0x40                64
+k1             0x5f                95
+k2             0x0                 0
+k3             0x0                 0
+k4             0xff                255
+k5             0x4c                76
+k6             0x0                 0
+k7             0x0                 0
+fs_base        0x7fffdffff6c0      140736951482048
+gs_base        0x0                 0
+   0x7ffff3fd430d:	cmpb   $0x0,0x0(%rdi)
+   0x7ffff3fd4311:	lea    0x40(%rax),%rdx
+   0x7ffff3fd4315:	mov    0x78(%rax),%rcx
+=> 0x7ffff3fd4319:	mov    (%rcx),%rcx
+   0x7ffff3fd431c:	movslq 0x50(%rax),%rax
+   0x7ffff3fd4320:	mov    (%rcx,%rax,8),%rax
+   0x7ffff3fd4324:	lea    0x9b80(%rsp),%rdi
+   0x7ffff3fd432c:	mov    %rdx,%rsi
+   0x7ffff3fd432f:	vmovaps 0x7c0(%rsp),%ymm0
+   0x7ffff3fd4338:	vmovaps %ymm9,%ymm1
+   0x7ffff3fd433c:	vmovdqa %ymm5,0x160(%rsp)
+   0x7ffff3fd4345:	vmovdqa %ymm6,0x260(%rsp)

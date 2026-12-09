@@ -1,0 +1,26 @@
+{
+  "status": "COMPLETED_4_FRAMES",
+  "native_identity_verified": true,
+  "gdb_returncode": 1,
+  "debugger_reached_main": true,
+  "debugger_stop_with_backtrace": false,
+  "backtrace_lines": 0,
+  "engine_reported_sigsegv": false,
+  "startup": "ordinary-map",
+  "omitted_packages": [],
+  "core_validation": {
+    "requested": false,
+    "active": false,
+    "error_line_count": 0,
+    "first_error_lines": []
+  },
+  "elapsed_seconds": 10.989754824999977,
+  "observation": {
+    "status": "COLLECTED_PENDING_VALIDATION",
+    "observed_frames": 4,
+    "dropped_records": 0
+  },
+  "changes": {},
+  "observer_mode": "state",
+  "log": "ordinary-map-startup/gdb.log"
+}

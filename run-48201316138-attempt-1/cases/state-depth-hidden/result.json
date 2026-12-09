@@ -1,0 +1,16 @@
+{
+  "status": "STOPPED_SIGSEGV",
+  "native_identity_verified": true,
+  "gdb_returncode": 0,
+  "debugger_reached_main": true,
+  "debugger_stop_with_backtrace": true,
+  "backtrace_lines": 76,
+  "engine_reported_sigsegv": false,
+  "elapsed_seconds": 3.8268209700000284,
+  "observation": null,
+  "changes": {
+    "r_drawplayersprites": "false"
+  },
+  "observer_mode": "state",
+  "log": "state-depth-hidden/gdb.log"
+}

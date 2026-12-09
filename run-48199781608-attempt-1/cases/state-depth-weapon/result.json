@@ -1,0 +1,10 @@
+{
+  "status": "INCOMPLETE",
+  "native_identity_verified": true,
+  "gdb_returncode": 1,
+  "elapsed_seconds": 12.989529394999977,
+  "observation": null,
+  "changes": {},
+  "observer_mode": "state",
+  "log": "state-depth-weapon/gdb.log"
+}

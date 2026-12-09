@@ -1,0 +1,113 @@
+{
+  "status": "COLLECTED_DIAGNOSTIC_ONLY",
+  "physical_gpu_acceptance": false,
+  "renderer_source_sha": "193173dc952bbda06d527df20a570951cac7d026",
+  "harness_source_sha": "d6abd7c054d8217a5439d55ae247d8b8ca92b765",
+  "harness_sha256": "19556f7ead08d91b5ddfcc8de31257996d5e72b08602fa6b9b3d2c3d7ea91afd",
+  "fixture_source_sha256": "a2672de98e0c132cbe8260b1c615a9fe59c29ab72060999545a2369ba0adeb96",
+  "engine_sha256": "5dc222e454da7267b08363e4f6b273f53195b55171dbda45326506f38f76f471",
+  "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+  "package_sha256": {
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "b44e78db80a90120ca7dd11e8f2faac09a3802475e9c18b756f0717704b663d1",
+    "DoomII-SpritePBR.pk3": "f8159a4219c0e3b85334b72b20c295ad50feb7194ccc9c13ca179cb2dbe88b99",
+    "DoomII-Emitter-Lighting.pk3": "661c980c43926f34cc9bc39e396039dbdb97949738959f73f6315d49af507c81"
+  },
+  "software": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "icd_sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398",
+    "threads": "2"
+  },
+  "scope": "Old exact-source renderer under external debugger; diagnostic controls, not current-source qualification",
+  "cases": {
+    "state-depth-weapon": {
+      "status": "INCOMPLETE",
+      "native_identity_verified": true,
+      "gdb_returncode": 1,
+      "elapsed_seconds": 12.989529394999977,
+      "observation": null,
+      "changes": {},
+      "observer_mode": "state",
+      "log": "state-depth-weapon/gdb.log"
+    },
+    "state-depth-hidden": {
+      "status": "INCOMPLETE",
+      "native_identity_verified": true,
+      "gdb_returncode": 1,
+      "elapsed_seconds": 3.3220857569999964,
+      "observation": null,
+      "changes": {
+        "r_drawplayersprites": "false"
+      },
+      "observer_mode": "state",
+      "log": "state-depth-hidden/gdb.log"
+    },
+    "state-off-weapon": {
+      "status": "INCOMPLETE",
+      "native_identity_verified": true,
+      "gdb_returncode": 1,
+      "elapsed_seconds": 3.3713951560000055,
+      "observation": null,
+      "changes": {
+        "gl_shadow_puppets": "0"
+      },
+      "observer_mode": "state",
+      "log": "state-off-weapon/gdb.log"
+    },
+    "timing-depth-weapon": {
+      "status": "INCOMPLETE",
+      "native_identity_verified": true,
+      "gdb_returncode": 1,
+      "elapsed_seconds": 3.3737735750000013,
+      "observation": null,
+      "changes": {},
+      "observer_mode": "timing",
+      "log": "timing-depth-weapon/gdb.log"
+    },
+    "state-depth-sector-weapon": {
+      "status": "INCOMPLETE",
+      "native_identity_verified": true,
+      "gdb_returncode": 1,
+      "elapsed_seconds": 3.4219708079999975,
+      "observation": null,
+      "changes": {
+        "gl_viewmodel_lighting": "1"
+      },
+      "observer_mode": "state",
+      "log": "state-depth-sector-weapon/gdb.log"
+    }
+  },
+  "files": {
+    "state-depth-hidden/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "state-depth-hidden/gdb.log": "b61a8b2da09366fa057a3ef56ee221c2f22b0a82d850e9a3dec7ae1fdffb1685",
+    "state-depth-hidden/invocation.json": "b5d0bf59e645f1ab810a8cb0837b39095b500f5860713e47b2a2ad1620411b46",
+    "state-depth-hidden/result.json": "c88125c38fa168f2e34c6afef5bf3f23389cd2277698f317fcf9832e416a4bf2",
+    "state-depth-hidden/stop-before-handler.gdb": "0f917da32a5de358f5d2dcb28a83fce9afe7971c6f591535f73209f82639239c",
+    "state-depth-hidden/vkdoom-crash.log": "d9be6277ea5325bb83ce46b984d4b59058cc4e58056fdd65e39231b126a61bba",
+    "state-depth-sector-weapon/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "state-depth-sector-weapon/gdb.log": "f66c72c81ab8a77965b3d9f539f9758b0b5733c7b16316841a84090f50713302",
+    "state-depth-sector-weapon/invocation.json": "85340b568e6d58cbdbf24b3bbfbf84182dc798922fa5bc98ba81e88f718d6230",
+    "state-depth-sector-weapon/result.json": "a6eb1eafb442736f90a05b91a273bc6161677e2a09ed16d331aa209fb7dac273",
+    "state-depth-sector-weapon/stop-before-handler.gdb": "0f917da32a5de358f5d2dcb28a83fce9afe7971c6f591535f73209f82639239c",
+    "state-depth-sector-weapon/vkdoom-crash.log": "88294a7e3a88ab375839bd3df0170ffb60087149926289b4b8e65d3273d39d43",
+    "state-depth-weapon/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "state-depth-weapon/gdb.log": "9ddbfab48a176a1ee935661dddaff8b2d64260ee8507fdf1e2e0195feaf9a5aa",
+    "state-depth-weapon/invocation.json": "db09fc798ed8eca17a7e3d0285bccf6dc1b77fb2216e8f74f81666e4b90f793b",
+    "state-depth-weapon/result.json": "cdcf8ca907c67f8d266b97b974c7239099df4d86ace08e0a88ebde732f041320",
+    "state-depth-weapon/stop-before-handler.gdb": "0f917da32a5de358f5d2dcb28a83fce9afe7971c6f591535f73209f82639239c",
+    "state-depth-weapon/vkdoom-crash.log": "8d53edd51141f51aa5e97f175b934ef1b5ba170882e941d70f412469fd63196c",
+    "state-off-weapon/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "state-off-weapon/gdb.log": "de81d9be17aa1d6306756d0f6fe0f020304e4631b7c718bd3a22b28b729f2ba0",
+    "state-off-weapon/invocation.json": "235b9052836a7fe3eb7f74c61dc5a4b9d0b6ca0095c63d528b378740025ffe73",
+    "state-off-weapon/result.json": "065f3494a020bbceeccca91360f12efe0b9c7c7aee6be44527dec221d7041ff8",
+    "state-off-weapon/stop-before-handler.gdb": "0f917da32a5de358f5d2dcb28a83fce9afe7971c6f591535f73209f82639239c",
+    "state-off-weapon/vkdoom-crash.log": "9eca000b97ee58553fdc3c89054096559591e6e4f7fd6a2cb9ae28285189ead5",
+    "timing-depth-weapon/clean.ini": "78cf1c1fd4da786a3f5ac4af4a9587dd2498aa6082ae5e01fceb5884f07eebdb",
+    "timing-depth-weapon/gdb.log": "40911c56bbde7185f468a7f7e651aa3c87a3fca02dee9722a91932f4375e7fc1",
+    "timing-depth-weapon/invocation.json": "b2b12ab29687a6120b0555fe5d31fd944688c456158bf43a745da93c77ed06de",
+    "timing-depth-weapon/result.json": "11c452c784716362a808e227e9080f8265e998520d4675cd411d804a0cfc76d3",
+    "timing-depth-weapon/stop-before-handler.gdb": "0f917da32a5de358f5d2dcb28a83fce9afe7971c6f591535f73209f82639239c",
+    "timing-depth-weapon/vkdoom-crash.log": "e7644adba34d44992445082cd12eba5bd6989be04eae1759ee1a4d5137de497f"
+  }
+}

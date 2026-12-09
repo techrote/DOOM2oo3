@@ -1,0 +1,946 @@
+Temporary breakpoint 1 at 0x30def0
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+
+Thread 1 "vkdoom" hit Temporary breakpoint 1, 0x0000555555861ef0 in main ()
+
+D2K3_GDB_STARTUP_READY
+VKDoom 193173d - 2026-12-09 00:11:21 +0000 - SDL version
+Compiled on Dec  9 2026
+
+[Detaching after vfork from child process 4175]
+OS: Ubuntu 24.04.5 LTS, Linux 7.0.0-1020-azure on x86_64
+ShadeDoomVK 0.1.0-dev
+Commit: 193173dc952bbda06d527df20a570951cac7d026
+Working tree: clean
+Git description: 193173d
+VKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0
+PF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71
+D_DoomInit: Static RNGseed 2003 set.
+W_Init: Init WADfiles.
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/vkdoom.pk3, 721 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/game_support.pk3, 3308 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/input/doom2.wad, 2928 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/lights.pk3, 7 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/brightmaps.pk3, 499 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/game_widescreen_gfx.pk3, 214 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/Local-Flashlight.pk3, 6 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-NormalPBR.pk3, 2864 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-SpritePBR.pk3, 5922 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/capture-addons/DoomII-Emitter-Lighting.pk3, 6 lumps
+adding /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-crash-replay/doom2oo3-crash-input-amjxq99h/lazy-baseline.pk3, 2 lumps
+Using video driver x11
+Number of detected displays 1 .
+Creating window [512x384] on adapter 0
+Vulkan device: llvmpipe (LLVM 20.1.2, 256 bits)
+Vulkan device type: cpu
+Vulkan version: 1.4.318 (api) 25.2.8 (driver)
+Resolution: 640 x 480
+S_Init: Setting up sound.
+ALSA lib seq_hw.c:528:(snd_seq_hw_open) open /dev/snd/seq failed: No such file or directory
+I_Init: Setting up machine state.
+CPU Vendor ID: AuthenticAMD
+  Name: AMD EPYC 7763 64-Core Processor 
+  Family 25 (25), Model 1, Stepping 1
+  Features: SSE2 SSE3 SSSE3 SSE4.1 SSE4.2 AVX AVX2 F16C FMA3 BMI1 BMI2 HyperThreading
+V_Init: allocate screen.
+ST_Init: Init startup screen.
+Checking cmd-line parameters...
+S_InitData: Load sound definitions.
+G_ParseMapInfo: Load map definitions.
+Texman.Init: Init texture manager.
+ParseTeamInfo: Load team definitions.
+LoadActors: Load actor definitions.
+script parsing took 502.16 ms
+R_Init: Init Doom refresh subsystem.
+DecalLibrary: Load decals.
+M_Init: Init menus.
+P_Init: Init Playloop state.
+ParseSBarInfo: Loading custom status bar definition.
+D_CheckNetGame: Checking network game status.
+player 1 of 1 (1 nodes)
+Playing demo /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-crash-replay/doom2oo3-crash-input-amjxq99h/lazy-baseline.lmp
+CLASSIC INPUT IMPORT: version 109, 4096 tics, MAP01, skill=2 respawn=0 fast=0 nomonsters=0
+CURRENT ShadeDoomVK game rules and RNG policy. NOT faithful vanilla/Crispy/DSDA playback; speedrun sync is NOT supported.
+
+----------------------------------------
+
+MAP01 - Entryway
+
+D2K3_STATE 0 -96.000000 784.000000 56.000000 100 50 0 Pistol
+D2K3_ACTOR 0 DoomImp 32.000000 656.000000 152.000000 60 0 10
+D2K3_ACTOR 0 Zombieman -112.000000 1136.000000 24.000000 20 0 2
+D2K3_ACTOR 0 Zombieman -16.000000 1216.000000 40.000000 20 0 8
+D2K3_ACTOR 0 Zombieman 32.000000 2272.000000 112.000000 20 0 4
+D2K3_ACTOR 0 Zombieman 352.000000 2272.000000 112.000000 20 0 10
+D2K3_ACTOR 0 Zombieman 352.000000 2400.000000 112.000000 20 0 10
+D2K3_ACTOR 0 Zombieman 32.000000 2400.000000 112.000000 20 0 6
+D2K3_ACTOR 0 Zombieman 352.000000 1040.000000 56.000000 20 0 1
+D2K3_ACTOR 0 Zombieman 352.000000 1248.000000 56.000000 20 0 4
+D2K3_ACTOR 0 Zombieman 160.000000 1616.000000 56.000000 20 0 1
+D2K3_ACTOR 0 Zombieman 224.000000 1568.000000 56.000000 20 0 5
+D2K3_ACTOR 0 Zombieman 320.000000 1584.000000 56.000000 20 0 8
+D2K3_ACTOR 0 DoomImp 1200.000000 864.000000 40.000000 60 0 2
+D2K3_ACTOR 0 DoomImp 1200.000000 608.000000 40.000000 60 0 1
+D2K3_ACTOR 0 DoomImp 1248.000000 608.000000 40.000000 60 0 2
+D2K3_ACTOR 0 Zombieman 144.000000 656.000000 152.000000 20 0 2
+D2K3_ACTOR 0 DoomImp 320.000000 304.000000 -32.000000 60 0 10
+D2K3_ACTOR 0 DoomImp 256.000000 272.000000 -32.000000 60 0 4
+D2K3_ACTOR 0 DoomImp 320.000000 224.000000 -32.000000 60 0 5
+D2K3_ACTOR_END 0 19
+SDVK observation armed: state frames=4 warmup=4; /home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-crash-replay/cases/lazy-baseline/view.renderer.json
+
+Thread 5 "llvmpipe-1" received signal SIGSEGV, Segmentation fault.
+[Switching to Thread 0x7fffe6bfd6c0 (LWP 4178)]
+0x00007ffff3fd0c8f in ?? ()
+
+D2K3_GDB_INFERIOR_STOP
+Last stopped for thread 5 (Thread 0x7fffe6bfd6c0 (LWP 4178)).
+	Using the running image of child process 4170.
+Program stopped at 0x7ffff3fd0c8f.
+It stopped with signal SIGSEGV, Segmentation fault.
+#0  0x00007ffff3fd0c8f in ?? ()
+#1  0x00007fffe6bf1090 in ?? ()
+#2  0x00007fffeb99ff74 in llvm::allocate_buffer(unsigned long, unsigned long) () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#3  0x00007ffff3793db9 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#4  0x00007ffff379a022 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007ffff3793843 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff3793a97 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff357eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 10 (Thread 0x7fffcbfff6c0 (LWP 4183) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x55555818b630) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x55555818b630) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x55555818b630, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x55555818b5e0, cond=0x55555818b608) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x55555818b608, mutex=0x55555818b5e0) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000555555a4bcd5 in VkRenderPassManager::WorkerThreadMain() ()
+#6  0x00007ffff6eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#8  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 9 (Thread 0x7fffd57fd6c0 (LWP 4182) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5555597c3188) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x5555597c3188) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5555597c3188, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5555597c3138, cond=0x5555597c3160) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5555597c3160, mutex=0x5555597c3138) at ./nptl/pthread_cond_wait.c:627
+#5  0x0000555555ab407d in VkTextureManager::WorkerThreadMain() ()
+#6  0x00007ffff6eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#8  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 8 (Thread 0x7fffd6ffe6c0 (LWP 4181) "vkdoom:disk$0"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557309fcc) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x555557309fcc) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555557309fcc, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555557309f70, cond=0x555557309fa0) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555557309fa0, mutex=0x555557309f70) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff357ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff354e50b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff357eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 7 (Thread 0x7fffd7fff6c0 (LWP 4180) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557ce84e0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x555557ce84e0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555557ce84e0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555557ce8490, cond=0x555557ce84b8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555557ce84b8, mutex=0x555557ce8490) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff357ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff379043b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff357eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 6 (Thread 0x7fffe5bfc6c0 (LWP 4179) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=32767, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x555557ce84e0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=32767, abstime=0x0, clockid=0, expected=0, futex_word=0x555557ce84e0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x555557ce84e0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x555557ce8490, cond=0x555557ce84b8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x555557ce84b8, mutex=0x555557ce8490) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff357ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff379043b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff357eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 5 (Thread 0x7fffe6bfd6c0 (LWP 4178) "llvmpipe-1"):
+#0  0x00007ffff3fd0c8f in ?? ()
+#1  0x00007fffe6bf1090 in ?? ()
+#2  0x00007fffeb99ff74 in llvm::allocate_buffer(unsigned long, unsigned long) () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#3  0x00007ffff3793db9 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#4  0x00007ffff379a022 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007ffff3793843 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff3793a97 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff357eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 4 (Thread 0x7fffe7bfe6c0 (LWP 4177) "llvmpipe-0"):
+#0  0x00007fffebbe0045 in llvm::Type::getPrimitiveSizeInBits() const () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#1  0x00007fffebab8e45 in llvm::ConstantDataSequential::getElementAsInteger(unsigned int) const () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#2  0x00007fffebb6db1b in llvm::ShuffleVectorInst::getShuffleMask(llvm::Constant const*, llvm::SmallVectorImpl<int>&) () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#3  0x00007fffebad58e8 in LLVMBuildShuffleVector () from /lib/x86_64-linux-gnu/libLLVM.so.20.1
+#4  0x00007ffff36521c6 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#5  0x00007ffff36578ad in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff365ef14 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff365f7fd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007ffff36627ed in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#9  0x00007ffff37caac0 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#10 0x00007ffff37cd11b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#11 0x00007ffff486404e in ?? ()
+#12 0x3f6cccec3f4b0e14 in ?? ()
+#13 0x3f6cccec3f4b0e14 in ?? ()
+#14 0x3f98254f3f8745e3 in ?? ()
+#15 0x3f98254f3f8745e3 in ?? ()
+
+Thread 3 (Thread 0x7fffe8bff6c0 (LWP 4176) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=1602622501, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7fffe044dec0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=1602622501, abstime=0x0, clockid=0, expected=0, futex_word=0x7fffe044dec0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7fffe044dec0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7fffe044de70, cond=0x7fffe044de98) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7fffe044de98, mutex=0x7fffe044de70) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007ffff357ebdd in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#6  0x00007ffff379107b in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#7  0x00007ffff378c2a8 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#8  0x00007ffff34ebbd6 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#9  0x00007ffff34f4cda in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#10 0x00007ffff34f808a in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#11 0x00007ffff34e4c4c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#12 0x00007ffff3486da6 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#13 0x00007ffff348705e in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#14 0x00007ffff357eb0c in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#15 0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+
+Thread 2 (Thread 0x7ffff5ff86c0 (LWP 4173) "vkdoom"):
+#0  0x00007ffff6a98b41 in __futex_abstimed_wait_common64 (private=21845, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x55555666ac84 <renderPool+260>) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=21845, abstime=0x0, clockid=0, expected=0, futex_word=0x55555666ac84 <renderPool+260>) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x55555666ac84 <renderPool+260>, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007ffff6a9b5bd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x55555666ac30 <renderPool+176>, cond=0x55555666ac58 <renderPool+216>) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x55555666ac58 <renderPool+216>, mutex=0x55555666ac30 <renderPool+176>) at ./nptl/pthread_cond_wait.c:627
+#5  0x00005555559a90a7 in ctpl::thread_pool::set_thread(int)::{lambda()#1}::operator()() const ()
+#6  0x00007ffff6eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x00007ffff6a9c874 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#8  0x00007ffff6b29b0c in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 1 (Thread 0x7ffff5ffbb80 (LWP 4170) "vkdoom"):
+#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+#1  0x00007ffff35451ba in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#2  0x00007ffff34f97c7 in ?? () from /lib/x86_64-linux-gnu/libvulkan_lvp.so
+#3  0x0000555555f864f7 in ImageViewBuilder::Create(VulkanDevice*) ()
+#4  0x0000555555a648ca in VkHardwareTexture::CreateTexture(VkTextureImage*, int, int, int, VkFormat, void const*, bool) ()
+#5  0x0000555555a64e7b in VkHardwareTexture::CreateImage(VkTextureImage*, FTexture*, int, int, bool) ()
+#6  0x0000555555a65207 in VkHardwareTexture::GetImage(FTexture*, int, int) ()
+#7  0x0000555555a66895 in VkMaterial::GetDescriptorEntry(FMaterialState const&) ()
+#8  0x0000555555a66b8d in VkMaterial::GetBindlessIndex(FMaterialState const&) ()
+#9  0x0000555555a04e87 in VkRenderState::ApplySurfaceUniforms() ()
+#10 0x0000555555a09753 in VkRenderState::Apply(int) ()
+#11 0x0000555555a09ce8 in VkRenderState::DoDraw(int, int, int, bool) ()
+#12 0x00005555559ea699 in HWDrawInfo::DrawPSprite(HUDSprite*, FRenderState&) ()
+#13 0x00005555559eaa16 in HWDrawInfo::DrawPlayerSprites(bool, FRenderState&) ()
+#14 0x00005555559b8aad in HWDrawInfo::DrawEndScene2D(sector_t*, FRenderState&) ()
+#15 0x0000555555a0cbc3 in VkPostprocess::PostProcessScene(int, float, bool, std::function<void ()> const&) ()
+rax            0x0                 0
+rbx            0x7ffff4327308      140737290334984
+rcx            0x0                 0
+rdx            0x7ffff43bc040      140737290944576
+rsi            0x7ffff43bc040      140737290944576
+rdi            0x7fffe6bfb3a0      140737064711072
+rbp            0x7fffe6bfc6d0      0x7fffe6bfc6d0
+rsp            0x7fffe6bf1080      0x7fffe6bf1080
+r8             0x0                 0
+r9             0x3ffc              16380
+r10            0x253a              9530
+r11            0x0                 0
+r12            0x258f              9615
+r13            0x7ffff4327420      140737290335264
+r14            0x0                 0
+r15            0x7ffff4327430      140737290335280
+rip            0x7ffff3fd0c8f      0x7ffff3fd0c8f
+eflags         0x10246             [ PF ZF IF RF ]
+cs             0x33                51
+ss             0x2b                43
+ds             0x0                 0
+es             0x0                 0
+fs             0x0                 0
+gs             0x0                 0
+fs_base        0x7fffe6bfd6c0      140737064720064
+gs_base        0x0                 0
+   0x7ffff3fd0c83:	js     0x7ffff3fd0ccd
+   0x7ffff3fd0c85:	lea    0x40(%rax),%edx
+   0x7ffff3fd0c88:	movslq 0x50(%rax),%rax
+   0x7ffff3fd0c8c:	mov    %rdx,%rsi
+=> 0x7ffff3fd0c8f:	mov    (%rcx),%rcx
+   0x7ffff3fd0c92:	mov    (%rcx,%rax,8),%rax
+   0x7ffff3fd0c96:	call   *(%rax)
+   0x7ffff3fd0c98:	vmovdqa 0x220(%rsp),%xmm2
+   0x7ffff3fd0ca1:	vmovdqa 0x300(%rsp),%xmm11
+   0x7ffff3fd0caa:	vmovdqa 0x680(%rsp),%xmm9
+   0x7ffff3fd0cb3:	vmovdqa 0xa320(%rsp),%ymm1
+   0x7ffff3fd0cbc:	vmovdqa 0xa340(%rsp),%ymm0
+process 4170
+Mapped address spaces:
+
+          Start Addr           End Addr       Size     Offset  Perms  objfile
+      0x555555554000     0x55555581e000   0x2ca000        0x0  r--p   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/vkdoom
+      0x55555581e000     0x55555620a000   0x9ec000   0x2ca000  r-xp   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/vkdoom
+      0x55555620a000     0x5555564ba000   0x2b0000   0xcb6000  r--p   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/vkdoom
+      0x5555564ba000     0x5555564f3000    0x39000   0xf66000  r--p   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/vkdoom
+      0x5555564f3000     0x55555652e000    0x3b000   0xf9f000  rw-p   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/vkdoom
+      0x55555652e000     0x555556f0e000   0x9e0000        0x0  rw-p   
+      0x555556f0e000     0x55556e9ae000 0x17aa0000        0x0  rw-p   [heap]
+      0x7fff94000000     0x7fff97efa000  0x3efa000        0x0  rw-p   
+      0x7fff97efa000     0x7fff98000000   0x106000        0x0  ---p   
+      0x7fff9c000000     0x7fff9c107000   0x107000        0x0  rw-p   
+      0x7fff9c107000     0x7fffa0000000  0x3ef9000        0x0  ---p   
+      0x7fffa2c00000     0x7fffa6c00000  0x4000000 0x200b0000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffa6c00000     0x7fffa7600000   0xa00000        0x0  rwxp   
+      0x7fffa7771000     0x7fffab771000  0x4000000 0x1c0b0000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffab771000     0x7fffaf771000  0x4000000 0x180b0000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffaf771000     0x7fffafd8c000   0x61b000        0x0  rw-p   
+      0x7fffafd8c000     0x7fffb02f7000   0x56b000        0x0  rw-p   
+      0x7fffb02f7000     0x7fffb4000000  0x3d09000 0x11adc000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffb4000000     0x7fffb8000000  0x4000000  0xdad7000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffb8000000     0x7fffbc000000  0x4000000  0x9ab4000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffbc000000     0x7fffc4000000  0x8000000  0x1ab4000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffc4000000     0x7fffc413e000   0x13e000        0x0  rw-p   
+      0x7fffc413e000     0x7fffc8000000  0x3ec2000        0x0  ---p   
+      0x7fffc8041000     0x7fffc8523000   0x4e2000 0x17b7d000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffc8523000     0x7fffc8c76000   0x753000 0x1742a000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffc8c76000     0x7fffc9f35000  0x12bf000 0x1610d000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffc9f35000     0x7fffca85d000   0x928000 0x157e5000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffca85d000     0x7fffcafff000   0x7a2000  0x1310000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffcafff000     0x7fffcb000000     0x1000        0x0  ---p   
+      0x7fffcb000000     0x7fffcc000000  0x1000000        0x0  rw-p   
+      0x7fffcc000000     0x7fffcc021000    0x21000        0x0  rw-p   
+      0x7fffcc021000     0x7fffd0000000  0x3fdf000        0x0  ---p   
+      0x7fffd0000000     0x7fffd0021000    0x21000        0x0  rw-p   
+      0x7fffd0021000     0x7fffd4000000  0x3fdf000        0x0  ---p   
+      0x7fffd405b000     0x7fffd47fd000   0x7a2000   0x905000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffd47fd000     0x7fffd47fe000     0x1000        0x0  ---p   
+      0x7fffd47fe000     0x7fffd57fe000  0x1000000        0x0  rw-p   
+      0x7fffd57fe000     0x7fffd5ffe000   0x800000     0x1000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffd5ffe000     0x7fffd5fff000     0x1000        0x0  ---p   
+      0x7fffd5fff000     0x7fffd6fff000  0x1000000        0x0  rw-p   
+      0x7fffd6fff000     0x7fffd7000000     0x1000        0x0  ---p   
+      0x7fffd7000000     0x7fffd8000000  0x1000000        0x0  rw-p   
+      0x7fffd8000000     0x7fffd81f1000   0x1f1000        0x0  rw-p   
+      0x7fffd81f1000     0x7fffdc000000  0x3e0f000        0x0  ---p   
+      0x7fffdc000000     0x7fffdc224000   0x224000        0x0  rw-p   
+      0x7fffdc224000     0x7fffe0000000  0x3ddc000        0x0  ---p   
+      0x7fffe0000000     0x7fffe4000000  0x4000000        0x0  rw-p   
+      0x7fffe41f8000     0x7fffe43f8000   0x200000        0x0  rwxp   
+      0x7fffe43f8000     0x7fffe45e1000   0x1e9000  0x1127000  rw-s   /memfd:allocation fd (deleted)
+      0x7fffe4bfc000     0x7fffe4bfd000     0x1000        0x0  ---p   
+      0x7fffe4bfd000     0x7fffe5bfd000  0x1000000        0x0  rw-p   
+      0x7fffe5bfd000     0x7fffe5bfe000     0x1000        0x0  ---p   
+      0x7fffe5bfe000     0x7fffe6bfe000  0x1000000        0x0  rw-p   
+      0x7fffe6bfe000     0x7fffe6bff000     0x1000        0x0  ---p   
+      0x7fffe6bff000     0x7fffe7bff000  0x1000000        0x0  rw-p   
+      0x7fffe7bff000     0x7fffe7c00000     0x1000        0x0  ---p   
+      0x7fffe7c00000     0x7fffe8c00000  0x1000000        0x0  rw-p   
+      0x7fffe8c00000     0x7fffe8c01000     0x1000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libicudata.so.74.2
+      0x7fffe8c01000     0x7fffe8c02000     0x1000     0x1000  r-xp   /usr/lib/x86_64-linux-gnu/libicudata.so.74.2
+      0x7fffe8c02000     0x7fffea95e000  0x1d5c000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libicudata.so.74.2
+      0x7fffea95e000     0x7fffea95f000     0x1000  0x1d5d000  r--p   /usr/lib/x86_64-linux-gnu/libicudata.so.74.2
+      0x7fffea95f000     0x7fffea960000     0x1000  0x1d5e000  rw-p   /usr/lib/x86_64-linux-gnu/libicudata.so.74.2
+      0x7fffeaa00000     0x7ffff2c08000  0x8208000        0x0  r-xp   /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+      0x7ffff2c08000     0x7ffff2c09000     0x1000  0x8208000  ---p   /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+      0x7ffff2c09000     0x7ffff329e000   0x695000  0x8208000  r--p   /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+      0x7ffff329e000     0x7ffff32e6000    0x48000  0x889d000  rw-p   /usr/lib/x86_64-linux-gnu/libLLVM.so.20.1
+      0x7ffff32e6000     0x7ffff338e000    0xa8000        0x0  rw-p   
+      0x7ffff33c5000     0x7ffff3400000    0x3b000        0x0  r-xp   
+      0x7ffff3400000     0x7ffff345b000    0x5b000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+      0x7ffff345b000     0x7ffff386b000   0x410000    0x5b000  r-xp   /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+      0x7ffff386b000     0x7ffff3ec6000   0x65b000   0x46b000  r--p   /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+      0x7ffff3ec6000     0x7ffff3f5c000    0x96000   0xac5000  r--p   /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+      0x7ffff3f5c000     0x7ffff3f61000     0x5000   0xb5b000  rw-p   /usr/lib/x86_64-linux-gnu/libvulkan_lvp.so
+      0x7ffff3f61000     0x7ffff3f8d000    0x2c000        0x0  rw-p   
+      0x7ffff3f9b000     0x7ffff3f9c000     0x1000        0x0  r--p   
+      0x7ffff3f9c000     0x7ffff3f9d000     0x1000        0x0  r-xp   
+      0x7ffff3f9d000     0x7ffff3f9e000     0x1000        0x0  r--p   
+      0x7ffff3f9e000     0x7ffff3fd9000    0x3b000        0x0  r-xp   
+      0x7ffff3fd9000     0x7ffff40d9000   0x100000        0x0  rwxp   
+      0x7ffff40d9000     0x7ffff4128000    0x4f000 0x1805f000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4128000     0x7ffff4316000   0x1ee000        0x0  rw-p   
+      0x7ffff4316000     0x7ffff4317000     0x1000        0x0  r-xp   
+      0x7ffff4317000     0x7ffff4318000     0x1000        0x0  r--p   
+      0x7ffff4318000     0x7ffff4319000     0x1000        0x0  r-xp   
+      0x7ffff4319000     0x7ffff431a000     0x1000        0x0  r--p   
+      0x7ffff431a000     0x7ffff431b000     0x1000        0x0  r-xp   
+      0x7ffff431b000     0x7ffff431c000     0x1000        0x0  r--p   
+      0x7ffff431c000     0x7ffff431f000     0x3000        0x0  r-xp   
+      0x7ffff431f000     0x7ffff4320000     0x1000        0x0  r--p   
+      0x7ffff4320000     0x7ffff4321000     0x1000        0x0  rw-p   
+      0x7ffff4321000     0x7ffff4322000     0x1000        0x0  r--p   
+      0x7ffff4322000     0x7ffff4325000     0x3000        0x0  r-xp   
+      0x7ffff4325000     0x7ffff4326000     0x1000        0x0  r--p   
+      0x7ffff4326000     0x7ffff4327000     0x1000        0x0  r-xp   
+      0x7ffff4327000     0x7ffff4328000     0x1000        0x0  r--p   
+      0x7ffff4328000     0x7ffff4329000     0x1000        0x0  rw-p   
+      0x7ffff4329000     0x7ffff432a000     0x1000 0x240b5000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff432a000     0x7ffff432b000     0x1000        0x0  r--p   
+      0x7ffff432b000     0x7ffff432c000     0x1000        0x0  r-xp   
+      0x7ffff432c000     0x7ffff432d000     0x1000        0x0  r--p   
+      0x7ffff432d000     0x7ffff432e000     0x1000        0x0  r-xp   
+      0x7ffff432e000     0x7ffff432f000     0x1000        0x0  r--p   
+      0x7ffff432f000     0x7ffff4330000     0x1000        0x0  r-xp   
+      0x7ffff4330000     0x7ffff4331000     0x1000        0x0  r--p   
+      0x7ffff4331000     0x7ffff4332000     0x1000        0x0  r-xp   
+      0x7ffff4332000     0x7ffff4333000     0x1000        0x0  r--p   
+      0x7ffff4333000     0x7ffff4334000     0x1000        0x0  r-xp   
+      0x7ffff4334000     0x7ffff4335000     0x1000        0x0  r--p   
+      0x7ffff4335000     0x7ffff4336000     0x1000        0x0  r-xp   
+      0x7ffff4336000     0x7ffff4337000     0x1000        0x0  rw-p   
+      0x7ffff4337000     0x7ffff4338000     0x1000        0x0  r--p   
+      0x7ffff4338000     0x7ffff4339000     0x1000        0x0  r-xp   
+      0x7ffff4339000     0x7ffff433a000     0x1000        0x0  r--p   
+      0x7ffff433a000     0x7ffff433b000     0x1000        0x0  r-xp   
+      0x7ffff433b000     0x7ffff433c000     0x1000        0x0  r--p   
+      0x7ffff433c000     0x7ffff433d000     0x1000        0x0  r-xp   
+      0x7ffff433d000     0x7ffff433e000     0x1000        0x0  r--p   
+      0x7ffff433e000     0x7ffff433f000     0x1000        0x0  r-xp   
+      0x7ffff433f000     0x7ffff4340000     0x1000        0x0  r--p   
+      0x7ffff4340000     0x7ffff4341000     0x1000        0x0  r-xp   
+      0x7ffff4341000     0x7ffff4342000     0x1000        0x0  r--p   
+      0x7ffff4342000     0x7ffff4345000     0x3000        0x0  r-xp   
+      0x7ffff4345000     0x7ffff4346000     0x1000        0x0  r--p   
+      0x7ffff4346000     0x7ffff4347000     0x1000        0x0  r-xp   
+      0x7ffff4347000     0x7ffff4348000     0x1000        0x0  rw-p   
+      0x7ffff4348000     0x7ffff4349000     0x1000 0x240b4000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4349000     0x7ffff434a000     0x1000        0x0  r--p   
+      0x7ffff434a000     0x7ffff434d000     0x3000        0x0  r-xp   
+      0x7ffff434d000     0x7ffff434e000     0x1000        0x0  r--p   
+      0x7ffff434e000     0x7ffff434f000     0x1000        0x0  r-xp   
+      0x7ffff434f000     0x7ffff4350000     0x1000        0x0  r--p   
+      0x7ffff4350000     0x7ffff4351000     0x1000        0x0  r-xp   
+      0x7ffff4351000     0x7ffff4352000     0x1000        0x0  rw-p   
+      0x7ffff4352000     0x7ffff4353000     0x1000 0x240b3000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4353000     0x7ffff4354000     0x1000        0x0  r--p   
+      0x7ffff4354000     0x7ffff4355000     0x1000        0x0  r-xp   
+      0x7ffff4355000     0x7ffff4356000     0x1000        0x0  r--p   
+      0x7ffff4356000     0x7ffff4357000     0x1000        0x0  r-xp   
+      0x7ffff4357000     0x7ffff4358000     0x1000        0x0  r--p   
+      0x7ffff4358000     0x7ffff435c000     0x4000        0x0  r-xp   
+      0x7ffff435c000     0x7ffff435d000     0x1000        0x0  rw-p   
+      0x7ffff435d000     0x7ffff435e000     0x1000        0x0  r--p   
+      0x7ffff435e000     0x7ffff43bc000    0x5e000 0x173cc000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff43bc000     0x7ffff44bf000   0x103000   0x801000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff44bf000     0x7ffff4600000   0x141000        0x0  rw-s   /home/runner/.cache/mesa_shader_cache/index
+      0x7ffff4600000     0x7ffff4668000    0x68000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libicuuc.so.74.2
+      0x7ffff4668000     0x7ffff476d000   0x105000    0x68000  r-xp   /usr/lib/x86_64-linux-gnu/libicuuc.so.74.2
+      0x7ffff476d000     0x7ffff47f7000    0x8a000   0x16d000  r--p   /usr/lib/x86_64-linux-gnu/libicuuc.so.74.2
+      0x7ffff47f7000     0x7ffff480a000    0x13000   0x1f7000  r--p   /usr/lib/x86_64-linux-gnu/libicuuc.so.74.2
+      0x7ffff480a000     0x7ffff480b000     0x1000   0x20a000  rw-p   /usr/lib/x86_64-linux-gnu/libicuuc.so.74.2
+      0x7ffff480b000     0x7ffff480e000     0x3000        0x0  rw-p   
+      0x7ffff480e000     0x7ffff480f000     0x1000        0x0  r-xp   
+      0x7ffff480f000     0x7ffff4810000     0x1000        0x0  r--p   
+      0x7ffff4810000     0x7ffff4811000     0x1000        0x0  r-xp   
+      0x7ffff4811000     0x7ffff4812000     0x1000        0x0  rw-p   
+      0x7ffff4812000     0x7ffff4813000     0x1000        0x0  r--p   
+      0x7ffff4813000     0x7ffff4814000     0x1000        0x0  r-xp   
+      0x7ffff4814000     0x7ffff4815000     0x1000        0x0  r--p   
+      0x7ffff4815000     0x7ffff4816000     0x1000        0x0  r-xp   
+      0x7ffff4816000     0x7ffff4817000     0x1000        0x0  r--p   
+      0x7ffff4817000     0x7ffff4818000     0x1000        0x0  r-xp   
+      0x7ffff4818000     0x7ffff4819000     0x1000        0x0  r--p   
+      0x7ffff4819000     0x7ffff481a000     0x1000        0x0  r-xp   
+      0x7ffff481a000     0x7ffff481b000     0x1000 0x240b2000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff481b000     0x7ffff481c000     0x1000 0x240b1000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff481c000     0x7ffff481d000     0x1000 0x240b0000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff481d000     0x7ffff481e000     0x1000        0x0  r--p   
+      0x7ffff481e000     0x7ffff481f000     0x1000        0x0  rw-p   
+      0x7ffff481f000     0x7ffff4820000     0x1000        0x0  r-xp   
+      0x7ffff4820000     0x7ffff4821000     0x1000        0x0  r--p   
+      0x7ffff4821000     0x7ffff4822000     0x1000        0x0  r-xp   
+      0x7ffff4822000     0x7ffff4823000     0x1000        0x0  rw-p   
+      0x7ffff4823000     0x7ffff4824000     0x1000        0x0  r--p   
+      0x7ffff4824000     0x7ffff4825000     0x1000        0x0  rw-p   
+      0x7ffff4825000     0x7ffff4826000     0x1000        0x0  r-xp   
+      0x7ffff4826000     0x7ffff4827000     0x1000        0x0  r--p   
+      0x7ffff4827000     0x7ffff4828000     0x1000        0x0  r-xp   
+      0x7ffff4828000     0x7ffff4829000     0x1000        0x0  r--p   
+      0x7ffff4829000     0x7ffff482a000     0x1000        0x0  r-xp   
+      0x7ffff482a000     0x7ffff482b000     0x1000        0x0  r--p   
+      0x7ffff482b000     0x7ffff482c000     0x1000        0x0  r-xp   
+      0x7ffff482c000     0x7ffff482d000     0x1000        0x0  rw-p   
+      0x7ffff482d000     0x7ffff482e000     0x1000 0x180af000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff482e000     0x7ffff482f000     0x1000 0x180ae000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff482f000     0x7ffff4830000     0x1000 0x11adb000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4830000     0x7ffff4831000     0x1000 0x11ada000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4831000     0x7ffff4832000     0x1000 0x11ad9000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4832000     0x7ffff4833000     0x1000 0x11ad8000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4833000     0x7ffff4834000     0x1000 0x11ad7000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4834000     0x7ffff4835000     0x1000  0xdad6000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4835000     0x7ffff4836000     0x1000  0xdad5000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4836000     0x7ffff4837000     0x1000  0xdad4000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4837000     0x7ffff4838000     0x1000  0xdad3000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4838000     0x7ffff4839000     0x1000  0xdad2000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4839000     0x7ffff483a000     0x1000  0xdad1000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff483a000     0x7ffff483b000     0x1000  0xdad0000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff483b000     0x7ffff483c000     0x1000  0xdacf000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff483c000     0x7ffff483d000     0x1000  0xdace000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff483d000     0x7ffff483e000     0x1000  0xdacd000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff483e000     0x7ffff483f000     0x1000  0xdacc000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff483f000     0x7ffff4840000     0x1000  0xdacb000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4840000     0x7ffff4841000     0x1000  0xdaca000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4841000     0x7ffff4842000     0x1000  0xdac9000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4842000     0x7ffff4843000     0x1000  0xdac8000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4843000     0x7ffff4844000     0x1000  0xdac7000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4844000     0x7ffff4845000     0x1000  0xdac6000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4845000     0x7ffff4846000     0x1000  0xdac5000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4846000     0x7ffff4847000     0x1000  0xdac4000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4847000     0x7ffff4848000     0x1000  0xdac3000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4848000     0x7ffff4849000     0x1000  0xdac2000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4849000     0x7ffff484a000     0x1000  0xdac1000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff484a000     0x7ffff484b000     0x1000  0xdac0000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff484b000     0x7ffff484c000     0x1000  0xdabf000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff484c000     0x7ffff484d000     0x1000  0xdabe000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff484d000     0x7ffff484e000     0x1000  0xdabd000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff484e000     0x7ffff484f000     0x1000  0xdabc000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff484f000     0x7ffff4850000     0x1000  0xdabb000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4850000     0x7ffff4851000     0x1000  0xdaba000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4851000     0x7ffff4852000     0x1000  0xdab9000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4852000     0x7ffff4853000     0x1000  0xdab8000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4853000     0x7ffff4854000     0x1000        0x0  r--p   
+      0x7ffff4854000     0x7ffff4855000     0x1000        0x0  r-xp   
+      0x7ffff4855000     0x7ffff4856000     0x1000        0x0  r--p   
+      0x7ffff4856000     0x7ffff4857000     0x1000        0x0  r-xp   
+      0x7ffff4857000     0x7ffff4858000     0x1000  0xdab7000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4858000     0x7ffff4859000     0x1000  0xdab6000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4859000     0x7ffff485a000     0x1000  0xdab5000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff485a000     0x7ffff485b000     0x1000  0xdab4000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff485b000     0x7ffff485c000     0x1000        0x0  r--p   
+      0x7ffff485c000     0x7ffff485d000     0x1000        0x0  r-xp   
+      0x7ffff485d000     0x7ffff485e000     0x1000        0x0  r--p   
+      0x7ffff485e000     0x7ffff485f000     0x1000        0x0  r-xp   
+      0x7ffff485f000     0x7ffff4860000     0x1000  0x1ab3000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4860000     0x7ffff4861000     0x1000  0x1ab2000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4861000     0x7ffff4862000     0x1000        0x0  r--p   
+      0x7ffff4862000     0x7ffff4863000     0x1000        0x0  r-xp   
+      0x7ffff4863000     0x7ffff4864000     0x1000        0x0  r--p   
+      0x7ffff4864000     0x7ffff4865000     0x1000        0x0  r-xp   
+      0x7ffff4865000     0x7ffff48e5000    0x80000  0x10a7000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff48e5000     0x7ffff48f3000     0xe000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+      0x7ffff48f3000     0x7ffff4906000    0x13000     0xe000  r-xp   /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+      0x7ffff4906000     0x7ffff4914000     0xe000    0x21000  r--p   /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+      0x7ffff4914000     0x7ffff4918000     0x4000    0x2e000  r--p   /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+      0x7ffff4918000     0x7ffff4919000     0x1000    0x32000  rw-p   /usr/lib/x86_64-linux-gnu/libtinfo.so.6.4
+      0x7ffff4919000     0x7ffff4948000    0x2f000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14
+      0x7ffff4948000     0x7ffff4aae000   0x166000    0x2f000  r-xp   /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14
+      0x7ffff4aae000     0x7ffff4af0000    0x42000   0x195000  r--p   /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14
+      0x7ffff4af0000     0x7ffff4af9000     0x9000   0x1d6000  r--p   /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14
+      0x7ffff4af9000     0x7ffff4afa000     0x1000   0x1df000  rw-p   /usr/lib/x86_64-linux-gnu/libxml2.so.2.9.14
+      0x7ffff4afa000     0x7ffff4afb000     0x1000        0x0  rw-p   
+      0x7ffff4afb000     0x7ffff4b03000     0x8000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libedit.so.2.0.72
+      0x7ffff4b03000     0x7ffff4b22000    0x1f000     0x8000  r-xp   /usr/lib/x86_64-linux-gnu/libedit.so.2.0.72
+      0x7ffff4b22000     0x7ffff4b2e000     0xc000    0x27000  r--p   /usr/lib/x86_64-linux-gnu/libedit.so.2.0.72
+      0x7ffff4b2e000     0x7ffff4b30000     0x2000    0x33000  r--p   /usr/lib/x86_64-linux-gnu/libedit.so.2.0.72
+      0x7ffff4b30000     0x7ffff4b31000     0x1000    0x35000  rw-p   /usr/lib/x86_64-linux-gnu/libedit.so.2.0.72
+      0x7ffff4b31000     0x7ffff4b35000     0x4000        0x0  rw-p   
+      0x7ffff4b35000     0x7ffff4b3b000     0x6000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+      0x7ffff4b3b000     0x7ffff4b87000    0x4c000     0x6000  r-xp   /usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+      0x7ffff4b87000     0x7ffff4bb1000    0x2a000    0x52000  r--p   /usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+      0x7ffff4bb1000     0x7ffff4bb2000     0x1000    0x7b000  r--p   /usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+      0x7ffff4bb2000     0x7ffff4bb3000     0x1000    0x7c000  rw-p   /usr/lib/x86_64-linux-gnu/libvulkan.so.1.3.275
+      0x7ffff4bb3000     0x7ffff4c00000    0x4d000        0x0  rw-p   
+      0x7ffff4c00000     0x7ffff4eeb000   0x2eb000        0x0  r--p   /usr/lib/locale/locale-archive
+      0x7ffff4eeb000     0x7ffff4eec000     0x1000   0x904000  rw-s   /memfd:allocation fd (deleted)
+      0x7ffff4eec000     0x7ffff4eed000     0x1000        0x0  r--p   
+      0x7ffff4eed000     0x7ffff4eee000     0x1000        0x0  r-xp   
+      0x7ffff4eee000     0x7ffff4ef1000     0x3000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+      0x7ffff4ef1000     0x7ffff4f00000     0xf000     0x3000  r-xp   /usr/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+      0x7ffff4f00000     0x7ffff4f04000     0x4000    0x12000  r--p   /usr/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+      0x7ffff4f04000     0x7ffff4f05000     0x1000    0x16000  r--p   /usr/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+      0x7ffff4f05000     0x7ffff4f06000     0x1000    0x17000  rw-p   /usr/lib/x86_64-linux-gnu/libVkLayer_MESA_device_select.so
+      0x7ffff4f06000     0x7ffff4f08000     0x2000        0x0  rw-p   
+      0x7ffff4f08000     0x7ffff4f09000     0x1000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0
+      0x7ffff4f09000     0x7ffff4f0a000     0x1000     0x1000  r-xp   /usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0
+      0x7ffff4f0a000     0x7ffff4f0b000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0
+      0x7ffff4f0b000     0x7ffff4f0c000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0
+      0x7ffff4f0c000     0x7ffff4f0d000     0x1000     0x3000  rw-p   /usr/lib/x86_64-linux-gnu/libxshmfence.so.1.0.0
+      0x7ffff4f0d000     0x7ffff4f0e000     0x1000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0
+      0x7ffff4f0e000     0x7ffff4f0f000     0x1000     0x1000  r-xp   /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0
+      0x7ffff4f0f000     0x7ffff4f10000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0
+      0x7ffff4f10000     0x7ffff4f11000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0
+      0x7ffff4f11000     0x7ffff4f12000     0x1000     0x3000  rw-p   /usr/lib/x86_64-linux-gnu/libxcb-shm.so.0.0.0
+      0x7ffff4f12000     0x7ffff4f15000     0x3000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0
+      0x7ffff4f15000     0x7ffff4f18000     0x3000     0x3000  r-xp   /usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0
+      0x7ffff4f18000     0x7ffff4f19000     0x1000     0x6000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0
+      0x7ffff4f19000     0x7ffff4f1a000     0x1000     0x7000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0
+      0x7ffff4f1a000     0x7ffff4f1b000     0x1000     0x8000  rw-p   /usr/lib/x86_64-linux-gnu/libxcb-sync.so.1.0.0
+      0x7ffff4f1b000     0x7ffff4f1e000     0x3000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0
+      0x7ffff4f1e000     0x7ffff4f21000     0x3000     0x3000  r-xp   /usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0
+      0x7ffff4f21000     0x7ffff4f23000     0x2000     0x6000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0
+      0x7ffff4f23000     0x7ffff4f24000     0x1000     0x7000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0
+      0x7ffff4f24000     0x7ffff4f25000     0x1000     0x8000  rw-p   /usr/lib/x86_64-linux-gnu/libxcb-xfixes.so.0.0.0
+      0x7ffff4f25000     0x7ffff4f26000     0x1000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0
+      0x7ffff4f26000     0x7ffff4f27000     0x1000     0x1000  r-xp   /usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0
+      0x7ffff4f27000     0x7ffff4f28000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0
+      0x7ffff4f28000     0x7ffff4f29000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0
+      0x7ffff4f29000     0x7ffff4f2a000     0x1000     0x3000  rw-p   /usr/lib/x86_64-linux-gnu/libxcb-present.so.0.0.0
+      0x7ffff4f2a000     0x7ffff4f2c000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0
+      0x7ffff4f2c000     0x7ffff4f2e000     0x2000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0
+      0x7ffff4f2e000     0x7ffff4f2f000     0x1000     0x4000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0
+      0x7ffff4f2f000     0x7ffff4f30000     0x1000     0x4000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0
+      0x7ffff4f30000     0x7ffff4f31000     0x1000     0x5000  rw-p   /usr/lib/x86_64-linux-gnu/libxcb-dri3.so.0.1.0
+      0x7ffff4f31000     0x7ffff4f38000     0x7000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0
+      0x7ffff4f38000     0x7ffff4f3d000     0x5000     0x7000  r-xp   /usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0
+      0x7ffff4f3d000     0x7ffff4f40000     0x3000     0xc000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0
+      0x7ffff4f40000     0x7ffff4f41000     0x1000     0xf000  r--p   /usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0
+      0x7ffff4f41000     0x7ffff4f42000     0x1000    0x10000  rw-p   /usr/lib/x86_64-linux-gnu/libxcb-randr.so.0.1.0
+      0x7ffff4f42000     0x7ffff4f44000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libz.so.1.3
+      0x7ffff4f44000     0x7ffff4f56000    0x12000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libz.so.1.3
+      0x7ffff4f56000     0x7ffff4f5c000     0x6000    0x14000  r--p   /usr/lib/x86_64-linux-gnu/libz.so.1.3
+      0x7ffff4f5c000     0x7ffff4f5d000     0x1000    0x1a000  r--p   /usr/lib/x86_64-linux-gnu/libz.so.1.3
+      0x7ffff4f5d000     0x7ffff4f5e000     0x1000    0x1b000  rw-p   /usr/lib/x86_64-linux-gnu/libz.so.1.3
+      0x7ffff4f5e000     0x7ffff4f5f000     0x1000        0x0  r--p   
+      0x7ffff4f5f000     0x7ffff4f60000     0x1000        0x0  r-xp   
+      0x7ffff4f60000     0x7ffff4f61000     0x1000        0x0  r--p   
+      0x7ffff4f61000     0x7ffff4f62000     0x1000        0x0  r-xp   
+      0x7ffff4f62000     0x7ffff4f63000     0x1000        0x0  r--p   
+      0x7ffff4f63000     0x7ffff4f64000     0x1000        0x0  r-xp   
+      0x7ffff4f64000     0x7ffff4f65000     0x1000        0x0  r--p   
+      0x7ffff4f65000     0x7ffff4f66000     0x1000        0x0  r-xp   
+      0x7ffff4f66000     0x7ffff4f67000     0x1000        0x0  r--p   
+      0x7ffff4f67000     0x7ffff4f68000     0x1000        0x0  r-xp   
+      0x7ffff4f68000     0x7ffff4fc1000    0x59000        0x0  r--p   /usr/lib/locale/C.utf8/LC_CTYPE
+      0x7ffff4fc1000     0x7ffff4fc2000     0x1000        0x0  r--p   /usr/lib/locale/C.utf8/LC_TIME
+      0x7ffff4fc2000     0x7ffff4fc3000     0x1000        0x0  r--p   /usr/lib/locale/C.utf8/LC_COLLATE
+      0x7ffff4fc3000     0x7ffff4fc4000     0x1000        0x0  r--p   /usr/lib/locale/C.utf8/LC_MONETARY
+      0x7ffff4fc4000     0x7ffff4fc5000     0x1000        0x0  r--p   /usr/lib/locale/C.utf8/LC_MESSAGES/SYS_LC_MESSAGES
+      0x7ffff4fc5000     0x7ffff4fca000     0x5000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libudev.so.1.7.8
+      0x7ffff4fca000     0x7ffff4fec000    0x22000     0x5000  r-xp   /usr/lib/x86_64-linux-gnu/libudev.so.1.7.8
+      0x7ffff4fec000     0x7ffff4ff6000     0xa000    0x27000  r--p   /usr/lib/x86_64-linux-gnu/libudev.so.1.7.8
+      0x7ffff4ff6000     0x7ffff4ff7000     0x1000    0x31000  r--p   /usr/lib/x86_64-linux-gnu/libudev.so.1.7.8
+      0x7ffff4ff7000     0x7ffff4ff8000     0x1000    0x32000  rw-p   /usr/lib/x86_64-linux-gnu/libudev.so.1.7.8
+      0x7ffff4ff8000     0x7ffff4ff9000     0x1000        0x0  ---p   
+      0x7ffff4ff9000     0x7ffff5ff9000  0x1000000        0x0  rw-p   
+      0x7ffff5ff9000     0x7ffff6004000     0xb000        0x0  rw-p   
+      0x7ffff6004000     0x7ffff6006000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+      0x7ffff6006000     0x7ffff600f000     0x9000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+      0x7ffff600f000     0x7ffff6011000     0x2000     0xb000  r--p   /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+      0x7ffff6011000     0x7ffff6012000     0x1000     0xc000  r--p   /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+      0x7ffff6012000     0x7ffff6013000     0x1000     0xd000  rw-p   /usr/lib/x86_64-linux-gnu/libmd.so.0.1.0
+      0x7ffff6013000     0x7ffff6019000     0x6000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libmp3lame.so.0.0.0
+      0x7ffff6019000     0x7ffff604a000    0x31000     0x6000  r-xp   /usr/lib/x86_64-linux-gnu/libmp3lame.so.0.0.0
+      0x7ffff604a000     0x7ffff605a000    0x10000    0x37000  r--p   /usr/lib/x86_64-linux-gnu/libmp3lame.so.0.0.0
+      0x7ffff605a000     0x7ffff605b000     0x1000    0x47000  r--p   /usr/lib/x86_64-linux-gnu/libmp3lame.so.0.0.0
+      0x7ffff605b000     0x7ffff605c000     0x1000    0x48000  rw-p   /usr/lib/x86_64-linux-gnu/libmp3lame.so.0.0.0
+      0x7ffff605c000     0x7ffff6089000    0x2d000        0x0  rw-p   
+      0x7ffff6089000     0x7ffff608e000     0x5000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libmpg123.so.0.48.2
+      0x7ffff608e000     0x7ffff60c9000    0x3b000     0x5000  r-xp   /usr/lib/x86_64-linux-gnu/libmpg123.so.0.48.2
+      0x7ffff60c9000     0x7ffff60e3000    0x1a000    0x40000  r--p   /usr/lib/x86_64-linux-gnu/libmpg123.so.0.48.2
+      0x7ffff60e3000     0x7ffff60e4000     0x1000    0x5a000  r--p   /usr/lib/x86_64-linux-gnu/libmpg123.so.0.48.2
+      0x7ffff60e4000     0x7ffff60e5000     0x1000    0x5b000  rw-p   /usr/lib/x86_64-linux-gnu/libmpg123.so.0.48.2
+      0x7ffff60e5000     0x7ffff60e7000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libogg.so.0.8.5
+      0x7ffff60e7000     0x7ffff60ea000     0x3000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libogg.so.0.8.5
+      0x7ffff60ea000     0x7ffff60ed000     0x3000     0x5000  r--p   /usr/lib/x86_64-linux-gnu/libogg.so.0.8.5
+      0x7ffff60ed000     0x7ffff60ee000     0x1000     0x7000  r--p   /usr/lib/x86_64-linux-gnu/libogg.so.0.8.5
+      0x7ffff60ee000     0x7ffff60ef000     0x1000     0x8000  rw-p   /usr/lib/x86_64-linux-gnu/libogg.so.0.8.5
+      0x7ffff60ef000     0x7ffff60f1000     0x2000        0x0  rw-p   
+      0x7ffff60f1000     0x7ffff60f4000     0x3000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libopus.so.0.9.0
+      0x7ffff60f4000     0x7ffff613e000    0x4a000     0x3000  r-xp   /usr/lib/x86_64-linux-gnu/libopus.so.0.9.0
+      0x7ffff613e000     0x7ffff614e000    0x10000    0x4d000  r--p   /usr/lib/x86_64-linux-gnu/libopus.so.0.9.0
+      0x7ffff614e000     0x7ffff614f000     0x1000    0x5d000  r--p   /usr/lib/x86_64-linux-gnu/libopus.so.0.9.0
+      0x7ffff614f000     0x7ffff6150000     0x1000    0x5e000  rw-p   /usr/lib/x86_64-linux-gnu/libopus.so.0.9.0
+      0x7ffff6150000     0x7ffff6164000    0x14000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libvorbisenc.so.2.0.12
+      0x7ffff6164000     0x7ffff6167000     0x3000    0x14000  r-xp   /usr/lib/x86_64-linux-gnu/libvorbisenc.so.2.0.12
+      0x7ffff6167000     0x7ffff61de000    0x77000    0x17000  r--p   /usr/lib/x86_64-linux-gnu/libvorbisenc.so.2.0.12
+      0x7ffff61de000     0x7ffff61fa000    0x1c000    0x8d000  r--p   /usr/lib/x86_64-linux-gnu/libvorbisenc.so.2.0.12
+      0x7ffff61fa000     0x7ffff61fb000     0x1000    0xa9000  rw-p   /usr/lib/x86_64-linux-gnu/libvorbisenc.so.2.0.12
+      0x7ffff61fb000     0x7ffff61fe000     0x3000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9
+      0x7ffff61fe000     0x7ffff6216000    0x18000     0x3000  r-xp   /usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9
+      0x7ffff6216000     0x7ffff6227000    0x11000    0x1b000  r--p   /usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9
+      0x7ffff6227000     0x7ffff6228000     0x1000    0x2b000  r--p   /usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9
+      0x7ffff6228000     0x7ffff6229000     0x1000    0x2c000  rw-p   /usr/lib/x86_64-linux-gnu/libvorbis.so.0.4.9
+      0x7ffff6229000     0x7ffff6231000     0x8000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libFLAC.so.12.1.0
+      0x7ffff6231000     0x7ffff6283000    0x52000     0x8000  r-xp   /usr/lib/x86_64-linux-gnu/libFLAC.so.12.1.0
+      0x7ffff6283000     0x7ffff628b000     0x8000    0x5a000  r--p   /usr/lib/x86_64-linux-gnu/libFLAC.so.12.1.0
+      0x7ffff628b000     0x7ffff628c000     0x1000    0x62000  r--p   /usr/lib/x86_64-linux-gnu/libFLAC.so.12.1.0
+      0x7ffff628c000     0x7ffff628d000     0x1000    0x63000  rw-p   /usr/lib/x86_64-linux-gnu/libFLAC.so.12.1.0
+      0x7ffff628d000     0x7ffff6291000     0x4000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libgpg-error.so.0.34.0
+      0x7ffff6291000     0x7ffff62a7000    0x16000     0x4000  r-xp   /usr/lib/x86_64-linux-gnu/libgpg-error.so.0.34.0
+      0x7ffff62a7000     0x7ffff62b0000     0x9000    0x1a000  r--p   /usr/lib/x86_64-linux-gnu/libgpg-error.so.0.34.0
+      0x7ffff62b0000     0x7ffff62b1000     0x1000    0x23000  r--p   /usr/lib/x86_64-linux-gnu/libgpg-error.so.0.34.0
+      0x7ffff62b1000     0x7ffff62b2000     0x1000    0x24000  rw-p   /usr/lib/x86_64-linux-gnu/libgpg-error.so.0.34.0
+      0x7ffff62b2000     0x7ffff62b4000     0x2000        0x0  rw-p   
+      0x7ffff62b4000     0x7ffff62b8000     0x4000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+      0x7ffff62b8000     0x7ffff62c4000     0xc000     0x4000  r-xp   /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+      0x7ffff62c4000     0x7ffff62c7000     0x3000    0x10000  r--p   /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+      0x7ffff62c7000     0x7ffff62c8000     0x1000    0x12000  r--p   /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+      0x7ffff62c8000     0x7ffff62c9000     0x1000    0x13000  rw-p   /usr/lib/x86_64-linux-gnu/libbsd.so.0.12.1
+      0x7ffff62c9000     0x7ffff62ca000     0x1000        0x0  rw-p   
+      0x7ffff62ca000     0x7ffff62cd000     0x3000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libapparmor.so.1.17.2
+      0x7ffff62cd000     0x7ffff62d7000     0xa000     0x3000  r-xp   /usr/lib/x86_64-linux-gnu/libapparmor.so.1.17.2
+      0x7ffff62d7000     0x7ffff62dd000     0x6000     0xd000  r--p   /usr/lib/x86_64-linux-gnu/libapparmor.so.1.17.2
+      0x7ffff62dd000     0x7ffff62de000     0x1000    0x13000  r--p   /usr/lib/x86_64-linux-gnu/libapparmor.so.1.17.2
+      0x7ffff62de000     0x7ffff62df000     0x1000    0x14000  rw-p   /usr/lib/x86_64-linux-gnu/libapparmor.so.1.17.2
+      0x7ffff62df000     0x7ffff62e1000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libasyncns.so.0.3.1
+      0x7ffff62e1000     0x7ffff62e4000     0x3000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libasyncns.so.0.3.1
+      0x7ffff62e4000     0x7ffff62e5000     0x1000     0x5000  r--p   /usr/lib/x86_64-linux-gnu/libasyncns.so.0.3.1
+      0x7ffff62e5000     0x7ffff62e6000     0x1000     0x5000  r--p   /usr/lib/x86_64-linux-gnu/libasyncns.so.0.3.1
+      0x7ffff62e6000     0x7ffff62e7000     0x1000     0x6000  rw-p   /usr/lib/x86_64-linux-gnu/libasyncns.so.0.3.1
+      0x7ffff62e7000     0x7ffff62e8000     0x1000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0
+      0x7ffff62e8000     0x7ffff62e9000     0x1000     0x1000  r-xp   /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0
+      0x7ffff62e9000     0x7ffff62ea000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0
+      0x7ffff62ea000     0x7ffff62eb000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0
+      0x7ffff62eb000     0x7ffff62ec000     0x1000     0x3000  rw-p   /usr/lib/x86_64-linux-gnu/libX11-xcb.so.1.0.0
+      0x7ffff62ec000     0x7ffff62f4000     0x8000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libsndfile.so.1.0.37
+      0x7ffff62f4000     0x7ffff6356000    0x62000     0x8000  r-xp   /usr/lib/x86_64-linux-gnu/libsndfile.so.1.0.37
+      0x7ffff6356000     0x7ffff636f000    0x19000    0x6a000  r--p   /usr/lib/x86_64-linux-gnu/libsndfile.so.1.0.37
+      0x7ffff636f000     0x7ffff6372000     0x3000    0x82000  r--p   /usr/lib/x86_64-linux-gnu/libsndfile.so.1.0.37
+      0x7ffff6372000     0x7ffff6373000     0x1000    0x85000  rw-p   /usr/lib/x86_64-linux-gnu/libsndfile.so.1.0.37
+      0x7ffff6373000     0x7ffff6377000     0x4000        0x0  rw-p   
+      0x7ffff6377000     0x7ffff6379000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2
+      0x7ffff6379000     0x7ffff63e7000    0x6e000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2
+      0x7ffff63e7000     0x7ffff640f000    0x28000    0x70000  r--p   /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2
+      0x7ffff640f000     0x7ffff6410000     0x1000    0x97000  r--p   /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2
+      0x7ffff6410000     0x7ffff6411000     0x1000    0x98000  rw-p   /usr/lib/x86_64-linux-gnu/libpcre2-8.so.0.11.2
+      0x7ffff6411000     0x7ffff6415000     0x4000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+      0x7ffff6415000     0x7ffff64bc000    0xa7000     0x4000  r-xp   /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+      0x7ffff64bc000     0x7ffff64c9000     0xd000    0xab000  r--p   /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+      0x7ffff64c9000     0x7ffff64ca000     0x1000    0xb7000  r--p   /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+      0x7ffff64ca000     0x7ffff64cb000     0x1000    0xb8000  rw-p   /usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5
+      0x7ffff64cb000     0x7ffff64ce000     0x3000        0x0  r--p   /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5
+      0x7ffff64ce000     0x7ffff64f0000    0x22000     0x3000  r-xp   /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5
+      0x7ffff64f0000     0x7ffff64fb000     0xb000    0x25000  r--p   /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5
+      0x7ffff64fb000     0x7ffff64fc000     0x1000    0x30000  r--p   /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5
+      0x7ffff64fc000     0x7ffff64fd000     0x1000    0x31000  rw-p   /usr/lib/x86_64-linux-gnu/liblzma.so.5.4.5
+      0x7ffff64fd000     0x7ffff6500000     0x3000        0x0  r--p   /usr/lib/x86_64-linux-gnu/liblz4.so.1.9.4
+      0x7ffff6500000     0x7ffff651b000    0x1b000     0x3000  r-xp   /usr/lib/x86_64-linux-gnu/liblz4.so.1.9.4
+      0x7ffff651b000     0x7ffff651d000     0x2000    0x1e000  r--p   /usr/lib/x86_64-linux-gnu/liblz4.so.1.9.4
+      0x7ffff651d000     0x7ffff651e000     0x1000    0x20000  r--p   /usr/lib/x86_64-linux-gnu/liblz4.so.1.9.4
+      0x7ffff651e000     0x7ffff651f000     0x1000    0x21000  rw-p   /usr/lib/x86_64-linux-gnu/liblz4.so.1.9.4
+      0x7ffff651f000     0x7ffff652e000     0xf000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libgcrypt.so.20.4.3
+      0x7ffff652e000     0x7ffff6623000    0xf5000     0xf000  r-xp   /usr/lib/x86_64-linux-gnu/libgcrypt.so.20.4.3
+      0x7ffff6623000     0x7ffff665e000    0x3b000   0x104000  r--p   /usr/lib/x86_64-linux-gnu/libgcrypt.so.20.4.3
+      0x7ffff665e000     0x7ffff6663000     0x5000   0x13f000  r--p   /usr/lib/x86_64-linux-gnu/libgcrypt.so.20.4.3
+      0x7ffff6663000     0x7ffff6667000     0x4000   0x144000  rw-p   /usr/lib/x86_64-linux-gnu/libgcrypt.so.20.4.3
+      0x7ffff6667000     0x7ffff6668000     0x1000        0x0  rw-p   
+      0x7ffff6668000     0x7ffff666b000     0x3000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libcap.so.2.66
+      0x7ffff666b000     0x7ffff6671000     0x6000     0x3000  r-xp   /usr/lib/x86_64-linux-gnu/libcap.so.2.66
+      0x7ffff6671000     0x7ffff6673000     0x2000     0x9000  r--p   /usr/lib/x86_64-linux-gnu/libcap.so.2.66
+      0x7ffff6673000     0x7ffff6674000     0x1000     0xb000  r--p   /usr/lib/x86_64-linux-gnu/libcap.so.2.66
+      0x7ffff6674000     0x7ffff6675000     0x1000     0xc000  rw-p   /usr/lib/x86_64-linux-gnu/libcap.so.2.66
+      0x7ffff6675000     0x7ffff6677000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+      0x7ffff6677000     0x7ffff6679000     0x2000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+      0x7ffff6679000     0x7ffff667b000     0x2000     0x4000  r--p   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+      0x7ffff667b000     0x7ffff667c000     0x1000     0x5000  r--p   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+      0x7ffff667c000     0x7ffff667d000     0x1000     0x6000  rw-p   /usr/lib/x86_64-linux-gnu/libXdmcp.so.6.0.0
+      0x7ffff667d000     0x7ffff667e000     0x1000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+      0x7ffff667e000     0x7ffff6680000     0x2000     0x1000  r-xp   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+      0x7ffff6680000     0x7ffff6681000     0x1000     0x3000  r--p   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+      0x7ffff6681000     0x7ffff6682000     0x1000     0x3000  r--p   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+      0x7ffff6682000     0x7ffff6683000     0x1000     0x4000  rw-p   /usr/lib/x86_64-linux-gnu/libXau.so.6.0.0
+      0x7ffff6683000     0x7ffff6685000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4
+      0x7ffff6685000     0x7ffff668c000     0x7000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4
+      0x7ffff668c000     0x7ffff668d000     0x1000     0x9000  r--p   /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4
+      0x7ffff668d000     0x7ffff668e000     0x1000     0xa000  r--p   /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4
+      0x7ffff668e000     0x7ffff668f000     0x1000     0xb000  rw-p   /usr/lib/x86_64-linux-gnu/libffi.so.8.1.4
+      0x7ffff668f000     0x7ffff6693000     0x4000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+      0x7ffff6693000     0x7ffff66b3000    0x20000     0x4000  r-xp   /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+      0x7ffff66b3000     0x7ffff66bb000     0x8000    0x24000  r--p   /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+      0x7ffff66bb000     0x7ffff66bd000     0x2000    0x2c000  r--p   /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+      0x7ffff66bd000     0x7ffff66be000     0x1000    0x2e000  rw-p   /usr/lib/x86_64-linux-gnu/libexpat.so.1.9.1
+      0x7ffff66be000     0x7ffff66c0000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+      0x7ffff66c0000     0x7ffff66c7000     0x7000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+      0x7ffff66c7000     0x7ffff66c8000     0x1000     0x9000  r--p   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+      0x7ffff66c8000     0x7ffff66c9000     0x1000     0x9000  r--p   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+      0x7ffff66c9000     0x7ffff66ca000     0x1000     0xa000  rw-p   /usr/lib/x86_64-linux-gnu/libXrender.so.1.3.0
+      0x7ffff66ca000     0x7ffff66dc000    0x12000        0x0  r--p   /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-16.1.so
+      0x7ffff66dc000     0x7ffff6726000    0x4a000    0x12000  r-xp   /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-16.1.so
+      0x7ffff6726000     0x7ffff6745000    0x1f000    0x5c000  r--p   /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-16.1.so
+      0x7ffff6745000     0x7ffff6747000     0x2000    0x7a000  r--p   /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-16.1.so
+      0x7ffff6747000     0x7ffff6748000     0x1000    0x7c000  rw-p   /usr/lib/x86_64-linux-gnu/pulseaudio/libpulsecommon-16.1.so
+      0x7ffff6748000     0x7ffff6766000    0x1e000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8000.0
+      0x7ffff6766000     0x7ffff6806000    0xa0000    0x1e000  r-xp   /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8000.0
+      0x7ffff6806000     0x7ffff688e000    0x88000    0xbe000  r--p   /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8000.0
+      0x7ffff688e000     0x7ffff688f000     0x1000   0x146000  r--p   /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8000.0
+      0x7ffff688f000     0x7ffff6890000     0x1000   0x147000  rw-p   /usr/lib/x86_64-linux-gnu/libglib-2.0.so.0.8000.0
+      0x7ffff6890000     0x7ffff6891000     0x1000        0x0  rw-p   
+      0x7ffff6891000     0x7ffff6893000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libsamplerate.so.0.2.2
+      0x7ffff6893000     0x7ffff6898000     0x5000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libsamplerate.so.0.2.2
+      0x7ffff6898000     0x7ffff69fe000   0x166000     0x7000  r--p   /usr/lib/x86_64-linux-gnu/libsamplerate.so.0.2.2
+      0x7ffff69fe000     0x7ffff69ff000     0x1000   0x16c000  r--p   /usr/lib/x86_64-linux-gnu/libsamplerate.so.0.2.2
+      0x7ffff69ff000     0x7ffff6a00000     0x1000   0x16d000  rw-p   /usr/lib/x86_64-linux-gnu/libsamplerate.so.0.2.2
+      0x7ffff6a00000     0x7ffff6a28000    0x28000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff6a28000     0x7ffff6bb0000   0x188000    0x28000  r-xp   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff6bb0000     0x7ffff6bff000    0x4f000   0x1b0000  r--p   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff6bff000     0x7ffff6c03000     0x4000   0x1fe000  r--p   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff6c03000     0x7ffff6c05000     0x2000   0x202000  rw-p   /usr/lib/x86_64-linux-gnu/libc.so.6
+      0x7ffff6c05000     0x7ffff6c12000     0xd000        0x0  rw-p   
+      0x7ffff6c12000     0x7ffff6c13000     0x1000        0x0  r--p   /usr/lib/locale/C.utf8/LC_PAPER
+      0x7ffff6c13000     0x7ffff6c15000     0x2000        0x0  rw-p   
+      0x7ffff6c15000     0x7ffff6c2b000    0x16000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libsystemd.so.0.38.0
+      0x7ffff6c2b000     0x7ffff6cba000    0x8f000    0x16000  r-xp   /usr/lib/x86_64-linux-gnu/libsystemd.so.0.38.0
+      0x7ffff6cba000     0x7ffff6ce8000    0x2e000    0xa5000  r--p   /usr/lib/x86_64-linux-gnu/libsystemd.so.0.38.0
+      0x7ffff6ce8000     0x7ffff6cf3000     0xb000    0xd2000  r--p   /usr/lib/x86_64-linux-gnu/libsystemd.so.0.38.0
+      0x7ffff6cf3000     0x7ffff6cf4000     0x1000    0xdd000  rw-p   /usr/lib/x86_64-linux-gnu/libsystemd.so.0.38.0
+      0x7ffff6cf4000     0x7ffff6cf5000     0x1000        0x0  rw-p   
+      0x7ffff6cf5000     0x7ffff6d20000    0x2b000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+      0x7ffff6d20000     0x7ffff6dc0000    0xa0000    0x2b000  r-xp   /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+      0x7ffff6dc0000     0x7ffff6df8000    0x38000    0xcb000  r--p   /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+      0x7ffff6df8000     0x7ffff6dff000     0x7000   0x102000  r--p   /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+      0x7ffff6dff000     0x7ffff6e00000     0x1000   0x109000  rw-p   /usr/lib/x86_64-linux-gnu/libasound.so.2.0.0
+      0x7ffff6e00000     0x7ffff6e9d000    0x9d000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+      0x7ffff6e9d000     0x7ffff6fe5000   0x148000    0x9d000  r-xp   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+      0x7ffff6fe5000     0x7ffff706c000    0x87000   0x1e5000  r--p   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+      0x7ffff706c000     0x7ffff7077000     0xb000   0x26b000  r--p   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+      0x7ffff7077000     0x7ffff707a000     0x3000   0x276000  rw-p   /usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.33
+      0x7ffff707a000     0x7ffff7080000     0x6000        0x0  rw-p   
+      0x7ffff7080000     0x7ffff708b000     0xb000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+      0x7ffff708b000     0x7ffff709e000    0x13000     0xb000  r-xp   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+      0x7ffff709e000     0x7ffff70a7000     0x9000    0x1e000  r--p   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+      0x7ffff70a7000     0x7ffff70a8000     0x1000    0x26000  r--p   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+      0x7ffff70a8000     0x7ffff70a9000     0x1000    0x27000  rw-p   /usr/lib/x86_64-linux-gnu/libxcb.so.1.1.0
+      0x7ffff70a9000     0x7ffff70ad000     0x4000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libdecor-0.so.0.200.2
+      0x7ffff70ad000     0x7ffff70b0000     0x3000     0x4000  r-xp   /usr/lib/x86_64-linux-gnu/libdecor-0.so.0.200.2
+      0x7ffff70b0000     0x7ffff70b2000     0x2000     0x7000  r--p   /usr/lib/x86_64-linux-gnu/libdecor-0.so.0.200.2
+      0x7ffff70b2000     0x7ffff70b3000     0x1000     0x8000  r--p   /usr/lib/x86_64-linux-gnu/libdecor-0.so.0.200.2
+      0x7ffff70b3000     0x7ffff70b4000     0x1000     0x9000  rw-p   /usr/lib/x86_64-linux-gnu/libdecor-0.so.0.200.2
+      0x7ffff70b4000     0x7ffff70b9000     0x5000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.0.0
+      0x7ffff70b9000     0x7ffff70d9000    0x20000     0x5000  r-xp   /usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.0.0
+      0x7ffff70d9000     0x7ffff70fa000    0x21000    0x25000  r--p   /usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.0.0
+      0x7ffff70fa000     0x7ffff70fc000     0x2000    0x45000  r--p   /usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.0.0
+      0x7ffff70fc000     0x7ffff70fd000     0x1000    0x47000  rw-p   /usr/lib/x86_64-linux-gnu/libxkbcommon.so.0.0.0
+      0x7ffff70fd000     0x7ffff70ff000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.22.0
+      0x7ffff70ff000     0x7ffff7101000     0x2000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.22.0
+      0x7ffff7101000     0x7ffff7102000     0x1000     0x4000  r--p   /usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.22.0
+      0x7ffff7102000     0x7ffff7103000     0x1000     0x4000  r--p   /usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.22.0
+      0x7ffff7103000     0x7ffff7107000     0x4000     0x5000  rw-p   /usr/lib/x86_64-linux-gnu/libwayland-cursor.so.0.22.0
+      0x7ffff7107000     0x7ffff710c000     0x5000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libwayland-client.so.0.22.0
+      0x7ffff710c000     0x7ffff7112000     0x6000     0x5000  r-xp   /usr/lib/x86_64-linux-gnu/libwayland-client.so.0.22.0
+      0x7ffff7112000     0x7ffff7114000     0x2000     0xb000  r--p   /usr/lib/x86_64-linux-gnu/libwayland-client.so.0.22.0
+      0x7ffff7114000     0x7ffff7116000     0x2000     0xd000  r--p   /usr/lib/x86_64-linux-gnu/libwayland-client.so.0.22.0
+      0x7ffff7116000     0x7ffff7117000     0x1000     0xf000  rw-p   /usr/lib/x86_64-linux-gnu/libwayland-client.so.0.22.0
+      0x7ffff7117000     0x7ffff7127000    0x10000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libm.so.6
+      0x7ffff7127000     0x7ffff71a6000    0x7f000    0x10000  r-xp   /usr/lib/x86_64-linux-gnu/libm.so.6
+      0x7ffff71a6000     0x7ffff71fe000    0x58000    0x8f000  r--p   /usr/lib/x86_64-linux-gnu/libm.so.6
+      0x7ffff71fe000     0x7ffff71ff000     0x1000    0xe7000  r--p   /usr/lib/x86_64-linux-gnu/libm.so.6
+      0x7ffff71ff000     0x7ffff7200000     0x1000    0xe8000  rw-p   /usr/lib/x86_64-linux-gnu/libm.so.6
+      0x7ffff7200000     0x7ffff727b000    0x7b000        0x0  r--p   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/lib/libzmusic.so.1
+      0x7ffff727b000     0x7ffff74b4000   0x239000    0x7b000  r-xp   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/lib/libzmusic.so.1
+      0x7ffff74b4000     0x7ffff7592000    0xde000   0x2b4000  r--p   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/lib/libzmusic.so.1
+      0x7ffff7592000     0x7ffff7593000     0x1000   0x392000  ---p   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/lib/libzmusic.so.1
+      0x7ffff7593000     0x7ffff759d000     0xa000   0x392000  r--p   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/lib/libzmusic.so.1
+      0x7ffff759d000     0x7ffff75d3000    0x36000   0x39c000  rw-p   /home/runner/work/DOOM2oo3/DOOM2oo3/build/replay-runtime/lib/libzmusic.so.1
+      0x7ffff75d3000     0x7ffff7797000   0x1c4000        0x0  rw-p   
+      0x7ffff7797000     0x7ffff7798000     0x1000        0x0  r--p   /usr/lib/locale/C.utf8/LC_NAME
+      0x7ffff7798000     0x7ffff779a000     0x2000        0x0  rw-p   
+      0x7ffff779a000     0x7ffff779b000     0x1000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.22.0
+      0x7ffff779b000     0x7ffff779c000     0x1000     0x1000  r-xp   /usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.22.0
+      0x7ffff779c000     0x7ffff779d000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.22.0
+      0x7ffff779d000     0x7ffff779e000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.22.0
+      0x7ffff779e000     0x7ffff779f000     0x1000     0x3000  rw-p   /usr/lib/x86_64-linux-gnu/libwayland-egl.so.1.22.0
+      0x7ffff779f000     0x7ffff77a1000     0x2000        0x0  rw-p   
+      0x7ffff77a1000     0x7ffff77a3000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libgbm.so.1.0.0
+      0x7ffff77a3000     0x7ffff77a5000     0x2000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libgbm.so.1.0.0
+      0x7ffff77a5000     0x7ffff77a6000     0x1000     0x4000  r--p   /usr/lib/x86_64-linux-gnu/libgbm.so.1.0.0
+      0x7ffff77a6000     0x7ffff77a7000     0x1000     0x4000  r--p   /usr/lib/x86_64-linux-gnu/libgbm.so.1.0.0
+      0x7ffff77a7000     0x7ffff77a8000     0x1000     0x5000  rw-p   /usr/lib/x86_64-linux-gnu/libgbm.so.1.0.0
+      0x7ffff77a8000     0x7ffff77ad000     0x5000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0
+      0x7ffff77ad000     0x7ffff77b9000     0xc000     0x5000  r-xp   /usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0
+      0x7ffff77b9000     0x7ffff77bd000     0x4000    0x11000  r--p   /usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0
+      0x7ffff77bd000     0x7ffff77be000     0x1000    0x15000  r--p   /usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0
+      0x7ffff77be000     0x7ffff77bf000     0x1000    0x16000  rw-p   /usr/lib/x86_64-linux-gnu/libdrm.so.2.125.0
+      0x7ffff77bf000     0x7ffff77c0000     0x1000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libXss.so.1.0.0
+      0x7ffff77c0000     0x7ffff77c1000     0x1000     0x1000  r-xp   /usr/lib/x86_64-linux-gnu/libXss.so.1.0.0
+      0x7ffff77c1000     0x7ffff77c2000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libXss.so.1.0.0
+      0x7ffff77c2000     0x7ffff77c3000     0x1000     0x2000  r--p   /usr/lib/x86_64-linux-gnu/libXss.so.1.0.0
+      0x7ffff77c3000     0x7ffff77c4000     0x1000     0x3000  rw-p   /usr/lib/x86_64-linux-gnu/libXss.so.1.0.0
+      0x7ffff77c4000     0x7ffff77c6000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0
+      0x7ffff77c6000     0x7ffff77cd000     0x7000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0
+      0x7ffff77cd000     0x7ffff77cf000     0x2000     0x9000  r--p   /usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0
+      0x7ffff77cf000     0x7ffff77d0000     0x1000     0xa000  r--p   /usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0
+      0x7ffff77d0000     0x7ffff77d1000     0x1000     0xb000  rw-p   /usr/lib/x86_64-linux-gnu/libXrandr.so.2.2.0
+      0x7ffff77d1000     0x7ffff77d3000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+      0x7ffff77d3000     0x7ffff77d6000     0x3000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+      0x7ffff77d6000     0x7ffff77d7000     0x1000     0x5000  r--p   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+      0x7ffff77d7000     0x7ffff77d8000     0x1000     0x5000  r--p   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+      0x7ffff77d8000     0x7ffff77d9000     0x1000     0x6000  rw-p   /usr/lib/x86_64-linux-gnu/libXfixes.so.3.1.0
+      0x7ffff77d9000     0x7ffff77dc000     0x3000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+      0x7ffff77dc000     0x7ffff77e8000     0xc000     0x3000  r-xp   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+      0x7ffff77e8000     0x7ffff77ea000     0x2000     0xf000  r--p   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+      0x7ffff77ea000     0x7ffff77eb000     0x1000    0x11000  r--p   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+      0x7ffff77eb000     0x7ffff77ec000     0x1000    0x12000  rw-p   /usr/lib/x86_64-linux-gnu/libXi.so.6.1.0
+      0x7ffff77ec000     0x7ffff77f0000     0x4000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+      0x7ffff77f0000     0x7ffff77fb000     0xb000     0x4000  r-xp   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+      0x7ffff77fb000     0x7ffff77fe000     0x3000     0xf000  r--p   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+      0x7ffff77fe000     0x7ffff77ff000     0x1000    0x11000  r--p   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+      0x7ffff77ff000     0x7ffff7800000     0x1000    0x12000  rw-p   /usr/lib/x86_64-linux-gnu/libXext.so.6.4.0
+      0x7ffff7800000     0x7ffff7806000     0x6000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libvpx.so.9.0.0
+      0x7ffff7806000     0x7ffff7afc000   0x2f6000     0x6000  r-xp   /usr/lib/x86_64-linux-gnu/libvpx.so.9.0.0
+      0x7ffff7afc000     0x7ffff7b3c000    0x40000   0x2fc000  r--p   /usr/lib/x86_64-linux-gnu/libvpx.so.9.0.0
+      0x7ffff7b3c000     0x7ffff7b3f000     0x3000   0x33c000  r--p   /usr/lib/x86_64-linux-gnu/libvpx.so.9.0.0
+      0x7ffff7b3f000     0x7ffff7b40000     0x1000   0x33f000  rw-p   /usr/lib/x86_64-linux-gnu/libvpx.so.9.0.0
+      0x7ffff7b40000     0x7ffff7b47000     0x7000        0x0  rw-p   
+      0x7ffff7b47000     0x7ffff7b48000     0x1000        0x0  r--p   /usr/lib/locale/C.utf8/LC_ADDRESS
+      0x7ffff7b48000     0x7ffff7b4a000     0x2000        0x0  rw-p   
+      0x7ffff7b4a000     0x7ffff7b4c000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+      0x7ffff7b4c000     0x7ffff7b52000     0x6000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+      0x7ffff7b52000     0x7ffff7b54000     0x2000     0x8000  r--p   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+      0x7ffff7b54000     0x7ffff7b55000     0x1000     0x9000  r--p   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+      0x7ffff7b55000     0x7ffff7b56000     0x1000     0xa000  rw-p   /usr/lib/x86_64-linux-gnu/libXcursor.so.1.0.2
+      0x7ffff7b56000     0x7ffff7b62000     0xc000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libpulse.so.0.24.2
+      0x7ffff7b62000     0x7ffff7b93000    0x31000     0xc000  r-xp   /usr/lib/x86_64-linux-gnu/libpulse.so.0.24.2
+      0x7ffff7b93000     0x7ffff7ba4000    0x11000    0x3d000  r--p   /usr/lib/x86_64-linux-gnu/libpulse.so.0.24.2
+      0x7ffff7ba4000     0x7ffff7ba6000     0x2000    0x4d000  r--p   /usr/lib/x86_64-linux-gnu/libpulse.so.0.24.2
+      0x7ffff7ba6000     0x7ffff7ba7000     0x1000    0x4f000  rw-p   /usr/lib/x86_64-linux-gnu/libpulse.so.0.24.2
+      0x7ffff7ba7000     0x7ffff7ba9000     0x2000        0x0  rw-p   
+      0x7ffff7ba9000     0x7ffff7bad000     0x4000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+      0x7ffff7bad000     0x7ffff7bd1000    0x24000     0x4000  r-xp   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+      0x7ffff7bd1000     0x7ffff7bd5000     0x4000    0x28000  r--p   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+      0x7ffff7bd5000     0x7ffff7bd6000     0x1000    0x2b000  r--p   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+      0x7ffff7bd6000     0x7ffff7bd7000     0x1000    0x2c000  rw-p   /usr/lib/x86_64-linux-gnu/libgcc_s.so.1
+      0x7ffff7bd7000     0x7ffff7be2000     0xb000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+      0x7ffff7be2000     0x7ffff7c1e000    0x3c000     0xb000  r-xp   /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+      0x7ffff7c1e000     0x7ffff7c2b000     0xd000    0x47000  r--p   /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+      0x7ffff7c2b000     0x7ffff7c2c000     0x1000    0x54000  r--p   /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+      0x7ffff7c2c000     0x7ffff7c2d000     0x1000    0x55000  rw-p   /usr/lib/x86_64-linux-gnu/libgomp.so.1.0.0
+      0x7ffff7c2d000     0x7ffff7c2f000     0x2000        0x0  rw-p   
+      0x7ffff7c2f000     0x7ffff7c3b000     0xc000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libdbus-1.so.3.32.4
+      0x7ffff7c3b000     0x7ffff7c6b000    0x30000     0xc000  r-xp   /usr/lib/x86_64-linux-gnu/libdbus-1.so.3.32.4
+      0x7ffff7c6b000     0x7ffff7c7c000    0x11000    0x3c000  r--p   /usr/lib/x86_64-linux-gnu/libdbus-1.so.3.32.4
+      0x7ffff7c7c000     0x7ffff7c7d000     0x1000    0x4c000  r--p   /usr/lib/x86_64-linux-gnu/libdbus-1.so.3.32.4
+      0x7ffff7c7d000     0x7ffff7c7e000     0x1000    0x4d000  rw-p   /usr/lib/x86_64-linux-gnu/libdbus-1.so.3.32.4
+      0x7ffff7c7e000     0x7ffff7c97000    0x19000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libX11.so.6.4.0
+      0x7ffff7c97000     0x7ffff7d28000    0x91000    0x19000  r-xp   /usr/lib/x86_64-linux-gnu/libX11.so.6.4.0
+      0x7ffff7d28000     0x7ffff7db7000    0x8f000    0xaa000  r--p   /usr/lib/x86_64-linux-gnu/libX11.so.6.4.0
+      0x7ffff7db7000     0x7ffff7db8000     0x1000   0x139000  r--p   /usr/lib/x86_64-linux-gnu/libX11.so.6.4.0
+      0x7ffff7db8000     0x7ffff7dbc000     0x4000   0x13a000  rw-p   /usr/lib/x86_64-linux-gnu/libX11.so.6.4.0
+      0x7ffff7dbc000     0x7ffff7dbe000     0x2000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4
+      0x7ffff7dbe000     0x7ffff7dcc000     0xe000     0x2000  r-xp   /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4
+      0x7ffff7dcc000     0x7ffff7dce000     0x2000    0x10000  r--p   /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4
+      0x7ffff7dce000     0x7ffff7dcf000     0x1000    0x11000  r--p   /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4
+      0x7ffff7dcf000     0x7ffff7dd0000     0x1000    0x12000  rw-p   /usr/lib/x86_64-linux-gnu/libbz2.so.1.0.4
+      0x7ffff7dd0000     0x7ffff7dfc000    0x2c000        0x0  r--p   /usr/lib/x86_64-linux-gnu/libSDL2-2.0.so.0.3000.0
+      0x7ffff7dfc000     0x7ffff7f30000   0x134000    0x2c000  r-xp   /usr/lib/x86_64-linux-gnu/libSDL2-2.0.so.0.3000.0
+      0x7ffff7f30000     0x7ffff7f96000    0x66000   0x160000  r--p   /usr/lib/x86_64-linux-gnu/libSDL2-2.0.so.0.3000.0
+      0x7ffff7f96000     0x7ffff7f9f000     0x9000   0x1c6000  r--p   /usr/lib/x86_64-linux-gnu/libSDL2-2.0.so.0.3000.0
+      0x7ffff7f9f000     0x7ffff7fa6000     0x7000   0x1cf000  rw-p   /usr/lib/x86_64-linux-gnu/libSDL2-2.0.so.0.3000.0
+      0x7ffff7fa6000     0x7ffff7fac000     0x6000        0x0  rw-p   
+      0x7ffff7fac000     0x7ffff7fad000     0x1000        0x0  r--p   /usr/lib/locale/C.utf8/LC_TELEPHONE
+      0x7ffff7fad000     0x7ffff7fae000     0x1000        0x0  r--p   /usr/lib/locale/C.utf8/LC_MEASUREMENT
+      0x7ffff7fae000     0x7ffff7fb5000     0x7000        0x0  r--s   /usr/lib/x86_64-linux-gnu/gconv/gconv-modules.cache
+      0x7ffff7fb5000     0x7ffff7fb6000     0x1000        0x0  r--p   /usr/lib/locale/C.utf8/LC_IDENTIFICATION
+      0x7ffff7fb6000     0x7ffff7fb7000     0x1000        0x0  r--p   /usr/libexec/coreutils/libstdbuf.so
+      0x7ffff7fb7000     0x7ffff7fb8000     0x1000     0x1000  r-xp   /usr/libexec/coreutils/libstdbuf.so
+      0x7ffff7fb8000     0x7ffff7fb9000     0x1000     0x2000  r--p   /usr/libexec/coreutils/libstdbuf.so
+      0x7ffff7fb9000     0x7ffff7fba000     0x1000     0x2000  r--p   /usr/libexec/coreutils/libstdbuf.so
+      0x7ffff7fba000     0x7ffff7fbb000     0x1000     0x3000  rw-p   /usr/libexec/coreutils/libstdbuf.so
+      0x7ffff7fbb000     0x7ffff7fbd000     0x2000        0x0  rw-p   
+      0x7ffff7fbd000     0x7ffff7fc1000     0x4000        0x0  r--p   [vvar]
+      0x7ffff7fc1000     0x7ffff7fc3000     0x2000        0x0  r--p   [vvar_vclock]
+      0x7ffff7fc3000     0x7ffff7fc5000     0x2000        0x0  r-xp   [vdso]
+      0x7ffff7fc5000     0x7ffff7fc6000     0x1000        0x0  r--p   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+      0x7ffff7fc6000     0x7ffff7ff1000    0x2b000     0x1000  r-xp   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+      0x7ffff7ff1000     0x7ffff7ffb000     0xa000    0x2c000  r--p   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+      0x7ffff7ffb000     0x7ffff7ffd000     0x2000    0x36000  r--p   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+      0x7ffff7ffd000     0x7ffff7fff000     0x2000    0x38000  rw-p   /usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2
+      0x7ffffffdd000     0x7ffffffff000    0x22000        0x0  rw-p   [stack]
+  0xffffffffff600000 0xffffffffff601000     0x1000        0x0  --xp   [vsyscall]
