@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/harness/tools/ci/capture_paused_entryway_sidecar.py", line 332, in <module>
+    main()
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/harness/tools/ci/capture_paused_entryway_sidecar.py", line 295, in main
+    probe = capture(args, ordinal, mode, "state")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/harness/tools/ci/capture_paused_entryway_sidecar.py", line 224, in capture
+    result = qualify(raw, mode, kind, args.source_sha)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/harness/tools/ci/capture_paused_entryway_sidecar.py", line 121, in qualify
+    require((frame["width"], frame["height"]) == (640, 480)
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/source/tools/doom2_showcase/capture_renaissance.py", line 38, in require
+    raise RuntimeError(message)
+RuntimeError: Paused pose, resolution, effective shadow mode or cadence policy changed

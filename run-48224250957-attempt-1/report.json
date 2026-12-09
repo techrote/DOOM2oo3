@@ -1,0 +1,40 @@
+{
+  "schema": "doom2oo3-paused-entryway-sidecar/v1",
+  "status": "FAIL",
+  "engine_source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+  "generator_source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+  "harness_source_sha": "13326932ed9eb0f010c75b11d8691018dfeb1c14",
+  "harness_sha256": "f81aa52d1553301d5f01ede8ecb9685237ba0626e9b8a63d1be5e5d7ddb98dba",
+  "physical_gpu_acceptance": false,
+  "production_source_or_shader_modified": false,
+  "scope": "Paused static Entryway rendering through the normal graphics-fence endpoint. Ordinary pre-view tic pacing is outside the measured interval. Not uncapped gameplay, GPU timestamps, physical-GPU performance or display FPS.",
+  "order": [
+    "off",
+    "stencil",
+    "depth",
+    "depth",
+    "stencil",
+    "off"
+  ],
+  "cases": [],
+  "software_preflight": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "icd_sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398",
+    "threads": "2"
+  },
+  "inputs": {
+    "vkdoom": "d3212d6cf3fe4c00e9ad4d1289f0f38b965e3928c2182bb8bfee62d515448427",
+    "vkdoom.pk3": "d856c07062bee927d36ccd92a3aeb414f1e197a0c4ad5af04620949f5ad9673d",
+    "doom2.wad": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "47b955135b9e1bf5bdd44071ca81385ec7f1ab15b807f865d42b83f35a6c8340",
+    "DoomII-SpritePBR.pk3": "3d74013c387c2cfe581f40ce3812319d375fcd903779c1d8a479a5b275e84aa7",
+    "DoomII-Emitter-Lighting.pk3": "9a91c18eb9e0cf0444a16dc8e86d69e82f857b4e3c782a977122e72035471610"
+  },
+  "production_shader_sha256": "261dc08d495cc7a4b761c56b0daf3a9d98ec0494ebc31de82c1fa98699b267a1",
+  "capture_helper_sha256": "9b705fb7aee7fc3bd93e2776fe08cc2fa302b70f065c65cbe47c37646be1cb82",
+  "private_fixture_sha256": "b76fbae15dd2dbce7ceabd13cd73dee1407e270cb7e52377820d643bb5239fdb",
+  "console_commands": "wait 8; pause\n",
+  "error": "Paused pose, resolution, effective shadow mode or cadence policy changed"
+}

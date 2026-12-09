@@ -1,0 +1,14 @@
+{
+  "files": {
+    "report.json": "b5fbba9ee18c66608920db1b6e0002e7c0e483883523487a4062d8e830cb95bb",
+    "artifact-input.json": "226018101706d38fc28c1aee8a25c3afc849ea70414de0c4fc8be2b67415d3a6",
+    "driver.log": "1e8e9ee2f366c11f433a33dfbc1b5df514f6de718fa9f1c064ebe3da35b01384",
+    "material-build.json": "98d66291dd9f6b925cf9776f34b977d09367f07d2ff5b895b9a5d2af6c7dd053",
+    "00-off-state/process.json": "65d9022d548cc1e7a0414fa194f2cbd2867ec95fb7476ed08b58ba0cf543ad47",
+    "00-off-state/invocation.json": "9639ad395c7008722151c2c2838e4a8e2d9e1ae41e44600fa9a0c6d136db8f49",
+    "00-off-state/engine.log": "611e464e0d110d5ab62f864998b8543a2436279ba61b59cddfa6b9d94d4bdb00",
+    "00-off-state/frame.frame-1.png": "1041aac50b39b6e5e63a1a246b44547431079a2547244e7daa0638348dde4805"
+  },
+  "private_game_inputs_or_fixtures_included": false,
+  "full_state_probes_and_both_images": "Retained in the 90-day Actions artifact"
+}
