@@ -10,15 +10,68 @@ import shutil
 PUBLIC_DIRS = ("stills", "motion", "timings", "logs")
 
 
+def review_page(output: Path, report: dict, source_sha: str) -> str:
+    lines = ["# Doom2OO3 native visual comparisons", "", f"Source: `{source_sha}`", "",
+             f"Capture status: **{report.get('status')}**. Physical GPU acceptance: **pending**.", "",
+             "These are unchanged native captures of the original maps. Completed comparisons "
+             "and rejected attempts are distinguished in [report.json](report.json). No IWAD, "
+             "derived material pack or fixture package is included.", ""]
+    sheets = sorted((output / "stills").glob("*-comparison.png"))
+    if sheets:
+        lines += ["## Completed still captures", "",
+                  "Each sheet labels its actual presentation modes. The report records the "
+                  "camera, resolution, requested/active shadow mode and device for every case.", ""]
+        for path in sheets:
+            label = path.stem.removesuffix("-comparison").replace("-", " ").title()
+            lines += [f"### {label}", "", f"![{label} native comparison](stills/{path.name})", ""]
+    clips = sorted((output / "motion").glob("*.mp4"))
+    if clips:
+        lines += ["## Native motion sequences", "",
+                  "These MP4s play completed native frames in order at a fixed 20 FPS preview "
+                  "rate. They show gameplay and visual changes; they are not real-time "
+                  "performance recordings. Original and enhanced inputs are identical within "
+                  "each paired scenario.", ""]
+        lines += [f"- [{path.stem.replace('-', ' ')}](motion/{path.name})" for path in clips]
+        lines.append("")
+    timings = [(name, case) for name, case in sorted(report.get("cases", {}).items())
+               if "cpu_render_view_ms" in case]
+    if timings:
+        lines += ["## Matched CPU-work measurements", "",
+                  "Frozen cameras, unlayered software Vulkan, fresh per-case application "
+                  "caches and two reversed mode orders. The driver-global cache is uncontrolled. "
+                  "Values cover CPU RenderView work and exclude later finish/presentation; "
+                  "they are not hardware-GPU frame times or display FPS. Raw samples are in "
+                  "[timings/summary.json](timings/summary.json).", "",
+                  "| Case | Frames | Median ms | p95 ms |", "| --- | ---: | ---: | ---: |"]
+        for name, case in timings:
+            values = case["cpu_render_view_ms"]
+            lines.append(f"| {name} | {case['observed_frames']} | {values['median']:.4f} | {values['p95']:.4f} |")
+        lines.append("")
+    failures = report.get("failures", [])
+    if failures:
+        lines += ["## Retained failures", "",
+                  f"This attempt contains **{len(failures)} failed checks**. Completed "
+                  "subcases do not make the complete attempt pass. All failure details, "
+                  "including any cases omitted from this short list, remain in report.json.", ""]
+        lines += [f"- {item['case']}: {item['error']}" for item in failures[:10]]
+        lines.append("")
+    lines += ["Complete frames, raw observations, process receipts and adverse logs remain "
+              "in the corresponding Actions artifact. Selected unchanged keyframes and logs "
+              "are retained here. The physical-GPU stop remains in force.", ""]
+    return "\n".join(lines)
+
+
 def stage(source: Path, output: Path, source_sha: str) -> dict:
     if not re.fullmatch(r"[0-9a-f]{40}", source_sha):
         raise ValueError("Expected a full source commit")
     if output.exists():
         raise ValueError("Publication staging must be a new directory")
-    output.mkdir(parents=True)
     selected = set()
     report_path = source / "report.json"
     report = json.loads(report_path.read_text()) if report_path.is_file() else {"status": "MISSING"}
+    if report_path.is_file() and report.get("source_sha") != source_sha:
+        raise ValueError("Capture report source does not match the publication source")
+    output.mkdir(parents=True)
     if report_path.is_file():
         selected.add(report_path)
     selected.update((source / "stills").glob("*.png"))
@@ -56,6 +109,7 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
             "scope": "Matched CPU RenderView samples on software Vulkan; not physical GPU frame time or FPS",
             "cases": timings,
         }, indent=2) + "\n")
+    (output / "README.md").write_text(review_page(output, report, source_sha), encoding="utf-8")
     files = {}
     for path in sorted(output.rglob("*")):
         if path.is_file():
@@ -65,15 +119,6 @@ def stage(source: Path, output: Path, source_sha: str) -> dict:
                 "raw_state_and_all_frames": "Retained in the corresponding Actions artifact",
                 "oversize_files_retained_only_in_artifact": omitted, "files": files}
     (output / "publication.json").write_text(json.dumps(manifest, indent=2) + "\n")
-    (output / "README.md").write_text(
-        "# Doom2OO3 source-bound visual evidence\n\n"
-        f"Source: {source_sha}\n\n"
-        f"Capture status: **{report.get('status')}**. Physical GPU acceptance: **pending**.\n\n"
-        "Stills and selected motion keyframes are unchanged native captures. Motion MP4s are "
-        "fixed-rate previews, not performance recordings. Read report.json and timings/summary.json "
-        "for measured scope and failures. Complete frames, raw observations and adverse logs "
-        "remain in the Actions artifact. No IWAD, derived material pack or fixture package is included.\n"
-    )
     return manifest
 
 
