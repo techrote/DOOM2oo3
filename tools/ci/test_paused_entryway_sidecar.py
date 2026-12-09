@@ -115,6 +115,18 @@ class PausedEntrywayTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "Native light census changed"):
             qualify(raw, "off", "state", SOURCE)
 
+    def test_fov_compares_exact_api_binary32_and_retains_raw_values(self):
+        raw = example()
+        frame = next(row["data"] for row in raw["records"] if row["kind"] == "frame" and row["frame"] == 2)
+        frame["camera"]["fov"] = math.nextafter(90., -math.inf)
+        result = qualify(raw, "off", "state", SOURCE)
+        self.assertEqual(result["camera"]["fov"], 90.)
+        self.assertEqual(result["raw_fov_bounds"], [89.99999999999999, 90.])
+        self.assertEqual(result["raw_fov_variation_frames"], 1)
+        frame["camera"]["fov"] = 90. + 2. ** -17
+        with self.assertRaisesRegex(RuntimeError, "Paused pose"):
+            qualify(raw, "off", "state", SOURCE)
+
     def test_independent_probe_requires_the_same_actual_paused_tic(self):
         first = qualify(example(), "off", "state", SOURCE)
         other = deepcopy(first)

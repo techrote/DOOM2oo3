@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import re
 import statistics
+import struct
 import subprocess
 import time
 from zipfile import ZipFile
@@ -99,6 +100,15 @@ def light_census(frame):
             "The native census does not contain the expected three flashlight beams")
     return result
 
+def camera_signature(camera):
+    # RenderViewpoint's ordinary fov parameter is binary32. Preserve all other
+    # raw camera components exactly; this is not a decimal tolerance.
+    result = {key: camera[key] for key in ("position", "angles", "hardware_angles", "fov")}
+    require(math.isfinite(result["fov"]), "Invalid native field of view")
+    result["fov"] = struct.unpack("<f", struct.pack("<f", result["fov"]))[0]
+    return result
+
+
 def qualify(raw, mode, kind, source_sha):
     count = 2 if kind == "state" else 32
     frames = base.validate_observation(raw, source_sha, "MAP01", count, True)
@@ -110,7 +120,7 @@ def qualify(raw, mode, kind, source_sha):
             and all(b >= a for a, b in zip(game, game[1:])) and game[-1] > game[0],
             "The actual level clock was not paused while game tics advanced")
     keys = ("position", "angles", "hardware_angles", "fov")
-    camera = {key: frames[0]["camera"][key] for key in keys}
+    camera = camera_signature(frames[0]["camera"])
     # A_SetPitch(6) has this exact binary-angle value in the retained native 4f
     # Entryway capture. Cross-frame and cross-process checks below compare
     # the complete raw camera values, not a decimal tolerance.
@@ -124,13 +134,20 @@ def qualify(raw, mode, kind, source_sha):
                 and frame["shadow_puppets"]["depth_softness"] == 1
                 and frame["settings"]["cl_capfps"] is False
                 and frame["settings"]["r_nointerpolate"] is True
-                and {key: frame["camera"][key] for key in keys} == camera,
+                and camera_signature(frame["camera"]) == camera,
                 "Paused pose, resolution, effective shadow mode or cadence policy changed")
         require(frame["settings"] == frames[0]["settings"]
                 and frame["stage_b"] == frames[0]["stage_b"],
                 "Presentation settings changed during a paused interval")
     result = {"mode": mode, "observation_mode": kind, "frames": count,
               "level_tic": tics[0], "gametics": game, "camera": camera,
+              "camera_raw_first": {key: frames[0]["camera"][key] for key in keys},
+              "raw_fov_bounds": [min(frame["camera"]["fov"] for frame in frames),
+                                 max(frame["camera"]["fov"] for frame in frames)],
+              "raw_fov_variation_frames": sum(frame["camera"]["fov"] != frames[0]["camera"]["fov"]
+                                                for frame in frames),
+              "camera_scope": "Exact raw XYZ, yaw/pitch/roll and hardware angles; exact submitted binary32 FOV. "
+                              "All raw camera values remain in native observations; no decimal tolerance.",
               "settings": frames[0]["settings"], "stage_b": frames[0]["stage_b"],
               "build": raw["build"], "performance_scope": SCOPE}
     if kind == "state":
