@@ -14,7 +14,8 @@
   },
   "reader": {
     "path": "tools/doom2_showcase/capture_renaissance.py",
-    "sha256": "867031bc50367dac184e0164a7170ff0968d084fd4d8403de9dbc694257db3f4"
+    "sha256": "867031bc50367dac184e0164a7170ff0968d084fd4d8403de9dbc694257db3f4",
+    "source_sha": "5a04b4c6d03f7513548da51c942c7ac531039a24"
   },
   "diagnosis": {
     "rejected_original_predicate": "All SKY2-bound pipeline EffectState values must equal0",

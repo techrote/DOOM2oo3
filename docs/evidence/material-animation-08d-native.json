@@ -1,0 +1,313 @@
+{
+  "schema": 1,
+  "status": "PASS_SOFTWARE_VULKAN_ONLY",
+  "native_source_sha": "08d53a2dfa401cc34306774b61361c7d378fbe7f",
+  "source_evidence": {
+    "repository": "techrote/DOOM2oo3",
+    "ref": "evidence/dynamic-lighting-003-focused/08d53a2dfa401cc34306774b61361c7d378fbe7f",
+    "directory": "run-48203775196-attempt-1/animation",
+    "artifact_id": 16238685190,
+    "artifact_sha256": "2f6a4b7255a433e384280a5f7356073cc6283c61737301acd868278bc5e31e10",
+    "report_sha256": "549cdd5e8955a4188de0fd4f12199eca731b3434d2e97588e7d37b55b08fde9a",
+    "observation_sha256": "f70583b1c19da6e0434f3e1550cde736b9204391681e486e8cb9c00f8b99961f"
+  },
+  "native_build": {
+    "commit": "08d53a2dfa401cc34306774b61361c7d378fbe7f",
+    "working_tree": "clean",
+    "backend": "vulkan",
+    "device": "llvmpipe (LLVM 20.1.2, 256 bits)"
+  },
+  "device_type": 4,
+  "inputs": {
+    "engine_sha256": "1770bacc8c083bb5b4cb89553ace27d494b3f6c337b6aade56ac557b335cb8e8",
+    "iwad_sha256": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "materials_sha256": "ef300ea398ee0e8ff38bfac5946f5901bb377c0b0d4d1c146361b1db4ad4d2da"
+  },
+  "fixture": {
+    "map": "EM003ANM",
+    "source_floor": [
+      "LAVA1",
+      "LAVA2",
+      "LAVA3",
+      "LAVA4"
+    ],
+    "source_wall": [
+      "FIREBLU1",
+      "FIREBLU2"
+    ],
+    "native_frames": 128,
+    "dynamic_lights": false,
+    "resolution": [
+      640,
+      480
+    ],
+    "albedo_sampling": "verified nearest"
+  },
+  "phases": [
+    {
+      "strength": 1,
+      "frames": 29
+    },
+    {
+      "strength": 0,
+      "frames": 30
+    },
+    {
+      "strength": 1,
+      "frames": 69
+    }
+  ],
+  "matched_states": [
+    {
+      "animation": {
+        "floor": "LAVA1",
+        "wall": "FIREBLU1"
+      },
+      "phase_frame_counts": [
+        7,
+        8,
+        14
+      ],
+      "off_vs_on": {
+        "changed_pixels": 84832,
+        "pixels_over_2": 61956,
+        "maximum_channel_delta": 106
+      },
+      "surface_off_vs_on": {
+        "floor": {
+          "rectangle_xyxy": [
+            200,
+            430,
+            440,
+            470
+          ],
+          "changed_pixels": 4163,
+          "pixels_over_2": 3414,
+          "maximum_channel_delta": 71
+        },
+        "wall": {
+          "rectangle_xyxy": [
+            240,
+            200,
+            400,
+            320
+          ],
+          "changed_pixels": 13444,
+          "pixels_over_2": 9888,
+          "maximum_channel_delta": 106
+        }
+      },
+      "restored_vs_on": {
+        "changed_pixels": 0,
+        "pixels_over_2": 0,
+        "maximum_channel_delta": 0
+      },
+      "unrelated_ceiling_changed_pixels": 0,
+      "phase_examples": [
+        {
+          "path": "sequence/frame.frame-15.png",
+          "sha256": "94a165a435885bb8dccbec2bee9ac9dbfacae9ec5b057b904055b72d188db369"
+        },
+        {
+          "path": "sequence/frame.frame-45.png",
+          "sha256": "1719a9246594a38e8a9b9352e7332d6182b839b36406adbdfcf921c06f30ef21"
+        },
+        {
+          "path": "sequence/frame.frame-75.png",
+          "sha256": "94a165a435885bb8dccbec2bee9ac9dbfacae9ec5b057b904055b72d188db369"
+        }
+      ]
+    },
+    {
+      "animation": {
+        "floor": "LAVA2",
+        "wall": "FIREBLU2"
+      },
+      "phase_frame_counts": [
+        7,
+        7,
+        15
+      ],
+      "off_vs_on": {
+        "changed_pixels": 103348,
+        "pixels_over_2": 82399,
+        "maximum_channel_delta": 106
+      },
+      "surface_off_vs_on": {
+        "floor": {
+          "rectangle_xyxy": [
+            200,
+            430,
+            440,
+            470
+          ],
+          "changed_pixels": 4451,
+          "pixels_over_2": 3627,
+          "maximum_channel_delta": 71
+        },
+        "wall": {
+          "rectangle_xyxy": [
+            240,
+            200,
+            400,
+            320
+          ],
+          "changed_pixels": 16770,
+          "pixels_over_2": 13522,
+          "maximum_channel_delta": 106
+        }
+      },
+      "restored_vs_on": {
+        "changed_pixels": 0,
+        "pixels_over_2": 0,
+        "maximum_channel_delta": 0
+      },
+      "unrelated_ceiling_changed_pixels": 0,
+      "phase_examples": [
+        {
+          "path": "sequence/frame.frame-22.png",
+          "sha256": "7c6605500f36490292d526ad4885c8c8f1f49dec70c96f6a789cccabd5dd1a36"
+        },
+        {
+          "path": "sequence/frame.frame-53.png",
+          "sha256": "a9eeae2a182b728974f4286f1fb6c71299818bac384d96cd2a8f8ea332ac6462"
+        },
+        {
+          "path": "sequence/frame.frame-60.png",
+          "sha256": "7c6605500f36490292d526ad4885c8c8f1f49dec70c96f6a789cccabd5dd1a36"
+        }
+      ]
+    },
+    {
+      "animation": {
+        "floor": "LAVA3",
+        "wall": "FIREBLU1"
+      },
+      "phase_frame_counts": [
+        8,
+        7,
+        21
+      ],
+      "off_vs_on": {
+        "changed_pixels": 85265,
+        "pixels_over_2": 62961,
+        "maximum_channel_delta": 106
+      },
+      "surface_off_vs_on": {
+        "floor": {
+          "rectangle_xyxy": [
+            200,
+            430,
+            440,
+            470
+          ],
+          "changed_pixels": 4356,
+          "pixels_over_2": 3453,
+          "maximum_channel_delta": 68
+        },
+        "wall": {
+          "rectangle_xyxy": [
+            240,
+            200,
+            400,
+            320
+          ],
+          "changed_pixels": 13444,
+          "pixels_over_2": 9888,
+          "maximum_channel_delta": 106
+        }
+      },
+      "restored_vs_on": {
+        "changed_pixels": 0,
+        "pixels_over_2": 0,
+        "maximum_channel_delta": 0
+      },
+      "unrelated_ceiling_changed_pixels": 0,
+      "phase_examples": [
+        {
+          "path": "sequence/frame.frame-1.png",
+          "sha256": "e2f9fedebbe265b58459dffb8ac6d606e6434ffbd430e3821e6e5c68a35da164"
+        },
+        {
+          "path": "sequence/frame.frame-30.png",
+          "sha256": "aafa5207e30be3c885e457a82e3bac230f3230e78f1fb81114f239d1d1cc4c87"
+        },
+        {
+          "path": "sequence/frame.frame-61.png",
+          "sha256": "e2f9fedebbe265b58459dffb8ac6d606e6434ffbd430e3821e6e5c68a35da164"
+        }
+      ]
+    },
+    {
+      "animation": {
+        "floor": "LAVA4",
+        "wall": "FIREBLU2"
+      },
+      "phase_frame_counts": [
+        7,
+        8,
+        19
+      ],
+      "off_vs_on": {
+        "changed_pixels": 102338,
+        "pixels_over_2": 81109,
+        "maximum_channel_delta": 106
+      },
+      "surface_off_vs_on": {
+        "floor": {
+          "rectangle_xyxy": [
+            200,
+            430,
+            440,
+            470
+          ],
+          "changed_pixels": 4130,
+          "pixels_over_2": 3317,
+          "maximum_channel_delta": 106
+        },
+        "wall": {
+          "rectangle_xyxy": [
+            240,
+            200,
+            400,
+            320
+          ],
+          "changed_pixels": 16770,
+          "pixels_over_2": 13522,
+          "maximum_channel_delta": 106
+        }
+      },
+      "restored_vs_on": {
+        "changed_pixels": 0,
+        "pixels_over_2": 0,
+        "maximum_channel_delta": 0
+      },
+      "unrelated_ceiling_changed_pixels": 0,
+      "phase_examples": [
+        {
+          "path": "sequence/frame.frame-8.png",
+          "sha256": "7cdf529d82e68437b270139ae7c9111b9e93eebe5afe4faa0536757b6d6c1373"
+        },
+        {
+          "path": "sequence/frame.frame-37.png",
+          "sha256": "ccd0e58986fccf270c5344152ddef31973f7be03faf715ce03bdffedffa6d494"
+        },
+        {
+          "path": "sequence/frame.frame-68.png",
+          "sha256": "7cdf529d82e68437b270139ae7c9111b9e93eebe5afe4faa0536757b6d6c1373"
+        }
+      ]
+    }
+  ],
+  "reader": {
+    "path": "tools/doom2_showcase/capture_material_animation.py",
+    "source_sha": "08d53a2dfa401cc34306774b61361c7d378fbe7f",
+    "sha256": "734cb6ffbfa53193b30195a386308152e63383d8d03b29c6bddd2534275da2c8"
+  },
+  "limits": [
+    "These are original source textures in a synthetic native fixture, not original-map gameplay.",
+    "Native image coverage is limited to LAVA1-4 and FIREBLU1-2. The other reviewed fire families have source-mask evidence only.",
+    "Per-state matching proves order, stable pixels within each retained phase and exact restoration; observed frame intervals are not renderer performance measurements.",
+    "No physical-GPU flashlight correction or owner acceptance is established."
+  ]
+}
