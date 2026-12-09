@@ -7,6 +7,7 @@
 #include "hw_flashlight.h"
 #include "hw_flashlightframe.h"
 #include "hw_shadowpuppet.h"
+#include "hw_shadowpuppetbounds.h"
 #include "hwrenderer/diagnostics/hw_sdvkdiagnostics.h"
 #include "hwrenderer/scene/hw_drawcontext.h"
 #include "hwrenderer/scene/hw_drawinfo.h"
@@ -452,7 +453,7 @@ bool BuildShadowPuppetScene(HWDrawInfo& di, HWShadowPuppetScene& scene, bool ste
 		LightSprite card;
 		if (!ResolveLightSprite(di, sprite, origin, card)) return;
 		const FVector3 span = card.Across + card.Down;
-		const float extent = span.Length() * 0.5f;
+		const float extent = HWShadowPuppetCardRadius(card.Across, card.Down);
 		const FVector3 relative = card.TopLeft + span * 0.5f - origin;
 		const float distance = relative.Length();
 		// Range/cone rejection precedes source-alpha extraction and sight tracing.
