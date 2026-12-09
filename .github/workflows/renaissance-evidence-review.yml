@@ -1,0 +1,60 @@
+name: Review retained Renaissance 003 evidence
+on:
+  push:
+    branches: [specialist/native-diagnostics-9b6-003]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact retained focused artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16243231380'
+          run-id: 48213681700
+          github-token: ${{ github.token }}
+          path: retained/focused
+          merge-multiple: true
+      - name: Download exact qualified Windows artifact
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: '16241034815'
+          run-id: 48213681646
+          github-token: ${{ github.token }}
+          path: retained/windows
+          merge-multiple: true
+      - name: Extract original diagnostic records
+        run: python3 tools/ci/review_retained_evidence_003.py
+      - name: Publish unchanged selected diagnostic evidence
+        env:
+          BRANCH: evidence/dynamic-lighting-003-diagnostics/9b6d2b3fad3af63a522fbefee589c1ef1942d6ab
+          ATTEMPT: run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+        run: |
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch --depth=1 origin "$BRANCH"
+            git worktree add --detach publish FETCH_HEAD
+          else
+            git worktree add --detach publish HEAD
+            git -C publish checkout --orphan "$BRANCH"
+            git -C publish rm -rf --quiet .
+          fi
+          test ! -e "publish/$ATTEMPT"
+          cp -r review-output "publish/$ATTEMPT"
+          printf '# Retained native diagnostics\n\nLatest extraction: [%s](%s/README.md). No renderer was executed. Physical GPU acceptance remains pending.\n' "$ATTEMPT" "$ATTEMPT" > publish/README.md
+          git -C publish config user.name 'Doom2OO3 evidence workflow'
+          git -C publish config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C publish add README.md "$ATTEMPT"
+          git -C publish commit -m "Retain exact 9b6 diagnostic records ($ATTEMPT)"
+          git -C publish push origin "HEAD:refs/heads/$BRANCH"
+          printf 'Review existing evidence: https://github.com/%s/tree/%s/%s\n' "$GITHUB_REPOSITORY" "$BRANCH" "$ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain extraction receipt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: retained-diagnostic-extraction
+          path: review-output/
+          retention-days: 14
