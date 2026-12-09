@@ -134,7 +134,7 @@ std::array<double, 3> cardBoundsCases()
 	const auto down = corners[2] - corners[0];
 	const float radius = HWShadowPuppetCardRadius(across, down);
 	const float oldRadius = float((across + down).Length() * 0.5);
-	DVector3 farthest;
+	DVector3 farthest{};
 	double maximumCornerDistance = -1;
 	for (const auto& corner : corners)
 	{
