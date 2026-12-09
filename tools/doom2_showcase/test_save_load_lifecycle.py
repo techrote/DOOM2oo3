@@ -35,7 +35,9 @@ def example():
             enabled = generation == 2 or (generation == 1 and 48 <= tic < 84) or (generation == 3 and tic >= 12)
             if enabled:
                 records.append({"kind": "flashlight-pose", "frame": ordinal,
-                                "data": {"owner_tid": 0, "beam_ordinal": 0}})
+                                "data": {"owner_tid": 0, "beam_ordinal": 0, "map": name,
+                                         "light_actor_class": "SDVKLocalFlashlightBeam", "light_actor_tid": 0,
+                                         "portal_group": 0}})
     assert ordinal == FRAMES
     raw = {"mode": "frames", "status": "COLLECTED_PENDING_VALIDATION", "observed_frames": FRAMES,
            "dropped_records": 0, "records": records,
@@ -75,6 +77,9 @@ class LifecycleTests(unittest.TestCase):
             qualify(raw, messages.replace("0 1 1 1\n", "0 1 1 0\n", 1), save, SOURCE)
         with self.assertRaisesRegex(RuntimeError, "Restored player"):
             qualify(raw, messages.replace("D2L_STATE 2 MAP01 73 0.0 0.0 0.0 100", "D2L_STATE 2 MAP01 73 0.0 0.0 0.0 99"), save, SOURCE)
+        next(row for row in raw["records"] if row["kind"] == "flashlight-pose")["data"]["map"] = "FOREIGN"
+        with self.assertRaisesRegex(RuntimeError, "stale map or unexpected actor"):
+            qualify(raw, messages, save, SOURCE)
 
     def test_dirty_hardware_or_dropped_observation_is_rejected(self):
         for field in ("dirty", "hardware", "dropped"):

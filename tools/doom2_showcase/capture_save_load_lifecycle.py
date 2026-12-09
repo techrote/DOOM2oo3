@@ -171,9 +171,14 @@ def qualify(raw: dict, messages: str, save: dict, source_sha: str) -> dict:
         group = frame_groups[row["frame"]]
         require(row["data"]["owner_tid"] == groups[group][0]["player"]["tid"],
                 "Presented flashlight owner differs from the active player")
+        require(row["data"]["map"] == frames[row["frame"]]["map"]
+                and row["data"]["light_actor_class"] == "SDVKLocalFlashlightBeam",
+                "Presented light identity belongs to a stale map or unexpected actor")
         pose_ids.append({"frame": row["frame"], "mesh_owner": owners[group - 1]["owner"],
                          "map": frames[row["frame"]]["map"], "beam_ordinal": row["data"]["beam_ordinal"],
-                         "player_tid": row["data"]["owner_tid"]})
+                         "player_tid": row["data"]["owner_tid"], "light_actor_tid": row["data"]["light_actor_tid"],
+                         "light_actor_class": row["data"]["light_actor_class"],
+                         "portal_group": row["data"]["portal_group"]})
     return {"world_events": worlds, "mesh_lifetimes": owners, "matched_restored_player_tics": len(after),
             "observed_player_states": len(states), "flashlight_frame_identities": pose_ids,
             "identity_scope": "TIDs and beam ordinals are semantic identifiers, qualified by native mesh lifetime and frame",

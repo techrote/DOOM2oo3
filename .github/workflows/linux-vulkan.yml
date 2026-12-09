@@ -293,7 +293,6 @@ jobs:
           timeout --kill-after=10s 300s /usr/bin/python3 tools/doom2_showcase/build.py --doom2 build/input/doom2.wad --out build/capture-addons --material-profile renaissance --relief --sprite-relief --emitter-lighting --emissive-surfaces > build/evidence-crash-replay/material-generation.log 2>&1
       - name: Catch native faults before the SDL crash handler
         id: replay
-        continue-on-error: true
         run: |
           doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
           test -n "$doom_lvp_icd"
@@ -316,6 +315,8 @@ jobs:
             build/evidence-crash-replay/**/*.log
             build/evidence-crash-replay/**/*.txt
             build/evidence-crash-replay/**/*.png
+            build/evidence-crash-replay/**/*.gdb
+            build/evidence-crash-replay/**/*.ini
           if-no-files-found: warn
           retention-days: 14
       - name: Show bounded diagnostic stack output
