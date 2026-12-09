@@ -51,6 +51,14 @@ unreviewed replacement art and carved/organic switches do not gain arbitrary
 emission. The material build report records each selected surface and mask
 coverage. Masks are embedded in the normal/PBR pack; no extra archive is needed.
 
+The emission option also completes the existing source-fire animation
+families. LAVA1/2, FIREWALA/B, FIREMAG1 and FIREBLU1 reuse the reviewed luminous
+regions of their companion frames, with the same source-palette thresholds.
+Each frame retains its own artwork and native animation timing. Cool crust,
+transparent pixels and changed replacement art stay excluded. This adds no
+room-light emitters and leaves the previous emitter-only generation path
+unchanged; emitted light and reflective surface animation remain separate.
+
 The reviewed display textures are COMPSTA1, COMPSTA2 and COMPTALL. COMPTALL's
 yellow hazard stripe and keyboard paint remain reflective. SPACEW3's inactive
 dark panels receive neither a display mask nor inferred room-light emitters.

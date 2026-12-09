@@ -192,6 +192,67 @@ class MaterialRenaissanceTests(unittest.TestCase):
         self.assertEqual(info["maximum_mask"], 154)
         self.assertIn("self-emission only", info["light_transport"])
 
+    def test_missing_animation_frames_use_their_reviewed_family_geometry(self):
+        from build import fixture_brightmap
+
+        cases = (("LAVA1", "flat", (64, 64), (0, 64)),
+                 ("LAVA2", "flat", (64, 64), (0, 64)),
+                 ("FIREWALA", "wall", (112, 128), (0, 100)),
+                 ("FIREWALB", "wall", (112, 128), (0, 100)),
+                 ("FIREMAG1", "wall", (128, 128), (32, 128)),
+                 ("FIREBLU1", "wall", (128, 128), (0, 128)))
+        for name, kind, shape, (top, bottom) in cases:
+            with self.subTest(name=name):
+                source = row(name, kind, shape)
+                source["pixels"][:, :, :3] = (255, 112, 24)
+                original = source["pixels"].copy()
+                # The old emitter-only and original paths remain unchanged.
+                self.assertIsNone(fixture_brightmap(source))
+                fixture = fixture_brightmap(source, complete_animation=True)
+                expected = np.zeros(shape, dtype=np.uint8)
+                expected[top:bottom] = 154
+                np.testing.assert_array_equal(fixture, expected)
+                mask, info = build_mask(source, fixture_mask=fixture)
+                np.testing.assert_array_equal(mask, expected)
+                np.testing.assert_array_equal(source["pixels"], original)
+                self.assertEqual(info["profile"], "reviewed animation-frame lamp region")
+
+    def test_animation_aliases_reject_changed_art_wrong_extent_and_transparency(self):
+        from build import fixture_brightmap
+
+        for source in (row("LAVA1", "wall", (64, 64)), row("LAVA1", "flat", (32, 32)),
+                       row("FIREWALA", "wall", (128, 128)), row("FIREBLU3")):
+            source["pixels"][:, :, :3] = (255, 112, 24)
+            self.assertIsNone(fixture_brightmap(source, complete_animation=True))
+        source = row("LAVA1", "flat", (64, 64))
+        source["pixels"][:, :, :3] = (255, 112, 24)
+        source["pattern_changed"] = True
+        self.assertIsNone(fixture_brightmap(source, complete_animation=True))
+        source["pattern_changed"] = False
+        source["pixels"][0, 0, 3] = 0
+        source["pixels"][0, 1, 3] = 128
+        source["pixels"][1:3, 0, :3] = (104, 104, 104)
+        mask = fixture_brightmap(source, complete_animation=True)
+        self.assertFalse(mask[0, :2].any())
+        self.assertFalse(mask[1:3, 0].any())
+        self.assertEqual(int(mask[4, 4]), 154)
+
+    def test_existing_animation_masks_and_room_emitters_are_unchanged(self):
+        from build import fixture_brightmap
+        from stageb_layout import FLAT_FIXTURES, WALL_FIXTURES
+
+        for name, kind, shape in (("LAVA3", "flat", (64, 64)), ("LAVA4", "flat", (64, 64)),
+                                   ("FIREWALL", "wall", (112, 128)),
+                                   ("FIRELAV3", "wall", (128, 128)), ("FIRELAVA", "wall", (128, 128)),
+                                   ("FIREMAG2", "wall", (128, 128)), ("FIREMAG3", "wall", (128, 128)),
+                                   ("FIREBLU2", "wall", (128, 128))):
+            source = row(name, kind, shape)
+            source["pixels"][:, :, :3] = (255, 112, 24)
+            np.testing.assert_array_equal(fixture_brightmap(source),
+                                          fixture_brightmap(source, complete_animation=True))
+        self.assertFalse({"LAVA1", "LAVA2"} & FLAT_FIXTURES.keys())
+        self.assertFalse({"FIREWALA", "FIREWALB", "FIREMAG1", "FIREBLU1"} & WALL_FIXTURES.keys())
+
     def test_masks_are_repeatable_and_bounds_are_checked(self):
         source = row()
         source["pixels"][4:42, 4:58, :3] = (24, 196, 32)
