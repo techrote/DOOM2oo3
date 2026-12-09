@@ -87,7 +87,7 @@ def run_case(args, label, changes, observer_mode, pose, work):
         engine_command.extend(["+" + name, *(value if isinstance(value, list) else [value])])
     commands = folder / "stop-before-handler.gdb"
     commands.write_text("set pagination off\nset confirm off\nset print thread-events off\n"
-        "set startup-with-shell off\nset debuginfod enabled off\nset follow-fork-mode parent\n"
+        "set startup-with-shell on\nset debuginfod enabled off\nset follow-fork-mode parent\n"
         f"set exec-wrapper {args.stdbuf} -oL -eL\n"
         "handle SIGPIPE nostop noprint pass\nhandle SIGSEGV stop print nopass\n"
         "handle SIGABRT stop print nopass\nrun\n"
