@@ -1,0 +1,175 @@
+name: Paused Entryway render-work sidecar
+on:
+  push:
+    branches:
+      - specialist/qualification-paused-entryway-run-003
+permissions:
+  contents: write
+  actions: read
+env:
+  SOURCE_SHA: c8da081c6fd121dbf7638d66bb9c460f709c4436
+  RUNTIME_RUN_ID: '48220248803'
+  RUNTIME_ARTIFACT_ID: '16245039873'
+  RUNTIME_ARTIFACT_SERVICE_DIGEST: 'sha256:fd1eec0949538daa5785630170d5fbf5885b5fa3572492a0042d898ed3a97e1f'
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: harness
+      - name: Require the exact completed runtime artifact pin
+        run: |
+          test "$RUNTIME_RUN_ID" != 0
+          test "$RUNTIME_ARTIFACT_ID" != 0
+          test "$RUNTIME_ARTIFACT_SERVICE_DIGEST" != PENDING_PIN_BEFORE_RUN
+          test "$(git -C harness rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          path: source
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ env.RUNTIME_ARTIFACT_ID }}
+          merge-multiple: true
+          run-id: ${{ env.RUNTIME_RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/runtime-artifact
+      - name: Verify the runtime tar and native source receipt
+        run: |
+          (cd build/runtime-artifact && sha256sum --check linux-runtime.tar.sha256)
+          mkdir -p build/runtime
+          tar -xf build/runtime-artifact/linux-runtime.tar -C build/runtime
+          test "$(cat build/runtime/source-sha)" = "$SOURCE_SHA"
+          test "$(git -C source rev-parse HEAD)" = "$SOURCE_SHA"
+          git -C source diff --quiet HEAD
+      - name: Install bounded software-rendering dependencies
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y mesa-vulkan-drivers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy
+      - name: Test the sidecar's clock and submitted-state rejection rules
+        run: |
+          export PYTHONPATH="$PWD/source/tools/doom2_showcase:$PWD/source/tools/ci"
+          python3 -m unittest discover -s harness/tools/ci -p test_paused_entryway_sidecar.py -v
+      - name: Prepare the source-pinned private owner input and materials
+        run: |
+          mkdir -p build/input
+          curl --fail --location --connect-timeout 20 --max-time 90 --retry 2 \
+            -o build/input/doom2.wad \
+            https://raw.githubusercontent.com/techronomicon-labs/Doom2OO3/7c4a717dc9541beb1b72bf3c7c76dfa8165da634/assets/wads/doom2.wad
+          printf '%s\n' '31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab  build/input/doom2.wad' | sha256sum --check
+          timeout --kill-after=5s 300s python3 source/tools/doom2_showcase/build.py \
+            --doom2 build/input/doom2.wad --out build/addons --material-profile renaissance \
+            --relief --sprite-relief --emitters --emissive-surfaces > build/material-generation.log 2>&1
+      - name: Capture paused State probes and reversed-order timing intervals
+        id: native
+        continue-on-error: true
+        run: |
+          shopt -s nullglob
+          icds=(/usr/share/vulkan/icd.d/lvp_icd*.json)
+          test "${#icds[@]}" -eq 1
+          export VK_DRIVER_FILES="${icds[0]}"
+          export LP_NUM_THREADS=2
+          export LD_LIBRARY_PATH="$PWD/build/runtime/lib"
+          export PYTHONPATH="$PWD/source/tools/doom2_showcase:$PWD/source/tools/ci"
+          unset VK_INSTANCE_LAYERS VK_LAYER_PATH
+          xvfb-run -a -s '-screen 0 1024x768x24 -nolisten tcp' \
+            timeout --kill-after=5s 435s python3 harness/tools/ci/capture_paused_entryway_sidecar.py \
+              --engine build/runtime/vkdoom --iwad build/input/doom2.wad --addons build/addons \
+              --out build/evidence-paused --work build/private-paused \
+              --source-tree source --source-sha "$SOURCE_SHA" --harness-sha "$GITHUB_SHA" \
+              > build/paused-driver.log 2>&1
+      - name: Retain source receipts and complete adverse evidence
+        if: always()
+        run: |
+          if test -d build/evidence-paused; then
+            cp build/paused-driver.log build/evidence-paused/driver.log
+            if test -f build/addons/material-build.json; then
+              cp build/addons/material-build.json build/evidence-paused/material-build.json
+            fi
+            python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          value = {
+              "renderer_and_generator_source_sha": os.environ["SOURCE_SHA"],
+              "sidecar_source_sha": os.environ["GITHUB_SHA"],
+              "runtime_run_id": os.environ["RUNTIME_RUN_ID"],
+              "runtime_artifact_id": os.environ["RUNTIME_ARTIFACT_ID"],
+              "artifact_service_digest": os.environ["RUNTIME_ARTIFACT_SERVICE_DIGEST"],
+              "artifact_digest_scope": "Actions-reported outer digest; local runtime tar hash separately verified",
+              "local_tar_receipt": Path("build/runtime-artifact/linux-runtime.tar.sha256").read_text(),
+              "physical_gpu_acceptance": False,
+          }
+          Path("build/evidence-paused/artifact-input.json").write_text(json.dumps(value, indent=2) + "\n")
+          PY
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: paused-entryway-${{ env.SOURCE_SHA }}-${{ github.run_id }}
+          path: |
+            build/evidence-paused/
+            build/material-generation.log
+            build/paused-driver.log
+          retention-days: 90
+          if-no-files-found: warn
+      - name: Publish compact actual evidence without private assets
+        if: always()
+        env:
+          EVIDENCE_BRANCH: evidence/dynamic-lighting-003-paused/${{ env.SOURCE_SHA }}
+        run: |
+          if ! test -f build/evidence-paused/report.json; then exit 0; fi
+          python3 - <<'PY'
+          import hashlib, json, shutil
+          from pathlib import Path
+          root = Path("build/evidence-paused")
+          stage = Path("build/paused-stage")
+          stage.mkdir()
+          keep = ["report.json", "artifact-input.json", "driver.log", "material-build.json"]
+          for folder in sorted(root.iterdir()):
+              if not folder.is_dir() or folder.name.endswith("cache"):
+                  continue
+              for name in ("case.json", "process.json", "invocation.json", "engine.log", "frame.frame-1.png"):
+                  if (folder / name).is_file():
+                      keep.append((folder / name).relative_to(root).as_posix())
+              if folder.name.endswith("-timing") and (folder / "frame.renderer.json").is_file():
+                  keep.append((folder / "frame.renderer.json").relative_to(root).as_posix())
+          hashes = {}
+          for name in keep:
+              source = root / name
+              if not source.is_file():
+                  continue
+              target = stage / name
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(source, target)
+              hashes[name] = hashlib.sha256(target.read_bytes()).hexdigest()
+          (stage / "publication.json").write_text(json.dumps({
+              "files": hashes,
+              "private_game_inputs_or_fixtures_included": False,
+              "full_state_probes_and_both_images": "Retained in the 90-day Actions artifact",
+          }, indent=2) + "\n")
+          PY
+          if git -C harness ls-remote --exit-code --heads origin "$EVIDENCE_BRANCH" > /dev/null; then
+            git -C harness fetch --no-tags --depth=1 origin "$EVIDENCE_BRANCH"
+            git -C harness worktree add --detach ../paused-publish FETCH_HEAD
+          else
+            git -C harness worktree add --detach ../paused-publish "$GITHUB_SHA"
+            git -C paused-publish switch --orphan "$EVIDENCE_BRANCH"
+          fi
+          ATTEMPT="run-$GITHUB_RUN_ID-attempt-$GITHUB_RUN_ATTEMPT"
+          test ! -e "paused-publish/$ATTEMPT"
+          mkdir "paused-publish/$ATTEMPT"
+          cp -a build/paused-stage/. "paused-publish/$ATTEMPT/"
+          printf '# Paused Entryway comparison\n\nRenderer and generator: %s.\nSidecar: %s.\nLatest retained attempt: [%s](%s/report.json).\n\nPaused static software rendering only; physical GPU acceptance remains pending.\n' \
+            "$SOURCE_SHA" "$GITHUB_SHA" "$ATTEMPT" "$ATTEMPT" > paused-publish/README.md
+          git -C paused-publish config user.name 'github-actions[bot]'
+          git -C paused-publish config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C paused-publish add .
+          git -C paused-publish commit -m "Retain paused Entryway evidence for $SOURCE_SHA ($ATTEMPT)"
+          git -C paused-publish push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
+      - name: Require every bounded comparison gate
+        if: always()
+        env:
+          NATIVE: ${{ steps.native.outcome }}
+        run: test "$NATIVE" = success

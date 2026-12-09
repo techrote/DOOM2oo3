@@ -1,0 +1,5 @@
+usage: build.py [-h] --out OUT [--doom2 DOOM2] [--dbp50 DBP50] [--gallery]
+                [--relief] [--sprite-relief] [--emitter-lighting]
+                [--material-profile {original,renaissance}]
+                [--emissive-surfaces]
+build.py: error: unrecognized arguments: --emitters

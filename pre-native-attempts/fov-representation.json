@@ -1,0 +1,44 @@
+{
+  "schema": "doom2oo3-paused-fov-representation/v1",
+  "native_attempt": {
+    "run": 48224250957,
+    "source_sha": "13326932ed9eb0f010c75b11d8691018dfeb1c14",
+    "status": "FAIL",
+    "returncode": 0,
+    "frames": 2,
+    "dropped_records": 0,
+    "level_tic": 18,
+    "raw_fov": [
+      90,
+      89.99999999999999
+    ],
+    "other_camera_pose_resolution_mode_cadence_fields_identical": true,
+    "artifact_id": 16246552441,
+    "artifact_sha256": "1c555bc4057ee81b677ac4085b32e2f68c5c9f021dfdee7e57cc7b44a41440b9",
+    "artifact_hash_verified": true
+  },
+  "production_source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+  "file": "src/rendering/hwrenderer/hw_entrypoint.cpp",
+  "blob": "386d90070bde6156f67b581cce111c10629b9208",
+  "evidence": [
+    {
+      "line": 184,
+      "text": "sector_t* RenderViewpoint(FRenderViewpoint& mainvp, AActor* camera, IntRect* bounds, float fov, float ratio, float fovratio, bool mainview, bool toscreen, int side)"
+    },
+    {
+      "line": 288,
+      "text": "\t\tdi->VPUniforms.mProjectionMatrix = eye.GetProjection(fov, ratio, fovratio * inv_iso_dist, iso_ortho);"
+    },
+    {
+      "line": 289,
+      "text": "\t\tdi->ProjectionMatrix2 = eye.GetProjection(fov, ratio, fovratio, false); // Regular ol' perspective projection matrix"
+    },
+    {
+      "line": 602,
+      "text": "\t\tretsec = RenderViewpoint(r_viewpoint, player->camera, NULL, r_viewpoint.FieldOfView.Degrees(), ratio, fovratio, true, true);"
+    }
+  ],
+  "interpretation": "Main view narrows FieldOfView.Degrees() into RenderViewpoint float fov before both projection calls. The two retained raw doubles submit exactly the same binary32 value90.0. Correction compares only FOV at that boundary; raw XYZ/angles/poses/clock/light state remain exact. This is not a claim that every internal double or GPU matrix was observed.",
+  "correction_source_sha": "a1df535d7a20ddfb94552727e69af7b155b51d85",
+  "adverse_control": "90+2^-17 (one binary32 ULP at90) must be rejected; native original failed report remains unchanged."
+}

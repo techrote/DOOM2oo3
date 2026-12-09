@@ -1,0 +1,40 @@
+{
+  "schema": "doom2oo3-paused-sidecar-prenative-failures/v1",
+  "renderer_source_sha": "c8da081c6fd121dbf7638d66bb9c460f709c4436",
+  "production_modified": false,
+  "physical_gpu_acceptance": false,
+  "attempts": [
+    {
+      "run": 48221413334,
+      "job": 148022271967,
+      "source_sha": "8b6153bd76f6804f5834d84cfef0c565556b0dfa",
+      "workflow_blob": "88e565141d8bf46bb9a2d9a1c9ec23b8b406edaa",
+      "status": "FAIL_PRE_NATIVE_ARTIFACT_LAYOUT",
+      "native_executed": false,
+      "tests_executed": false,
+      "reason": "artifact-ids extraction created linux-runtime-1 subdirectory; root tar checksum path missing",
+      "logs": "48221413334/failure-excerpt.log",
+      "source": "48221413334/workflow.yml",
+      "correction": "5d9cca35406c6258ef8bb8981c209d521063cbf4"
+    },
+    {
+      "run": 48224030744,
+      "job": 148031126085,
+      "source_sha": "5d9cca35406c6258ef8bb8981c209d521063cbf4",
+      "workflow_blob": "729098f99e65e41868214070ce0a33a96d55c7b6",
+      "status": "FAIL_PRE_NATIVE_UNSUPPORTED_GENERATOR_FLAG",
+      "native_executed": false,
+      "tests_passed": 9,
+      "reason": "--emitters was unsupported; pinned generator accepts --emitter-lighting",
+      "artifact_id": 16246469421,
+      "artifact_bytes": 341,
+      "artifact_sha256": "7959f7f0bf923a1d41aba0d4c89b680218eebc4d222f767d0b10653e3cdc7ba4",
+      "artifact_hash_verified": true,
+      "log_bytes": 291,
+      "log_sha256": "e9ffbe6a633b9bfb31652b87a2e06394bca03c98de10ca3555a874315d9636eb",
+      "logs": "48224030744/material-generation.log",
+      "source": "48224030744/workflow.yml",
+      "correction": "13326932ed9eb0f010c75b11d8691018dfeb1c14"
+    }
+  ]
+}
