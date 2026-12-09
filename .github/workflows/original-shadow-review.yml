@@ -1,0 +1,159 @@
+name: Original-map flashlight review (exact 9b runtime)
+on:
+  push:
+    branches: [specialist/original-shadow-review-003]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  RENDERER_SHA: 9b6d2b3fad3af63a522fbefee589c1ef1942d6ab
+  HARNESS_SHA: ${{ github.sha }}
+
+jobs:
+  original-shadow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HARNESS_SHA }}
+      - name: Check the standalone driver syntax
+        run: /usr/bin/python3 -m py_compile tools/doom2_showcase/capture_original_actor_shadow.py
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: 16242985225
+          run-id: 48213681700
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/runtime-artifacts
+          merge-multiple: true
+      - name: Verify exact existing renderer and helper source
+        id: runtime
+        run: |
+          (cd build/runtime-artifacts && sha256sum --check linux-runtime.tar.sha256)
+          mkdir -p build/runtime build/evidence-original-shadow
+          tar -xf build/runtime-artifacts/linux-runtime.tar -C build/runtime
+          test "$(cat build/runtime/source-sha)" = "$RENDERER_SHA"
+          printf '%s\n' '19c275c99cb4766fc369de7ff628f79bf05e00fe8112a434153ed5b739164579  build/runtime/vkdoom' | sha256sum --check
+          git fetch --no-tags --depth=1 origin "$RENDERER_SHA"
+          git worktree add --detach build/generator "$RENDERER_SHA"
+          test "$(git -C build/generator rev-parse HEAD)" = "$RENDERER_SHA"
+          printf 'Renderer and generator: %s\nSupplemental harness: %s\nUnchanged native renderer; original maps; CPU Vulkan only; physical acceptance false.\n' "$RENDERER_SHA" "$HARNESS_SHA" > build/evidence-original-shadow/SOURCE.txt
+      - name: Install bounded software rendering tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y mesa-vulkan-drivers libsdl2-2.0-0 libvpx9 libgtk-3-0t64 libwebp7 xvfb xauth python3-pil python3-numpy ffmpeg
+      - name: Prepare exact original input and unchanged generator packages
+        id: inputs
+        run: |
+          mkdir -p build/input
+          curl --fail --location --connect-timeout 20 --max-time 90 --retry 2 -o build/input/doom2.wad https://raw.githubusercontent.com/techronomicon-labs/Doom2OO3/7c4a717dc9541beb1b72bf3c7c76dfa8165da634/assets/wads/doom2.wad
+          printf '%s\n' '31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab  build/input/doom2.wad' | sha256sum --check
+          timeout --kill-after=10s 300s /usr/bin/python3 build/generator/tools/doom2_showcase/build.py --doom2 build/input/doom2.wad --out build/addons --material-profile renaissance --relief --sprite-relief --emitter-lighting --emissive-surfaces > build/evidence-original-shadow/material-generation.log 2>&1
+      - name: Capture original actor views, then qualified same-input motion
+        id: capture
+        continue-on-error: true
+        run: |
+          icds=(/usr/share/vulkan/icd.d/lvp_icd*.json)
+          test "${#icds[@]}" -eq 1
+          export VK_DRIVER_FILES="${icds[0]}"
+          export LIBGL_ALWAYS_SOFTWARE=1
+          export LP_NUM_THREADS=2
+          export LD_LIBRARY_PATH="$PWD/build/runtime/lib"
+          xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' timeout --kill-after=10s 900s \
+            /usr/bin/python3 tools/doom2_showcase/capture_original_actor_shadow.py \
+            --engine build/runtime/vkdoom --iwad build/input/doom2.wad --addons build/addons \
+            --out build/evidence-original-shadow/cases --source-root build/generator \
+            --source-sha "$RENDERER_SHA" --harness-sha "$HARNESS_SHA" --require-software \
+            > build/evidence-original-shadow/driver.log 2>&1
+      - name: Expose all actual case outcomes
+        if: always()
+        run: |
+          if test -f build/evidence-original-shadow/driver.log; then
+            tail -n 100 build/evidence-original-shadow/driver.log
+          fi
+      - name: Retain complete successful and adverse captures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-actor-shadow-9b6-${{ github.run_attempt }}
+          path: |
+            build/evidence-original-shadow/SOURCE.txt
+            build/evidence-original-shadow/*.log
+            build/evidence-original-shadow/cases/report.json
+            build/evidence-original-shadow/cases/logs/
+            build/evidence-original-shadow/cases/stills/
+            build/evidence-original-shadow/cases/motion/
+            build/evidence-original-shadow/cases/work/**/*.renderer.json
+            build/evidence-original-shadow/cases/work/**/*.png
+            build/evidence-original-shadow/cases/work/**/clean.ini
+            build/evidence-original-shadow/cases/work/**/*.lmp
+          if-no-files-found: warn
+          compression-level: 0
+          retention-days: 21
+      - name: Publish sparse review and actual frame snapshots
+        if: always() && steps.runtime.outcome == 'success' && steps.inputs.outcome == 'success'
+        env:
+          EVIDENCE_BRANCH: evidence/dynamic-lighting-003-original-shadows/${{ env.RENDERER_SHA }}
+          ATTEMPT: run-${{ github.run_id }}-attempt-${{ github.run_attempt }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import hashlib, json, shutil
+          from pathlib import Path
+          source = Path("build/evidence-original-shadow")
+          stage = Path("build/shadow-review-stage")
+          stage.mkdir(parents=True)
+          for path in source.rglob("*"):
+              if not path.is_file():
+                  continue
+              rel = path.relative_to(source)
+              selected = rel.as_posix() in ("SOURCE.txt", "driver.log", "material-generation.log", "cases/report.json")
+              selected |= "stills" in rel.parts and path.suffix == ".png"
+              selected |= "logs" in rel.parts and path.suffix in (".log", ".json") and not path.name.endswith(".renderer.json")
+              if "motion" in rel.parts and path.suffix == ".png":
+                  selected |= path.name in ("000.png", "016.png", "031.png")
+              if "work" in rel.parts and path.name.endswith(".renderer.json"):
+                  raw = json.loads(path.read_text())
+                  subset = {key: raw[key] for key in ("build", "status", "mode", "observed_frames", "dropped_records", "error") if key in raw}
+                  subset["records"] = [r for r in raw.get("records", []) if r["kind"] in ("frame", "flashlight-pose", "flashlight-shadow")]
+                  subset["subset_of"] = rel.as_posix()
+                  subset["full_raw_sha256"] = hashlib.sha256(path.read_bytes()).hexdigest()
+                  subset["scope"] = "Actual native frame/light/caster subset; complete per-draw raw is in the Actions artifact"
+                  destination = stage / "snapshots" / (path.parent.name + ".json")
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  destination.write_text(json.dumps(subset, indent=2) + "\n")
+                  for image in (path.parent / "view.png", path.parent / "view.frame-1.png"):
+                      if image.is_file():
+                          destination = stage / "adverse-or-complete" / path.parent.name / image.name
+                          destination.parent.mkdir(parents=True, exist_ok=True)
+                          shutil.copyfile(image, destination)
+              if selected:
+                  destination = stage / rel
+                  destination.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copyfile(path, destination)
+          (stage / "README.md").write_text("# Original-map flashlight actor views\n\nExact renderer/generator: 9b6d2b3fad3af63a522fbefee589c1ef1942d6ab. Supplemental harness identity is in SOURCE.txt. Enhanced shadows Off and Enhanced Depth use the same original map, original actors and generated materials. Static pairs gate short live yaw-input sequences. Failed poses remain failed; inspect cases/report.json and driver.log.\n\nSelected native images and actual frame/light/caster snapshots are retained here. Full raw observations and every native motion frame are in the corresponding Actions artifact. Difference images are labelled diagnostic, and 20-fps MP4 previews are not real-time performance evidence. No new native engine build, new map, replacement actor or physical-GPU acceptance is claimed.\n")
+          PY
+          if git ls-remote --exit-code --heads origin "$EVIDENCE_BRANCH" >/dev/null; then
+            git fetch --depth=1 origin "$EVIDENCE_BRANCH"
+            git worktree add --detach build/shadow-review-publish FETCH_HEAD
+          else
+            git worktree add --detach build/shadow-review-publish HEAD
+            git -C build/shadow-review-publish checkout --orphan "$EVIDENCE_BRANCH"
+            git -C build/shadow-review-publish rm -rf --quiet .
+          fi
+          test ! -e "build/shadow-review-publish/$ATTEMPT"
+          cp -r build/shadow-review-stage "build/shadow-review-publish/$ATTEMPT"
+          printf '# Original-map flashlight review attempts\n\nLatest retained attempt: [%s](%s/README.md).\n\nRenderer and generator remain %s. Physical acceptance remains false.\n' "$ATTEMPT" "$ATTEMPT" "$RENDERER_SHA" > build/shadow-review-publish/README.md
+          git -C build/shadow-review-publish config user.name 'Doom2OO3 capture workflow'
+          git -C build/shadow-review-publish config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git -C build/shadow-review-publish add .
+          git -C build/shadow-review-publish commit -m "Retain original actor shadow review ($ATTEMPT)"
+          git -C build/shadow-review-publish push origin "HEAD:refs/heads/$EVIDENCE_BRANCH"
+          printf 'Review: https://github.com/%s/tree/%s/%s\n' "$GITHUB_REPOSITORY" "$EVIDENCE_BRANCH" "$ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Require complete supplemental coverage
+        if: always()
+        env:
+          CAPTURE: ${{ steps.capture.outcome }}
+        run: test "$CAPTURE" = success
