@@ -333,6 +333,31 @@ jobs:
             --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
             --addons build/capture-addons --out build/evidence-focused/validation \
             --source-sha "$SOURCE_SHA" > build/evidence-focused/validation-driver.log 2>&1
+      - name: Inspect the actual bundled shadow compiler output
+        id: shader_audit
+        if: always() && steps.validation.outcome == 'success'
+        continue-on-error: true
+        run: |
+          timeout --kill-after=5s 30s /usr/bin/python3 tools/doom2_showcase/inspect_shadow_aperture_spirv.py \
+            --cache build/evidence-focused/validation/application-cache/shadercache.zdsc \
+            --observation build/evidence-focused/validation/depth/frame.renderer.json \
+            --shader wadsrc/static/shaders/scene/shadowpuppet_depth.glsl \
+            --source-sha "$SOURCE_SHA" --out build/evidence-focused/validation/shadow-aperture-spirv.json \
+            > build/evidence-focused/shader-audit.log 2>&1
+      - name: Qualify ordinary enhanced save load and map transitions
+        id: lifecycle
+        continue-on-error: true
+        run: |
+          doom_lvp_icd="$(compgen -G '/usr/share/vulkan/icd.d/lvp_icd*.json')"
+          test -n "$doom_lvp_icd"
+          test "$(printf '%s\n' "$doom_lvp_icd" | wc -l)" -eq 1
+          export VK_DRIVER_FILES="$doom_lvp_icd"
+          export LD_LIBRARY_PATH="$PWD/build/runtime/lib"
+          xvfb-run -a -s '-screen 0 640x480x24 -nolisten tcp' timeout --kill-after=10s 150s \
+            /usr/bin/python3 tools/doom2_showcase/capture_save_load_lifecycle.py \
+            --engine build/runtime/vkdoom --iwad build/input/doom2.wad \
+            --addons build/capture-addons --out build/evidence-focused/lifecycle \
+            --source-sha "$SOURCE_SHA" > build/evidence-focused/lifecycle-driver.log 2>&1
       - name: Retain actual generated material coverage
         if: always()
         run: |
@@ -383,10 +408,14 @@ jobs:
           FLASHLIGHT: ${{ steps.flashlight.outcome }}
           MATERIALS: ${{ steps.materials.outcome }}
           VALIDATION: ${{ steps.validation.outcome }}
+          SHADER_AUDIT: ${{ steps.shader_audit.outcome }}
+          LIFECYCLE: ${{ steps.lifecycle.outcome }}
         run: |
           test "$FLASHLIGHT" = success
           test "$MATERIALS" = success
           test "$VALIDATION" = success
+          test "$SHADER_AUDIT" = success
+          test "$LIFECYCLE" = success
 
   result:
     name: Linux Vulkan result
