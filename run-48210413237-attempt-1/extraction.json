@@ -1,0 +1,39 @@
+{
+  "schema": "doom2oo3/retained-diagnostic-extraction/v1",
+  "source_sha": "1dd5a78ac36a80b8203076237834939786061c96",
+  "renderer_executions": 0,
+  "physical_gpu_acceptance": false,
+  "focused_artifact": {
+    "run": 48207540802,
+    "id": 16238154202,
+    "bytes": 117979273,
+    "sha256": "2606bd63a188a4596692dcd8fd5dc130ec8305010ecd1d10d076009aa9b1dcc0"
+  },
+  "windows_artifact": {
+    "run": 48207540785,
+    "id": 16238853608,
+    "bytes": 58372238,
+    "sha256": "1149e816975b643d8890ec31eacf13fcbc01db0cf7608258979bf0265a7686aa"
+  },
+  "package": {
+    "name": "Doom2OO3-Windows-1dd5a78ac36a.zip",
+    "bytes": 58348833,
+    "sha256": "ae7b7f11b9842a3adc900832635feb3d8591b29bd774f26dba78c3933e33dd46"
+  },
+  "files": {
+    "focused/ambient/work/entryway-ambient-035/view.renderer.json": "4f47916469eaa4713bbd8ac2e01c90ea91da3c6dc7f0c68c24508b0d0dcb7d45",
+    "focused/ambient/work/entryway-ambient-050/view.renderer.json": "b2401502e27fdf02eeb2d73f41b2353ea279973ee66df301208f3ffc7f278346",
+    "focused/ambient/work/entryway-ambient-065/view.renderer.json": "2cca2a7d6ea0f4575da40b8783bf4b8fddfa73d41a4f8a839d20163f79d83144",
+    "focused/aperture/timing-0-original/engine.log": "1f347d96db54af8ec3d60b796c36244a98f54b721673e3cc8c705495a6674829",
+    "focused/aperture/timing-0-original/frame.renderer.json": "3b23e3224e2b3b03f3c8b2cc529885e79965235ce7fe249f97eeefdf69b50fce",
+    "focused/aperture/timing-0-original/invocation.json": "0f31cd3a33433a02ece18aedc17c8365c10bc2097a90ddf26064a7b1d54fc5bb",
+    "focused/aperture/timing-1-table/engine.log": "8a3de9352071b8f06d90b7fc90c7a56d3dc50c5ee8f7f7c5e2aae3f270e58d12",
+    "focused/aperture/timing-1-table/frame.renderer.json": "a1ad0fb2c315ac38526e378d75a5c197ca57b58509af0dc78bbd707d03ff545e",
+    "focused/aperture/timing-1-table/invocation.json": "6e3906fcca9158567fe5795d0c4faba54e60735c0fc7072b2dd65b92690571bb",
+    "raw-frame-summary.json": "de6f17ce9d0e79e7db3e6eecb58a997cdeaadc4f4577bcd55a5852b6db09ca60",
+    "windows/PACKAGE-SHA256.json": "b777e929709cdb3e8bd921ec417ea885f8b8d767790892d6e5e18f6eaa1e1699",
+    "windows/WINDOWS-MATERIAL-QUALIFICATION.json": "a3c3ab25c14186041608d68a57760a78e757bd45e4fa513f1b637dfe8ef9dd9e",
+    "windows/windows-launcher.json": "a2aed7a20de58de63d9f37fd1cca5c822e6303759ff5e2698fa480c35b9689c3",
+    "windows/windows-launcher.png": "b9df058ba25750ac5e929ab321b01fe6456408da8ee5bf761f6570043d8e3d59"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "image": {
+    "scope": "Actual extracted WinForms controls rendered by Windows; no game or physical GPU capture.",
+    "width": 636,
+    "sha256": "b9df058ba25750ac5e929ab321b01fe6456408da8ee5bf761f6570043d8e3d59",
+    "source_commit": "1dd5a78ac36a80b8203076237834939786061c96",
+    "height": 465,
+    "presentation": "Enhanced",
+    "file": "windows-launcher.png"
+  },
+  "shadows": "Off",
+  "controls": 17,
+  "modes": {
+    "Original": {
+      "effects_enabled": false,
+      "shadows_enabled": false
+    },
+    "Enhanced": {
+      "effects_enabled": true,
+      "shadows_enabled": true
+    },
+    "Flashlight": {
+      "effects_enabled": false,
+      "shadows_enabled": true
+    },
+    "ClassicPBR": {
+      "effects_enabled": false,
+      "shadows_enabled": true
+    }
+  }
+}
