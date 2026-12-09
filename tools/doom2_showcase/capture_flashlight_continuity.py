@@ -643,6 +643,7 @@ def main():
         report["files"] = {path.relative_to(args.out).as_posix(): sha256(path)
                            for path in sorted(args.out.rglob("*")) if path.is_file()}
         (args.out / "manifest.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    require(report["status"] == "PASS", f"Flashlight coverage was not complete: {report['status']}")
 
 
 if __name__ == "__main__":
