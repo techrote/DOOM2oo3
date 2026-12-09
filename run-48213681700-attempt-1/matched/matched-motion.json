@@ -1,0 +1,1315 @@
+{
+  "schema": "doom2oo3/matched-native-motion/v1",
+  "status": "COMPLETE_MATCHED_NATIVE_PREVIEW",
+  "renderer_source_sha": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "parent_capture_status": "PASS",
+  "parent_report_sha256": "5e39e3487f09b72b241c6e7e968092259b50826019abd2e5c0e0d8c4371192db",
+  "physical_gpu_acceptance": false,
+  "preview_frames_per_second": 10,
+  "native_pose_scope": "Both native cases use cl_capfps=true, which fixes the renderer presentation fraction at 1.0; images are paired only at shared recorded game tics.",
+  "scope": "Unchanged native image panes paired at equal game tics; added labels only. Fixed-rate preview, not real-time playback, renderer frame time or hardware acceptance.",
+  "scenarios": {
+    "entryway-roam": {
+      "map": "MAP01",
+      "frames": [
+        {
+          "level_tic": 42,
+          "original_index": 3,
+          "enhanced_index": 0,
+          "original": "motion/entryway-roam-original/003.png",
+          "enhanced": "motion/entryway-roam-depth/000.png",
+          "original_sha256": "f54d949747380a2c17fbf01f792887e6f8d0772acc1f814abd45c972bf6b32d1",
+          "enhanced_sha256": "4aa4db94117965684f89357b6e81b9b6480d7d12dd50a2087df0ac5db84e167f"
+        },
+        {
+          "level_tic": 59,
+          "original_index": 17,
+          "enhanced_index": 1,
+          "original": "motion/entryway-roam-original/017.png",
+          "enhanced": "motion/entryway-roam-depth/001.png",
+          "original_sha256": "91992e0990e601db21f1dc352834d9e9f9ffa98c75d3d807fba55e3ae34b56d3",
+          "enhanced_sha256": "209763258c8f29f47802240262ac42fb0db1f12dd6162341fdef13083de0f1a1"
+        },
+        {
+          "level_tic": 98,
+          "original_index": 34,
+          "enhanced_index": 6,
+          "original": "motion/entryway-roam-original/034.png",
+          "enhanced": "motion/entryway-roam-depth/006.png",
+          "original_sha256": "422e3f3b12c8656816a247ceb10f9ee872387029e93d2e578c38e78e97757c01",
+          "enhanced_sha256": "c55046e08b91a407d4d5cbe56dbf70b038b67549a65a7cf2eda36c4f657b4953"
+        },
+        {
+          "level_tic": 100,
+          "original_index": 36,
+          "enhanced_index": 7,
+          "original": "motion/entryway-roam-original/036.png",
+          "enhanced": "motion/entryway-roam-depth/007.png",
+          "original_sha256": "2ec8df6188eebe09f630896cbb8d928ba7a37c5dd136b15e23c4153d0c3be53c",
+          "enhanced_sha256": "7a462a1f6a1c120fd15f0514d65beb2dd05b716f917dca3168ebbaa06109cc7c"
+        },
+        {
+          "level_tic": 102,
+          "original_index": 38,
+          "enhanced_index": 8,
+          "original": "motion/entryway-roam-original/038.png",
+          "enhanced": "motion/entryway-roam-depth/008.png",
+          "original_sha256": "de32ccaaf9393fdfb5d5a1c9333f1600c04b4ec70d5552ebed7cf1b2fc773896",
+          "enhanced_sha256": "53bea1f9fa9d427ece124c94074cb972d54f0fe10ca865c9d9bd06701f58bd59"
+        },
+        {
+          "level_tic": 103,
+          "original_index": 39,
+          "enhanced_index": 9,
+          "original": "motion/entryway-roam-original/039.png",
+          "enhanced": "motion/entryway-roam-depth/009.png",
+          "original_sha256": "640eca5210370c4670bf0848ac4cfa3622c81906d2f950e90aa9b2e05873b44b",
+          "enhanced_sha256": "4856980f59b785f73f6b8c71d0c373e6254f5dc537dadc6e6aff64c435fd62b7"
+        },
+        {
+          "level_tic": 105,
+          "original_index": 41,
+          "enhanced_index": 10,
+          "original": "motion/entryway-roam-original/041.png",
+          "enhanced": "motion/entryway-roam-depth/010.png",
+          "original_sha256": "764d73478eaaa95bf81ce4ef26b509e825f4c186e564b02e69c22f3133c4b3b2",
+          "enhanced_sha256": "9bad44150e029159eec69349161fbd345fca8378cb0494e3108e8342db953a65"
+        },
+        {
+          "level_tic": 106,
+          "original_index": 42,
+          "enhanced_index": 11,
+          "original": "motion/entryway-roam-original/042.png",
+          "enhanced": "motion/entryway-roam-depth/011.png",
+          "original_sha256": "e0ff6c64e1655278fa599acd057a8d0c9af1383619b33d329b8aa1934d7f3f8a",
+          "enhanced_sha256": "9416e644554134fc8893e1c5fb7973be0cd39cabe5dbf797d483e9e8c062751b"
+        },
+        {
+          "level_tic": 108,
+          "original_index": 44,
+          "enhanced_index": 12,
+          "original": "motion/entryway-roam-original/044.png",
+          "enhanced": "motion/entryway-roam-depth/012.png",
+          "original_sha256": "25506a07a946f2484f56ea0b84b2ccc6212edc48a926a6756b1dccaac581a243",
+          "enhanced_sha256": "9b09ea8b96faf1e800d37be20ada8d4cc9b8ebfbfa64891c93b243a2ec07e244"
+        },
+        {
+          "level_tic": 110,
+          "original_index": 46,
+          "enhanced_index": 13,
+          "original": "motion/entryway-roam-original/046.png",
+          "enhanced": "motion/entryway-roam-depth/013.png",
+          "original_sha256": "e63ae080a3fb77e3e7f406d1d162f6377cb23816e75fb0ebf0e8367477457b0b",
+          "enhanced_sha256": "8376fa7144408993d40f249160e73169c01294aab872863966918b0a679a15d8"
+        },
+        {
+          "level_tic": 127,
+          "original_index": 63,
+          "enhanced_index": 14,
+          "original": "motion/entryway-roam-original/063.png",
+          "enhanced": "motion/entryway-roam-depth/014.png",
+          "original_sha256": "2af5d160cef1123ff92c203d24849db28c1a91bc200439c05ef96e2190e0a167",
+          "enhanced_sha256": "a1ab8095f0623f5e9dd166505983b7bf25dbf30bbd6a7cf76695759f5a5250e8"
+        },
+        {
+          "level_tic": 130,
+          "original_index": 66,
+          "enhanced_index": 15,
+          "original": "motion/entryway-roam-original/066.png",
+          "enhanced": "motion/entryway-roam-depth/015.png",
+          "original_sha256": "07ca3d84c13e42b13eb0da904eacd6890812825000a7936185ade4030227f862",
+          "enhanced_sha256": "bc4d743cad8194ab05421ba7cbea81d3d0da37e8730abfea14eacc3fa553ada3"
+        },
+        {
+          "level_tic": 132,
+          "original_index": 68,
+          "enhanced_index": 16,
+          "original": "motion/entryway-roam-original/068.png",
+          "enhanced": "motion/entryway-roam-depth/016.png",
+          "original_sha256": "96a99a8515ae2b960396c7a5f23030bc7684adc6e2455f33ed36259e1bad61e9",
+          "enhanced_sha256": "911fcc1f0c1645119d62efcf2bc4240356c48fc3fd0a91058c45c0c70aaddf49"
+        },
+        {
+          "level_tic": 134,
+          "original_index": 70,
+          "enhanced_index": 17,
+          "original": "motion/entryway-roam-original/070.png",
+          "enhanced": "motion/entryway-roam-depth/017.png",
+          "original_sha256": "294613f13857d8d619c7fbe273d52efc5299cd5e67ec37f6111ece3199593def",
+          "enhanced_sha256": "09a4f72e829c5de136a49f4c16d26d6198f6efb53804e674beee1103bd093fd2"
+        },
+        {
+          "level_tic": 138,
+          "original_index": 74,
+          "enhanced_index": 18,
+          "original": "motion/entryway-roam-original/074.png",
+          "enhanced": "motion/entryway-roam-depth/018.png",
+          "original_sha256": "fb6d4688b1dc34bb87d0af38edf4bd0dc069b6ce9070ee280df882502e36c94d",
+          "enhanced_sha256": "b19377eb7a8a0e3001e49fdf1eab0dd0fd87e7e96478438f23bda7987d27058b"
+        },
+        {
+          "level_tic": 141,
+          "original_index": 77,
+          "enhanced_index": 19,
+          "original": "motion/entryway-roam-original/077.png",
+          "enhanced": "motion/entryway-roam-depth/019.png",
+          "original_sha256": "ec0489891c9f2ec152e990af90e61492d3b64fe9aafea3ed01df263fd0f39099",
+          "enhanced_sha256": "27a592e457d2daba781a34355778ecd86d9c4bfd9a14d31b1216453e9655e89f"
+        },
+        {
+          "level_tic": 143,
+          "original_index": 79,
+          "enhanced_index": 20,
+          "original": "motion/entryway-roam-original/079.png",
+          "enhanced": "motion/entryway-roam-depth/020.png",
+          "original_sha256": "bc6aadd132521cfe8f0cd19d03110d95a72e55d420cb452574aa46462be0477c",
+          "enhanced_sha256": "f32af56b5c4dcfae448a72d71f1dfc627fdfa7ed45f178b363603c6895f2fb3c"
+        },
+        {
+          "level_tic": 146,
+          "original_index": 82,
+          "enhanced_index": 21,
+          "original": "motion/entryway-roam-original/082.png",
+          "enhanced": "motion/entryway-roam-depth/021.png",
+          "original_sha256": "1a92c6cc4680e012724c831436498c14e335fa3187ca9e9044e8d692cb07d301",
+          "enhanced_sha256": "f740cfb976084ea4bb5539ccd63d202ac2458a9b35013cf2bc7b1c3fae442583"
+        },
+        {
+          "level_tic": 149,
+          "original_index": 85,
+          "enhanced_index": 22,
+          "original": "motion/entryway-roam-original/085.png",
+          "enhanced": "motion/entryway-roam-depth/022.png",
+          "original_sha256": "1a92c6cc4680e012724c831436498c14e335fa3187ca9e9044e8d692cb07d301",
+          "enhanced_sha256": "f740cfb976084ea4bb5539ccd63d202ac2458a9b35013cf2bc7b1c3fae442583"
+        },
+        {
+          "level_tic": 152,
+          "original_index": 88,
+          "enhanced_index": 23,
+          "original": "motion/entryway-roam-original/088.png",
+          "enhanced": "motion/entryway-roam-depth/023.png",
+          "original_sha256": "1a92c6cc4680e012724c831436498c14e335fa3187ca9e9044e8d692cb07d301",
+          "enhanced_sha256": "f740cfb976084ea4bb5539ccd63d202ac2458a9b35013cf2bc7b1c3fae442583"
+        },
+        {
+          "level_tic": 154,
+          "original_index": 90,
+          "enhanced_index": 24,
+          "original": "motion/entryway-roam-original/090.png",
+          "enhanced": "motion/entryway-roam-depth/024.png",
+          "original_sha256": "1a92c6cc4680e012724c831436498c14e335fa3187ca9e9044e8d692cb07d301",
+          "enhanced_sha256": "f740cfb976084ea4bb5539ccd63d202ac2458a9b35013cf2bc7b1c3fae442583"
+        },
+        {
+          "level_tic": 156,
+          "original_index": 92,
+          "enhanced_index": 25,
+          "original": "motion/entryway-roam-original/092.png",
+          "enhanced": "motion/entryway-roam-depth/025.png",
+          "original_sha256": "1a92c6cc4680e012724c831436498c14e335fa3187ca9e9044e8d692cb07d301",
+          "enhanced_sha256": "f740cfb976084ea4bb5539ccd63d202ac2458a9b35013cf2bc7b1c3fae442583"
+        },
+        {
+          "level_tic": 159,
+          "original_index": 95,
+          "enhanced_index": 26,
+          "original": "motion/entryway-roam-original/095.png",
+          "enhanced": "motion/entryway-roam-depth/026.png",
+          "original_sha256": "1a92c6cc4680e012724c831436498c14e335fa3187ca9e9044e8d692cb07d301",
+          "enhanced_sha256": "f740cfb976084ea4bb5539ccd63d202ac2458a9b35013cf2bc7b1c3fae442583"
+        }
+      ],
+      "native_shadow_active_modes": [
+        0,
+        2
+      ],
+      "matched_game_tics": 23,
+      "video": "entryway-roam-matched.mp4",
+      "video_sha256": "5ffad0f661a374b0f5dec6352394110dd03c964f3060e879726c1c4ea3a402c6",
+      "encoded_stream": {
+        "width": 1280,
+        "height": 512,
+        "r_frame_rate": "10/1",
+        "nb_read_frames": "23"
+      },
+      "poster": "entryway-roam-matched.png",
+      "poster_sha256": "7d236fe5a6288ead5d710d298018708093b909d8e1f2ce1dc7f4600dc8a278e9"
+    },
+    "entryway-door": {
+      "map": "MAP01",
+      "frames": [
+        {
+          "level_tic": 39,
+          "original_index": 2,
+          "enhanced_index": 0,
+          "original": "motion/entryway-door-original/002.png",
+          "enhanced": "motion/entryway-door-depth/000.png",
+          "original_sha256": "ff93a5569127bee168cebafb299687cd6eff90e3d8097bdd8a0ad2123485bb01",
+          "enhanced_sha256": "4f6f317be2f60a9a72ca432c029744af58e8aedd0bd0ddc6336ffbfbbbfd287c"
+        },
+        {
+          "level_tic": 44,
+          "original_index": 7,
+          "enhanced_index": 1,
+          "original": "motion/entryway-door-original/007.png",
+          "enhanced": "motion/entryway-door-depth/001.png",
+          "original_sha256": "ec2c0b43b80cdc0597c4acbd8604ca4cce8e63d822947bd2154c0071b72a0739",
+          "enhanced_sha256": "83665d91c476835e0b6b56a28168ca5ea7d35515f74e03c6ffe8f04921997653"
+        },
+        {
+          "level_tic": 46,
+          "original_index": 9,
+          "enhanced_index": 2,
+          "original": "motion/entryway-door-original/009.png",
+          "enhanced": "motion/entryway-door-depth/002.png",
+          "original_sha256": "da1ca67b5aedc0e1712c6da517d9daa428de3ef90ceaf1e8331e44697bac2056",
+          "enhanced_sha256": "3f425547e84e94341a8f6ff51360aaa5ba57107b2d16c3ee93729e8bdac5c501"
+        },
+        {
+          "level_tic": 49,
+          "original_index": 12,
+          "enhanced_index": 3,
+          "original": "motion/entryway-door-original/012.png",
+          "enhanced": "motion/entryway-door-depth/003.png",
+          "original_sha256": "a161122f07996abc48923ab972e9ce55da3e36f073a4f9bae24263b9316b4c86",
+          "enhanced_sha256": "a7f5a202fab2fb1962b827005825e2f7ccc7f04b9b8d41fab9b0d7aee4a5e763"
+        },
+        {
+          "level_tic": 52,
+          "original_index": 15,
+          "enhanced_index": 4,
+          "original": "motion/entryway-door-original/015.png",
+          "enhanced": "motion/entryway-door-depth/004.png",
+          "original_sha256": "efb7756cf22fc0d51f99dcf1b73c8303f1ccb8affa2af8b5c82b64288b01cd66",
+          "enhanced_sha256": "83052be75c3b539dbbdf5163674bbb2f0ba335ccce1c9584b74e0cf64dac0071"
+        },
+        {
+          "level_tic": 54,
+          "original_index": 17,
+          "enhanced_index": 5,
+          "original": "motion/entryway-door-original/017.png",
+          "enhanced": "motion/entryway-door-depth/005.png",
+          "original_sha256": "9b83e5c558b7eed39b46d0a14999b12c8a0ebdc19ab90b6c003f739a5dab5d6d",
+          "enhanced_sha256": "54f872eb1ee9a392bf94aefeaa8b69455591ec0b795411de6a57e249ba313315"
+        },
+        {
+          "level_tic": 57,
+          "original_index": 20,
+          "enhanced_index": 6,
+          "original": "motion/entryway-door-original/020.png",
+          "enhanced": "motion/entryway-door-depth/006.png",
+          "original_sha256": "46b6c38cfe2ab830d80ab82cec9ba1c49565cbbb20061bac880a62968c6b6a00",
+          "enhanced_sha256": "805111b90eca71dd59b8bd0301ddddd23d8f5b080db69ab6bcfe964e4c49006a"
+        },
+        {
+          "level_tic": 60,
+          "original_index": 23,
+          "enhanced_index": 7,
+          "original": "motion/entryway-door-original/023.png",
+          "enhanced": "motion/entryway-door-depth/007.png",
+          "original_sha256": "f7a3241d804bbb2ad325689e5a8b6db37152c63b6082d78ee0744685a354eb84",
+          "enhanced_sha256": "3746a8c9d79182136b95dad59d9c29eeff962ad320c7b3ddb62a0be4b62806db"
+        },
+        {
+          "level_tic": 62,
+          "original_index": 25,
+          "enhanced_index": 8,
+          "original": "motion/entryway-door-original/025.png",
+          "enhanced": "motion/entryway-door-depth/008.png",
+          "original_sha256": "90d0fe6b54ed29bd4f58cf4657d2815439c623a6f71dabc45d59c10e8211d8fb",
+          "enhanced_sha256": "c85a128e3f693f762b5045045b176a075d8bb3857ccfed4c6d63cfd42e97d552"
+        },
+        {
+          "level_tic": 65,
+          "original_index": 28,
+          "enhanced_index": 9,
+          "original": "motion/entryway-door-original/028.png",
+          "enhanced": "motion/entryway-door-depth/009.png",
+          "original_sha256": "87a33cbbd666048634e1c47f3d3c9361de240e5a1aa60df486f2008ddf92aba4",
+          "enhanced_sha256": "9e7e0208724fe6f45a43743134457bd195776a043c5a242dde790064111ea7cc"
+        },
+        {
+          "level_tic": 68,
+          "original_index": 31,
+          "enhanced_index": 10,
+          "original": "motion/entryway-door-original/031.png",
+          "enhanced": "motion/entryway-door-depth/010.png",
+          "original_sha256": "49f27c2f9d8ef99565c8295dc553f509712f2087b6cd7c559184f35a45283b0c",
+          "enhanced_sha256": "b4e693fa2adad7dccf7f8763424c3d19d9b30bdf6bcc36983ac16e05ccf80b49"
+        },
+        {
+          "level_tic": 70,
+          "original_index": 33,
+          "enhanced_index": 11,
+          "original": "motion/entryway-door-original/033.png",
+          "enhanced": "motion/entryway-door-depth/011.png",
+          "original_sha256": "fa3c2a4340bd552d6947336868dfc68014880cd5aca85d01863086283c8cc726",
+          "enhanced_sha256": "6002c58afc68f632cd04d65f11f37881c5fd1946d10f88c7763ae0d4ba612746"
+        },
+        {
+          "level_tic": 73,
+          "original_index": 36,
+          "enhanced_index": 12,
+          "original": "motion/entryway-door-original/036.png",
+          "enhanced": "motion/entryway-door-depth/012.png",
+          "original_sha256": "773c5afab66dd90d6b2c465a415af63515a1628891ce8ca3600e3f9130c987c0",
+          "enhanced_sha256": "e9e0e099efaa2ec96903ae95f773e202278c921c692d72312b6c4ab6348ed475"
+        },
+        {
+          "level_tic": 75,
+          "original_index": 38,
+          "enhanced_index": 13,
+          "original": "motion/entryway-door-original/038.png",
+          "enhanced": "motion/entryway-door-depth/013.png",
+          "original_sha256": "c28ccbbf0e010a50c9529101bdb37cf3375eccf8f6970aaee54a9e3e6f9624b4",
+          "enhanced_sha256": "9ae6003dd0d5de5d60abfce1e6271e8ff5301d12e869f6d5857c8ae2733fbdf4"
+        },
+        {
+          "level_tic": 77,
+          "original_index": 40,
+          "enhanced_index": 14,
+          "original": "motion/entryway-door-original/040.png",
+          "enhanced": "motion/entryway-door-depth/014.png",
+          "original_sha256": "73f5095fdb63b4576da9c5bc715ca536caa8a745345b948d7c055dd4290b10af",
+          "enhanced_sha256": "7c66401decfe97e0449a30102e860ed0e3126229ba3fad4f9786d28791b23620"
+        },
+        {
+          "level_tic": 80,
+          "original_index": 43,
+          "enhanced_index": 15,
+          "original": "motion/entryway-door-original/043.png",
+          "enhanced": "motion/entryway-door-depth/015.png",
+          "original_sha256": "ff37262f900c4297925b0d6bb5ecaa862b093a7a6ef3e00764c7e4513b6eb6d4",
+          "enhanced_sha256": "a41074644dae8af64b0e4cfbd51bc3107c191852d126c328aa9a72f206f572d1"
+        },
+        {
+          "level_tic": 82,
+          "original_index": 45,
+          "enhanced_index": 16,
+          "original": "motion/entryway-door-original/045.png",
+          "enhanced": "motion/entryway-door-depth/016.png",
+          "original_sha256": "cb8aac0089c854ab3b72efac41c0871dcf2259ee2b7353f0ed749aab369575cc",
+          "enhanced_sha256": "d5e36e014f9ebee0e4f4bcbf963cb3f14f084e67173c1d8894fdeef33c6c209d"
+        },
+        {
+          "level_tic": 85,
+          "original_index": 48,
+          "enhanced_index": 17,
+          "original": "motion/entryway-door-original/048.png",
+          "enhanced": "motion/entryway-door-depth/017.png",
+          "original_sha256": "0241cc119e9726672b4ca0def3c6ae9be1d2d95e088356f1d2e8e1d6d5b50e38",
+          "enhanced_sha256": "b41f447b4f8fefe2a5f585b3d5697fe6382aee19efa3e8bfe064381254fc2cae"
+        },
+        {
+          "level_tic": 87,
+          "original_index": 50,
+          "enhanced_index": 18,
+          "original": "motion/entryway-door-original/050.png",
+          "enhanced": "motion/entryway-door-depth/018.png",
+          "original_sha256": "f37c6417bee81280c9ec2e23c3dd877069e4af2e820d7d528e6f9602e1ea4499",
+          "enhanced_sha256": "f692a15ac436eae04ced3ad0a3799f3b5b629ce1d42fed2410d60ded34a6c0f8"
+        },
+        {
+          "level_tic": 89,
+          "original_index": 52,
+          "enhanced_index": 19,
+          "original": "motion/entryway-door-original/052.png",
+          "enhanced": "motion/entryway-door-depth/019.png",
+          "original_sha256": "a33e36b83223506616ae73852796eff5f571c73df39c2b4c21b3d8ffb5c6618b",
+          "enhanced_sha256": "a5fbf9c4b04b813920c40d78ea0cec972a5d3bf16c57b8e9bf36b19b878310a5"
+        },
+        {
+          "level_tic": 91,
+          "original_index": 54,
+          "enhanced_index": 20,
+          "original": "motion/entryway-door-original/054.png",
+          "enhanced": "motion/entryway-door-depth/020.png",
+          "original_sha256": "a17febcc9e7c4c3b0dd978ea98253598db037a078f53d098e73cf53a7fbedcfe",
+          "enhanced_sha256": "ca1fc11d7da11b0132f26672bb79de630023d6e3ca08e09b729695bf41f3fa13"
+        },
+        {
+          "level_tic": 93,
+          "original_index": 56,
+          "enhanced_index": 21,
+          "original": "motion/entryway-door-original/056.png",
+          "enhanced": "motion/entryway-door-depth/021.png",
+          "original_sha256": "b41a51477497270046a4172bb5be239b52afd1774728efa1c01d58be5e70de58",
+          "enhanced_sha256": "be3643c8fb17cc8b5c457a0ea1f02a6e3ceddf10adb23b77aa8de9645860abeb"
+        },
+        {
+          "level_tic": 95,
+          "original_index": 58,
+          "enhanced_index": 22,
+          "original": "motion/entryway-door-original/058.png",
+          "enhanced": "motion/entryway-door-depth/022.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 98,
+          "original_index": 61,
+          "enhanced_index": 23,
+          "original": "motion/entryway-door-original/061.png",
+          "enhanced": "motion/entryway-door-depth/023.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 100,
+          "original_index": 63,
+          "enhanced_index": 24,
+          "original": "motion/entryway-door-original/063.png",
+          "enhanced": "motion/entryway-door-depth/024.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 102,
+          "original_index": 65,
+          "enhanced_index": 25,
+          "original": "motion/entryway-door-original/065.png",
+          "enhanced": "motion/entryway-door-depth/025.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 104,
+          "original_index": 67,
+          "enhanced_index": 26,
+          "original": "motion/entryway-door-original/067.png",
+          "enhanced": "motion/entryway-door-depth/026.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 106,
+          "original_index": 69,
+          "enhanced_index": 27,
+          "original": "motion/entryway-door-original/069.png",
+          "enhanced": "motion/entryway-door-depth/027.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 108,
+          "original_index": 71,
+          "enhanced_index": 28,
+          "original": "motion/entryway-door-original/071.png",
+          "enhanced": "motion/entryway-door-depth/028.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 111,
+          "original_index": 74,
+          "enhanced_index": 29,
+          "original": "motion/entryway-door-original/074.png",
+          "enhanced": "motion/entryway-door-depth/029.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 113,
+          "original_index": 76,
+          "enhanced_index": 30,
+          "original": "motion/entryway-door-original/076.png",
+          "enhanced": "motion/entryway-door-depth/030.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 115,
+          "original_index": 78,
+          "enhanced_index": 31,
+          "original": "motion/entryway-door-original/078.png",
+          "enhanced": "motion/entryway-door-depth/031.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 117,
+          "original_index": 80,
+          "enhanced_index": 32,
+          "original": "motion/entryway-door-original/080.png",
+          "enhanced": "motion/entryway-door-depth/032.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 119,
+          "original_index": 82,
+          "enhanced_index": 33,
+          "original": "motion/entryway-door-original/082.png",
+          "enhanced": "motion/entryway-door-depth/033.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 121,
+          "original_index": 84,
+          "enhanced_index": 34,
+          "original": "motion/entryway-door-original/084.png",
+          "enhanced": "motion/entryway-door-depth/034.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 124,
+          "original_index": 87,
+          "enhanced_index": 35,
+          "original": "motion/entryway-door-original/087.png",
+          "enhanced": "motion/entryway-door-depth/035.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 126,
+          "original_index": 89,
+          "enhanced_index": 36,
+          "original": "motion/entryway-door-original/089.png",
+          "enhanced": "motion/entryway-door-depth/036.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 128,
+          "original_index": 91,
+          "enhanced_index": 37,
+          "original": "motion/entryway-door-original/091.png",
+          "enhanced": "motion/entryway-door-depth/037.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 130,
+          "original_index": 93,
+          "enhanced_index": 38,
+          "original": "motion/entryway-door-original/093.png",
+          "enhanced": "motion/entryway-door-depth/038.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        },
+        {
+          "level_tic": 132,
+          "original_index": 95,
+          "enhanced_index": 39,
+          "original": "motion/entryway-door-original/095.png",
+          "enhanced": "motion/entryway-door-depth/039.png",
+          "original_sha256": "3fef93f61f1fadaf9b0f38b23e4a3da562fa25a4ea84395e13c96b03b44eb329",
+          "enhanced_sha256": "a9a7aefde4a61e9759c05439a05d850cf67423ec228c2e1e1b270799093a8dbd"
+        }
+      ],
+      "native_shadow_active_modes": [
+        0
+      ],
+      "matched_game_tics": 40,
+      "video": "entryway-door-matched.mp4",
+      "video_sha256": "f981f7782b9bf914d467d80b23d563693624f7da5e2925552b68ebd54209b7be",
+      "encoded_stream": {
+        "width": 1280,
+        "height": 512,
+        "r_frame_rate": "10/1",
+        "nb_read_frames": "40"
+      },
+      "poster": "entryway-door-matched.png",
+      "poster_sha256": "8c0babcbcca57171b41ba39e0cb2c0448bf87d96dcfd3fb71d573c215177f7fe"
+    },
+    "underhalls-switch": {
+      "map": "MAP02",
+      "frames": [
+        {
+          "level_tic": 38,
+          "original_index": 1,
+          "enhanced_index": 0,
+          "original": "motion/underhalls-switch-original/001.png",
+          "enhanced": "motion/underhalls-switch-depth/000.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 40,
+          "original_index": 3,
+          "enhanced_index": 1,
+          "original": "motion/underhalls-switch-original/003.png",
+          "enhanced": "motion/underhalls-switch-depth/001.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 42,
+          "original_index": 5,
+          "enhanced_index": 2,
+          "original": "motion/underhalls-switch-original/005.png",
+          "enhanced": "motion/underhalls-switch-depth/002.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 44,
+          "original_index": 7,
+          "enhanced_index": 3,
+          "original": "motion/underhalls-switch-original/007.png",
+          "enhanced": "motion/underhalls-switch-depth/003.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 46,
+          "original_index": 9,
+          "enhanced_index": 4,
+          "original": "motion/underhalls-switch-original/009.png",
+          "enhanced": "motion/underhalls-switch-depth/004.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 48,
+          "original_index": 11,
+          "enhanced_index": 5,
+          "original": "motion/underhalls-switch-original/011.png",
+          "enhanced": "motion/underhalls-switch-depth/005.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 49,
+          "original_index": 12,
+          "enhanced_index": 6,
+          "original": "motion/underhalls-switch-original/012.png",
+          "enhanced": "motion/underhalls-switch-depth/006.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 51,
+          "original_index": 14,
+          "enhanced_index": 7,
+          "original": "motion/underhalls-switch-original/014.png",
+          "enhanced": "motion/underhalls-switch-depth/007.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 53,
+          "original_index": 16,
+          "enhanced_index": 8,
+          "original": "motion/underhalls-switch-original/016.png",
+          "enhanced": "motion/underhalls-switch-depth/008.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 55,
+          "original_index": 18,
+          "enhanced_index": 9,
+          "original": "motion/underhalls-switch-original/018.png",
+          "enhanced": "motion/underhalls-switch-depth/009.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 57,
+          "original_index": 20,
+          "enhanced_index": 10,
+          "original": "motion/underhalls-switch-original/020.png",
+          "enhanced": "motion/underhalls-switch-depth/010.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 59,
+          "original_index": 22,
+          "enhanced_index": 11,
+          "original": "motion/underhalls-switch-original/022.png",
+          "enhanced": "motion/underhalls-switch-depth/011.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 60,
+          "original_index": 23,
+          "enhanced_index": 12,
+          "original": "motion/underhalls-switch-original/023.png",
+          "enhanced": "motion/underhalls-switch-depth/012.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 62,
+          "original_index": 25,
+          "enhanced_index": 13,
+          "original": "motion/underhalls-switch-original/025.png",
+          "enhanced": "motion/underhalls-switch-depth/013.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 64,
+          "original_index": 27,
+          "enhanced_index": 14,
+          "original": "motion/underhalls-switch-original/027.png",
+          "enhanced": "motion/underhalls-switch-depth/014.png",
+          "original_sha256": "e78b6a32a83b6a13500d6023498b50376ae6728a6d0d9202dc413926ef3ea745",
+          "enhanced_sha256": "ecf650be859c7d2d89a1da58f1bdfe5d7672f1af1426fbd68c205950e27e8cee"
+        },
+        {
+          "level_tic": 83,
+          "original_index": 34,
+          "enhanced_index": 16,
+          "original": "motion/underhalls-switch-original/034.png",
+          "enhanced": "motion/underhalls-switch-depth/016.png",
+          "original_sha256": "7a6bb57748c86a73c9649fd88965c348a78ea6973c093da727992d8a6b97fc93",
+          "enhanced_sha256": "da94266d56438e9585557029e8409fdedc68acb8bc72074d578d30beca0f10b0"
+        },
+        {
+          "level_tic": 85,
+          "original_index": 36,
+          "enhanced_index": 17,
+          "original": "motion/underhalls-switch-original/036.png",
+          "enhanced": "motion/underhalls-switch-depth/017.png",
+          "original_sha256": "dbdee94f179a4998cdf06428589dbf15b46de14aa3c066c653219abc5a6d813a",
+          "enhanced_sha256": "b2d0047e961f3d9ef3448ff740694f68707295f2de382c179c4888b6582ee1a8"
+        },
+        {
+          "level_tic": 87,
+          "original_index": 38,
+          "enhanced_index": 18,
+          "original": "motion/underhalls-switch-original/038.png",
+          "enhanced": "motion/underhalls-switch-depth/018.png",
+          "original_sha256": "e07bd5615841fbfb8343136ce38742f58cdca1681fc0ae6846d1263d928576cb",
+          "enhanced_sha256": "119412952f6da1458f01107256705289f662f1bc85fd812f76b0ff043f3c645d"
+        },
+        {
+          "level_tic": 89,
+          "original_index": 40,
+          "enhanced_index": 19,
+          "original": "motion/underhalls-switch-original/040.png",
+          "enhanced": "motion/underhalls-switch-depth/019.png",
+          "original_sha256": "a82a9b1b81a3b52b1dd88c9879de6ad010762f02a19cf087be6d2377b355c888",
+          "enhanced_sha256": "17bd9a5ec4ba623477b42de31651b58b041b1c065cfedc7d35ba23a03a23925c"
+        },
+        {
+          "level_tic": 91,
+          "original_index": 42,
+          "enhanced_index": 20,
+          "original": "motion/underhalls-switch-original/042.png",
+          "enhanced": "motion/underhalls-switch-depth/020.png",
+          "original_sha256": "ab55166d95f07ac9283f9aed49f19ada6d4de870a92b50ccf0dbffe4d9a725a3",
+          "enhanced_sha256": "7f66ed41e6fc195c77fe394aec2d3f924467c9d1b20c25c9b757030bfd72faec"
+        },
+        {
+          "level_tic": 93,
+          "original_index": 44,
+          "enhanced_index": 21,
+          "original": "motion/underhalls-switch-original/044.png",
+          "enhanced": "motion/underhalls-switch-depth/021.png",
+          "original_sha256": "b54f98bb14f066a16e834407abf925531734efb8e3177c2364ea830173e89475",
+          "enhanced_sha256": "234f4c18cec4d310d3aecbfe9898ae3f428c278d4a5e33ac4dda9fa946a8a789"
+        },
+        {
+          "level_tic": 95,
+          "original_index": 46,
+          "enhanced_index": 22,
+          "original": "motion/underhalls-switch-original/046.png",
+          "enhanced": "motion/underhalls-switch-depth/022.png",
+          "original_sha256": "71d72878a1ae59d00758bbcb410621c89aa967b33f36df94e338ad863148c8ba",
+          "enhanced_sha256": "55e64a18e1c83659a6ad516913214ed8a6a4666d7286c320e856d492cfb6eab7"
+        },
+        {
+          "level_tic": 97,
+          "original_index": 48,
+          "enhanced_index": 23,
+          "original": "motion/underhalls-switch-original/048.png",
+          "enhanced": "motion/underhalls-switch-depth/023.png",
+          "original_sha256": "197b5ad3e642c499a6300f6f1310c011f5771a3a42634e449ee442d6b68268fa",
+          "enhanced_sha256": "2e6d3226a87636b718f7194582642bfe6834699a139ff0b47e4f8adea1e50562"
+        },
+        {
+          "level_tic": 98,
+          "original_index": 49,
+          "enhanced_index": 24,
+          "original": "motion/underhalls-switch-original/049.png",
+          "enhanced": "motion/underhalls-switch-depth/024.png",
+          "original_sha256": "4278f26f06cd3cd3335ba5cf67ae4de5b62ed0c4e770c957cc20ddcc3690c347",
+          "enhanced_sha256": "74f1ed118b74a4975e80ff0e538cf3e533559067d821a11905d7b76a58a06412"
+        },
+        {
+          "level_tic": 100,
+          "original_index": 51,
+          "enhanced_index": 25,
+          "original": "motion/underhalls-switch-original/051.png",
+          "enhanced": "motion/underhalls-switch-depth/025.png",
+          "original_sha256": "0c6c1d7ef14b061d0a0eae872e4c704990cd41a02144c77f8a5ed026323937c7",
+          "enhanced_sha256": "fd4898c454cb884719353623057047ae9a1dffe49b6cde3627457d1a778cff77"
+        },
+        {
+          "level_tic": 102,
+          "original_index": 53,
+          "enhanced_index": 26,
+          "original": "motion/underhalls-switch-original/053.png",
+          "enhanced": "motion/underhalls-switch-depth/026.png",
+          "original_sha256": "6c483b8d37eaf02c5eadc7ffcb79bac16e1db8366eb688f95886aa67bc22c6b6",
+          "enhanced_sha256": "e2509344a1f8d0645c11091214e6d194d9e849b67b3d3e101d2d465a09ff6095"
+        },
+        {
+          "level_tic": 104,
+          "original_index": 55,
+          "enhanced_index": 27,
+          "original": "motion/underhalls-switch-original/055.png",
+          "enhanced": "motion/underhalls-switch-depth/027.png",
+          "original_sha256": "c2de013876945683815b6fd582b6dd19b5f51be8d2feb0630f34033a9aa3f0c1",
+          "enhanced_sha256": "578df3765ba63f0db1a83120983eee660ed036b42f59c72f9a3da130bac5b5d9"
+        },
+        {
+          "level_tic": 106,
+          "original_index": 57,
+          "enhanced_index": 28,
+          "original": "motion/underhalls-switch-original/057.png",
+          "enhanced": "motion/underhalls-switch-depth/028.png",
+          "original_sha256": "96af22d5293fa4bcb6e70a9179dbfcb2dc7dac575dce14820cc5409eec9d2363",
+          "enhanced_sha256": "29c43bdc711c1165712b2517cd1d0531ac0d3de580f2b9d328279b44b4aa6027"
+        },
+        {
+          "level_tic": 109,
+          "original_index": 60,
+          "enhanced_index": 29,
+          "original": "motion/underhalls-switch-original/060.png",
+          "enhanced": "motion/underhalls-switch-depth/029.png",
+          "original_sha256": "15f4030f8e3f623efaad4ddf8a5492bc6339b157d255713c39a6cc27741d3df5",
+          "enhanced_sha256": "f5033c8494860acf8d059b1f8d69e1b76447d44f1b9a67b517ea3d46d0f62577"
+        },
+        {
+          "level_tic": 116,
+          "original_index": 67,
+          "enhanced_index": 30,
+          "original": "motion/underhalls-switch-original/067.png",
+          "enhanced": "motion/underhalls-switch-depth/030.png",
+          "original_sha256": "075d492b9b816a8d3b9c870afa91bbe40ac959bed4a992542d0ec58f30ab06e5",
+          "enhanced_sha256": "ceda7ec47229d708cd2ab7a6ce5c19e44f2b753b2493774f421094554221bf9e"
+        },
+        {
+          "level_tic": 118,
+          "original_index": 69,
+          "enhanced_index": 31,
+          "original": "motion/underhalls-switch-original/069.png",
+          "enhanced": "motion/underhalls-switch-depth/031.png",
+          "original_sha256": "f93d0cdf5dd2f49897ff0be1df0addcc55c7f6798d1b22f0c1c819b95c3cb125",
+          "enhanced_sha256": "38944e1910d5dabddb50567ee2cc1910a682e2840f20afa8b5d9fb494dffcb06"
+        },
+        {
+          "level_tic": 120,
+          "original_index": 71,
+          "enhanced_index": 32,
+          "original": "motion/underhalls-switch-original/071.png",
+          "enhanced": "motion/underhalls-switch-depth/032.png",
+          "original_sha256": "da35570a9f2e991d8dba4322d74b5e184044d3873f00c455524c550e8d6615d4",
+          "enhanced_sha256": "234fee76fc4e0728d5719fbb1863e1e16d9f31e21b4372771a7fc7e0d01a8d8d"
+        },
+        {
+          "level_tic": 122,
+          "original_index": 73,
+          "enhanced_index": 33,
+          "original": "motion/underhalls-switch-original/073.png",
+          "enhanced": "motion/underhalls-switch-depth/033.png",
+          "original_sha256": "dff6bcc613fe29133f61da86e8b1d953ac23056859286f61e020666562e945f1",
+          "enhanced_sha256": "a6a66881c3e6d1c05e9b25d95d43836df5ef93f780021b8d1b8927297f470653"
+        },
+        {
+          "level_tic": 124,
+          "original_index": 75,
+          "enhanced_index": 34,
+          "original": "motion/underhalls-switch-original/075.png",
+          "enhanced": "motion/underhalls-switch-depth/034.png",
+          "original_sha256": "f2281638bbd68abdbad7e0cf937c0a057a68c42dccdc24e4ac10ba081d4efa35",
+          "enhanced_sha256": "ed7a301aacc4fee9f9878d4ced427ec64c566486b4a985bfe3e5195f23882f04"
+        },
+        {
+          "level_tic": 126,
+          "original_index": 77,
+          "enhanced_index": 35,
+          "original": "motion/underhalls-switch-original/077.png",
+          "enhanced": "motion/underhalls-switch-depth/035.png",
+          "original_sha256": "eeecee96080ea0bf4db191855922b19d48b74cb95e5383fe7b1fda2004e54e26",
+          "enhanced_sha256": "1208538ef65b0af65ae7fb1ab8b793cc40d8edceef7b2efb0b57e25b265aec71"
+        },
+        {
+          "level_tic": 128,
+          "original_index": 79,
+          "enhanced_index": 36,
+          "original": "motion/underhalls-switch-original/079.png",
+          "enhanced": "motion/underhalls-switch-depth/036.png",
+          "original_sha256": "d4f6ccd75deba750870fb05c510b75a57da9a5b283015c31e1e242dc8180c3d3",
+          "enhanced_sha256": "f24c1fd1e343dc7b43e2889fdea0c047e479144e50754e790e2846f941ac4982"
+        },
+        {
+          "level_tic": 130,
+          "original_index": 81,
+          "enhanced_index": 37,
+          "original": "motion/underhalls-switch-original/081.png",
+          "enhanced": "motion/underhalls-switch-depth/037.png",
+          "original_sha256": "d27b08c11c36ac033efa78392f67f1a041036f5329a22f32a35e0bc41dba7a4f",
+          "enhanced_sha256": "aa9d11aef7e45967970a48a9a2af6df4be0f158976a0b48f6c37aa51d2c10a44"
+        },
+        {
+          "level_tic": 132,
+          "original_index": 83,
+          "enhanced_index": 38,
+          "original": "motion/underhalls-switch-original/083.png",
+          "enhanced": "motion/underhalls-switch-depth/038.png",
+          "original_sha256": "a0b697be615666849675d4fd17e1ec803f1bd02bc6d0c83ad988359c605c9276",
+          "enhanced_sha256": "3c66994e07a76305daa1a68beba875131f81e65a1f8f9478773b490752d1f097"
+        },
+        {
+          "level_tic": 134,
+          "original_index": 85,
+          "enhanced_index": 39,
+          "original": "motion/underhalls-switch-original/085.png",
+          "enhanced": "motion/underhalls-switch-depth/039.png",
+          "original_sha256": "0215da02edf03a8e14bc9bbc5d3cf4f5bd877fcd35d8fc67a18c52a42f254f0f",
+          "enhanced_sha256": "10afb4c8288c29ae719a22733ccc089f01ee17757d7e6af720426acef2b96a75"
+        },
+        {
+          "level_tic": 136,
+          "original_index": 87,
+          "enhanced_index": 40,
+          "original": "motion/underhalls-switch-original/087.png",
+          "enhanced": "motion/underhalls-switch-depth/040.png",
+          "original_sha256": "9b343af170a55aabd29db6d76ef504ad6f7786b130a886b492d302e12be3250d",
+          "enhanced_sha256": "77e2808c3282812d6f504fd56c6f387c2782938281e3ffa39a5116582238dff1"
+        },
+        {
+          "level_tic": 138,
+          "original_index": 89,
+          "enhanced_index": 41,
+          "original": "motion/underhalls-switch-original/089.png",
+          "enhanced": "motion/underhalls-switch-depth/041.png",
+          "original_sha256": "461abee9ed28c57500878f25317dcb4bde76ccd86fef74bd534ba8f8cefd0461",
+          "enhanced_sha256": "833983a2a35d702ba84377ca3b55bee0861424f7da18d0271cbd0ec7d4ebbffa"
+        },
+        {
+          "level_tic": 140,
+          "original_index": 91,
+          "enhanced_index": 42,
+          "original": "motion/underhalls-switch-original/091.png",
+          "enhanced": "motion/underhalls-switch-depth/042.png",
+          "original_sha256": "6bab9da6a87cc505daa696b7a738292068ea05a8589c133b76d2c994d7d0f8f7",
+          "enhanced_sha256": "e09a94e41147e05520fe1aa4bf6b9b524a412c9d1f6ff8f0eab2b8d00821750b"
+        },
+        {
+          "level_tic": 142,
+          "original_index": 93,
+          "enhanced_index": 43,
+          "original": "motion/underhalls-switch-original/093.png",
+          "enhanced": "motion/underhalls-switch-depth/043.png",
+          "original_sha256": "6542b92a0fbce1b902696d0fd6e31d1f4eb2597f98973e9152dd77c711fe61d5",
+          "enhanced_sha256": "d9d0fd8bcd5b29f454d13914e17854b0750ef7e630b2de0a01547f468d58cea2"
+        },
+        {
+          "level_tic": 144,
+          "original_index": 95,
+          "enhanced_index": 44,
+          "original": "motion/underhalls-switch-original/095.png",
+          "enhanced": "motion/underhalls-switch-depth/044.png",
+          "original_sha256": "6542b92a0fbce1b902696d0fd6e31d1f4eb2597f98973e9152dd77c711fe61d5",
+          "enhanced_sha256": "d9d0fd8bcd5b29f454d13914e17854b0750ef7e630b2de0a01547f468d58cea2"
+        }
+      ],
+      "native_shadow_active_modes": [
+        0
+      ],
+      "matched_game_tics": 44,
+      "video": "underhalls-switch-matched.mp4",
+      "video_sha256": "7496baa7f9f670549908c63a1e5ad5e0fda1f6160e6453348831acda5b5722d4",
+      "encoded_stream": {
+        "width": 1280,
+        "height": 512,
+        "r_frame_rate": "10/1",
+        "nb_read_frames": "44"
+      },
+      "poster": "underhalls-switch-matched.png",
+      "poster_sha256": "2e9d660f2e2cbefa90fa94bad96533689ecd2f79506e4296f836dc6ff9812b29"
+    },
+    "factory-roam": {
+      "map": "MAP12",
+      "frames": [
+        {
+          "level_tic": 54,
+          "original_index": 5,
+          "enhanced_index": 0,
+          "original": "motion/factory-roam-original/005.png",
+          "enhanced": "motion/factory-roam-depth/000.png",
+          "original_sha256": "162cda7138be41d40d1caf941725ebf927faac72592d762f8455b846ee3a9c28",
+          "enhanced_sha256": "40885733f90647f63c86824e1685a11a4025ef264ba00dceab004bd2405667c3"
+        },
+        {
+          "level_tic": 69,
+          "original_index": 14,
+          "enhanced_index": 2,
+          "original": "motion/factory-roam-original/014.png",
+          "enhanced": "motion/factory-roam-depth/002.png",
+          "original_sha256": "a4ca44dc5f2bf386075dc644deb2e950fe8a59b36745cf810c3de622c66331a1",
+          "enhanced_sha256": "df14166b8e482198829941fb9a6fa21cfdd6cee05ec9965965a5bf858d044aa9"
+        },
+        {
+          "level_tic": 81,
+          "original_index": 22,
+          "enhanced_index": 3,
+          "original": "motion/factory-roam-original/022.png",
+          "enhanced": "motion/factory-roam-depth/003.png",
+          "original_sha256": "31d039624fc4e1cf1b7c6e27ec37841b54d3455e8ec4bf2d868875a5907e9fcb",
+          "enhanced_sha256": "72ab28897d5ad52eaa70bdec8c825e9f969d671c059bc96bf213d5a4565687fe"
+        },
+        {
+          "level_tic": 86,
+          "original_index": 26,
+          "enhanced_index": 4,
+          "original": "motion/factory-roam-original/026.png",
+          "enhanced": "motion/factory-roam-depth/004.png",
+          "original_sha256": "310451831194c371dfdca7f0b2775fb6f916bb4e0f320989e17a3d99c1ff204e",
+          "enhanced_sha256": "a65a32e26a085ad4c6aae14fab4668615e116ac97178cc49c7686e3aaa977ae6"
+        },
+        {
+          "level_tic": 90,
+          "original_index": 29,
+          "enhanced_index": 5,
+          "original": "motion/factory-roam-original/029.png",
+          "enhanced": "motion/factory-roam-depth/005.png",
+          "original_sha256": "db1f55a08ec7e4f4b09ca8cd7ba922eed9ed878c6417a405a7a786f91c47d2bf",
+          "enhanced_sha256": "d42723f1bfbb3300c1001d84c778c5b3aea9b2ba68fbf3f5847268c4b018b41c"
+        },
+        {
+          "level_tic": 94,
+          "original_index": 32,
+          "enhanced_index": 6,
+          "original": "motion/factory-roam-original/032.png",
+          "enhanced": "motion/factory-roam-depth/006.png",
+          "original_sha256": "b3189b2b9e0e6ee94f6a48fba165bdb40492e8528c5081a64016c15fec6ce2bf",
+          "enhanced_sha256": "b58e38e24b9f780cdc2b226e3d081f83f9722ecfdb0b2c12c4303955affce606"
+        },
+        {
+          "level_tic": 97,
+          "original_index": 35,
+          "enhanced_index": 7,
+          "original": "motion/factory-roam-original/035.png",
+          "enhanced": "motion/factory-roam-depth/007.png",
+          "original_sha256": "3949cbfe610680a705dd565e27ec10cdaa00041d48804807cf6420b457bde316",
+          "enhanced_sha256": "80e8997c6f69cf313a21c956ee3ad85e28187548e8aaa7a9612697c3187fa7ee"
+        },
+        {
+          "level_tic": 100,
+          "original_index": 37,
+          "enhanced_index": 8,
+          "original": "motion/factory-roam-original/037.png",
+          "enhanced": "motion/factory-roam-depth/008.png",
+          "original_sha256": "4215fb34811247a12b8da4b03f9dfe32b5c90fdf5d31e0d83cb7585430b6a28f",
+          "enhanced_sha256": "67e4bb9727b8b4088c7d7573ed0889bee94368a01e6620e8fa8ba04444f223c5"
+        },
+        {
+          "level_tic": 105,
+          "original_index": 40,
+          "enhanced_index": 10,
+          "original": "motion/factory-roam-original/040.png",
+          "enhanced": "motion/factory-roam-depth/010.png",
+          "original_sha256": "d6fcb46b031e370a15fd461b3d26daf1d716e4cb391a6982013db07da8aae026",
+          "enhanced_sha256": "fc2e2cd87f5b674135c708f75fe4f753cad0ecd3d8aaa0b893091c25a0cb380d"
+        },
+        {
+          "level_tic": 108,
+          "original_index": 42,
+          "enhanced_index": 11,
+          "original": "motion/factory-roam-original/042.png",
+          "enhanced": "motion/factory-roam-depth/011.png",
+          "original_sha256": "adfbedb5ef71a748a90726b06b662833b69d272eb1d85ceb454e7fe0979c6dd2",
+          "enhanced_sha256": "3772f3c69668cae1c97eb679e181535f0770686f0a46fe54fa0035c37f13bba9"
+        },
+        {
+          "level_tic": 119,
+          "original_index": 48,
+          "enhanced_index": 14,
+          "original": "motion/factory-roam-original/048.png",
+          "enhanced": "motion/factory-roam-depth/014.png",
+          "original_sha256": "566ee202d79d43655a3641b61e1cc59b44ead04022295bca18864b78dd34750e",
+          "enhanced_sha256": "23097623981682ffa62c10c11e67046487e6a0352adc0cdc03607f8d19b5a7f5"
+        },
+        {
+          "level_tic": 123,
+          "original_index": 51,
+          "enhanced_index": 15,
+          "original": "motion/factory-roam-original/051.png",
+          "enhanced": "motion/factory-roam-depth/015.png",
+          "original_sha256": "2e3a677afa93506a50c6c960b0765a9df1df233a82b5bba50aea9be0caa93b86",
+          "enhanced_sha256": "8fceaf29b4f7d46a47bd802cd5a9f3033f3aa857b12abde77625d9e4e289d30c"
+        },
+        {
+          "level_tic": 125,
+          "original_index": 52,
+          "enhanced_index": 16,
+          "original": "motion/factory-roam-original/052.png",
+          "enhanced": "motion/factory-roam-depth/016.png",
+          "original_sha256": "2553808b043d18fbe910b385878fd939f491b39cacfdea10d224ec0b78eb5747",
+          "enhanced_sha256": "f8a0089d45a167eb7bd4a87328afa1a9760f91e57c82baaabe7625dca51f5665"
+        },
+        {
+          "level_tic": 130,
+          "original_index": 55,
+          "enhanced_index": 18,
+          "original": "motion/factory-roam-original/055.png",
+          "enhanced": "motion/factory-roam-depth/018.png",
+          "original_sha256": "7467a76ba205f4ecf504f84d486d66dbf53dd3c9669f049ee38059af313c7629",
+          "enhanced_sha256": "67f0638af607e974036a54eba662c86a8b5541345f0d630dc9d5a9fc67636d91"
+        },
+        {
+          "level_tic": 133,
+          "original_index": 57,
+          "enhanced_index": 19,
+          "original": "motion/factory-roam-original/057.png",
+          "enhanced": "motion/factory-roam-depth/019.png",
+          "original_sha256": "54e3c957b130f55408dcde6e1a9a16ea84816ccd496e0edf131358a06dc94bbf",
+          "enhanced_sha256": "3c7252de8d8cdd78d7b91d0894452061a7b056b94c994d53fe90dfdd45be8d99"
+        },
+        {
+          "level_tic": 136,
+          "original_index": 59,
+          "enhanced_index": 20,
+          "original": "motion/factory-roam-original/059.png",
+          "enhanced": "motion/factory-roam-depth/020.png",
+          "original_sha256": "501b8503aada66bc944ca083dd5e8a235a3cb30aacf13e0904c4affc13d4200c",
+          "enhanced_sha256": "185ec89ec719218f96be60b8a4ae970c1d4a9ecca1218aca97299700c265c87a"
+        },
+        {
+          "level_tic": 138,
+          "original_index": 60,
+          "enhanced_index": 21,
+          "original": "motion/factory-roam-original/060.png",
+          "enhanced": "motion/factory-roam-depth/021.png",
+          "original_sha256": "8a3e4cdc27f772272f6a501f69316d48092a0b7448d5bf429f519081d3b23f7a",
+          "enhanced_sha256": "fba12a98a2c9d93714d42b7b1adadd79ea693eafe1fb94d95cecbd3f6b73bbd4"
+        },
+        {
+          "level_tic": 141,
+          "original_index": 62,
+          "enhanced_index": 22,
+          "original": "motion/factory-roam-original/062.png",
+          "enhanced": "motion/factory-roam-depth/022.png",
+          "original_sha256": "ea34baf7b6da98cb9469436e911eda96afa5cf4bf32e48154522d0cba3d28791",
+          "enhanced_sha256": "f85ef084ba9d5ca727eb07dc9a2ac5623d3feef8b1d929871155c530cf6843c4"
+        },
+        {
+          "level_tic": 143,
+          "original_index": 63,
+          "enhanced_index": 23,
+          "original": "motion/factory-roam-original/063.png",
+          "enhanced": "motion/factory-roam-depth/023.png",
+          "original_sha256": "669d46134f81b3fc598bcfca93e6f296b839e1a25e43482d2e780b8fa3b81e56",
+          "enhanced_sha256": "581642c1c0e15fdc080303656ce9fa1035cd89de7e9c09672a32f730f9d69bbd"
+        },
+        {
+          "level_tic": 146,
+          "original_index": 65,
+          "enhanced_index": 24,
+          "original": "motion/factory-roam-original/065.png",
+          "enhanced": "motion/factory-roam-depth/024.png",
+          "original_sha256": "ce71bc6bb815cd086e46f52774cd3ca5dd630d9f1dfcf244e0f38f5261b8adae",
+          "enhanced_sha256": "dc37c0cf50509896c85d15e9e973d431d1d54ac3e67bae20123f6fad1e4954be"
+        },
+        {
+          "level_tic": 153,
+          "original_index": 70,
+          "enhanced_index": 27,
+          "original": "motion/factory-roam-original/070.png",
+          "enhanced": "motion/factory-roam-depth/027.png",
+          "original_sha256": "ce71bc6bb815cd086e46f52774cd3ca5dd630d9f1dfcf244e0f38f5261b8adae",
+          "enhanced_sha256": "dc37c0cf50509896c85d15e9e973d431d1d54ac3e67bae20123f6fad1e4954be"
+        },
+        {
+          "level_tic": 156,
+          "original_index": 72,
+          "enhanced_index": 28,
+          "original": "motion/factory-roam-original/072.png",
+          "enhanced": "motion/factory-roam-depth/028.png",
+          "original_sha256": "ce71bc6bb815cd086e46f52774cd3ca5dd630d9f1dfcf244e0f38f5261b8adae",
+          "enhanced_sha256": "dc37c0cf50509896c85d15e9e973d431d1d54ac3e67bae20123f6fad1e4954be"
+        },
+        {
+          "level_tic": 161,
+          "original_index": 76,
+          "enhanced_index": 30,
+          "original": "motion/factory-roam-original/076.png",
+          "enhanced": "motion/factory-roam-depth/030.png",
+          "original_sha256": "ce71bc6bb815cd086e46f52774cd3ca5dd630d9f1dfcf244e0f38f5261b8adae",
+          "enhanced_sha256": "dc37c0cf50509896c85d15e9e973d431d1d54ac3e67bae20123f6fad1e4954be"
+        },
+        {
+          "level_tic": 164,
+          "original_index": 78,
+          "enhanced_index": 31,
+          "original": "motion/factory-roam-original/078.png",
+          "enhanced": "motion/factory-roam-depth/031.png",
+          "original_sha256": "ce71bc6bb815cd086e46f52774cd3ca5dd630d9f1dfcf244e0f38f5261b8adae",
+          "enhanced_sha256": "dc37c0cf50509896c85d15e9e973d431d1d54ac3e67bae20123f6fad1e4954be"
+        },
+        {
+          "level_tic": 169,
+          "original_index": 82,
+          "enhanced_index": 33,
+          "original": "motion/factory-roam-original/082.png",
+          "enhanced": "motion/factory-roam-depth/033.png",
+          "original_sha256": "ce71bc6bb815cd086e46f52774cd3ca5dd630d9f1dfcf244e0f38f5261b8adae",
+          "enhanced_sha256": "dc37c0cf50509896c85d15e9e973d431d1d54ac3e67bae20123f6fad1e4954be"
+        },
+        {
+          "level_tic": 171,
+          "original_index": 83,
+          "enhanced_index": 34,
+          "original": "motion/factory-roam-original/083.png",
+          "enhanced": "motion/factory-roam-depth/034.png",
+          "original_sha256": "ce71bc6bb815cd086e46f52774cd3ca5dd630d9f1dfcf244e0f38f5261b8adae",
+          "enhanced_sha256": "dc37c0cf50509896c85d15e9e973d431d1d54ac3e67bae20123f6fad1e4954be"
+        },
+        {
+          "level_tic": 176,
+          "original_index": 87,
+          "enhanced_index": 36,
+          "original": "motion/factory-roam-original/087.png",
+          "enhanced": "motion/factory-roam-depth/036.png",
+          "original_sha256": "ce71bc6bb815cd086e46f52774cd3ca5dd630d9f1dfcf244e0f38f5261b8adae",
+          "enhanced_sha256": "dc37c0cf50509896c85d15e9e973d431d1d54ac3e67bae20123f6fad1e4954be"
+        },
+        {
+          "level_tic": 181,
+          "original_index": 90,
+          "enhanced_index": 38,
+          "original": "motion/factory-roam-original/090.png",
+          "enhanced": "motion/factory-roam-depth/038.png",
+          "original_sha256": "ce71bc6bb815cd086e46f52774cd3ca5dd630d9f1dfcf244e0f38f5261b8adae",
+          "enhanced_sha256": "dc37c0cf50509896c85d15e9e973d431d1d54ac3e67bae20123f6fad1e4954be"
+        },
+        {
+          "level_tic": 187,
+          "original_index": 94,
+          "enhanced_index": 40,
+          "original": "motion/factory-roam-original/094.png",
+          "enhanced": "motion/factory-roam-depth/040.png",
+          "original_sha256": "ce71bc6bb815cd086e46f52774cd3ca5dd630d9f1dfcf244e0f38f5261b8adae",
+          "enhanced_sha256": "dc37c0cf50509896c85d15e9e973d431d1d54ac3e67bae20123f6fad1e4954be"
+        }
+      ],
+      "native_shadow_active_modes": [
+        0
+      ],
+      "matched_game_tics": 29,
+      "video": "factory-roam-matched.mp4",
+      "video_sha256": "b5e715116bf151fec07d10436a7141bae5eef821cc8163b963d9ed845c5f2c67",
+      "encoded_stream": {
+        "width": 1280,
+        "height": 512,
+        "r_frame_rate": "10/1",
+        "nb_read_frames": "29"
+      },
+      "poster": "factory-roam-matched.png",
+      "poster_sha256": "e1beccf099d1f16448514760cc3055fc2da65ace1b09519c68ba3b68cb602ebc"
+    }
+  },
+  "failures": []
+}
