@@ -1,96 +1,44 @@
-# Doom2OO3
+# Original and Enhanced gameplay at the same game tic
 
-A **playable** Vulkan Doom II remaster built around the original crisp textures, sprites, maps and gameplay. The visual target is an imagined 2003 remaster: source-derived material relief, local fixture lighting, a configurable flashlight and light-relative actor silhouettes.
+Renderer: `08d53a2dfa401cc34306774b61361c7d378fbe7f`. Preview helper: `3381531a62e6bf0455b8e77e90baf26f80a3d950`.
 
-## Renaissance 003
+These are actual native original-map frames from software Vulkan. The left pane is Original and the right pane Enhanced, with Depth selected. Both captures use whole-tic presentation, identical inputs and the same recorded game tic. Image panes are unchanged; labels are added above them.
 
-The cumulative implementation is under review in [draft PR #216](https://github.com/techrote/DOOM2oo3/pull/216). It combines the accepted renderer foundation with the owner's material and shadow source work, then adds continuous steep-pitch flashlight orientation, bounded optional off-screen casters, preserved original material profiles, reviewed source emission and a portable Windows evaluator.
+The four clips contain **138 paired native frames**, encoded at a fixed **10 FPS preview rate**. Shared image tics are unevenly spaced; this is neither real-time playback nor a frame-time measurement. All underlying eight sequences contain 96 native frames. Their separate gameplay comparison covers 626 common recorded tics with no player or sorted monster/shootable-actor state differences. This uses imported classic input under current engine rules, not vanilla demo synchronization.
 
-The owner's failed physical Windows flashlight playtest in [PR #215](https://github.com/techrote/DOOM2oo3/pull/215) remains unresolved by physical evidence. The [physical-GPU stop](docs/physical-gpu-stop.json) stays in force. Hosted software-Vulkan captures and package checks do not establish physical flashlight correction or owner acceptance. The evaluator initially selects flashlight shadows **Off** and applies the launcher's chosen mode. The standalone add-on's new default leaves earlier saved preferences intact.
+The original capture report remains **FAIL** because its Factory sky predicate rejected the actual untextured sky cap in both presentations. These derived previews do not change that report. Physical flashlight correction and owner acceptance remain **unestablished**.
 
-The draft PR links source-bound original-map stills, native motion sequences, focused flashlight/material results, matched CPU-work measurements and Windows package receipts as they become available. Every attempt retains its failures. Fixed-rate motion previews are not display-FPS measurements, and software-Vulkan CPU timings are not hardware-GPU timings.
+| Scenario | Paired frames | Active shadow modes in Enhanced |
+| --- | ---: | --- |
+| Entryway movement and combat |27|Off and Depth|
+| Entryway door |41|Off|
+| Underhalls switch |43|Off|
+| Factory architecture |27|Off|
 
-## Portable Windows evaluator
+Depth selection does not imply a shadow is rendered when no eligible caster is present. The original source textures remain; the darker Enhanced Factory view is retained as evidence for the subsequent ambient-fill comparison.
 
-Use the source-identified Windows ZIP linked from PR #216 when its packaging checks have completed. Extract the entire archive and run **RUN-WINDOWS.cmd**. Choose your own supported Doom II WAD, select a presentation, and press Play. The package includes the engine, its required files and a standalone material builder; Python and a development environment are not needed on the evaluator's machine. Material packs are generated locally from the selected original WAD.
+## Entryway Roam
 
-| Presentation | What it loads |
-| --- | --- |
-| Original | Original art and sector lighting, with bundled visual extras disabled |
-| Flashlight | Original presentation plus the configurable flashlight |
-| Classic PBR | The preserved original procedural material profile and flashlight |
-| Enhanced | Renaissance materials, structural relief, reviewed emissive surfaces, authored fixture lights and flashlight |
+![Native matched views](entryway-roam-matched.png)
 
-Press **L** to toggle the flashlight, **O** for its settings and **J** to cycle Off, Stencil and Depth shadows. Off-screen caster continuity is a separate opt-in control. The **PBR materials** menu edits the aimed wall, flat or sprite; changes remain previews until saved. Material interpretation, room lighting, surface self-emission and shadow mode have separate controls. See the [Windows evaluator guide](tools/windows_evaluator/README-WINDOWS.md) for controls, local files and package verification.
+[Play matched native preview](entryway-roam-matched.mp4)
 
-The renderer retains the source diffuse image and sprite alpha. Generated normal, roughness, metallic, occlusion, height and emission channels describe how light interacts with that art. They do not replace the visible artwork or change collision, actor animation, damage or map semantics. See [material controls and preservation](docs/MATERIAL-RENAISSANCE-003.md) and [flashlight stability notes](docs/FLASHLIGHT_STABILITY.md) for implementation details and the limits of the recorded evidence.
+## Entryway Door
 
-## Donor Doom II comparisons
+![Native matched views](entryway-door-matched.png)
 
-These retained captures preview the donor changes in [PR #6 for materials and lighting](https://github.com/techronomicon-labs/Doom2OO3/pull/6) and [PR #7 for flashlight shadows](https://github.com/techronomicon-labs/Doom2OO3/pull/7). They predate the cumulative Renaissance 003 candidate; current-source capture evidence is linked separately from PR #216.
+[Play matched native preview](entryway-door-matched.mp4)
 
-### Entryway (MAP01)
+## Underhalls Switch
 
-| A · Stock assets and sector lighting | B · PBR relief, emitters and flashlight |
-| --- | --- |
-| ![Stock Entryway with two guards on the steps](docs/screenshots/doom2-entryway-stock.png) | ![The same steps with raised metal seams, local lighting and flashlight shadows](docs/screenshots/doom2-entryway-enhanced.png) |
+![Native matched views](underhalls-switch-matched.png)
 
-### Entryway corridor (MAP01)
+[Play matched native preview](underhalls-switch-matched.mp4)
 
-| A · Sector lighting | B · Emitters with 38% ambient fill |
-| --- | --- |
-| ![Entryway corridor under sector lighting](docs/screenshots/doom2-corridor-sector-lighting.png) | ![The yellow wall bars light the surrounding panels and floor](docs/screenshots/doom2-corridor-emitter-lighting.png) |
+## Factory Roam
 
-### The Factory (MAP12)
+![Native matched views](factory-roam-matched.png)
 
-| A · Flashlight shadows off | B · Depth flashlight shadows |
-| --- | --- |
-| ![A flashlight illuminates the brick wall behind an Imp](docs/screenshots/doom2-factory-shadows-off.png) | ![The Imp blocks the same beam and casts a silhouette on the brick wall and floor](docs/screenshots/doom2-factory-depth-shadows.png) |
+[Play matched native preview](factory-roam-matched.mp4)
 
-Each donor pair uses the same camera and framing in its Vulkan build. The corridor keeps PBR materials enabled in both shots, and the Factory keeps the same flashlight and ambient settings.
-
-**Exact foundation:** [ShadeDoomVK PR #195 merged commit](https://github.com/techrote/ShadeDoomVK/commit/2cc70f33295881f73c7460364c6fa8e4e546efb3). Production engine/shaders, renderer crash/correctness/performance fixes, bundled assets and the #190 material/flashlight generator are preserved from that commit. The later legacy issue programme and its multi-hour verification infrastructure are intentionally *not* part of this checkout. The Git history remains available for targeted recovery.
-
-That foundation does not establish that dynamic actor shadows were finished in #195. The engine executable is still named `vkdoom`, and internal `ShadeDoomVK` build-identity strings are retained for compatibility.
-
-## Windows build
-
-Open **Visual Studio 2022 Developer PowerShell** (Desktop development with C++, x64 Windows SDK) in the repository root:
-
-```powershell
-cmake -S . -B build/windows -G "Visual Studio 17 2022" -A x64 -DPK3_QUIET_ZIPDIR=ON
-cmake --build build/windows --config RelWithDebInfo --parallel 4
-& .\build\windows\RelWithDebInfo\vkdoom.exe --version
-```
-
-Play with your own Doom II WAD:
-
-```powershell
-& .\build\windows\RelWithDebInfo\vkdoom.exe -iwad "C:\doom2.wad"
-```
-
-## Original procedural PBR and flashlight (#190)
-
-Generate opt-in local materials from **your own** Doom II WAD (Python 3.11+, NumPy and Pillow):
-
-```powershell
-py -m pip install numpy pillow
-py tools/doom2_showcase/build.py --doom2 "C:\doom2.wad" --out ".\build\addons"
-.\tools\doom2_showcase\launch.ps1 -Game DoomII -Exe ".\build\windows\RelWithDebInfo\vkdoom.exe" -Doom2 "C:\doom2.wad" -Packages ".\build\addons"
-```
-
-Add `--dbp50 "C:\path\to\DBP50.wad"` and `--gallery` if desired; build into a fresh `--out` directory each time. The input-hash checks deliberately reject unsupported/repacked WADs; do not fabricate compatible hashes. No copyrighted game WADs or generated WAD-derived assets are distributed here.
-
-Press **L** for the flashlight and **O** for its options in the supported add-on configuration. See [building notes](docs/BUILDING.md) for dependencies and Linux compilation.
-
-## What is preserved / what is gone
-
-- **Preserved:** PR #195 renderer safety/correctness fixes, original game resource packages, GPL/third-party licensing, and the original procedural material profile and gallery. The current renderer adds the cumulative visual implementation described above.
-- **Removed from the working tree:** historical PF/SDVK programme documents, RAG/ledger and issue graph, multi-hour renderer-oracle/physical-forensic harnesses, obsolete checkers, and legacy CI.
-- **Current qualification:** native Windows compilation and portable-package checks; source-bound software-Vulkan scenes, original-map input replays, source-material equivalence and bounded Vulkan validation. Real graphical quality and physical flashlight correction still require owner evaluation.
-
-## Implementation priority
-
-Ship visible results first, with correctness safeguards. Actor shadows must affect the *right light* on real scene receivers; an easy floor-darkening decal is not an acceptable replacement. Follow [AGENTS.md](AGENTS.md) rather than any old ShadeDoomVK planning document found in Git history.
-
-Licensed under GPL-3.0 with retained upstream and third-party notices. See `LICENSE` and `docs/licenses/`.
+[Frame-by-frame provenance, input artifact and output hashes](matched-motion.json). [Original complete report and separate sequences](https://github.com/techrote/DOOM2oo3/tree/evidence/dynamic-lighting-003/08d53a2dfa401cc34306774b61361c7d378fbe7f/run-48203775196-attempt-1).
