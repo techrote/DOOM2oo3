@@ -123,5 +123,8 @@ jobs:
             build/native-identity/
             build/frozen-material-checks/qualification.json
             build/frozen-material-checks/*.log
+            build/portable/Doom2OO3/WINDOWS-IMPORTS.json
+            build/windows-evaluator/*.zip
+            build/windows-evaluator/*.sha256
           if-no-files-found: ignore
           retention-days: 7
