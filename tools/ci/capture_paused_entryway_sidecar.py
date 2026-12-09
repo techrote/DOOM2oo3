@@ -40,27 +40,64 @@ def canonical(value):
 
 
 def light_signature(raw, frame):
-    rows = []
+    by_key = {}
     for record in raw["records"]:
         if record["kind"] != "light-query" or record["frame"] != frame:
             continue
         light = record["data"].get("light", {})
         if "position" not in light or "map" not in light:
             continue
-        # These two fields enumerate the current process's light census.
-        # Every native authored/effective property is retained without rounding.
-        rows.append({key: value for key, value in light.items()
-                     if key not in ("semantic_key", "level_list_ordinal")})
-    encoded = sorted(set(canonical(row) for row in rows))
+        key = light.get("semantic_key")
+        require(isinstance(key, str) and key, "A queried light lacks its native semantic key")
+        encoded = canonical(light)
+        require(key not in by_key or by_key[key] == encoded,
+                "One native light changed properties between receiver queries")
+        by_key[key] = encoded
+    # Query reuse is deduplicated only by actual native identity within this frame.
+    # Distinct lights with identical properties remain distinct list entries.
+    rows = [{key: value for key, value in json.loads(encoded).items()
+             if key not in ("semantic_key", "level_list_ordinal")}
+            for encoded in by_key.values()]
+    encoded = sorted(canonical(row) for row in rows)
     require(encoded, "The State probe contains no submitted light samples")
     lights = [json.loads(row) for row in encoded]
     require(any(light["spot"] for light in lights)
             and any(light["stage_b_kind"] for light in lights),
             "The State probe did not exercise the flashlight and authored emitter lights")
     return {"count": len(encoded), "sha256": hashlib.sha256("\n".join(encoded).encode()).hexdigest(),
-            "lights": lights, "scope": "All observed submitted-light properties, deduplicated; "
-            "only process-local semantic key and census ordinal excluded; no rounding"}
+            "lights": lights, "scope": "Observed queried-light subset, not the full native census. "
+            "Receiver query reuse deduplicated by semantic key within each frame; physical multiplicity "
+            "retained across distinct keys. All observed properties except process-local semantic key "
+            "and census ordinal retained without rounding; unobserved cone parameters are not inferred."}
 
+
+def flashlight_signature(raw, frame):
+    poses = [row["data"] for row in raw["records"]
+             if row["kind"] == "flashlight-pose" and row["frame"] == frame]
+    require(len(poses) == 3 and {row["beam_ordinal"] for row in poses} == {0, 1, 2},
+            "The native accepted flashlight-pose census is incomplete or duplicated")
+    required = {"owner_tid", "map", "portal_group", "light_actor_tid", "light_actor_class",
+                "position", "direction", "up", "head_offset", "head_direction", "view_fraction"}
+    require(all(required.issubset(row) and row["map"] == "MAP01"
+                and row["light_actor_class"] == "SDVKLocalFlashlightBeam" for row in poses),
+            "Native flashlight ownership or optical pose fields are missing")
+    encoded = sorted(canonical({key: value for key, value in row.items() if key != "beam_ordinal"})
+                     for row in poses)
+    return {"count": len(encoded), "sha256": hashlib.sha256("\n".join(encoded).encode()).hexdigest(),
+            "poses": [json.loads(row) for row in encoded],
+            "scope": "All accepted native optical-pose and owner fields, without rounding. "
+            "Only process-local beam ordinal excluded after verifying unique ordinals 0, 1 and 2."}
+
+
+def light_census(frame):
+    keys = ("authored_lights", "active_lights", "spot_lights", "relief_flashlight_lights",
+            "subtractive_lights", "additive_lights")
+    result = {key: frame[key] for key in keys}
+    require(all(isinstance(value, int) and not isinstance(value, bool) and value >= 0
+                for value in result.values()), "Native light census is unavailable")
+    require(result["spot_lights"] == result["relief_flashlight_lights"] == 3,
+            "The native census does not contain the expected three flashlight beams")
+    return result
 
 def qualify(raw, mode, kind, source_sha):
     count = 2 if kind == "state" else 32
@@ -74,7 +111,11 @@ def qualify(raw, mode, kind, source_sha):
             "The actual level clock was not paused while game tics advanced")
     keys = ("position", "angles", "hardware_angles", "fov")
     camera = {key: frames[0]["camera"][key] for key in keys}
-    require(camera["position"][:2] == [-103., 1050.] and camera["angles"] == [90., 6., 0.]
+    # A_SetPitch(6) has this exact binary-angle value in the retained native 4f
+    # Entryway capture. Cross-frame and cross-process checks below compare
+    # the complete raw camera values, not a decimal tolerance.
+    native_pitch = 71582788 * (360.0 / 4294967296.0)
+    require(camera["position"][:2] == [-103., 1050.] and camera["angles"] == [90., native_pitch, 0.]
             and camera["fov"] == 90., "Wrong original Entryway viewpoint")
     for frame in frames:
         require((frame["width"], frame["height"]) == (640, 480)
@@ -99,6 +140,13 @@ def qualify(raw, mode, kind, source_sha):
         require(any(row["kind"] == "material" and row["data"].get("shader") == 4
                     for row in raw["records"]), "Native probe did not use source-derived PBR materials")
         result["submitted_lights"] = signatures[0]
+        optical = [flashlight_signature(raw, index) for index in (1, 2)]
+        require(optical[0] == optical[1], "Accepted flashlight poses changed between paused State frames")
+        census = [light_census(frame) for frame in frames]
+        require(census[0] == census[1] and census[0]["active_lights"] >= signatures[0]["count"],
+                "Native light census changed or is smaller than the queried subset")
+        result["accepted_flashlight_poses"] = optical[0]
+        result["native_light_census"] = census[0]
         result["flashlight_casters"] = sorted({row["data"].get("casters", 0)
                                                for row in raw["records"]
                                                if row["kind"] == "flashlight-shadow"})
@@ -250,8 +298,9 @@ def main():
                 reference = probe
             else:
                 same_scene(reference, probe)
-                require(probe["submitted_lights"] == reference["submitted_lights"],
-                        "Submitted light state differs between modes or repeats")
+                for field in ("submitted_lights", "accepted_flashlight_poses", "native_light_census"):
+                    require(probe[field] == reference[field],
+                            "Observed light state differs between modes or repeats: " + field)
             timed = capture(args, ordinal, mode, "timing")
             report["cases"].append(timed)
             same_scene(probe, timed)
@@ -264,6 +313,8 @@ def main():
                 for metric in ("cpu_render_view_ms", "completed_view_wall_ms")}
         report["controlled_level_tic"] = reference["level_tic"]
         report["submitted_light_signature"] = reference["submitted_lights"]
+        report["accepted_flashlight_poses"] = reference["accepted_flashlight_poses"]
+        report["native_light_census"] = reference["native_light_census"]
         report["sampling"] = ("Two State frames precede each separate 32-frame timing process. "
                               "Exact paused tic, pose, source, addons and settings bind their state. "
                               "Timing mode itself does not record per-light state. Application caches are fresh; "
