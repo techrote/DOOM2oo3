@@ -175,7 +175,7 @@ SHA-256: `{package_sha}`.
 
 Original/Flashlight/ClassicPBR/Enhanced are selectable. L toggles the lamp, O opens its settings, J cycles shadow modes, and R/V/B compare relief and fixtures in Enhanced. See README-WINDOWS.md inside the archive for the complete guide.
 
-The source checkout's workspace connection failed during delivery. This verified GitHub artifact is the available download; no separate ChatGPT attachment was made. Retention is requested for 90 days, subject to the repository's artifact policy.
+Retention is requested for 90 days, subject to the repository's artifact policy. The final delivery receipt records the actual expiry. Verify the inner ZIP checksum above when using any copy of this evaluator.
 """
 (OUT / "EVALUATOR-README.md").write_text(notes, encoding="utf-8")
 files = {p.name: {"bytes": p.stat().st_size, "sha256": digest(p)}
