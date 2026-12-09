@@ -1,0 +1,4788 @@
+{
+  "schema": "doom2oo3-save-load-lifecycle/v1",
+  "status": "PASS_SOFTWARE_VULKAN_ONLY",
+  "source_sha": "1dd5a78ac36a80b8203076237834939786061c96",
+  "physical_gpu_acceptance": false,
+  "scope": "Ordinary save/load and MAP01 to MAP02, enhanced materials, read-only state probe",
+  "transition_capture": "wipetype=0 keeps every main view on the ordinary presentation hook; wipe animation is not qualified",
+  "software_preflight": {
+    "icd": "/usr/share/vulkan/icd.d/lvp_icd.json",
+    "library": "libvulkan_lvp.so",
+    "icd_sha256": "70d49f7fd41a7593a4e283543ed4855c139c700e5c1b31792f56e9576ede2398",
+    "threads": "2"
+  },
+  "inputs": {
+    "doom2.wad": "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab",
+    "Local-Flashlight.pk3": "ba0aabeeb682bf23f591abd5c63038fe8ad89cf68b48ee5ef1be9cd65a831fe3",
+    "DoomII-NormalPBR.pk3": "16e8ddda967e23a1707bf59fb7c7de596eebff571ba1d246998d638e8a0d05d6",
+    "DoomII-SpritePBR.pk3": "0e239536eb4ceb49731d8b4cc85f7da57f3a94b0229709da278d4865923d074b",
+    "DoomII-Emitter-Lighting.pk3": "9a91c18eb9e0cf0444a16dc8e86d69e82f857b4e3c782a977122e72035471610"
+  },
+  "probe_sha256": "030e7fa98b0eef2bf4b447ef94d5bff2cd06131f982a8653c7d724a21e2b9cf9",
+  "console_input_sha256": "5c7574f595196935c627f6de2fb57efdfeb11c725d457a6d3e8f928c3a81184b",
+  "process": {
+    "returncode": 0,
+    "timed_out": false,
+    "wall_seconds": 19.26262955200002
+  },
+  "qualification": {
+    "world_events": [
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "save_restore": false,
+        "level_tic": 0
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "save_restore": true,
+        "level_tic": 73
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "save_restore": false,
+        "level_tic": 0
+      }
+    ],
+    "mesh_lifetimes": [
+      {
+        "owner": 3,
+        "map": "MAP01",
+        "first_frame": 1,
+        "frames": 55
+      },
+      {
+        "owner": 5,
+        "map": "MAP01",
+        "first_frame": 56,
+        "frames": 15
+      },
+      {
+        "owner": 7,
+        "map": "MAP02",
+        "first_frame": 71,
+        "frames": 58
+      }
+    ],
+    "matched_restored_player_tics": 4,
+    "observed_player_states": 187,
+    "flashlight_frame_identities": [
+      {
+        "frame": 16,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 17,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 18,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 19,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 20,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 21,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 22,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 23,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 24,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 25,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 26,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 27,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 28,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 29,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 30,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 31,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 32,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 33,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 34,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 35,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 36,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 37,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 38,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 39,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 40,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 41,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 42,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 43,
+        "mesh_owner": 3,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 56,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 57,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 58,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 59,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 60,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 61,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 62,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 63,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 64,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 65,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 66,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 67,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 68,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 69,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 70,
+        "mesh_owner": 5,
+        "map": "MAP01",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 73,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 74,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 75,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 76,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 77,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 78,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 79,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 80,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 81,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 82,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 83,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 84,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 85,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 86,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 87,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 88,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 89,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 90,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 91,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 92,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 93,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 94,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 95,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 96,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 97,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 98,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 99,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 100,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 101,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 102,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 103,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 104,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 105,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 106,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 107,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 108,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 109,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 110,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 111,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 112,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 113,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 114,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 115,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 116,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 117,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 118,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 119,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 120,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 121,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 122,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 123,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 124,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 125,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 126,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 127,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      },
+      {
+        "frame": 128,
+        "mesh_owner": 7,
+        "map": "MAP02",
+        "beam_ordinal": 0,
+        "player_tid": 0,
+        "light_actor_tid": 0,
+        "light_actor_class": "SDVKLocalFlashlightBeam",
+        "portal_group": 0
+      }
+    ],
+    "identity_scope": "TIDs and beam ordinals are semantic identifiers, qualified by native mesh lifetime and frame",
+    "saved_file": {
+      "sha256": "14bbb21684eb916a80558986e3ea4046514c004db6b28da753cb1afbd25a6420",
+      "bytes": 81448,
+      "map": "MAP01",
+      "version": 4560,
+      "level_tic": 73,
+      "members": [
+        "savepic.png",
+        "info.json",
+        "globals.json",
+        "map01.map.json"
+      ]
+    },
+    "build": {
+      "commit": "1dd5a78ac36a80b8203076237834939786061c96",
+      "working_tree": "clean",
+      "description": "1dd5a78",
+      "identity": "ShadeDoomVK 0.1.0-dev\nCommit: 1dd5a78ac36a80b8203076237834939786061c96\nWorking tree: clean\nGit description: 1dd5a78\nVKDoom lineage: nashmuhandes/VkDoom@09634479ab5bf9adf691074fffe85a006a398cd0\nPF-020 freeze: e185e60b04fe37ec84a18c5a85eec6722b541b71\n",
+      "backend": "vulkan",
+      "renderer": "hardware",
+      "device": "llvmpipe (LLVM 20.1.2, 256 bits)",
+      "vulkan": {
+        "available": true,
+        "vendor_id": 65541,
+        "device_id": 0,
+        "driver_version_raw": 104865800,
+        "driver": "104865800",
+        "device_type": 4,
+        "ray_query_enabled": false,
+        "graphics_pipeline_library": true
+      },
+      "application_cache": {
+        "available": true,
+        "path": "/home/runner/work/DOOM2oo3/DOOM2oo3/build/evidence-focused/lifecycle/application-cache",
+        "policy": "fresh shadercache.zdsc and pipelinecache.zdpc directory; driver-global cache uncontrolled"
+      }
+    },
+    "native_frames": 128,
+    "player_states": [
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 0,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 1,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 2,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 3,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 4,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 5,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 6,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 7,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 8,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 9,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 10,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 11,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 12,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 13,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 14,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 15,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 16,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 17,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 18,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 19,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 20,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 21,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 22,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 23,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 24,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 25,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 26,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 27,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 28,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 29,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 30,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 31,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 32,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 33,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 34,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 35,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 36,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 37,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 38,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 39,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 40,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 41,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 42,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 43,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 44,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 45,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 46,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 47,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 48,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 49,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 50,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 51,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 52,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 53,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 54,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 55,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 56,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 57,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 58,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 59,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 60,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 61,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 62,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 63,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 64,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 65,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 66,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 67,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 68,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 69,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 70,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 71,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 72,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 73,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 74,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 75,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 76,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 77,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 78,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 79,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 80,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 81,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 82,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 83,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 84,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 85,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 86,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 87,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 88,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 89,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 90,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 91,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 92,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 93,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 94,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 1,
+        "map": "MAP01",
+        "level_tic": 95,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 73,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 74,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 75,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 76,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 77,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 78,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 79,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 80,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 81,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 82,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 83,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 84,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 85,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 86,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 87,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 88,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 2,
+        "map": "MAP01",
+        "level_tic": 89,
+        "player": {
+          "position": [
+            -96.0,
+            784.0,
+            56.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 0,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 1,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 2,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 3,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 4,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 5,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 6,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 7,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 8,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 9,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 10,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 11,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 12,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 13,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 14,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 15,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 16,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 17,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 0,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 18,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 0,
+        "owned_beams": 0
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 19,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 20,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 21,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 22,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 23,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 24,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 25,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 26,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 27,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 28,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 29,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 30,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 31,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 32,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 33,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 34,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 35,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 36,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 37,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 38,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 39,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 40,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 41,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 42,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 43,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 44,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 45,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 46,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 47,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 48,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 49,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 50,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 51,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 52,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 53,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 54,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 55,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 56,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 57,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 58,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 59,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 60,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 61,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 62,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 63,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 64,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 65,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 66,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 67,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 68,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 69,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 70,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 71,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 72,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      },
+      {
+        "generation": 3,
+        "map": "MAP02",
+        "level_tic": 73,
+        "player": {
+          "position": [
+            1104.0,
+            1984.0,
+            -0.0
+          ],
+          "health": 100,
+          "ammo": 50,
+          "class": "DoomPlayer",
+          "tid": 0
+        },
+        "enabled": 1,
+        "beams": 1,
+        "owned_beams": 1
+      }
+    ]
+  },
+  "image_hashes": {
+    "frame.frame-1.png": "965f7b3b8e0d7976992c1978ae7b59135391eb2548e073ef3f2b5ed6236d2843",
+    "frame.frame-2.png": "6a5448640e957dbbdf89eb145216ecf01f6601d859fe796a5c9414a9d1198ec7",
+    "frame.frame-3.png": "8cc52b0d54416fb4fde9c15518ad29b8f2b75a490542dfcefbceb370669e73c6",
+    "frame.frame-4.png": "1202286890021de0b369ef5cc1b4a7269bf6219f61302f633da9ef55b70a63f5",
+    "frame.frame-5.png": "d91b7cf0663ebfec643d0d9ea86a6697d53a963fb6683abbcedc0a439b426d22",
+    "frame.frame-6.png": "d91b7cf0663ebfec643d0d9ea86a6697d53a963fb6683abbcedc0a439b426d22",
+    "frame.frame-7.png": "d91b7cf0663ebfec643d0d9ea86a6697d53a963fb6683abbcedc0a439b426d22",
+    "frame.frame-8.png": "d91b7cf0663ebfec643d0d9ea86a6697d53a963fb6683abbcedc0a439b426d22",
+    "frame.frame-9.png": "dc7e2a6af22090fd998a03dfa0b0fdbd44055e8ade60f6c79cab1fe8b6d85f0c",
+    "frame.frame-10.png": "93399ce7940358b1c2fd5e7725f56ac152d42dd3de2f590b81c6130712608dfd",
+    "frame.frame-11.png": "93399ce7940358b1c2fd5e7725f56ac152d42dd3de2f590b81c6130712608dfd",
+    "frame.frame-12.png": "93399ce7940358b1c2fd5e7725f56ac152d42dd3de2f590b81c6130712608dfd",
+    "frame.frame-13.png": "93399ce7940358b1c2fd5e7725f56ac152d42dd3de2f590b81c6130712608dfd",
+    "frame.frame-14.png": "93399ce7940358b1c2fd5e7725f56ac152d42dd3de2f590b81c6130712608dfd",
+    "frame.frame-15.png": "5c6d3c31c6d134848a1c079582f3aa7d6904a29d13fff3d42824c6a3bfc8a1ee",
+    "frame.frame-16.png": "666e2631eaf8f42218d8f5ab47b57be3c0575d1daca314a7c3f2e0a7d600931a",
+    "frame.frame-17.png": "ee329c452c432d6e50e8987a3deebafe2585b9b48c11f7a8249d93383a40a675",
+    "frame.frame-18.png": "ce989484b489a38389af1ecc17ffb5a60e38c9a9ee4c3c598ad7ad211f556b3f",
+    "frame.frame-19.png": "ce989484b489a38389af1ecc17ffb5a60e38c9a9ee4c3c598ad7ad211f556b3f",
+    "frame.frame-20.png": "ce989484b489a38389af1ecc17ffb5a60e38c9a9ee4c3c598ad7ad211f556b3f",
+    "frame.frame-21.png": "eb47b7262d0422ba440426cba5bf76da8accdbd0610fd16c7fc2203bbc6be6da",
+    "frame.frame-22.png": "eb47b7262d0422ba440426cba5bf76da8accdbd0610fd16c7fc2203bbc6be6da",
+    "frame.frame-23.png": "fecfde883dd0c683b472008fc037fa8ed8dba50ad76052aad25195c52935fd69",
+    "frame.frame-24.png": "6575e35862e674d3374a2aa4966a47d0bb64b92051f227c7681dca2029083dbc",
+    "frame.frame-25.png": "6575e35862e674d3374a2aa4966a47d0bb64b92051f227c7681dca2029083dbc",
+    "frame.frame-26.png": "6575e35862e674d3374a2aa4966a47d0bb64b92051f227c7681dca2029083dbc",
+    "frame.frame-27.png": "6575e35862e674d3374a2aa4966a47d0bb64b92051f227c7681dca2029083dbc",
+    "frame.frame-28.png": "e00cab14f4006d3295be39696f8edf7ff1148e21cf8c9a441a96d1d3dbf15cf0",
+    "frame.frame-29.png": "a6cd076a8a57eacacafcc93ecd8f0f55f56b4fa4fd194e877b75da3e12d32f48",
+    "frame.frame-30.png": "a6cd076a8a57eacacafcc93ecd8f0f55f56b4fa4fd194e877b75da3e12d32f48",
+    "frame.frame-31.png": "a6cd076a8a57eacacafcc93ecd8f0f55f56b4fa4fd194e877b75da3e12d32f48",
+    "frame.frame-32.png": "a6cd076a8a57eacacafcc93ecd8f0f55f56b4fa4fd194e877b75da3e12d32f48",
+    "frame.frame-33.png": "5f1b5034edb62a9535f487fda03397434c63a586fb8cee66b1364f881986d4cc",
+    "frame.frame-34.png": "f61ed2a9ba36e0681f8913b638b5ee07d753eef4f73b0e648d8d093dd0f58602",
+    "frame.frame-35.png": "f61ed2a9ba36e0681f8913b638b5ee07d753eef4f73b0e648d8d093dd0f58602",
+    "frame.frame-36.png": "f61ed2a9ba36e0681f8913b638b5ee07d753eef4f73b0e648d8d093dd0f58602",
+    "frame.frame-37.png": "f61ed2a9ba36e0681f8913b638b5ee07d753eef4f73b0e648d8d093dd0f58602",
+    "frame.frame-38.png": "fecfde883dd0c683b472008fc037fa8ed8dba50ad76052aad25195c52935fd69",
+    "frame.frame-39.png": "eb47b7262d0422ba440426cba5bf76da8accdbd0610fd16c7fc2203bbc6be6da",
+    "frame.frame-40.png": "eb47b7262d0422ba440426cba5bf76da8accdbd0610fd16c7fc2203bbc6be6da",
+    "frame.frame-41.png": "eb47b7262d0422ba440426cba5bf76da8accdbd0610fd16c7fc2203bbc6be6da",
+    "frame.frame-42.png": "b132b3f032982f4b73880a2432f4491aa74d267ac70eae964b1e308be1cb3f90",
+    "frame.frame-43.png": "b132b3f032982f4b73880a2432f4491aa74d267ac70eae964b1e308be1cb3f90",
+    "frame.frame-44.png": "f4d7e46bed6cd4d318baac0adedac2520f1ef3530b784db0ff81f5bc66542b04",
+    "frame.frame-45.png": "f4d7e46bed6cd4d318baac0adedac2520f1ef3530b784db0ff81f5bc66542b04",
+    "frame.frame-46.png": "f4d7e46bed6cd4d318baac0adedac2520f1ef3530b784db0ff81f5bc66542b04",
+    "frame.frame-47.png": "5c6d3c31c6d134848a1c079582f3aa7d6904a29d13fff3d42824c6a3bfc8a1ee",
+    "frame.frame-48.png": "5c6d3c31c6d134848a1c079582f3aa7d6904a29d13fff3d42824c6a3bfc8a1ee",
+    "frame.frame-49.png": "5c6d3c31c6d134848a1c079582f3aa7d6904a29d13fff3d42824c6a3bfc8a1ee",
+    "frame.frame-50.png": "ea5ab2cd1aca3b2ccb7a1bec6720696c099da4df8097043c4f0441102a599d05",
+    "frame.frame-51.png": "b76965cda58303b23339f8d48f86a2427963722d5af360102bc1bf54595c0d42",
+    "frame.frame-52.png": "b76965cda58303b23339f8d48f86a2427963722d5af360102bc1bf54595c0d42",
+    "frame.frame-53.png": "b76965cda58303b23339f8d48f86a2427963722d5af360102bc1bf54595c0d42",
+    "frame.frame-54.png": "b76965cda58303b23339f8d48f86a2427963722d5af360102bc1bf54595c0d42",
+    "frame.frame-55.png": "b76965cda58303b23339f8d48f86a2427963722d5af360102bc1bf54595c0d42",
+    "frame.frame-56.png": "f61ed2a9ba36e0681f8913b638b5ee07d753eef4f73b0e648d8d093dd0f58602",
+    "frame.frame-57.png": "f61ed2a9ba36e0681f8913b638b5ee07d753eef4f73b0e648d8d093dd0f58602",
+    "frame.frame-58.png": "f61ed2a9ba36e0681f8913b638b5ee07d753eef4f73b0e648d8d093dd0f58602",
+    "frame.frame-59.png": "fecfde883dd0c683b472008fc037fa8ed8dba50ad76052aad25195c52935fd69",
+    "frame.frame-60.png": "eb47b7262d0422ba440426cba5bf76da8accdbd0610fd16c7fc2203bbc6be6da",
+    "frame.frame-61.png": "eb47b7262d0422ba440426cba5bf76da8accdbd0610fd16c7fc2203bbc6be6da",
+    "frame.frame-62.png": "eb47b7262d0422ba440426cba5bf76da8accdbd0610fd16c7fc2203bbc6be6da",
+    "frame.frame-63.png": "b132b3f032982f4b73880a2432f4491aa74d267ac70eae964b1e308be1cb3f90",
+    "frame.frame-64.png": "b132b3f032982f4b73880a2432f4491aa74d267ac70eae964b1e308be1cb3f90",
+    "frame.frame-65.png": "33ba9c0b4d564e53f3a79636f40726f7b49e17c9e074535edd920031a79a3977",
+    "frame.frame-66.png": "33ba9c0b4d564e53f3a79636f40726f7b49e17c9e074535edd920031a79a3977",
+    "frame.frame-67.png": "33ba9c0b4d564e53f3a79636f40726f7b49e17c9e074535edd920031a79a3977",
+    "frame.frame-68.png": "666e2631eaf8f42218d8f5ab47b57be3c0575d1daca314a7c3f2e0a7d600931a",
+    "frame.frame-69.png": "666e2631eaf8f42218d8f5ab47b57be3c0575d1daca314a7c3f2e0a7d600931a",
+    "frame.frame-70.png": "666e2631eaf8f42218d8f5ab47b57be3c0575d1daca314a7c3f2e0a7d600931a",
+    "frame.frame-71.png": "2c5f825a7ecbc8bd2552863675fb87cd22bfb30dedeb5194ff27c34ae286afc3",
+    "frame.frame-72.png": "805aa8200f24a99b0c764581f1185b55208d807279508ee9f946430dcaab8b39",
+    "frame.frame-73.png": "91217945a9c9b3aecf67bc4f0f1a05db650e4d68248e998ee6ac99c0c22859ad",
+    "frame.frame-74.png": "0b7b5542af0d10ae3f42fc1af097f1f7f2ab312ac95c0006550f4360f09264e0",
+    "frame.frame-75.png": "0b7b5542af0d10ae3f42fc1af097f1f7f2ab312ac95c0006550f4360f09264e0",
+    "frame.frame-76.png": "d0b84071cb55059af0ace5a468aa0442f6112d81f3fb7b1f3475e486cd8d225e",
+    "frame.frame-77.png": "d0b84071cb55059af0ace5a468aa0442f6112d81f3fb7b1f3475e486cd8d225e",
+    "frame.frame-78.png": "d0b84071cb55059af0ace5a468aa0442f6112d81f3fb7b1f3475e486cd8d225e",
+    "frame.frame-79.png": "bdd018451fbc9e1711a35dddf6d96ef42d995d4550faa8fff8902a66111d797b",
+    "frame.frame-80.png": "d1934024ead3bee2a5c7d2bdf2db66ee205e0f777b5e06b54398d48aefcd5ae9",
+    "frame.frame-81.png": "3670a3bbc1a4e90a9249a82bd3311e2ebd56e0a75a0a4923afb44c32652e4f66",
+    "frame.frame-82.png": "3670a3bbc1a4e90a9249a82bd3311e2ebd56e0a75a0a4923afb44c32652e4f66",
+    "frame.frame-83.png": "3670a3bbc1a4e90a9249a82bd3311e2ebd56e0a75a0a4923afb44c32652e4f66",
+    "frame.frame-84.png": "368d17b96ad51b6183419b4b547f06b90763a9a2e2ac00286ead329fedbb428e",
+    "frame.frame-85.png": "8461d73d6f327372de3165032c4a38680348d4a7e1298e7b0fac0f73eb4672ae",
+    "frame.frame-86.png": "b044255ea8b2ffec82319c0f1166320c230a0f9c1376f2eda844eae7cf6c86e7",
+    "frame.frame-87.png": "b044255ea8b2ffec82319c0f1166320c230a0f9c1376f2eda844eae7cf6c86e7",
+    "frame.frame-88.png": "b044255ea8b2ffec82319c0f1166320c230a0f9c1376f2eda844eae7cf6c86e7",
+    "frame.frame-89.png": "b044255ea8b2ffec82319c0f1166320c230a0f9c1376f2eda844eae7cf6c86e7",
+    "frame.frame-90.png": "d575bcf33ab1a569a95b178e049b4aef7d55f9fe89505821ad18ce25d42f7137",
+    "frame.frame-91.png": "7cf9fc866223ff8230ad3ad090d23846eb80c8b92572cdf63682b3ba2419105b",
+    "frame.frame-92.png": "211fc3df3a8c0afd4a8d1fc31988c0cb2afb3a74bae73552d48a0eaa3f107071",
+    "frame.frame-93.png": "211fc3df3a8c0afd4a8d1fc31988c0cb2afb3a74bae73552d48a0eaa3f107071",
+    "frame.frame-94.png": "8ea28c8504dd1dbcab63884de06487ad1c9850a1b75d91f6e6df457f1e9a2fb1",
+    "frame.frame-95.png": "8ea28c8504dd1dbcab63884de06487ad1c9850a1b75d91f6e6df457f1e9a2fb1",
+    "frame.frame-96.png": "d934541dcf6fa39d49bafdbcc2db8441cee30b27a26f3cd4aaefe5514296ba9e",
+    "frame.frame-97.png": "9349ad3b1843392310adc3339babf0252b4695ac61f3f3b0c704a93127418c73",
+    "frame.frame-98.png": "22c9586acf6731eb18c14aea348c6097d6bc5ba063e0b972c2a07b807d3e9509",
+    "frame.frame-99.png": "22c9586acf6731eb18c14aea348c6097d6bc5ba063e0b972c2a07b807d3e9509",
+    "frame.frame-100.png": "22c9586acf6731eb18c14aea348c6097d6bc5ba063e0b972c2a07b807d3e9509",
+    "frame.frame-101.png": "22c9586acf6731eb18c14aea348c6097d6bc5ba063e0b972c2a07b807d3e9509",
+    "frame.frame-102.png": "22c9586acf6731eb18c14aea348c6097d6bc5ba063e0b972c2a07b807d3e9509",
+    "frame.frame-103.png": "33bb40f89ce76b3c50528f3cb9ebab6f173ef1fbbc8e3ca8124b3fb8b2d1263d",
+    "frame.frame-104.png": "ef1470d0fca468df0df4f71bb267372b55f076beedc02d8423af400dfa50f127",
+    "frame.frame-105.png": "ef1470d0fca468df0df4f71bb267372b55f076beedc02d8423af400dfa50f127",
+    "frame.frame-106.png": "af38f2684bcc800e1dc3237eaeafb6c6d13ff6addec2e544cea84eeae2dbc7e1",
+    "frame.frame-107.png": "af38f2684bcc800e1dc3237eaeafb6c6d13ff6addec2e544cea84eeae2dbc7e1",
+    "frame.frame-108.png": "af38f2684bcc800e1dc3237eaeafb6c6d13ff6addec2e544cea84eeae2dbc7e1",
+    "frame.frame-109.png": "91217945a9c9b3aecf67bc4f0f1a05db650e4d68248e998ee6ac99c0c22859ad",
+    "frame.frame-110.png": "f02685224ed5f1cc436b14edd1ed452650fc4040c736e5192885d3e3a29168ef",
+    "frame.frame-111.png": "f02685224ed5f1cc436b14edd1ed452650fc4040c736e5192885d3e3a29168ef",
+    "frame.frame-112.png": "f02685224ed5f1cc436b14edd1ed452650fc4040c736e5192885d3e3a29168ef",
+    "frame.frame-113.png": "f02685224ed5f1cc436b14edd1ed452650fc4040c736e5192885d3e3a29168ef",
+    "frame.frame-114.png": "10d5712938f12ee562a3c3b30568501a85d345c7f8c498eb51e92e668bde06d2",
+    "frame.frame-115.png": "55d15434bb166003f324e3940f6cf1d68bf5bfa6dc4fff1ad3a1a1f9dd9b83d6",
+    "frame.frame-116.png": "3670a3bbc1a4e90a9249a82bd3311e2ebd56e0a75a0a4923afb44c32652e4f66",
+    "frame.frame-117.png": "3670a3bbc1a4e90a9249a82bd3311e2ebd56e0a75a0a4923afb44c32652e4f66",
+    "frame.frame-118.png": "3670a3bbc1a4e90a9249a82bd3311e2ebd56e0a75a0a4923afb44c32652e4f66",
+    "frame.frame-119.png": "3670a3bbc1a4e90a9249a82bd3311e2ebd56e0a75a0a4923afb44c32652e4f66",
+    "frame.frame-120.png": "3670a3bbc1a4e90a9249a82bd3311e2ebd56e0a75a0a4923afb44c32652e4f66",
+    "frame.frame-121.png": "f2174f0c579aff99a47077733a645d39c97c040f3730d9b5789eabe9329a31ac",
+    "frame.frame-122.png": "39fe88a00c2d9677f1d538087a3e940a0c138e11cfc986262f9cdda72bd81ef4",
+    "frame.frame-123.png": "39fe88a00c2d9677f1d538087a3e940a0c138e11cfc986262f9cdda72bd81ef4",
+    "frame.frame-124.png": "100c864123ebcfeaec8dfd552a5dac9427028f873683681215306d3315fa23fb",
+    "frame.frame-125.png": "100c864123ebcfeaec8dfd552a5dac9427028f873683681215306d3315fa23fb",
+    "frame.frame-126.png": "d575bcf33ab1a569a95b178e049b4aef7d55f9fe89505821ad18ce25d42f7137",
+    "frame.frame-127.png": "7cf9fc866223ff8230ad3ad090d23846eb80c8b92572cdf63682b3ba2419105b",
+    "frame.frame-128.png": "211fc3df3a8c0afd4a8d1fc31988c0cb2afb3a74bae73552d48a0eaa3f107071"
+  }
+}

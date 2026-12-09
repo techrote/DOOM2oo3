@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_aperture_experiment.py", line 259, in <module>
+    run(args)
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_aperture_experiment.py", line 227, in run
+    report["timings"].append(capture(args, f"timing-{index}-{label}", label, 1, 90, timing=True))
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_aperture_experiment.py", line 123, in capture
+    require(frame["map"] == "FLCSTILL" and (frame["width"], frame["height"]) == SIZE
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_flashlight_continuity.py", line 36, in require
+    raise RuntimeError(message)
+RuntimeError: Aperture mode, pose, resolution, or timing cadence changed

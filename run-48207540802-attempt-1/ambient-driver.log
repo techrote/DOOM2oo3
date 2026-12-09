@@ -1,0 +1,20 @@
+entryway-ambient-035 CAPTURED
+entryway-ambient-050 CAPTURED
+entryway-ambient-065 CAPTURED
+underhalls-ambient-035 CAPTURED
+underhalls-ambient-050 CAPTURED
+underhalls-ambient-065 CAPTURED
+factory-ambient-035 CAPTURED
+factory-ambient-050 CAPTURED
+factory-ambient-065 CAPTURED
+factory-original-reference CAPTURED
+Traceback (most recent call last):
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_material_ambient.py", line 232, in <module>
+    main()
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_material_ambient.py", line 228, in main
+    run(parser.parse_args())
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_material_ambient.py", line 220, in run
+    require(not report["failures"], "Ambient comparison is incomplete; retained report lists every failure")
+  File "/home/runner/work/DOOM2oo3/DOOM2oo3/tools/doom2_showcase/capture_renaissance.py", line 38, in require
+    raise RuntimeError(message)
+RuntimeError: Ambient comparison is incomplete; retained report lists every failure

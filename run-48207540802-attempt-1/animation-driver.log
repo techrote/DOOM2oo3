@@ -1,0 +1,18 @@
+{
+  "status": "PASS_SOFTWARE_VULKAN_ONLY",
+  "phases": [
+    {
+      "strength": 1,
+      "frames": 30
+    },
+    {
+      "strength": 0,
+      "frames": 30
+    },
+    {
+      "strength": 1,
+      "frames": 68
+    }
+  ],
+  "matched_native_states": 4
+}
