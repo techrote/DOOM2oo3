@@ -46,6 +46,9 @@ class AmbientComparisonTests(unittest.TestCase):
         second["records"][3]["data"]["light"]["semantic_key"] = "MAP01:light:9"
         second["records"][3]["data"]["light"]["level_list_ordinal"] = 9
         second["records"].append(deepcopy(second["records"][3]))
+        second["records"].append({"kind": "light-query", "data": {
+            "actor_class": "ZombieMan", "actor_tid": 0, "query_position": [12, 24, 8],
+            "decision": "query-summary", "considered": 1, "selected": 1}})
         self.assertEqual(submitted_signature(first), submitted_signature(second))
 
     def test_actual_art_shader_actor_light_or_draw_changes_are_detected(self):

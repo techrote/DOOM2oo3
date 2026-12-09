@@ -69,7 +69,9 @@ def submitted_signature(raw):
             groups["sprites"].append({key: item for key, item in data.items()
                                      if key not in ("context", "light_index")})
         elif kind == "light-query":
-            if data.get("actor_class"):
+            # Aggregate query-summary records omit the actor's portal group;
+            # compare actual candidate records, which carry that identity.
+            if data.get("actor_class") and data.get("decision") != "query-summary":
                 groups["actors"].append({key: data[key] for key in
                                          ("actor_class", "actor_tid", "query_position", "portal_group")})
             if data.get("light"):
