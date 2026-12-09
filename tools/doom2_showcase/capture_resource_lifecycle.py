@@ -163,8 +163,10 @@ def qualify(raw: dict, messages: str, source_sha: str) -> dict:
             owners.add(token(material))
             group["sampler"] = check_sampler(material, filtering)
             explicit = {layer["semantic"]: layer["sampler"] for layer in material["layers"]
-                        if layer["semantic"] in ("normal", "metallic", "roughness", "ambient-occlusion", "height")}
-            require(len(explicit) == 5, "A generated PBR auxiliary layer is missing")
+                        if layer["semantic"] in ("normal", "metallic", "roughness", "ambient-occlusion",
+                                                 "height", "brightmap-emissive")
+                        and layer["role"] == "authored-layer" and layer["requested_sampling"] >= 0}
+            require(len(explicit) == 6, "A generated PBR auxiliary layer or explicit sampling policy is missing")
             if auxiliary is None:
                 auxiliary = explicit
             require(explicit == auxiliary, "Global filter cycling changed an explicit auxiliary sampling policy")

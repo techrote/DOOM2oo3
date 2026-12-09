@@ -45,8 +45,10 @@ def example():
                                      "epoch": 2, "span": 9},
                         "layers": [{"semantic": "albedo", "requested_sampling": -1,
                                     "sampler": deepcopy(filtered if filtering else nearest)}] +
-                        [{"semantic": kind, "sampler": deepcopy(auxiliary)}
-                         for kind in ("normal", "metallic", "roughness", "ambient-occlusion", "height")]}
+                        [{"semantic": kind, "sampler": deepcopy(auxiliary), "requested_sampling": 1,
+                          "role": "authored-layer"}
+                         for kind in ("normal", "metallic", "roughness", "ambient-occlusion", "height",
+                                      "brightmap-emissive")]}
             pose = {"head_offset": [0., 16., 12.], "head_direction": [1., 0., 0.],
                     "position": [-16., -64., 53.], "direction": [0., 1., 0.], "up": [0., 0., 1.]}
             for kind, data in (("frame", frame), ("resource", resource), ("material", material),
@@ -106,6 +108,14 @@ class ResourceLifecycleTests(unittest.TestCase):
             qualify(raw, messages + "\nVUID-vkDestroySampler-sampler-01082 stale owner", SOURCE)
         raw["dropped_records"] = 1
         with self.assertRaisesRegex(RuntimeError, "Incomplete bounded"):
+            qualify(raw, messages, SOURCE)
+
+    def test_explicit_emission_sampler_is_not_replaced_by_global_policy(self):
+        raw, messages = example()
+        for row in raw["records"]:
+            if row["kind"] == "material" and row["data"]["resource"]["generation"] == 2:
+                row["data"]["layers"][-1]["sampler"]["max_lod"] = .25
+        with self.assertRaisesRegex(RuntimeError, "explicit auxiliary sampling"):
             qualify(raw, messages, SOURCE)
 
     def test_exact_restore_and_visible_effect_image_controls(self):
