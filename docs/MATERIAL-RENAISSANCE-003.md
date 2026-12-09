@@ -192,5 +192,25 @@ stripe and Underhalls' FLAT2 lamp are reviewed source fixtures. Keep nearby room
 lighting fixed while selecting the corresponding wall or flat material and
 changing only its emission factor.
 
+The separate native animation check uses the original LAVA1–4 floor and
+FIREBLU1–2 wall families, with no embedded source art or dynamic lights:
+
+```text
+python tools/doom2_showcase/capture_material_animation.py --engine /path/to/vkdoom --source-sha FULL_BUILD_COMMIT --iwad /path/to/doom2.wad --addons /path/to/renaissance --out /path/to/new-animation-check
+```
+
+One 128-frame process records master emission ON, OFF and restored ON. Every
+phase must contain all resolved native frames, each with its own authored
+native-size mask and actual nearest albedo sampler. The comparison pairs
+images only when the resolved floor and wall frame names both match; it
+requires stable pixels within each state, visible OFF differences, an
+unchanged unrelated ceiling and exact restored pixels. Native frame order
+must follow the original animation cycle. The report and raw images retain
+any failed phase or binding check. `animation-on-off-restored.png` is a native
+fixture comparison, not original-map gameplay or physical-GPU acceptance.
+The other reviewed fire families retain their fourteen-frame source-mask
+receipt; this two-family fixture does not claim native coverage of all fire
+textures.
+
 These controls do not establish physical-GPU flashlight correction. PR #215's
 adverse Windows evidence and the physical test stop remain in force.
