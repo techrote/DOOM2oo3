@@ -1,0 +1,342 @@
+{
+  "schema": 1,
+  "status": "COMPLETE_PAIRED_UNDERHALLS_PREVIEW",
+  "renderer_executions": 0,
+  "renderer_source": "9b6d2b3fad3af63a522fbefee589c1ef1942d6ab",
+  "capture_harness_source": "856fb2c79543bc73674183e87a3d30cf0385234a",
+  "physical_gpu_acceptance": false,
+  "preview_frames_per_second": 5,
+  "scope": "Enhanced shadows Off versus Enhanced Depth; unchanged source image panes at equal recorded level game tics and equal actual camera poses. Fixed-rate compressed preview, not real-time cadence.",
+  "pairs": [
+    {
+      "level_tic": 41,
+      "off_index": 0,
+      "depth_index": 0,
+      "off": "motion/underhalls-motion-off/000.png",
+      "depth": "motion/underhalls-motion-depth/000.png",
+      "off_sha256": "5063b07fe8a978b81c3be22c2b249f8cfa561968ab6dc63bd5ce0105d495f0e0",
+      "depth_sha256": "53fd21b201fbe4df7af7fde384c3d0b012d205a4b1490908d60f725fcc02b760",
+      "native_shadow_active": [
+        0,
+        2
+      ],
+      "native_game_tics": [
+        41,
+        41
+      ],
+      "camera": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -157.5,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          427.5,
+          0,
+          0
+        ],
+        "fraction": 1,
+        "fov": 90
+      },
+      "darkened_pixels_over_2": 819,
+      "brightened_pixels_over_2": 0
+    },
+    {
+      "level_tic": 45,
+      "off_index": 1,
+      "depth_index": 1,
+      "off": "motion/underhalls-motion-off/001.png",
+      "depth": "motion/underhalls-motion-depth/001.png",
+      "off_sha256": "6eaea1636cad66f1454f374c012340d3994932aea0533ed9d7e9682de9013cf0",
+      "depth_sha256": "5c04e8fcbaaf832b83735c9853a766e7647e75a3d6e00f03565ae92d356d9cd1",
+      "native_shadow_active": [
+        0,
+        2
+      ],
+      "native_game_tics": [
+        45,
+        45
+      ],
+      "camera": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -157.5,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          427.5,
+          0,
+          0
+        ],
+        "fraction": 1,
+        "fov": 90
+      },
+      "darkened_pixels_over_2": 809,
+      "brightened_pixels_over_2": 0
+    },
+    {
+      "level_tic": 48,
+      "off_index": 2,
+      "depth_index": 2,
+      "off": "motion/underhalls-motion-off/002.png",
+      "depth": "motion/underhalls-motion-depth/002.png",
+      "off_sha256": "277dc4e270e56afe62f94115fe899d0aba176e4035e326ad864378548526d778",
+      "depth_sha256": "c69c1af3d6aca927e86667d604c4e3b1447182d1eb621f5fcf0926c6019eaa05",
+      "native_shadow_active": [
+        0,
+        2
+      ],
+      "native_game_tics": [
+        48,
+        48
+      ],
+      "camera": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -157.5,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          427.5,
+          0,
+          0
+        ],
+        "fraction": 1,
+        "fov": 90
+      },
+      "darkened_pixels_over_2": 809,
+      "brightened_pixels_over_2": 0
+    },
+    {
+      "level_tic": 60,
+      "off_index": 6,
+      "depth_index": 5,
+      "off": "motion/underhalls-motion-off/006.png",
+      "depth": "motion/underhalls-motion-depth/005.png",
+      "off_sha256": "81e1ed330a96df860e4cd2d6ce0724b3091d7c2d268ba3c54e43ca5be71d6937",
+      "depth_sha256": "ab0896b5dfe3a1233759a385c0240fa44b35f3bd07a39959378698bd00bdf452",
+      "native_shadow_active": [
+        0,
+        2
+      ],
+      "native_game_tics": [
+        60,
+        60
+      ],
+      "camera": {
+        "position": [
+          1800,
+          1160,
+          1
+        ],
+        "angles": [
+          -151.875,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          421.875,
+          0,
+          0
+        ],
+        "fraction": 1,
+        "fov": 90
+      },
+      "darkened_pixels_over_2": 1104,
+      "brightened_pixels_over_2": 0
+    },
+    {
+      "level_tic": 123,
+      "off_index": 19,
+      "depth_index": 18,
+      "off": "motion/underhalls-motion-off/019.png",
+      "depth": "motion/underhalls-motion-depth/018.png",
+      "off_sha256": "a5b445d31cd7c602d537c5b05e98b6ea893630a97c8fe21279ac49717ebe005e",
+      "depth_sha256": "2dbf6e312f365ad005d5c4072dd2ad44b513c3d25f932a2cc1f151949398fa6d",
+      "native_shadow_active": [
+        0,
+        2
+      ],
+      "native_game_tics": [
+        123,
+        123
+      ],
+      "camera": {
+        "position": [
+          1808.4117368352233,
+          1167.8654165475155,
+          1
+        ],
+        "angles": [
+          -153.28125,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          423.28125,
+          0,
+          0
+        ],
+        "fraction": 1,
+        "fov": 90
+      },
+      "darkened_pixels_over_2": 956,
+      "brightened_pixels_over_2": 0
+    },
+    {
+      "level_tic": 142,
+      "off_index": 23,
+      "depth_index": 22,
+      "off": "motion/underhalls-motion-off/023.png",
+      "depth": "motion/underhalls-motion-depth/022.png",
+      "off_sha256": "7365caf4c70912b34de652bfc0d61bb96e1fa1e998e7709a1289b80d92f8c20a",
+      "depth_sha256": "13a0be92a63f642f036063cd148b0bce340693b806c5ed59b8d7948cb6b51a3d",
+      "native_shadow_active": [
+        0,
+        2
+      ],
+      "native_game_tics": [
+        142,
+        142
+      ],
+      "camera": {
+        "position": [
+          1808.4117368352233,
+          1167.8654165475155,
+          1
+        ],
+        "angles": [
+          -135,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          0,
+          0
+        ],
+        "fraction": 1,
+        "fov": 90
+      },
+      "darkened_pixels_over_2": 1028,
+      "brightened_pixels_over_2": 0
+    },
+    {
+      "level_tic": 158,
+      "off_index": 27,
+      "depth_index": 26,
+      "off": "motion/underhalls-motion-off/027.png",
+      "depth": "motion/underhalls-motion-depth/026.png",
+      "off_sha256": "eb5f997c59c0f4b415ae48bdd78c276054d93ea1e80b155b24b306111e8aa0ab",
+      "depth_sha256": "ce592946fd8e6e5e07b28ab7c75b1f4dc1608e5a515f8f95a71eb1b9c4bdd544",
+      "native_shadow_active": [
+        0,
+        2
+      ],
+      "native_game_tics": [
+        158,
+        158
+      ],
+      "camera": {
+        "position": [
+          1817.208553406699,
+          1165.6036805603892,
+          1
+        ],
+        "angles": [
+          -143.4375,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          413.4375,
+          0,
+          0
+        ],
+        "fraction": 1,
+        "fov": 90
+      },
+      "darkened_pixels_over_2": 2676,
+      "brightened_pixels_over_2": 0
+    },
+    {
+      "level_tic": 162,
+      "off_index": 28,
+      "depth_index": 27,
+      "off": "motion/underhalls-motion-off/028.png",
+      "depth": "motion/underhalls-motion-depth/027.png",
+      "off_sha256": "70d106ebe0589d03bff31c447677845fdb96e2b1e944a0f7141b216ebb03b6ee",
+      "depth_sha256": "a0234bc3270ffc4183e5e36f3af6ec7b83532ab062731106929f41a4a2fb968f",
+      "native_shadow_active": [
+        0,
+        2
+      ],
+      "native_game_tics": [
+        162,
+        162
+      ],
+      "camera": {
+        "position": [
+          1823.1421445069052,
+          1164.078104073124,
+          1
+        ],
+        "angles": [
+          -149.0625,
+          0,
+          0
+        ],
+        "hardware_angles": [
+          419.0625,
+          0,
+          0
+        ],
+        "fraction": 1,
+        "fov": 90
+      },
+      "darkened_pixels_over_2": 3733,
+      "brightened_pixels_over_2": 0
+    }
+  ],
+  "unpaired_common_tics": [],
+  "failures": [],
+  "parent_capture_status": "FAIL",
+  "parent_report_git_blob": "29d70678bfada79365a097fe106f1e84563ab636",
+  "parent_report_sha256": "c2e1819470220be665ec92bb5910b108b908c8dc8b1dd53d7573505d972e6a05",
+  "parent_capture_failures": [
+    {
+      "case": "factory-stairs-comparison",
+      "error": "Static pair did not exercise Off and accepted Depth"
+    }
+  ],
+  "factory_status": {
+    "status": "NOT_QUALIFIED"
+  },
+  "shared_rendered_tics": 8,
+  "paired_equal_pose_tics": 8,
+  "encoded_stream": {
+    "width": 1280,
+    "height": 520,
+    "r_frame_rate": "5/1",
+    "nb_read_frames": "8"
+  },
+  "video": "underhalls-off-depth-matched.mp4",
+  "video_sha256": "03123148c7b22b81933258332c51c96c12371abaa3e02a711be2c28ea6b7b749",
+  "poster": "underhalls-off-depth-matched.png",
+  "poster_sha256": "f7c8c1a20ed2a778cd94abe77579afa5656826f197f4feb137e1c0dbaef687bd"
+}
