@@ -59,9 +59,12 @@ jobs:
             -o build/input/doom2.wad \
             https://raw.githubusercontent.com/techronomicon-labs/Doom2OO3/7c4a717dc9541beb1b72bf3c7c76dfa8165da634/assets/wads/doom2.wad
           printf '%s\n' '31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab  build/input/doom2.wad' | sha256sum --check
-          timeout --kill-after=5s 300s python3 source/tools/doom2_showcase/build.py \
+          if ! timeout --kill-after=5s 300s python3 source/tools/doom2_showcase/build.py \
             --doom2 build/input/doom2.wad --out build/addons --material-profile renaissance \
-            --relief --sprite-relief --emitters --emissive-surfaces > build/material-generation.log 2>&1
+            --relief --sprite-relief --emitter-lighting --emissive-surfaces > build/material-generation.log 2>&1; then
+            cat build/material-generation.log
+            exit 1
+          fi
       - name: Capture paused State probes and reversed-order timing intervals
         id: native
         continue-on-error: true
