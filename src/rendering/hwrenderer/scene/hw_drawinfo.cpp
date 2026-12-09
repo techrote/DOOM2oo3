@@ -937,7 +937,7 @@ void HWDrawInfo::RenderScene(FRenderState &state)
 							.Raw("down", worldVector(card.Down)).Json();
 						// Leave room under the observer's 16 KiB record bound even
 						// when an add-on supplies unusually long class names.
-						if (observedCasters.size() + record.size() > 12 * 1024) break;
+						if (observedCasters.size() + record.size() + 2 > 12 * 1024) break;
 						if (observedCount++) observedCasters += ',';
 						observedCasters += record;
 					}
