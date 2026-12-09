@@ -11,10 +11,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: 94375082416c843da4f5a7f7110605cefa500c7d
+          ref: fbc2a9040d8790eed0864e19196d5fe1c7ac2962
       - name: Identify the exact isolated source
         run: |
-          test "$(git rev-parse HEAD)" = 94375082416c843da4f5a7f7110605cefa500c7d
+          test "$(git rev-parse HEAD)" = fbc2a9040d8790eed0864e19196d5fe1c7ac2962
           c++ --version
       - name: Compile production geometry helpers with visible diagnostics
         run: python3 tools/doom2_showcase/test_flashlight_frame.py
