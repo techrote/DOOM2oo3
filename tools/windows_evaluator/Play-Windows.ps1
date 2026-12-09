@@ -10,7 +10,8 @@ param(
     [switch]$NoWorldRelief, [switch]$NoSpriteRelief,
     [switch]$NoEmitters, [switch]$NoEmission,
     [switch]$NoPrompt, [switch]$PlanOnly, [switch]$VerifyOnly, [switch]$Wait,
-    [Parameter(DontShow)] [switch]$UiProbe
+    [Parameter(DontShow)] [switch]$UiProbe,
+    [Parameter(DontShow)] [string]$UiProbeImage
 )
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
@@ -22,7 +23,7 @@ if ($VerifyOnly) {
 }
 
 function Show-Launcher {
-    param([switch]$Probe)
+    param([switch]$Probe, [string]$ProbeImage)
     Add-Type -AssemblyName System.Windows.Forms
     Add-Type -AssemblyName System.Drawing
     [Windows.Forms.Application]::EnableVisualStyles()
@@ -134,6 +135,34 @@ function Show-Launcher {
             $modes[$item] = @{ effects_enabled = $boxes[0].Enabled; shadows_enabled = $shadowMode.Enabled }
         }
         $summary = @{ controls = $form.Controls.Count; modes = $modes; shadows = [string]$shadowMode.SelectedItem }
+        if ($ProbeImage) {
+            $mode.SelectedItem = $Presentation
+            $form.Show()
+            $form.Refresh()
+            [Windows.Forms.Application]::DoEvents()
+            $bitmap = $null
+            try {
+                foreach ($control in $form.Controls) {
+                    if (!$form.ClientRectangle.Contains($control.Bounds)) {
+                        throw "Launcher control is outside the client area: $($control.Text)"
+                    }
+                }
+                $bitmap = New-Object Drawing.Bitmap($form.Width, $form.Height)
+                $form.DrawToBitmap($bitmap, (New-Object Drawing.Rectangle(0, 0, $form.Width, $form.Height)))
+                $bitmap.Save($ProbeImage, [Drawing.Imaging.ImageFormat]::Png)
+                $summary.image = @{
+                    file = [IO.Path]::GetFileName($ProbeImage)
+                    sha256 = (Get-FileHash -LiteralPath $ProbeImage -Algorithm SHA256).Hash.ToLowerInvariant()
+                    width = $bitmap.Width; height = $bitmap.Height
+                    presentation = [string]$mode.SelectedItem
+                    source_commit = $manifest.source.commit
+                    scope = 'Actual extracted WinForms controls rendered by Windows; no game or physical GPU capture.'
+                }
+            } finally {
+                if ($null -ne $bitmap) { $bitmap.Dispose() }
+                $form.Close()
+            }
+        }
         $form.Dispose()
         return $summary
     }
@@ -151,7 +180,7 @@ function Show-Launcher {
     return $result
 }
 
-if ($UiProbe) { Show-Launcher -Probe | ConvertTo-Json -Depth 5; exit 0 }
+if ($UiProbe) { Show-Launcher -Probe -ProbeImage $UiProbeImage | ConvertTo-Json -Depth 5; exit 0 }
 if (!$NoPrompt -and !$PlanOnly) {
     $selection = Show-Launcher
     if ($null -eq $selection) { exit 0 }

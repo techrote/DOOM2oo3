@@ -78,7 +78,7 @@ jobs:
         run: |
           $zip = "build/windows-evaluator/Doom2OO3-Windows-$($env:SOURCE_SHA.Substring(0, 12)).zip"
           Expand-Archive -LiteralPath $zip -DestinationPath 'build/extracted payload/Doom2OO3'
-          ./tools/windows_evaluator/Test-Evaluator.ps1 -Package 'build/extracted payload/Doom2OO3'
+          ./tools/windows_evaluator/Test-Evaluator.ps1 -Package 'build/extracted payload/Doom2OO3' -UiCapture 'build/windows-evaluator/windows-launcher.png'
       - name: Prepare private supported input for frozen-generator qualification
         if: >-
           (github.event_name == 'pull_request' &&
@@ -126,5 +126,6 @@ jobs:
             build/portable/Doom2OO3/WINDOWS-IMPORTS.json
             build/windows-evaluator/*.zip
             build/windows-evaluator/*.sha256
+            build/windows-evaluator/windows-launcher.*
           if-no-files-found: ignore
           retention-days: 7
