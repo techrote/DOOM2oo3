@@ -7,7 +7,58 @@ from copy import deepcopy
 from pathlib import Path
 from PIL import Image
 from capture_renaissance import (wad_directory, input_demo, validate_observation, gameplay_records,
-                                probe_records, compare_factory_sky, completed_view_wall_summary)
+                                probe_records, compare_factory_sky, completed_view_wall_summary,
+                                validate_submitted_art)
+
+
+class FactorySkyPipelineTests(unittest.TestCase):
+    def observation(self):
+        material = {"name": "SKY2", "shader": 0, "layers": [
+            {"semantic": "albedo", "source": {"lump": 6449, "width": 256, "height": 128},
+             "sampler": {"available": True, "min_filter": 0, "mag_filter": 0,
+                         "mipmap_mode": 0, "max_lod": .25, "anisotropy": False}}]}
+        rows = [{"kind": "material", "data": material}]
+        # Production DoRenderDome emits untextured fan caps and textured
+        # strips; later stencil operations retain SKY2 as the bound material.
+        for primitive, effect, special, count in ((3, 6, -1, 128), (4, 0, -1, 258),
+                                                   (3, 0, 3, 4)):
+            rows.append({"kind": "pipeline", "data": {"material": "SKY2", "draw_count": count,
+                "key": {"DrawType": primitive, "shader": {"EffectState": effect,
+                                                            "SpecialEffect": special}}}})
+        return {"records": rows}
+
+    def test_original_textured_strips_caps_and_stencil_are_distinguished(self):
+        sky = validate_submitted_art(self.observation(), "MAP12")["sky"]
+        self.assertEqual(sky["pipeline_effects"], [0, 6])
+        self.assertEqual(sky["draw_roles"], {"textured_strips": 1, "untextured_caps": 1,
+                                           "stencil_helpers": 1})
+
+    def test_lit_sky_missing_geometry_and_unexpected_paths_are_rejected(self):
+        for defect in ("material_pbr", "normal_layer", "strip_pbr", "strip_specular",
+                       "textured_cap", "lit_cap", "missing_caps", "missing_strips",
+                       "special", "primitive", "empty"):
+            data = self.observation()
+            material, cap, strip = [row["data"] for row in data["records"][:3]]
+            if defect == "material_pbr":
+                material["shader"] = 4
+            elif defect == "normal_layer":
+                material["layers"].append({"semantic": "normal"})
+            elif defect in ("strip_pbr", "strip_specular"):
+                strip["key"]["shader"]["EffectState"] = 4 if defect == "strip_pbr" else 3
+            elif defect in ("textured_cap", "lit_cap"):
+                cap["key"]["shader"]["EffectState"] = 0 if defect == "textured_cap" else 4
+            elif defect == "missing_caps":
+                del data["records"][1]
+            elif defect == "missing_strips":
+                del data["records"][2]
+            elif defect == "special":
+                cap["key"]["shader"]["SpecialEffect"] = 4
+            elif defect == "primitive":
+                strip["key"]["DrawType"] = 2
+            else:
+                strip["draw_count"] = 0
+            with self.subTest(defect=defect), self.assertRaises(RuntimeError):
+                validate_submitted_art(data, "MAP12")
 
 
 class CompletedViewTimingTests(unittest.TestCase):

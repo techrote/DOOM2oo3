@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "status": "PASS_REANALYSIS_SOFTWARE_VULKAN_ONLY",
+  "native_source_sha": "d6abd7c054d8217a5439d55ae247d8b8ca92b765",
+  "original_capture_status": "FAIL",
+  "original_capture_status_preserved": true,
+  "source_evidence": {
+    "repository": "techrote/DOOM2oo3",
+    "ref": "evidence/dynamic-lighting-003/d6abd7c054d8217a5439d55ae247d8b8ca92b765",
+    "directory": "run-48199781608-attempt-1",
+    "report_url": "https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003/d6abd7c054d8217a5439d55ae247d8b8ca92b765/run-48199781608-attempt-1/report.json",
+    "artifact_id": 16235479198,
+    "artifact_sha256": "00c8ccce33ecf6b22a5c400e64c20d183663c16792eb53545d09a0af9f87909c"
+  },
+  "reader": {
+    "path": "tools/doom2_showcase/capture_renaissance.py",
+    "sha256": "867031bc50367dac184e0164a7170ff0968d084fd4d8403de9dbc694257db3f4"
+  },
+  "diagnosis": {
+    "rejected_original_predicate": "All SKY2-bound pipeline EffectState values must equal0",
+    "actual_original_and_enhanced_effects": [
+      0,
+      6
+    ],
+    "cause": "DoRenderDome disables textures for two triangle-fan sky caps, selecting SHADER_NoTexture6. It then enables textures for eight strips using SHADER_Default0. Later stencil helper draws retain the bound SKY2 name.",
+    "production_source": [
+      "src/common/rendering/hwrenderer/data/hw_skydome.cpp",
+      "src/common/textures/textures.h",
+      "src/common/rendering/vulkan/vk_renderstate.cpp"
+    ],
+    "corrected_predicate": "Ordinary textured strips require effect0; ordinary untextured fan caps require effect6. EFF_STENCIL3 helper rows are recorded separately. PBR/specular, missing sky geometry, unexpected special effects and primitives are rejected."
+  },
+  "observations": {
+    "original": {
+      "raw_observation_path": "work/factory-original/view.renderer.json",
+      "raw_observation_sha256": "511cc5cb9d961ccec0b9e146419fef4496c0374336d5232b6211053df1b9013d",
+      "image_path": "stills/adverse-factory-original.png",
+      "image_sha256": "956873bb5d77c01f84f30de2a9c9df0456caffe7c90ab901c23ddd206ed988ac",
+      "roi_rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf",
+      "camera": {
+        "position": [
+          1824,
+          2848,
+          41
+        ],
+        "angles": [
+          -135,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "sky_material_rows": 47,
+      "albedo_sources_unique": [
+        {
+          "lump": 6449,
+          "width": 256,
+          "height": 128
+        }
+      ],
+      "pipeline_effects": [
+        0,
+        6
+      ],
+      "draw_roles": {
+        "textured_strips": 8,
+        "untextured_caps": 2,
+        "stencil_helpers": 37
+      },
+      "all_bound_albedos_verified_nearest": 126,
+      "native_build": {
+        "commit": "d6abd7c054d8217a5439d55ae247d8b8ca92b765",
+        "working_tree": "clean",
+        "backend": "vulkan",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)"
+      },
+      "device_type": 4,
+      "dropped_records": 0
+    },
+    "depth": {
+      "raw_observation_path": "work/factory-depth/view.renderer.json",
+      "raw_observation_sha256": "8c5d1fcdb0fe4c264b54896ce6d78fa05df0c121c2872ae2ab8fed18edcc5773",
+      "image_path": "stills/adverse-factory-depth.png",
+      "image_sha256": "d1ed50af42aab372b0fd6427282031d8e47f98899f7d5e7b5bb1d5645771663d",
+      "roi_rgb_sha256": "607b04e0eca1986fefda041d7c45208ae0a25f5af37beda8971910ac02a019cf",
+      "camera": {
+        "position": [
+          1824,
+          2848,
+          41
+        ],
+        "angles": [
+          -135,
+          6.0,
+          0
+        ],
+        "hardware_angles": [
+          405,
+          7.18848,
+          0
+        ],
+        "fov": 90
+      },
+      "sky_material_rows": 47,
+      "albedo_sources_unique": [
+        {
+          "lump": 6449,
+          "width": 256,
+          "height": 128
+        }
+      ],
+      "pipeline_effects": [
+        0,
+        6
+      ],
+      "draw_roles": {
+        "textured_strips": 8,
+        "untextured_caps": 2,
+        "stencil_helpers": 37
+      },
+      "all_bound_albedos_verified_nearest": 126,
+      "native_build": {
+        "commit": "d6abd7c054d8217a5439d55ae247d8b8ca92b765",
+        "working_tree": "clean",
+        "backend": "vulkan",
+        "device": "llvmpipe (LLVM 20.1.2, 256 bits)"
+      },
+      "device_type": 4,
+      "dropped_records": 0
+    }
+  },
+  "matched_pixels": {
+    "rectangle_xyxy": [
+      420,
+      8,
+      600,
+      48
+    ],
+    "reference_mean_rgb": [
+      148.73652777777778,
+      127.97763888888889,
+      113.84208333333333
+    ],
+    "enhanced_mean_rgb": [
+      148.73652777777778,
+      127.97763888888889,
+      113.84208333333333
+    ],
+    "mean_absolute_rgb_delta": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scope": "Matched native unlit skyline, original source albedo and nearest sampling"
+  },
+  "limits": [
+    "This reanalysis reads the already retained d6 native observations and PNGs; it is not a new renderer execution or an edit to the failed capture report.",
+    "The four enhanced original-map motion crashes in the source report remain failures and are outside this static sky check.",
+    "The recorded pipeline key describes submitted state, not a claim that every shader branch executed.",
+    "Only software Vulkan is covered; physical-GPU flashlight correction and owner acceptance remain unestablished."
+  ]
+}

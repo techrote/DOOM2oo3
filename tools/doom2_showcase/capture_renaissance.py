@@ -472,8 +472,30 @@ def validate_submitted_art(data, map_name):
                     for layer in material["layers"]) for material in skies),
                 "Original sky artwork was promoted into a generated PBR material")
         effects = sorted({row["key"]["shader"]["EffectState"] for row in pipelines})
-        require(effects == [0], "Factory sky did not use its unlit pipeline effect")
+        roles = {"textured_strips": 0, "untextured_caps": 0, "stencil_helpers": 0}
+        for row in pipelines:
+            shader = row["key"]["shader"]
+            if shader["SpecialEffect"] == 3:  # EFF_STENCIL retains the bound material name.
+                roles["stencil_helpers"] += 1
+                continue
+            require(shader["SpecialEffect"] == -1 and row["draw_count"] > 0,
+                    "Unexpected Factory sky special effect or empty geometry")
+            # DoRenderDome draws two untextured triangle-fan caps, then
+            # textured triangle strips. SHADER_NoTexture is 6, not PBR.
+            if row["key"]["DrawType"] == 3:  # DT_TriangleFan
+                require(shader["EffectState"] == 6,
+                        "Factory sky cap did not use its untextured effect")
+                roles["untextured_caps"] += 1
+            elif row["key"]["DrawType"] == 4:  # DT_TriangleStrip
+                require(shader["EffectState"] == 0,
+                        "Factory textured sky did not use its original effect")
+                roles["textured_strips"] += 1
+            else:
+                require(False, "Unexpected Factory sky geometry primitive")
+        require(roles["textured_strips"] and roles["untextured_caps"],
+                "Missing Factory textured sky strips or untextured caps")
         result["sky"] = {"name": "SKY2", "pipeline_effects": effects,
+                         "draw_roles": roles,
                          "albedo_sources": [layer["source"] for material in skies
                                             for layer in material["layers"] if layer["semantic"] == "albedo"]}
     return result

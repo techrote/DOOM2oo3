@@ -38,8 +38,16 @@ enhanced SKY2 despite an unchanged source albedo. Its submitted dome shader was
 PBR, whereas the original case used the unlit texture path. The compact
 `docs/evidence/material-sky-artwork-193-adverse.json` receipt keeps the evidence
 paths, actual binding difference and a fixed sky-region pixel measurement.
-The generator correction requires a fresh native Factory capture before it
-can be called a rendered sky restoration.
+The later native `d6abd7c0` Factory images restore that 7,200-pixel sky region
+exactly: original and enhanced RGB pixels are identical. Both use the same
+source albedo, nearest sampler, original textured sky strips and untextured
+sky caps. The first capture reader incorrectly required effect 0 even for
+the caps, which deliberately use `SHADER_NoTexture` (6). Its FAIL report is
+retained. The corrected reader distinguishes strips, caps and stencil helpers;
+`docs/evidence/material-sky-d6-native-review.json` binds its successful
+reanalysis to the original observations, image hashes and artifact. This is
+a recorded software-Vulkan sky restoration, not a fresh run or qualification
+of the separately failing enhanced motion captures.
 
 ## Self-emission and nearby light
 
