@@ -99,6 +99,9 @@ def capture(args, name, resource_variant, softness, fov, *, timing=False):
                "+sdvk_fl_aim_pitch", "0", "+sdvk_fl_power", "100", "+sdvk_fl_range", "360",
                "+sdvk_fl_horizontal", "56", "+sdvk_fl_vertical", "56", "+fov", str(fov),
                "+crosshair", "0", "+con_notifylines", "0", "+show_messages", "false", "+use_mouse", "false",
+               # A static timing pose must not acquire sub-ULP interpolation drift.
+               # This pins pose interpolation only; both timing variants remain uncapped.
+               "+r_nointerpolate", "true" if timing else "false",
                "+cl_capfps", "false" if timing else "true", "+vid_vsync", "false", "+vid_maxfps", "0",
                "+gl_precache", "true", "+screenshot_type", "png", "+screenshot_quiet", "true", "+map", "FLCSTILL"]
     process = run_process(command, folder, environment, args.deadline)
@@ -124,6 +127,7 @@ def capture(args, name, resource_variant, softness, fov, *, timing=False):
                 and frame["shadow_puppets"]["active"] == 2
                 and frame["shadow_puppets"]["depth_softness"] == softness
                 and frame["settings"]["cl_capfps"] == (not timing)
+                and frame["settings"]["r_nointerpolate"] == timing
                 and {key: frame["camera"][key] for key in camera} == camera,
                 "Aperture mode, pose, resolution, or timing cadence changed")
     compiled = inspect(cache / "shadercache.zdsc", args.work / f"{resource_variant}.glsl", raw_path, args.source_sha)
@@ -135,6 +139,7 @@ def capture(args, name, resource_variant, softness, fov, *, timing=False):
     result = {"variant": resource_variant, "base_archive_sha256": args.variants[resource_variant]["base_archive_sha256"],
               "shader_sha1": compiled["production_shader_sha1"], "camera": camera,
               "softness": softness, "frames": count, "process": process, "build": build,
+              "pose_interpolation_disabled": timing, "uncapped": timing,
               "compiler": compiled, "compiler_scope": "Actual resource-variant compiler output; engine compile identity is shared"}
     if timing:
         values = [row["cpu_render_view_ms"] for row in frames]
