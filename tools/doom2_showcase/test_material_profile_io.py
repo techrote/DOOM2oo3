@@ -106,6 +106,121 @@ class MaterialProfileIOTests(unittest.TestCase):
                                     root / "src/common/thirdparty",
                                     root / "src/common/rendering/hwrenderer/data"])
 
+    def test_production_surface_stream_crosses_blocks_and_recycles(self):
+        root = Path(__file__).resolve().parents[2]
+        backend = root / "src/common/rendering/vulkan"
+        implementation = (backend / "buffers/vk_rsbuffers.cpp").read_text()
+        header = (backend / "shaders/vk_shader.h").read_text()
+
+        def definition(signature):
+            start = implementation.index(signature)
+            opening = implementation.index("{", start)
+            depth = 1
+            end = opening + 1
+            while depth:
+                depth += (implementation[end] == "{") - (implementation[end] == "}")
+                end += 1
+            return implementation[start:end]
+
+        # Compile the production write, advance and reset bodies, not a second
+        # implementation of their cursor arithmetic. Only GPU allocation and
+        # fence completion are replaced with guarded CPU memory and an explicit
+        # reset. This checks the 117-row block and full-stream rollover; it does
+        # not establish GPU synchronization or shader/runtime correctness.
+        declarations = re.search(r"^#define MAX_SURFACE_UNIFORMS[^\n]+", header, re.M).group(0)
+        declarations += "\n" + re.search(r"struct SurfaceUniformsUBO\s*\{.*?\};", header, re.S).group(0)
+        methods = "\n".join(definition(signature) for signature in (
+            "uint32_t VkStreamBuffer::NextStreamDataBlock()",
+            "bool VkSurfaceUniformsBufferWriter::Write(const SurfaceUniforms& data)",
+            "void VkSurfaceUniformsBufferWriter::Reset()",
+        ))
+        text = r'''
+#include <cstdint>
+#include <cassert>
+#include <cstring>
+#include <memory>
+#include <vector>
+#include "palentry.h"
+#include "hw_surfaceuniforms.h"
+''' + declarations + r'''
+struct Allocation { size_t size; };
+class VkStreamBuffer
+{
+public:
+    explicit VkStreamBuffer(uint32_t blockSize)
+        : UBO(new Allocation{size_t(blockSize) * 300}),
+          storage(UBO->size + 128, 0xa5), mBlockSize(blockSize)
+    { Data = storage.data() + 64; }
+    uint32_t NextStreamDataBlock();
+    void Reset() { mStreamDataOffset = 0; }
+    bool GuardsIntact() const
+    {
+        for (size_t i = 0; i < 64; ++i)
+            if (storage[i] != 0xa5 || storage[64 + UBO->size + i] != 0xa5) return false;
+        return true;
+    }
+    std::unique_ptr<Allocation> UBO;
+    std::vector<uint8_t> storage;
+    void* Data = nullptr;
+    uint32_t mBlockSize = 0;
+    uint32_t mStreamDataOffset = 0;
+};
+class VkSurfaceUniformsBufferWriter
+{
+public:
+    explicit VkSurfaceUniformsBufferWriter(uint32_t alignment)
+        : mBuffer(new VkStreamBuffer(uint32_t((sizeof(SurfaceUniformsUBO) + alignment - 1) / alignment * alignment))) {}
+    bool Write(const SurfaceUniforms& data);
+    void Reset();
+    std::unique_ptr<VkStreamBuffer> mBuffer;
+    uint32_t mDataIndex = MAX_SURFACE_UNIFORMS - 1;
+    uint32_t mOffset = 0;
+};
+''' + methods + r'''
+int main()
+{
+    static_assert(MAX_SURFACE_UNIFORMS == 117);
+    static_assert(sizeof(SurfaceUniformsUBO) == 65520);
+    // The existing stream policy reserves its first and last allocated blocks.
+    constexpr uint32_t usableRows = 298 * MAX_SURFACE_UNIFORMS;
+    for (uint32_t alignment : {16u, 64u, 256u, 4096u})
+    {
+        VkSurfaceUniformsBufferWriter writer(alignment);
+        uint32_t inEpoch = 0;
+        unsigned recycled = 0;
+        for (uint32_t n = 0; n < usableRows * 2 + 1; ++n)
+        {
+            SurfaceUniforms value = {};
+            value.uTextureIndex = int(n);
+            value.uPBRAdditionalFactors.X = float(n % 201) / 100.f;
+            if (!writer.Write(value))
+            {
+                assert(inEpoch == usableRows);
+                assert(writer.mOffset == 0xffffffffu);
+                assert(writer.mBuffer->GuardsIntact());
+                ++recycled;
+                writer.Reset(); // production performs this after waiting for submitted fences
+                inEpoch = 0;
+                assert(writer.Write(value));
+            }
+            assert(writer.mDataIndex == inEpoch % MAX_SURFACE_UNIFORMS);
+            assert(writer.mDataIndex < MAX_SURFACE_UNIFORMS);
+            assert(writer.mOffset == (1 + inEpoch / MAX_SURFACE_UNIFORMS) * writer.mBuffer->mBlockSize);
+            assert(writer.mOffset % alignment == 0);
+            assert(size_t(writer.mOffset) + sizeof(SurfaceUniformsUBO) <= writer.mBuffer->UBO->size);
+            const auto location = static_cast<const uint8_t*>(writer.mBuffer->Data) +
+                writer.mOffset + sizeof(SurfaceUniforms) * writer.mDataIndex;
+            assert(std::memcmp(location, &value, sizeof(value)) == 0);
+            ++inEpoch;
+        }
+        assert(recycled == 2);
+        assert(writer.mBuffer->GuardsIntact());
+    }
+}
+'''
+        self.compile_and_run(text, [root / "src/common/utility", root / "src/common/thirdparty",
+                                    root / "src/common/rendering/hwrenderer/data"])
+
 
 if __name__ == "__main__":
     unittest.main()

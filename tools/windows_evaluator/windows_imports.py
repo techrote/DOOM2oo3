@@ -11,6 +11,8 @@ import struct
 
 # Windows 10/11 system components. MSVC's redistributable DLLs intentionally do
 # not appear here: they must be app-local if a future build imports them.
+# wsock32 is the system Winsock compatibility shim explicitly linked by this
+# engine: learn.microsoft.com/windows/win32/winsock/windows-sockets-compatibility-issues-2
 WINDOWS_SYSTEM_DLLS = frozenset("""
 advapi32.dll avrt.dll bcrypt.dll bcryptprimitives.dll cabinet.dll cfgmgr32.dll
 comctl32.dll comdlg32.dll crypt32.dll cryptbase.dll cryptsp.dll dbghelp.dll
@@ -21,7 +23,7 @@ oleaut32.dll opengl32.dll powrprof.dll propsys.dll psapi.dll rpcrt4.dll
 secur32.dll setupapi.dll shell32.dll shlwapi.dll synchronization.dll
 ucrtbase.dll user32.dll userenv.dll usp10.dll uxtheme.dll version.dll
 winhttp.dll wininet.dll winmm.dll winspool.drv wintrust.dll wldap32.dll
-ws2_32.dll wtsapi32.dll xinput1_4.dll
+ws2_32.dll wsock32.dll wtsapi32.dll xinput1_4.dll
 """.split())
 
 

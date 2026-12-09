@@ -51,8 +51,8 @@ Their frame, mirror, interpolation, floor clipping and source-alpha geometry use
 the same resolver as visible casters. Range/cone rejection happens before alpha
 extraction and line-of-sight tracing. Player pawns, pickups, missiles, models,
 invisible actors, portal sources and special camera-dependent transforms do not
-enter this supplemental path. It starts **off** while native qualification is
-incomplete; `gl_shadow_puppet_offscreen` provides a direct A/B control.
+enter this supplemental path. It starts **off** while original-map and physical
+qualification remain open; `gl_shadow_puppet_offscreen` provides a direct A/B control.
 
 A complete frame now permits at most 65,536 rectangular mask caps and contour
 segments across all casters, as well as the existing 8,192-piece per-mask bound.
@@ -69,9 +69,11 @@ qualify the cumulative native renderer or gameplay.
 
 The existing physical-GPU stop remains in force. This work performs no physical
 GPU stress or driver changes and does not claim physical flashlight correction
-or owner acceptance. Fresh standalone add-on profiles and the portable evaluator
-start with flashlight shadows off; existing saved preferences are retained.
-The owner can compare Off, Stencil and Depth using **J** or the **O** settings.
+or owner acceptance. Fresh standalone add-on profiles start with flashlight
+shadows off, while existing standalone saved preferences are retained. The
+portable evaluator explicitly applies its selected mode on each launch, with
+Off as its initial/default choice. The owner can compare Off, Stencil and Depth
+using **J** or the **O** settings.
 The current source must still be judged in an authorized Windows playtest,
 including walking/turning, close enemies, steep aim, doors, actor animation,
 wide/tall beams, save/load, and map transitions.
@@ -132,6 +134,13 @@ unshadowed pixels are compared with their static controls after every phase.
 The test requires a sampled destruction followed by a new actor generation;
 it makes no claim about allocator pointer reuse.
 
+The additional `FLCSTEEP` trajectory sweeps 71.5 to 85.5 degrees of upward aim
+over a 32-tic cycle. Forty-eight capped frames retain the actual accepted depth
+projection matrix and compare its basis with the presented camera. A matched
+Off sequence checks actual receiving pixels; absent casters or unmatched views
+are reported as partial coverage. This new steep-aim extension awaits a native
+candidate capture; the earlier motion PASS below used modest pitch changes.
+
 ## Retained hosted native evidence
 
 Source `b33ff31c03a94878ed449fd305ee8d7152516aca` passed the first focused
@@ -152,5 +161,33 @@ The containing job also retains an incomplete material probe and its overall
 failed status; the flashlight result is reported separately.
 
 That run predates the new lifecycle and submitted-card interpolation checks.
-Those checks need a new candidate build and native capture. This hosted result
-does not establish physical flashlight correction or owner acceptance.
+The subsequent source `193173dc952bbda06d527df20a570951cac7d026` passed both
+checks on the same explicitly selected CPU lavapipe device. Its
+[attempt manifest](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003-focused/193173dc952bbda06d527df20a570951cac7d026/run-48193894621-attempt-1/flashlight/manifest.json)
+binds the actual clean build, inputs and harness to these observations:
+
+| Check | Actual result |
+| --- | --- |
+| Static alpha and independent light | Both backends again matched 15,089 opaque and 53,317 clear samples; all 12,373 blue-fill samples within the opaque set matched. Four full-image negative controls each had zero channel difference. |
+| Uncapped motion | 32 camera poses and 32 submitted caster centers; 15 game tics each contained multiple distinct camera and caster poses. |
+| Flashlight transform | Maximum origin error `6.45e-6` map units; direction/up errors at most `3.23e-7`. |
+| Submitted card | Maximum interpolated-center error `4.95e-6` map units and light-relative horizontal-axis error `4.50e-8`; source dimensions and gravity-down direction preserved. |
+| Caster lifecycle | 48 frames: 8 solid, 14 corpse, 16 destroyed and 10 recreated. Two sampled destruction/recreation transitions; all 76,800 pixels of every frame exactly matched the applicable static control. |
+
+The raw motion records independently show different submitted cards at tic 47,
+fractions `0.329427` and `0.846891`. The lifecycle records show no casting card at
+tic 88, then one eligible actor with TID 1004 at tic 89; the next cycle creates
+TID 1005. Every recorded casting snapshot is complete, and neither sequence
+dropped observer records. The 17 distinct actor light-query centers are
+simulation positions, not the 32 interpolated submitted card centers.
+
+The [recorded motion preview](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003-focused/193173dc952bbda06d527df20a570951cac7d026/run-48193894621-attempt-1/flashlight/motion/motion-preview.gif)
+uses 100 ms per sampled frame. Full state, all PNGs and failed material evidence
+remain in [Actions artifact 16234556714](https://github.com/techrote/DOOM2oo3/actions/runs/48193894621/artifacts/16234556714),
+ZIP SHA-256 `d858135f8a3332dc46697c328ed573248e66ce74d808d3c5f98d0f1fe6084c64`.
+The containing focused job again failed its material gate; the flashlight PASS
+does not erase that failure. These bounded fixture results do not qualify all
+original maps, physical flashlight correction or owner acceptance.
+The same source also retains four enhanced-motion SIGSEGVs in its
+[original-map attempt](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003/193173dc952bbda06d527df20a570951cac7d026/run-48193894621-attempt-1/report.json).
+Those crashes block gameplay acceptance independently of the focused fixture.

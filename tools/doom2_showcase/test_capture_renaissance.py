@@ -4,10 +4,31 @@ import struct
 import tempfile
 import unittest
 from pathlib import Path
-from capture_renaissance import wad_directory, input_demo, validate_observation, gameplay_records, probe_records
+from PIL import Image
+from capture_renaissance import (wad_directory, input_demo, validate_observation, gameplay_records,
+                                probe_records, compare_factory_sky)
 
 
 class EvidenceInputTests(unittest.TestCase):
+    def test_black_sky_cannot_pass_a_matched_original_reference(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            image = Image.new("RGB", (640, 480), (149, 128, 114))
+            image.save(root / "original.png")
+            image.save(root / "enhanced.png")
+            row = {"camera_first": {"position": [1824, 2848, 41]},
+                   "submitted_art": {"sky": {"name": "SKY2", "pipeline_effects": [0]}},
+                   "image": "original.png"}
+            other = dict(row, image="enhanced.png")
+            self.assertEqual(compare_factory_sky(root, row, other)["mean_absolute_rgb_delta"], [0, 0, 0])
+            # The retained bad capture had a few nonblack pixels, so checking
+            # only for a nonblank image or any visible sky would miss it.
+            image.paste((1, 1, 1), (420, 8, 600, 48))
+            image.putpixel((421, 9), (22, 22, 22))
+            image.save(root / "enhanced.png")
+            with self.assertRaisesRegex(RuntimeError, "sky pixels"):
+                compare_factory_sky(root, row, other)
+
     def test_wad_bounds_rejected_before_native_execution(self):
         for data in (b"", b"IWAD" + struct.pack("<II", 1, 12),
                      b"IWAD" + struct.pack("<II", 100001, 12),

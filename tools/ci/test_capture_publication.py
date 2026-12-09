@@ -43,7 +43,7 @@ class CapturePublicationTests(unittest.TestCase):
             (source / "work").mkdir()
             (source / "work" / "input.pk3").write_bytes(b"private fixture")
             (source / "work" / "doom2.wad").write_bytes(b"private IWAD")
-            (source / "report.json").write_text(json.dumps({"status": "FAIL", "cases": {}}))
+            (source / "report.json").write_text(json.dumps({"status": "FAIL", "source_sha": "1" * 40, "cases": {}}))
             output = root / "public"
             manifest = stage(source, output, "1" * 40)
             files = set(manifest["files"])
@@ -55,6 +55,16 @@ class CapturePublicationTests(unittest.TestCase):
             self.assertNotIn("logs/raw.renderer.json", files)
             self.assertFalse((output / "work").exists())
             self.assertFalse(any(Path(name).suffix in (".wad", ".pk3", ".lmp") for name in files))
+
+    def test_foreign_source_cannot_be_relabelled_for_publication(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            source = Path(temporary) / "capture"
+            source.mkdir()
+            (source / "report.json").write_text(json.dumps({"status": "PASS", "source_sha": "2" * 40}))
+            output = Path(temporary) / "public"
+            with self.assertRaisesRegex(ValueError, "source does not match"):
+                stage(source, output, "1" * 40)
+            self.assertFalse(output.exists())
 
 
 if __name__ == "__main__":

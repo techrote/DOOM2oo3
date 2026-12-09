@@ -65,11 +65,12 @@ class ImportTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             engine, music = root / "engine.exe", root / "music.dll"
-            engine.write_bytes(imported_pe(("KERNEL32.dll", "music.dll"), ("WINMM.dll",)))
+            engine.write_bytes(imported_pe(("KERNEL32.dll", "music.dll", "WSOCK32.dll"), ("WINMM.dll",)))
             music.write_bytes(imported_pe(("api-ms-win-core-synch-l1-2-0.dll",)))
-            self.assertEqual(pe_imports(engine), {"normal": ["kernel32.dll", "music.dll"], "delay": ["winmm.dll"]})
+            self.assertEqual(pe_imports(engine), {"normal": ["kernel32.dll", "music.dll", "wsock32.dll"], "delay": ["winmm.dll"]})
             result = audit_native_runtime({"engine.exe": engine, "music.dll": music})
             self.assertEqual(result["binaries"]["engine.exe"]["resolution"]["music.dll"], "app-local")
+            self.assertEqual(result["binaries"]["engine.exe"]["resolution"]["wsock32.dll"], "Windows system")
             self.assertFalse(result["host_PATH_used"])
             music.write_bytes(imported_pe(delay=("VCRUNTIME140.dll",)))
             with self.assertRaisesRegex(ValueError, r"music.dll -> vcruntime140.dll"):

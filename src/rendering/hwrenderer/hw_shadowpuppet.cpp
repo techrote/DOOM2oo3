@@ -360,7 +360,7 @@ namespace
 			mesh.StencilBatches.Last() = { mesh.Triangles.Size(), mesh.Edges.Size() };
 		}
 		scene.Casters.insert(card.Actor);
-		if (SdvkDiagnostics::StateEnabled() && scene.CasterSnapshots.size() < scene.MaxCasterSnapshots)
+		if (SdvkDiagnostics::FrameSnapshotEnabled() && scene.CasterSnapshots.size() < scene.MaxCasterSnapshots)
 			scene.CasterSnapshots.push_back({card.Actor, card.TopLeft, card.Across, card.Down});
 	}
 

@@ -768,7 +768,8 @@ void VulkanResources(VulkanRenderDevice* device)
                 .Int("portals", epochs.Portals).Int("lightmap_probe", epochs.LightmapProbe).Int("resets", epochs.Resets);
             // Process-local construction IDs witness the explicit lifecycle recipes.
             // Ordinary corpus records retain their existing comparison shape.
-            if (SpecialSurfaceEnabled() || GameplaySmokeEnabled()) meshState.Int("owner", level.levelMesh->GetResourceOwner());
+            if (SpecialSurfaceEnabled() || GameplaySmokeEnabled() || FrameCaptureEnabled())
+                meshState.Int("owner", level.levelMesh->GetResourceOwner());
             result.Raw("levelmesh", meshState.Json())
                 .Raw("lightmap_state", LightmapLifecycle(level.levelMesh, textures->Lightmaps.size(),
                     device->GetFrameTileUpdates(), device->GetFrameTileCompletions()));

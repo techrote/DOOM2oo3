@@ -88,7 +88,7 @@ def bounded_run(command, cwd, log, environment):
     return time.monotonic() - start
 
 
-def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=True, motion=False, sequence_frames=0):
+def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=True, motion=False, sequence_frames=0, camera_moves=False):
     folder = args.out / label
     folder.mkdir()
     prefix = folder / "frame"
@@ -97,6 +97,7 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
     # the inherited argument parser; save the lateral mount in the fresh INI.
     ini.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n"
                    f"vk_debug={str(getattr(args, 'validation', False)).lower()}\n"
+                   "gl_texture_filter=0\ngl_texture_filter_anisotropic=0\n"
                    "\n[Doom.Player.Mod]\nsdvk_fl_offset_y=-16\n", encoding="ascii")
     samples = sequence_frames or (args.motion_frames if motion else 1)
     argv = [
@@ -124,6 +125,9 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
     ]
     if motion or sequence_frames:
         argv.insert(argv.index("+vid_rendermode"), "-sdvkobservepngs")
+    if getattr(args, "observer_cache", None) is not None:
+        argv[argv.index("+vid_rendermode"):argv.index("+vid_rendermode")] = [
+            "-sdvkobservecache", str(args.observer_cache)]
     log = folder / "engine.log"
     elapsed = bounded_run(argv, args.engine.parent, log, args.environment)
     messages = log.read_text(encoding="utf-8", errors="replace")
@@ -148,7 +152,7 @@ def capture(args, label, mode, offscreen, *, map_name="FLCSTILL", fov=30, beam=T
                 f"Wrong resolution or cadence in {folder}")
         require(frame["shadow_puppets"]["requested"] == mode, f"Wrong requested shadow mode in {folder}")
     camera = fixed_pose(frames[-1]["data"])
-    if not motion:
+    if not (motion or camera_moves):
         require(all(fixed_pose(row["data"]) == camera for row in frames), f"Static pose changed in {folder}")
         require(camera["position"][:2] == [0.0, -64.0] and camera["angles"][:2] == [90.0, 0.0]
                 and abs(camera["fov"] - fov) < 1e-5, f"Wrong static fixture pose in {folder}")
@@ -419,6 +423,133 @@ def verify_lifecycle(args, capture_result, unshadowed, shadowed):
             "identity_basis": "fixture generation and actual submitted caster TID; no pointer reuse assumption"}
 
 
+def verify_steep(args, baseline, candidate):
+    """Read the accepted native matrix; the Euler reference never calls its helper."""
+    verify_presented_poses(baseline[2])
+    optical = verify_presented_poses(candidate[2])
+
+    def sequence(result, label):
+        phases = {int(tic): int(phase) for tic, phase in re.findall(
+            r"FLC_STEEP render_tic=(\d+) phase=(\d+) pitch=", result[3])}
+        images = {row["frame"]: row["data"] for row in result[2]["records"]
+                  if row["kind"] == "frame-sequence"}
+        rows = []
+        for row in result[2]["records"]:
+            if row["kind"] != "frame":
+                continue
+            index, frame = row["frame"], row["data"]
+            tic = frame["level_tic"]
+            require(tic in phases and index in images, f"Missing steep phase/image for frame {index}")
+            expected = -(78.5 + 7 * math.sin(math.radians(phases[tic] * 11.25)))
+            camera = frame["camera"]
+            require(abs(camera["angles"][1] - expected) < .0002 and camera["fraction"] == 1,
+                    f"Steep trajectory was not presented at completed tic {tic}")
+            require(images[index]["map"] == "FLCSTEEP" and images[index]["level_tic"] == tic,
+                    f"Steep image did not belong to completed frame {index}")
+            with Image.open(args.out / label / images[index]["image"]) as image:
+                pixels = np.asarray(image.convert("RGB"), dtype=np.int16)
+            rows.append((index, frame, phases[tic], pixels, images[index]["image"]))
+        require(len(rows) == 48, "Incomplete steep trajectory")
+        return rows
+
+    controls = sequence(baseline, "steep-off")
+    frames = sequence(candidate, "steep-depth")
+    shadows, poses = defaultdict(list), defaultdict(list)
+    for row in candidate[2]["records"]:
+        if row["kind"] == "flashlight-shadow":
+            shadows[row["frame"]].append(row["data"])
+        elif row["kind"] == "flashlight-pose":
+            poses[row["frame"]].append(row["data"])
+    rows, native_ups, donor_ups, sides = [], {}, [], []
+    maximum_up = maximum_right = maximum_forward = maximum_origin = 0.0
+    visible_sides = set()
+    for index, frame, phase, pixels, image_name in frames:
+        camera = frame["camera"]
+        forward = rotate((1, 0, 0), camera["angles"])[[0, 2, 1]]
+        head_up = rotate((0, 0, 1), camera["angles"])[[0, 2, 1]]
+        expected_up = head_up - forward * np.dot(head_up, forward)
+        expected_up /= np.linalg.norm(expected_up)
+        expected_right = np.cross(forward, expected_up)
+        expected_right /= np.linalg.norm(expected_right)
+        side = abs(forward[1]) > .98
+        sides.append(side)
+        # Retain the removed donor rule as a negative on the actual sampled
+        # camera trajectory. This establishes that the native frames crossed it.
+        donor_axis = np.asarray((0, 0, 1) if side else (0, 1, 0))
+        donor_right = np.cross(forward, donor_axis)
+        donor_right /= np.linalg.norm(donor_right)
+        donor_up = np.cross(donor_right, forward)
+        donor_ups.append(donor_up / np.linalg.norm(donor_up))
+        active = [value for value in shadows[index] if value.get("mode", 0) > 0]
+        metric = {"frame": index, "level_tic": frame["level_tic"], "phase": phase,
+                  "pitch": camera["angles"][1], "above_old_axis_threshold": bool(side),
+                  "image": "steep-depth/" + image_name, "native_mode": frame["shadow_puppets"]["active"]}
+        if not active:
+            require(metric["native_mode"] == 0, "Active steep shadow has no accepted projection record")
+            metric["projection_coverage"] = "NO_ACCEPTED_CASTER"
+        else:
+            require(len(active) == 1 and active[0]["mode"] == metric["native_mode"] == 2
+                    and len(poses[index]) == 1, "Ambiguous accepted steep projection")
+            record = active[0]
+            require(record["caster_snapshot_complete"] and len(record["caster_snapshot"]) == 1
+                    and record["caster_snapshot"][0]["tid"] == 101
+                    and record["caster_snapshot"][0]["class"] == "SDVKContinuityBlocker",
+                    "Steep projection belongs to an unexpected or incompletely observed caster")
+            require(record["light_projection_layout"] == "column-major-renderer-xzy"
+                    and len(record["light_projection"]) == 16, "Unknown native projection layout")
+            matrix = np.asarray(record["light_projection"]).reshape((4, 4), order="F")
+            require(np.all(np.isfinite(matrix)), "Nonfinite accepted steep projection")
+            require(np.all(np.linalg.norm(matrix[[0, 1, 3], :3], axis=1) > 1e-8),
+                    "Degenerate accepted steep projection axes")
+            right, up, direction = (matrix[axis, :3] / np.linalg.norm(matrix[axis, :3])
+                                     for axis in (0, 1, 3))
+            maximum_up = max(maximum_up, float(np.linalg.norm(up - expected_up)))
+            maximum_right = max(maximum_right, float(np.linalg.norm(right - expected_right)))
+            maximum_forward = max(maximum_forward, float(np.linalg.norm(direction - forward)))
+            origin = np.asarray(poses[index][0]["position"])[[0, 2, 1]]
+            projected_origin = matrix @ np.append(origin, 1)
+            maximum_origin = max(maximum_origin, float(np.linalg.norm(projected_origin[[0, 1, 3]])))
+            native_ups[index] = up
+            metric.update(projection_coverage="ACCEPTED", projection_up_doom=up[[0, 2, 1]].tolist(),
+                          casters=record["casters"], mask_pieces=record["mask_pieces"])
+        # Match actual cameras across processes, not frame ordinals or warm-up
+        # assumptions. A missed pose remains unavailable rather than passing.
+        matches = [entry for entry in controls if fixed_pose(entry[1]) == fixed_pose(frame)]
+        if not matches:
+            metric["receiver_coverage"] = "NO_MATCHED_OFF_POSE"
+        else:
+            delta = matches[0][3] - pixels
+            darkened = int(np.count_nonzero(np.any(delta > 2, axis=2)))
+            brightened = int(np.count_nonzero(np.any(delta < -2, axis=2)))
+            require(brightened == 0, f"Depth shadow brightened the steep control at frame {index}")
+            metric.update(matched_off_frame=matches[0][0], darkened_pixels_over_2=darkened,
+                          brightened_pixels_over_2=brightened,
+                          receiver_coverage="VISIBLE_SHADOW" if darkened else "NO_DARKENED_RECEIVER_PIXELS")
+            if darkened:
+                visible_sides.add(bool(side))
+        rows.append(metric)
+    require(maximum_up < .0002 and maximum_right < .0002 and maximum_forward < .0002
+            and maximum_origin < .002,
+            f"Native steep projection differs from presented optics: up={maximum_up}, right={maximum_right}, "
+            f"forward={maximum_forward}, origin={maximum_origin}")
+    crossings = sum(a != b for a, b in zip(sides, sides[1:]))
+    donor_minimum = min(float(np.dot(a, b)) for a, b in zip(donor_ups, donor_ups[1:]))
+    require(crossings >= 2 and donor_minimum < .90, "Captured steep path did not exercise the old axis discontinuity")
+    adjacent = [float(np.dot(native_ups[i], native_ups[i + 1])) for i in native_ups if i + 1 in native_ups]
+    native_minimum = min(adjacent) if adjacent else None
+    require(native_minimum is None or native_minimum > .995, "Accepted native projection up axis jumped")
+    complete = len(native_ups) == len(rows) and visible_sides == {False, True}
+    complete = complete and all(row["receiver_coverage"] != "NO_MATCHED_OFF_POSE" for row in rows)
+    return {**optical, "status": "PASS" if complete else "PARTIAL_CASTER_OR_RECEIVER_COVERAGE",
+            "scope": "48 capped native frames across the former 78.52-degree axis switch; no subtic cadence claim",
+            "old_axis_threshold_degrees": math.degrees(math.asin(.98)), "threshold_crossings": crossings,
+            "frames_with_accepted_projection": len(native_ups), "min_adjacent_native_up_dot": native_minimum,
+            "retained_donor_min_adjacent_up_dot": donor_minimum,
+            "max_projection_up_error": maximum_up, "max_projection_right_error": maximum_right,
+            "max_projection_forward_error": maximum_forward, "max_projection_origin_error": maximum_origin,
+            "receiver_shadow_observed_below_and_above_threshold": visible_sides == {False, True}, "frames": rows}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--engine", type=Path, required=True)
@@ -485,8 +616,17 @@ def main():
         result = capture(args, "motion", 2, True, map_name="FLCMOVE", fov=90, motion=True)
         report["captures"]["motion"] = result[1]
         report["motion"] = verify_motion(args, result)
-        report["status"] = "PASS" if report["motion"]["between_tic_coverage"] == "PASS" else "PARTIAL_SUBTIC_UNAVAILABLE"
-        print(json.dumps({"status": report["status"], "motion": report["motion"]}, indent=2), flush=True)
+        steep_off = capture(args, "steep-off", 0, True, map_name="FLCSTEEP", fov=90,
+                            sequence_frames=48, camera_moves=True)
+        report["captures"]["steep-off"] = steep_off[1]
+        steep_depth = capture(args, "steep-depth", 2, True, map_name="FLCSTEEP", fov=90,
+                              sequence_frames=48, camera_moves=True)
+        report["captures"]["steep-depth"] = steep_depth[1]
+        report["steep"] = verify_steep(args, steep_off, steep_depth)
+        report["status"] = ("PARTIAL_SUBTIC_UNAVAILABLE" if report["motion"]["between_tic_coverage"] != "PASS"
+                            else "PASS" if report["steep"]["status"] == "PASS" else report["steep"]["status"])
+        print(json.dumps({"status": report["status"], "motion": report["motion"],
+                          "steep": {key: value for key, value in report["steep"].items() if key != "frames"}}, indent=2), flush=True)
     except Exception as error:
         report["status"] = "FAIL"
         report["error"] = str(error)

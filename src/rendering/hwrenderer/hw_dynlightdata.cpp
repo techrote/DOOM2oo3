@@ -83,7 +83,7 @@ HWFlashlightView::HWFlashlightView(const FRenderViewpoint* view) : Previous(Curr
 		Poses[Count++] = { light, frame.Position, frame.Direction, frame.Up };
 		// Observe the accepted optical frame even when every eligible actor is
 		// outside the camera frustum and no sprite-light query is submitted.
-		if (SdvkDiagnostics::StateEnabled())
+		if (SdvkDiagnostics::FrameSnapshotEnabled())
 		{
 			const auto vector = [](const DVector3& value) {
 				return '[' + SdvkObservation::Number(value.X) + ',' + SdvkObservation::Number(value.Y) + ',' +
@@ -91,6 +91,8 @@ HWFlashlightView::HWFlashlightView(const FRenderViewpoint* view) : Previous(Curr
 			};
 			SdvkDiagnostics::Emit("flashlight-pose", SdvkObservation::Object()
 				.Int("beam_ordinal", Count - 1).Int("owner_tid", view->camera->tid)
+                .Str("map", view->ViewLevel->MapName.GetChars()).Int("portal_group", light->Sector->PortalGroup)
+                .Int("light_actor_tid", beam->tid).Str("light_actor_class", beam->GetClass()->TypeName.GetChars())
 				.Raw("position", vector(frame.Position)).Raw("direction", vector(frame.Direction))
 				.Raw("up", vector(frame.Up)).Raw("head_offset", vector(localPos))
 				.Raw("head_direction", vector(localDir)).Num("view_fraction", view->TicFrac).Json());

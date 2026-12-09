@@ -19,7 +19,7 @@ import sys
 import time
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageStat
 from capture_relief import fixed_pose
 
 IWAD_SHA256 = "31740ef23994b3959800134b41aaf86b04a2847336d328af8c4ae890450630ab"
@@ -236,7 +236,7 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
     packet = folder / "input.pk3"
     fixture(packet, pose, flashlight=mode != "original", freeze=not motion, probe=probe)
     ini = folder / "clean.ini"
-    ini.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n"
+    ini.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\ngl_texture_filter=0\ngl_texture_filter_anisotropic=0\n"
                    "[Doom.Player.Mod]\nsdvk_fl_aim_pitch=0\n", encoding="ascii")
     prefix = folder / "view"
     cache = folder / "application-cache"
@@ -254,7 +254,7 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
             "-stdout", "-nostartup", "-noautoload", "-noautoexec", "-nosound", "-nojoy",
             "-rngseed", "2003", "-config", str(ini), "-savedir", str(folder),
             "-window", "-width", str(width), "-height", str(height),
-            "-sdvkobserve", str(prefix), "-sdvkobservemode", "timing" if timing else "state",
+            "-sdvkobserve", str(prefix), "-sdvkobservemode", "timing" if timing else "frames" if motion else "state",
             "-sdvkobservecache", str(cache),
             "-sdvkobservewarmup", "12" if not motion else "4",
             "-sdvkobserveframes", str(count), "-sdvkobservequit",
@@ -336,7 +336,15 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
             "Unsupported setting or script; see " + log.name)
     data = json.loads(prefix.with_suffix(".renderer.json").read_text())
     frames = validate_observation(data, args.source_sha, map_name, count, args.require_software)
+    expected_mode = "timing" if timing else "frames" if motion else "state"
+    require(data.get("mode") == expected_mode, "Native observation mode differs from the requested scope")
+    if motion:
+        require(not any(row["kind"] in ("draw", "material", "light-query") for row in data["records"]),
+                "Reduced motion observation unexpectedly collected per-draw state")
+    submitted_art = validate_submitted_art(data, map_name) if not timing and not motion else None
     record = {
+        "observation_mode": expected_mode,
+        "submitted_art": submitted_art,
         "map": map_name, "mode": mode, "source_sha": args.source_sha, "device": data["build"]["device"],
         "driver": data["build"]["vulkan"].get("driver"), "resolution": [width, height],
         "observed_frames": len(frames), "capture_elapsed_seconds": round(time.monotonic() - start, 4),
@@ -411,6 +419,59 @@ def capture(args, label, map_name, pose, mode, *, motion=None, probe=None, timin
     return record
 
 
+def validate_submitted_art(data, map_name):
+    """Validate actual source-albedo samplers and MAP12's unlit sky path."""
+    materials = [row["data"] for row in data["records"] if row["kind"] == "material"]
+    albedos = [layer for material in materials for layer in material["layers"]
+               if layer["semantic"] == "albedo"]
+    require(albedos, "No submitted source albedo samplers")
+    for layer in albedos:
+        sampler = layer["sampler"]
+        require(sampler["available"] and sampler["min_filter"] == 0 and
+                sampler["mag_filter"] == 0 and sampler["mipmap_mode"] == 0 and
+                sampler["max_lod"] <= .25 and not sampler["anisotropy"],
+                "Bound albedo sampler differs from the requested nearest policy")
+    result = {"verified_nearest_albedo_draws": len(albedos)}
+    if map_name == "MAP12":
+        skies = [material for material in materials if material["name"] == "SKY2"]
+        pipelines = [row["data"] for row in data["records"]
+                     if row["kind"] == "pipeline" and row["data"].get("material") == "SKY2"]
+        require(skies and pipelines, "Missing submitted Factory sky material/pipeline")
+        require(all(material["shader"] == 0 and not any(layer["semantic"] in
+                    ("normal", "metallic", "roughness", "ambient-occlusion", "height")
+                    for layer in material["layers"]) for material in skies),
+                "Original sky artwork was promoted into a generated PBR material")
+        effects = sorted({row["key"]["shader"]["EffectState"] for row in pipelines})
+        require(effects == [0], "Factory sky did not use its unlit pipeline effect")
+        result["sky"] = {"name": "SKY2", "pipeline_effects": effects,
+                         "albedo_sources": [layer["source"] for material in skies
+                                            for layer in material["layers"] if layer["semantic"] == "albedo"]}
+    return result
+
+
+def compare_factory_sky(out, original, enhanced):
+    """Use a matched original view; a few nonblack pixels cannot pass this gate."""
+    require(original["camera_first"] == enhanced["camera_first"], "Factory sky camera mismatch")
+    require(original["submitted_art"]["sky"] == enhanced["submitted_art"]["sky"],
+            "Factory sky source binding changed")
+    with Image.open(out / original["image"]) as first, Image.open(out / enhanced["image"]) as second:
+        require(first.size == second.size, "Factory sky extent mismatch")
+        width, height = first.size
+        roi = tuple(round(value * scale) for value, scale in
+                    zip((420, 8, 600, 48), (width / 640, height / 480, width / 640, height / 480)))
+        reference, candidate = first.convert("RGB").crop(roi), second.convert("RGB").crop(roi)
+    reference_mean, candidate_mean = ImageStat.Stat(reference).mean, ImageStat.Stat(candidate).mean
+    delta = ImageChops.difference(reference, candidate)
+    mean_delta = ImageStat.Stat(delta).mean
+    require(min(reference_mean) > 25, "Factory reference sky ROI lacks the expected original artwork")
+    require(max(mean_delta) <= 2 and all(.97 <= b / a <= 1.03
+                                       for a, b in zip(reference_mean, candidate_mean)),
+            "Factory sky pixels no longer preserve the matched original artwork")
+    return {"rectangle_xyxy": roi, "reference_mean_rgb": reference_mean,
+            "enhanced_mean_rgb": candidate_mean, "mean_absolute_rgb_delta": mean_delta,
+            "scope": "Matched native unlit skyline, original source albedo and nearest sampling"}
+
+
 def comparison_sheet(out, name, rows):
     if not rows:
         return
@@ -440,7 +501,7 @@ def run(args):
         "iwad_sha256": IWAD_SHA256, "software_vulkan": args.require_software,
         "physical_gpu_acceptance": False, "status": "RUNNING", "cases": {}, "failures": [],
         "performance_scope": "Matched frozen-view CPU RenderView samples, not display FPS or hardware-GPU performance.",
-        "motion_scope": "Native frames in order at a fixed preview rate; live original gameplay. Tic-capped input replay does not qualify between-tic flashlight interpolation.",
+        "motion_scope": "Native frames in order at a fixed preview rate; live original gameplay. Reduced frame/owner/light snapshots omit per-draw diagnostics to stay within unchanged observer budgets. Tic-capped input replay does not qualify between-tic flashlight interpolation.",
     }
 
     def save():
@@ -486,6 +547,12 @@ def run(args):
                 if any(r["camera_first"] != good[0]["camera_first"] for r in good):
                     report["failures"].append({"case": name, "error": "Comparison camera mismatch"})
                 comparison_sheet(args.out, name, good)
+            if name == "factory" and all(matched):
+                try:
+                    report["factory_sky_preservation"] = compare_factory_sky(args.out, *matched)
+                except Exception as error:
+                    report["failures"].append({"case": "factory-sky-preservation", "error": str(error)})
+                save()
     if args.group in ("all", "motion"):
         for label, map_name, action in (("entryway-roam", "MAP01", "roam"),
                                          ("entryway-door", "MAP01", "door"),

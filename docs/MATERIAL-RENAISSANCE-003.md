@@ -25,6 +25,22 @@ enhancement option is requested; an explicit profile always wins. Height,
 emission and room-light options remain separate from the normal/roughness
 interpretation. Loading no material packs provides original presentation.
 
+The Renaissance pack leaves classified sky artwork on the original unlit
+texture path. Doom II's SKY1, SKY2, SKY3 and F_SKY1 receive no generated PBR
+binding; effective replacement and custom sky entries follow the same rule.
+This matters because even a flat normal map selects the PBR shader, while the
+sky dome has no world-surface normal. The material build report lists these
+entries under `unlit_artwork`. The frozen original profile retains its historic
+archive contents, including those bindings, for exact reproducibility.
+
+The retained candidate `193173dc` Factory comparison exposed a near-black
+enhanced SKY2 despite an unchanged source albedo. Its submitted dome shader was
+PBR, whereas the original case used the unlit texture path. The compact
+`docs/evidence/material-sky-artwork-193-adverse.json` receipt keeps the evidence
+paths, actual binding difference and a fixed sky-region pixel measurement.
+The generator correction requires a fresh native Factory capture before it
+can be called a rendered sky restoration.
+
 ## Self-emission and nearby light
 
 `--emissive-surfaces` adds native-resolution lighting masks for reviewed lamps,
@@ -94,11 +110,32 @@ deletes generated artwork used in the comparison. ZIP timestamps are excluded.
 Both builders run with one numerical-library worker. A failed generator retains
 its return code, duration and log in an ERROR report; it is not a payload match.
 
+The hosted [original-profile receipt](https://github.com/techrote/DOOM2oo3/blob/evidence/dynamic-lighting-003/b33ff31c03a94878ed449fd305ee8d7152516aca/run-48188777187-attempt-1/timings/original-profile-comparison.json)
+records a PASS for clean candidate `b33ff31c` against baseline `844b06b7`:
+13,956 identical decompressed payloads, with no missing, added or changed
+members. Doom II and DBP50 each matched 2,309 normal/PBR members and 4,669
+sprite/PBR members. This result proves that candidate's original-profile
+payload preservation for the two recorded WAD hashes. It does not qualify the
+subsequent display-mask corrections or native emission controls; those have
+separate checks. The recorded generation durations are not renderer timings.
+
 The new emission factor occupies an appended 16-byte surface-uniform block.
 Earlier field offsets, including flashlight receiver identity, remain fixed;
 C++ offset/size assertions and the GLSL structure change together. The default
 factor takes the inherited shader path without multiplying values. Qualification
 must include native default/zero/restore comparisons and normal shader variants.
+
+The appended field changes the uniform array from 120 to 117 rows per block:
+560 bytes per row and 65,520 bytes per descriptor range. Allocation, row copies,
+shader array length and LevelMesh uploads all use the production structure's
+size. The existing stream policy reserves its first and last allocated blocks;
+its 298 usable blocks now hold 34,866 rows before the explicit wait and reset.
+A compiled production-method check crosses every block boundary and two full
+stream resets at 16-, 64-, 256- and 4,096-byte alignment, verifying guarded
+memory, indices, dynamic offsets and each uploaded row. This is a CPU range
+check, not a GPU synchronization test or an explanation of the original-map
+motion crash. Its source-bound receipt is
+`docs/evidence/material-uniform-layout-003.json`.
 
 For a bounded software-renderer pixel check, select one Lavapipe or SwiftShader
 ICD using `VK_DRIVER_FILES` or `VK_ICD_FILENAMES`, then run:
@@ -116,8 +153,24 @@ The oracle requires a clean build of the requested commit,
 a CPU Vulkan device, submitted emission factors, a fixed camera, no active lights, a visible bounded
 OFF difference, unchanged unrelated floor pixels and exact default/restored
 image equality. All frame PNGs, renderer observations, command lines, logs and
-input hashes are retained, including failures. The generated comparison sheet
+input hashes are retained, including failures. Nearest albedo sampling is set
+in the fresh INI before Vulkan sampler creation and verified against each
+submitted source/control albedo sampler; a requested CVAR value alone is not
+accepted as evidence. Explicit auxiliary-layer filters remain unchanged.
+The generated comparison sheet
 is a fixture qualification, not a substitute for original-map gameplay.
+
+The retained `193173d` attempt completed four default and 128 sequence frames,
+but its first retained sequence frame was level tic 35: the initial 24-tic ON
+hold had already ended. The strict five-phase gate therefore remained
+INCOMPLETE. The recorded selected-OFF and master-OFF images both differed from
+the separate default by 11,810 pixels (8,281 above a two-level channel delta),
+while both restores matched that default exactly and the foreground floor
+remained unchanged. The compact
+`docs/evidence/material-emission-193-incomplete.json` receipt binds those
+observations to the original adverse report and image hashes. The fixture now
+holds initial ON for 60 tics and retains the later 24-tic intervals and all
+128 requested frames; acceptance still requires a fresh complete capture.
 
 For original-map emission comparisons, the Entryway corridor's TEKGREN5 lamp
 stripe and Underhalls' FLAT2 lamp are reviewed source fixtures. Keep nearby room

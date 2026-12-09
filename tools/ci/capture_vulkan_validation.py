@@ -54,6 +54,8 @@ def main() -> None:
         report["synchronization_validation_requested"] = True
         args.validation = True
         args.motion_frames = 1
+        args.observer_cache = args.out / "application-cache"
+        args.observer_cache.mkdir()
         args.flashlight = args.addons / "Local-Flashlight.pk3"
         args.fixture = args.out / "validation-fixture.pk3"
         native.require(all(p.is_file() for p in (args.engine, args.iwad, args.flashlight)), "Missing native inputs")
@@ -63,6 +65,13 @@ def main() -> None:
         report["validation"] = check_log(messages)
         native.require(state["active_modes"] == [2] and any(row.get("casters", 0) > 0 for row in state["shadow_records"]),
                        "Depth projection did not actually execute with a caster")
+        shader_cache = args.observer_cache / "shadercache.zdsc"
+        native.require(state["build"]["application_cache"]["available"] and shader_cache.is_file()
+                       and shader_cache.stat().st_size > 0, "The production compiler cache was not retained")
+        report["production_shader_cache"] = {"path": shader_cache.relative_to(args.out).as_posix(),
+                                              "sha256": native.sha256(shader_cache),
+                                              "bytes": shader_cache.stat().st_size,
+                                              "scope": "Exact-source bundled compiler output; not a timing sample"}
         report["status"] = "PASS_CORE_VALIDATION_SOFTWARE_ONLY"
     except Exception as error:
         report["status"] = "FAIL"

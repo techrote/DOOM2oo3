@@ -1,10 +1,33 @@
 # Doom2OO3
 
-A stripped-down, **playable** Vulkan Doom II remaster foundation. The visual target is the imagined ultimate 2003 remaster: original crisp Doom art, evocative normal/PBR materials, powerful local lights, a configurable flashlight, and convincing dynamically lit shadows.
+A **playable** Vulkan Doom II remaster built around the original crisp textures, sprites, maps and gameplay. The visual target is an imagined 2003 remaster: source-derived material relief, local fixture lighting, a configurable flashlight and light-relative actor silhouettes.
 
-## Doom II in-game comparisons
+## Renaissance 003
 
-These captures preview the changes in [PR #6 for materials and lighting](https://github.com/techronomicon-labs/Doom2OO3/pull/6) and [PR #7 for flashlight shadows](https://github.com/techronomicon-labs/Doom2OO3/pull/7).
+The cumulative implementation is under review in [draft PR #216](https://github.com/techrote/DOOM2oo3/pull/216). It combines the accepted renderer foundation with the owner's material and shadow source work, then adds continuous steep-pitch flashlight orientation, bounded optional off-screen casters, preserved original material profiles, reviewed source emission and a portable Windows evaluator.
+
+The owner's failed physical Windows flashlight playtest in [PR #215](https://github.com/techrote/DOOM2oo3/pull/215) remains unresolved by physical evidence. The [physical-GPU stop](docs/physical-gpu-stop.json) stays in force. Hosted software-Vulkan captures and package checks do not establish physical flashlight correction or owner acceptance. The evaluator initially selects flashlight shadows **Off** and applies the launcher's chosen mode. The standalone add-on's new default leaves earlier saved preferences intact.
+
+The draft PR links source-bound original-map stills, native motion sequences, focused flashlight/material results, matched CPU-work measurements and Windows package receipts as they become available. Every attempt retains its failures. Fixed-rate motion previews are not display-FPS measurements, and software-Vulkan CPU timings are not hardware-GPU timings.
+
+## Portable Windows evaluator
+
+Use the source-identified Windows ZIP linked from PR #216 when its packaging checks have completed. Extract the entire archive and run **RUN-WINDOWS.cmd**. Choose your own supported Doom II WAD, select a presentation, and press Play. The package includes the engine, its required files and a standalone material builder; Python and a development environment are not needed on the evaluator's machine. Material packs are generated locally from the selected original WAD.
+
+| Presentation | What it loads |
+| --- | --- |
+| Original | Original art and sector lighting, with bundled visual extras disabled |
+| Flashlight | Original presentation plus the configurable flashlight |
+| Classic PBR | The preserved original procedural material profile and flashlight |
+| Enhanced | Renaissance materials, structural relief, reviewed emissive surfaces, authored fixture lights and flashlight |
+
+Press **L** to toggle the flashlight, **O** for its settings and **J** to cycle Off, Stencil and Depth shadows. Off-screen caster continuity is a separate opt-in control. The **PBR materials** menu edits the aimed wall, flat or sprite; changes remain previews until saved. Material interpretation, room lighting, surface self-emission and shadow mode have separate controls. See the [Windows evaluator guide](tools/windows_evaluator/README-WINDOWS.md) for controls, local files and package verification.
+
+The renderer retains the source diffuse image and sprite alpha. Generated normal, roughness, metallic, occlusion, height and emission channels describe how light interacts with that art. They do not replace the visible artwork or change collision, actor animation, damage or map semantics. See [material controls and preservation](docs/MATERIAL-RENAISSANCE-003.md) and [flashlight stability notes](docs/FLASHLIGHT_STABILITY.md) for implementation details and the limits of the recorded evidence.
+
+## Donor Doom II comparisons
+
+These retained captures preview the donor changes in [PR #6 for materials and lighting](https://github.com/techronomicon-labs/Doom2OO3/pull/6) and [PR #7 for flashlight shadows](https://github.com/techronomicon-labs/Doom2OO3/pull/7). They predate the cumulative Renaissance 003 candidate; current-source capture evidence is linked separately from PR #216.
 
 ### Entryway (MAP01)
 
@@ -24,11 +47,11 @@ These captures preview the changes in [PR #6 for materials and lighting](https:/
 | --- | --- |
 | ![A flashlight illuminates the brick wall behind an Imp](docs/screenshots/doom2-factory-shadows-off.png) | ![The Imp blocks the same beam and casts a silhouette on the brick wall and floor](docs/screenshots/doom2-factory-depth-shadows.png) |
 
-Each pair uses the same camera and framing in the Vulkan build. The corridor keeps PBR materials enabled in both shots, and the Factory keeps the same flashlight and ambient settings.
+Each donor pair uses the same camera and framing in its Vulkan build. The corridor keeps PBR materials enabled in both shots, and the Factory keeps the same flashlight and ambient settings.
 
 **Exact foundation:** [ShadeDoomVK PR #195 merged commit](https://github.com/techrote/ShadeDoomVK/commit/2cc70f33295881f73c7460364c6fa8e4e546efb3). Production engine/shaders, renderer crash/correctness/performance fixes, bundled assets and the #190 material/flashlight generator are preserved from that commit. The later legacy issue programme and its multi-hour verification infrastructure are intentionally *not* part of this checkout. The Git history remains available for targeted recovery.
 
-This is a clean implementation starting point, **not** a claim that dynamic actor shadows were finished in #195. The engine executable is still named `vkdoom`, and internal `ShadeDoomVK` build-identity strings are retained rather than risk breaking a proven runtime.
+That foundation does not establish that dynamic actor shadows were finished in #195. The engine executable is still named `vkdoom`, and internal `ShadeDoomVK` build-identity strings are retained for compatibility.
 
 ## Windows build
 
@@ -62,9 +85,9 @@ Press **L** for the flashlight and **O** for its options in the supported add-on
 
 ## What is preserved / what is gone
 
-- **Preserved:** unmodified PR #195 engine/CMake source, shaders, tools required for compilation, original game resource packages, GPL/third-party licensing, and `tools/doom2_showcase/` including its flashlight, procedural material maps and gallery.
+- **Preserved:** PR #195 renderer safety/correctness fixes, original game resource packages, GPL/third-party licensing, and the original procedural material profile and gallery. The current renderer adds the cumulative visual implementation described above.
 - **Removed from the working tree:** historical PF/SDVK programme documents, RAG/ledger and issue graph, multi-hour renderer-oracle/physical-forensic harnesses, obsolete checkers, and legacy CI.
-- **New lightweight validation:** one Windows compile/boot-identity/flashlight smoke workflow. Real graphical quality requires owner playtesting; no synthetic showcase can substitute for it.
+- **Current qualification:** native Windows compilation and portable-package checks; source-bound software-Vulkan scenes, original-map input replays, source-material equivalence and bounded Vulkan validation. Real graphical quality and physical flashlight correction still require owner evaluation.
 
 ## Implementation priority
 

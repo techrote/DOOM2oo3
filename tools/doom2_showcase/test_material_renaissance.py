@@ -3,8 +3,10 @@
 import hashlib
 import json
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from zipfile import ZipFile
 
 import numpy as np
 
@@ -17,6 +19,61 @@ def row(name="COMPSTA1", kind="wall", shape=(128, 128)):
 
 
 class MaterialRenaissanceTests(unittest.TestCase):
+    def test_renaissance_pack_keeps_sky_unlit_and_other_payloads_identical(self):
+        from build import CHANNELS, unlit_artwork, write_wall_pack
+        from material_generator import family_of
+
+        source = [("wall", "SKY1"), ("wall", "SKY2"), ("wall", "SKY3"),
+                  ("flat", "F_SKY1"), ("wall", "STONE2"), ("flat", "FLAT2")]
+        entries = [dict(kind=kind, name=name, id=index, placeholder=False,
+                        family=family_of(name, kind))
+                   for index, (kind, name) in enumerate(source, 1)]
+        shared = {key: {channel: f"{key}:{channel}".encode() for channel in CHANNELS}
+                  for key in source}
+        overrides = {("wall", "STONE2"): dict(shared[("wall", "STONE2")],
+                                               brightmap=b"reviewed emission")}
+        heights = {("flat", "FLAT2"): b"structural floor height"}
+        for game in ("DoomII", "DBP50"):
+            with self.subTest(game=game), TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                original, enhanced = root / "original", root / "enhanced"
+                original.mkdir()
+                enhanced.mkdir()
+                # Default direct pack callers retain the historical profile.
+                self.assertEqual(write_wall_pack(original, game, entries, shared,
+                                                 overrides, heights), 6)
+                self.assertEqual(write_wall_pack(enhanced, game, entries, shared,
+                                                 overrides, heights, "renaissance"), 2)
+                with ZipFile(original / f"{game}-NormalPBR.pk3") as baseline, \
+                        ZipFile(enhanced / f"{game}-NormalPBR.pk3") as candidate:
+                    original_defs = baseline.read("GLDEFS").decode().splitlines()
+                    enhanced_defs = candidate.read("GLDEFS").decode().splitlines()
+                    self.assertEqual(enhanced_defs, original_defs[4:])
+                    self.assertEqual(set(candidate.namelist()),
+                                     {"GLDEFS", *(name for name in baseline.namelist()
+                                       if name.startswith(("sdvkwallpbr/0005/",
+                                                           "sdvkwallpbr/0006/")))})
+                    for name in candidate.namelist():
+                        if name != "GLDEFS":
+                            self.assertEqual(candidate.read(name), baseline.read(name))
+        self.assertEqual({(entry["kind"], entry["name"])
+                          for entry in unlit_artwork(entries, "renaissance")}, set(source[:4]))
+        self.assertEqual(unlit_artwork(entries, "original"), [])
+
+    def test_unlit_sky_policy_respects_effective_art_classification(self):
+        from build import unlit_artwork
+
+        # DBP50 custom sky artwork can have a different name. Classification,
+        # not a new name-prefix heuristic, decides whether to bind PBR layers.
+        entries = [dict(kind="wall", name="CLOUDS", placeholder=False,
+                        family="sky / static artwork"),
+                   dict(kind="wall", name="SKYMETAL", placeholder=False,
+                        family="metal"),
+                   dict(kind="wall", name="AASHITTY", placeholder=True,
+                        family="sky / static artwork")]
+        self.assertEqual([entry["name"] for entry in unlit_artwork(entries, "renaissance")],
+                         ["CLOUDS"])
+
     def test_frozen_original_profile_sources(self):
         root = Path(__file__).resolve().parent
         manifest = json.loads((root / "original-profile.json").read_text())

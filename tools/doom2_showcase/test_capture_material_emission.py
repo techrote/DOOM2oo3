@@ -10,10 +10,27 @@ from zipfile import ZipFile
 
 from PIL import Image
 
-from capture_material_emission import SIZE, compare, prepare, software_driver, validate_build
+from capture_material_emission import (CONTROL, MATERIAL, SIZE, compare, prepare, software_driver,
+                                       validate_albedo_sampling, validate_build)
 
 
 class EmissionCaptureTests(unittest.TestCase):
+    def test_actual_albedo_sampler_must_match_nearest_request(self):
+        sampler = {"available": True, "min_filter": 0, "mag_filter": 0,
+                   "mipmap_mode": 0, "max_lod": 0.25, "anisotropy": False}
+        material = {"layers": [{"semantic": "albedo", "sampler": sampler},
+                               {"semantic": "normal", "sampler": {"min_filter": 1, "mag_filter": 1}}]}
+        submitted = {MATERIAL: [deepcopy(material)], CONTROL: [deepcopy(material)]}
+        self.assertEqual(validate_albedo_sampling(submitted), 2)
+        # A requested CVAR value alone does not establish the selected sampler.
+        # Preserve explicit smooth auxiliary layers while rejecting stale albedo.
+        for key, value in (("min_filter", 1), ("mag_filter", 1), ("mipmap_mode", 1),
+                           ("max_lod", 100), ("anisotropy", True), ("available", False)):
+            candidate = deepcopy(submitted)
+            candidate[MATERIAL][0]["layers"][0]["sampler"][key] = value
+            with self.subTest(key=key), self.assertRaisesRegex(RuntimeError, "nearest sampler"):
+                validate_albedo_sampling(candidate)
+
     def example(self, root, *, off_changes=True, restored_matches=True, floor_changes=False):
         default = root / "default"
         sequence = root / "sequence"
@@ -60,6 +77,16 @@ class EmissionCaptureTests(unittest.TestCase):
                     sequence["observed"][index]["master_enabled"] = not sequence["observed"][index]["master_enabled"]
                 with self.assertRaisesRegex(RuntimeError, "leaked material ownership"):
                     compare(root, default, sequence)
+
+    def test_missing_initial_on_phase_remains_incomplete(self):
+        # The 193173d native run captured all 128 frames, but map setup hid
+        # its initial ON hold. Retain the strict same-process five-phase gate.
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            default, sequence = self.example(root)
+            sequence["observed"] = sequence["observed"][2:]
+            with self.assertRaisesRegex(RuntimeError, "Missing selected and master"):
+                compare(root, default, sequence)
 
     def test_absent_effect_restore_drift_and_unrelated_floor_change_are_rejected(self):
         for arguments, reason in (({"off_changes": False}, "no bounded visible effect"),

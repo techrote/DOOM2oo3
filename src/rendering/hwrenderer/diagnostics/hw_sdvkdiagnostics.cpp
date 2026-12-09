@@ -62,7 +62,7 @@ EXTERN_CVAR(String, screenshot_type)
 
 namespace SdvkDiagnostics
 {
-std::atomic<bool> EnabledFlag{false}, StateFlag{false}, GpuFlag{false};
+std::atomic<bool> EnabledFlag{false}, StateFlag{false}, FrameFlag{false}, GpuFlag{false};
 namespace {
 thread_local SpecialSurfaceMetadata ImmediateSurface;
 // Workers author portal decals before the main thread submits them. This
@@ -111,7 +111,8 @@ namespace
 using namespace SdvkObservation;
 struct Observer
 {
-    bool Initialized = false, StateMode = true, Quit = false, Written = false, InFrame = false;
+    bool Initialized = false, StateMode = true, FrameMode = false, Quit = false, Written = false, InFrame = false;
+    const char* ModeName() const { return StateMode ? "state" : FrameMode ? "frames" : "timing"; }
     bool Screenshot = false, GpuRequested = false, ProbeBuilderTrace = false;
     bool FramePngs = false;
     // SDVK-153 fixture input is explicitly opt-in and outcome-blind. It queues
@@ -416,16 +417,17 @@ void Initialize()
         Require(std::filesystem::is_directory(std::filesystem::u8path(observer.Prefix).parent_path()), "SDVK output parent directory does not exist");
         if (const char* mode = Option("-sdvkobservemode"))
         {
-            Require(std::string(mode) == "state" || std::string(mode) == "timing", "SDVK observation mode must be state or timing");
+            Require(std::string(mode) == "state" || std::string(mode) == "frames" || std::string(mode) == "timing", "SDVK observation mode must be state, frames or timing");
             observer.StateMode = std::string(mode) == "state";
+            observer.FrameMode = std::string(mode) == "frames";
         }
         observer.Requested = observer.StateMode ? 1 : 120;
         if (const char* count = Option("-sdvkobserveframes")) observer.Requested = ParseCount(count, 1, 4096);
         if (const char* count = Option("-sdvkobservewarmup")) observer.Warmup = ParseCount(count, 0, 100000);
         observer.Quit = Args->CheckParm("-sdvkobservequit") != 0;
         observer.FramePngs = Args->CheckParm("-sdvkobservepngs") != 0;
-        Require(!observer.FramePngs || (observer.StateMode && observer.Requested <= 128),
-            "SDVK frame PNGs require state mode and at most 128 retained frames");
+        Require(!observer.FramePngs || ((observer.StateMode || observer.FrameMode) && observer.Requested <= 128),
+            "SDVK frame PNGs require state or frames mode and at most 128 retained frames");
         observer.GpuRequested = Args->CheckParm("-sdvkobservegpu") != 0;
         observer.ProbeBuilderTrace = Args->CheckParm("-sdvkprobeownertrace") != 0;
         observer.SamplerResetInput = Args->CheckParm("-sdvk153samplerresetdriver") != 0;
@@ -458,7 +460,7 @@ void Initialize()
         SdvkDiagnostics::GpuFlag.store(observer.GpuRequested && screen->IsVulkan(), std::memory_order_relaxed);
         if (!SdvkDiagnostics::GpuTimingRequested()) observer.GpuReasons.insert("GPU timestamp groups were not explicitly requested or backend is not Vulkan");
         Printf(PRINT_HIGH | PRINT_NONOTIFY, "SDVK observation armed: %s frames=%u warmup=%u; %s.renderer.json\n",
-            observer.StateMode ? "state" : "timing", observer.Requested, observer.Warmup, observer.Prefix.c_str());
+            observer.ModeName(), observer.Requested, observer.Warmup, observer.Prefix.c_str());
     }
     catch (const std::exception& error)
     {
@@ -556,6 +558,7 @@ void Dump(bool complete)
     if (observer.Written || !SdvkDiagnostics::Enabled()) return;
     if (!complete) observer.Records.Fail("Observation ended before the requested frame count");
     SdvkDiagnostics::StateFlag.store(false, std::memory_order_relaxed);
+    SdvkDiagnostics::FrameFlag.store(false, std::memory_order_relaxed);
     SdvkDiagnostics::GpuFlag.store(false, std::memory_order_relaxed);
     SdvkDiagnostics::EnabledFlag.store(false, std::memory_order_relaxed);
     try
@@ -568,13 +571,14 @@ void Dump(bool complete)
             .Str("scope", "existing named Vulkan timestamp groups resolved after the graphics fence; groups may nest and are not total GPU frame time")
             .Raw("unavailable_batches", reasons).Json())
             .Raw("cpu_timing", Object().Bool("available", observer.Collected > 0).Str("scope", "steady-clock elapsed RenderView including its canvas, probe and scene work; excludes later presentation/finish and observer end serialization").Json())
-            .Raw("state", observer.StateMode && V_IsHardwareRenderer() ? Object().Bool("available", true).Str("scope", "observed immediate scene draws, LevelMesh indexed-range pipelines and actor per-pixel/CPU-aggregate light decisions; LevelMesh per-surface material/probe state remains unavailable").Json() : Unavailable(observer.StateMode ? "software scene state is covered by retained PF fixtures, not this hardware observer" : "timing mode does not collect per-draw state"))
+            .Raw("state", observer.StateMode && V_IsHardwareRenderer() ? Object().Bool("available", true).Str("scope", "observed immediate scene draws, LevelMesh indexed-range pipelines and actor per-pixel/CPU-aggregate light decisions; LevelMesh per-surface material/probe state remains unavailable").Json() : Unavailable(observer.StateMode ? "software scene state is covered by retained PF fixtures, not this hardware observer" : "frames and timing modes do not collect per-draw state"))
+            .Raw("frame_capture", observer.FrameMode ? Object().Bool("available", true).Str("scope", "completed native frame images, camera/settings, renderer-owner snapshots and bounded flashlight poses/cards; no per-draw material or light-query coverage").Json() : Unavailable("reduced frame capture mode was not requested"))
             .Raw("gpu_total_frame", Unavailable("named timestamp groups are not an independently measured whole-frame duration"));
         const std::string rows = observer.Records.CloseJson();
         const bool pass = complete && observer.Records.Failure().empty() && observer.Records.DroppedCount() == 0;
         Object result;
         result.Str("schema", "sdvk-renderer-observation/v1").Str("status", pass ? "COLLECTED_PENDING_VALIDATION" : "FAIL")
-            .Str("error", observer.Records.Failure()).Str("mode", observer.StateMode ? "state" : "timing")
+            .Str("error", observer.Records.Failure()).Str("mode", observer.ModeName())
             .Bool("gpu_timing_requested", observer.GpuRequested)
             .Raw("build", observer.Build).Int("requested_frames", observer.Requested).Int("warmup_frames", observer.Warmup)
             .Int("observed_frames", observer.Collected).Int("dropped_records", observer.Records.DroppedCount())
@@ -835,7 +839,7 @@ void BeginFrame()
         // Latch before any retained draw. Ordinary tics do not run inside the
         // main view; the same passive muzzle selection owns its completed PNG.
         SelectGameplayDetail(observer);
-        if (observer.StateMode && V_IsHardwareRenderer())
+        if ((observer.StateMode || observer.FrameMode) && V_IsHardwareRenderer())
         {
             observer.Lights.clear();
             observer.AuthoredLights = observer.ActiveLights = observer.SpotLights = 0;
@@ -848,8 +852,8 @@ void BeginFrame()
                 unsigned ordinal = 0;
                 for (auto light = current->lights; light; light = light->next)
                 {
-                    Require(observer.Lights.size() < 65536, "SDVK frame light census limit reached");
-                    observer.Lights.emplace(light, LightJson(light, current->MapName.GetChars(), ordinal++));
+                    Require(observer.AuthoredLights < 65536, "SDVK frame light census limit reached");
+                    if (observer.StateMode) observer.Lights.emplace(light, LightJson(light, current->MapName.GetChars(), ordinal++));
                     ++observer.AuthoredLights;
                     if (light->IsActive()) ++observer.ActiveLights;
                     if (light->IsSpot()) ++observer.SpotLights;
@@ -858,7 +862,8 @@ void BeginFrame()
                     if (light->IsAdditive()) ++observer.AdditiveLights;
                 }
             }
-            StateFlag.store(true, std::memory_order_relaxed);
+            StateFlag.store(observer.StateMode, std::memory_order_relaxed);
+            FrameFlag.store(observer.FrameMode, std::memory_order_relaxed);
         }
         observer.Started = std::chrono::steady_clock::now();
     }
@@ -905,18 +910,18 @@ void EndFrame()
             .Raw("shadow_puppets", Object().Int("requested", int(gl_shadow_puppets)).Int("active", int(gl_shadow_puppets_active))
                 .Num("depth_softness", float(gl_shadow_puppet_softness)).Json())
             .Str("cpu_scope", "RenderView steady-clock interval; excludes later finish/presentation")
-            .Bool("state_instrumentation", observer.StateMode).Bool("hardware_renderer", V_IsHardwareRenderer())
+            .Bool("state_instrumentation", observer.StateMode).Bool("frame_capture_instrumentation", observer.FrameMode).Bool("hardware_renderer", V_IsHardwareRenderer())
             .Int("width", screen->GetWidth()).Int("height", screen->GetHeight())
             .Raw("walls", counter(rendered_lines)).Raw("flats", counter(rendered_flats)).Raw("sprites", counter(rendered_sprites))
             .Raw("decals", counter(rendered_decals)).Raw("portals", counter(rendered_portals)).Raw("vertices", counter(vertexcount))
             .Raw("light_wall_considered", counter(iter_dlight)).Raw("light_wall_rendered", counter(draw_dlight))
             .Raw("light_flat_considered", counter(iter_dlightf)).Raw("light_flat_rendered", counter(draw_dlightf))
-            .Raw("authored_lights", observer.StateMode && hardware ? std::to_string(observer.AuthoredLights) : std::string("null"))
-            .Raw("active_lights", observer.StateMode && hardware ? std::to_string(observer.ActiveLights) : std::string("null"))
-            .Raw("spot_lights", observer.StateMode && hardware ? std::to_string(observer.SpotLights) : std::string("null"))
-            .Raw("relief_flashlight_lights", observer.StateMode && hardware ? std::to_string(observer.ReliefFlashlightLights) : std::string("null"))
-            .Raw("subtractive_lights", observer.StateMode && hardware ? std::to_string(observer.SubtractiveLights) : std::string("null"))
-            .Raw("additive_lights", observer.StateMode && hardware ? std::to_string(observer.AdditiveLights) : std::string("null"))
+            .Raw("authored_lights", (observer.StateMode || observer.FrameMode) && hardware ? std::to_string(observer.AuthoredLights) : std::string("null"))
+            .Raw("active_lights", (observer.StateMode || observer.FrameMode) && hardware ? std::to_string(observer.ActiveLights) : std::string("null"))
+            .Raw("spot_lights", (observer.StateMode || observer.FrameMode) && hardware ? std::to_string(observer.SpotLights) : std::string("null"))
+            .Raw("relief_flashlight_lights", (observer.StateMode || observer.FrameMode) && hardware ? std::to_string(observer.ReliefFlashlightLights) : std::string("null"))
+            .Raw("subtractive_lights", (observer.StateMode || observer.FrameMode) && hardware ? std::to_string(observer.SubtractiveLights) : std::string("null"))
+            .Raw("additive_lights", (observer.StateMode || observer.FrameMode) && hardware ? std::to_string(observer.AdditiveLights) : std::string("null"))
             .Raw("actor_light_queries", observer.StateMode && hardware ? std::to_string(observer.ActorLightQueries) : std::string("null"))
             .Raw("actor_light_candidates", observer.StateMode && hardware ? std::to_string(observer.ActorCandidates) : std::string("null"))
             .Raw("actor_light_selected", observer.StateMode && hardware ? std::to_string(observer.ActorSelected) : std::string("null"))
@@ -961,6 +966,7 @@ void EndFrame()
     // Keep Frame, EnabledFlag and GpuFlag alive for fence-resolved timestamps,
     // cross-frame lifecycle callbacks and the ordinary presentation hook.
     StateFlag.store(false, std::memory_order_relaxed);
+    FrameFlag.store(false, std::memory_order_relaxed);
 }
 
 void FramePresented()
@@ -1056,8 +1062,9 @@ void FramePresented()
     // Ordinary screenshot drawing is a separate producer and must not append
     // its own draw calls to the scene interval it is capturing.
     StateFlag.store(false, std::memory_order_relaxed);
+    FrameFlag.store(false, std::memory_order_relaxed);
     GpuFlag.store(false, std::memory_order_relaxed);
-    if (observer.Quit && observer.StateMode && complete && observer.Records.Failure().empty())
+    if (observer.Quit && (observer.StateMode || observer.FrameMode) && complete && observer.Records.Failure().empty())
     {
         try
         {

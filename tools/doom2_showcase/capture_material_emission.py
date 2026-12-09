@@ -93,10 +93,29 @@ def validate_build(raw, identity, frames):
     return build
 
 
+def validate_albedo_sampling(submitted):
+    """Check the sampler actually bound to each source/control albedo."""
+    count = 0
+    for name in (MATERIAL, CONTROL):
+        for material in submitted[name]:
+            layers = [layer for layer in material["layers"] if layer["semantic"] == "albedo"]
+            require(len(layers) == 1, f"Missing unique source albedo sampler for {name}")
+            sampler = layers[0]["sampler"]
+            require(sampler["available"] and sampler["min_filter"] == 0 and
+                    sampler["mag_filter"] == 0 and sampler["mipmap_mode"] == 0 and
+                    sampler["max_lod"] <= 0.25 and not sampler["anisotropy"],
+                    f"Source albedo is not using the requested nearest sampler for {name}")
+            count += 1
+    return count
+
+
 def capture(args, folder, fixture, sequence, identity):
     folder.mkdir()
     config = folder / "clean.ini"
-    config.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n", encoding="ascii")
+    # NOINITCALL filtering CVARs must be present before sampler creation;
+    # startup +commands alone change their values without rebuilding samplers.
+    config.write_text("[GlobalSettings]\nvk_rayquery=false\nvid_fullscreen=false\n"
+                      "gl_texture_filter=0\ngl_texture_filter_anisotropic=0\n", encoding="ascii")
     prefix = folder / "frame"
     frames = SEQUENCE_FRAMES if sequence else 4
     width, height = map(str, SIZE)
@@ -120,10 +139,14 @@ def capture(args, folder, fixture, sequence, identity):
     if sequence:
         # A single console command chain preserves wait scheduling. Separate
         # cfg lines would each execute immediately and are not equivalent.
+        # The retained 193173d attempt first observed level tic 35, after its
+        # original 24-tic ON phase had ended. Keep that adverse result and hold
+        # initial ON through ordinary map setup. Later transitions at 84, 108
+        # and 132 still fit the unchanged 128-frame observation budget.
         commands = folder / "emission-sequence.cfg"
         commands.write_text(
             f"pbr_material select wall:{MATERIAL}; pbr_material set emission 1; "
-            "wait 24; pbr_material set emission 0; wait 24; "
+            "wait 60; pbr_material set emission 0; wait 24; "
             "pbr_material set emission 1; wait 24; gl_pbr_emission false; wait 24; "
             "gl_pbr_emission true; pbr_material show\n", encoding="ascii")
         command += ["+exec", str(commands)]
@@ -162,6 +185,7 @@ def capture(args, folder, fixture, sequence, identity):
         submitted = material_rows.get(ordinal, {})
         require(submitted.get(MATERIAL) and submitted.get(CONTROL),
                 f"The display and unrelated PBR control were not both submitted at frame {ordinal}")
+        nearest_draws = validate_albedo_sampling(submitted)
         values = {row["pbr_tuning"]["self_emission_strength"] for row in submitted[MATERIAL]}
         require(len(values) == 1 and values <= {0, 1}, f"Incorrect submitted emission at frame {ordinal}")
         control = {row["pbr_tuning"]["self_emission_strength"] for row in submitted[CONTROL]}
@@ -171,7 +195,8 @@ def capture(args, folder, fixture, sequence, identity):
         require(filename == Path(filename).name and (folder / filename).is_file(),
                 f"Missing owned frame image at frame {ordinal}")
         observed.append({"frame": ordinal, "image": filename, "strength": values.pop(),
-                         "master_enabled": bool(control.pop()), "camera": pose, "level_tic": frame["level_tic"]})
+                         "master_enabled": bool(control.pop()), "camera": pose, "level_tic": frame["level_tic"],
+                         "verified_nearest_albedo_draws": nearest_draws})
     require(observed, f"No complete fixed-pose material frames in {folder}")
     return {"folder": folder, "argv": command, "build": build, "observed": observed}
 
