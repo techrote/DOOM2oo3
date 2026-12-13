@@ -27,6 +27,13 @@
 #include <stdio.h>
 #include <stddef.h>
 #include <memory>
+#include <algorithm>
+#include <climits>
+#include <cmath>
+#include <fstream>
+#include <iomanip>
+#include <sstream>
+#include <string>
 
 #include "i_time.h"
 
@@ -177,6 +184,269 @@ bool 			demoplayback;
 static bool classicInputRequested = false, classicInputActive = false;
 static size_t classicInputRemaining = 0, classicInputTotal = 0;
 static ClassicInput::StartupValues classicInputStartupValues;
+static std::ofstream commandTraceFile;
+static bool commandTraceActive = false;
+static uint64_t commandTraceTic = 0;
+static uint32_t commandTraceFlushTics = 0;
+static int commandTraceClassicWeapon = -1;
+static std::string commandTraceWeaponClass;
+EXTERN_CVAR(Bool, gl_precache)
+
+static void SetMapPipelinePrecache(bool enabled)
+{
+	UCVarValue value;
+	value.Bool = enabled;
+	gl_precache->ForceSet(value, CVAR_Bool);
+}
+
+static std::string ClassicInputMetadataForLog(const std::string& raw)
+{
+	std::string safe;
+	const size_t count = raw.size() < 512 ? raw.size() : 512;
+	safe.reserve(count + 3);
+	for (size_t i = 0; i < count; ++i)
+	{
+		const unsigned char ch = static_cast<unsigned char>(raw[i]);
+		if (ch == 0) break; // Supported trailer fields use NUL only as trailing padding.
+		safe.push_back(ch < 0x20 || ch > 0x7e ? ' ' : static_cast<char>(ch));
+	}
+	while (!safe.empty() && safe.back() == ' ') safe.pop_back();
+	if (raw.size() > count) safe += "...";
+	return safe;
+}
+
+static std::string CommandTraceJsonString(const char* value)
+{
+	std::string escaped;
+	if (!value) return escaped;
+	for (const unsigned char ch : std::string(value))
+	{
+		switch (ch)
+		{
+		case '"': escaped += "\\\""; break;
+		case '\\': escaped += "\\\\"; break;
+		case '\b': escaped += "\\b"; break;
+		case '\f': escaped += "\\f"; break;
+	case '\n': escaped += "\\n"; break;
+	case '\r': escaped += "\\r"; break;
+	case '\t': escaped += "\\t"; break;
+		default:
+			if (ch < 0x20)
+			{
+				char hex[7];
+				snprintf(hex, sizeof(hex), "\\u%04x", unsigned(ch));
+				escaped += hex;
+			}
+			else escaped += char(ch);
+			break;
+		}
+	}
+	return escaped;
+}
+
+static int CommandTraceClassicWeapon(const char* className)
+{
+	if (!className) return -1;
+	if (!stricmp(className, "Fist") || !stricmp(className, "DoomFist")) return 0;
+	if (!stricmp(className, "Pistol")) return 1;
+	if (!stricmp(className, "Shotgun")) return 2;
+	if (!stricmp(className, "Chaingun")) return 3;
+	if (!stricmp(className, "RocketLauncher")) return 4;
+	if (!stricmp(className, "PlasmaRifle")) return 5;
+	if (!stricmp(className, "BFG9000")) return 6;
+	if (!stricmp(className, "Chainsaw")) return 7;
+	if (!stricmp(className, "SuperShotgun")) return 8;
+	return -1;
+}
+
+static int CommandTraceSignedByte(int value)
+{
+	const unsigned byteValue = unsigned(value) & 0xff;
+	return byteValue < 128 ? int(byteValue) : int(byteValue) - 256;
+}
+
+static const char* CommandTraceClassicWeaponName(int weapon)
+{
+	static const char* names[] = { "Fist", "Pistol", "Shotgun", "Chaingun", "RocketLauncher", "PlasmaRifle", "BFG9000", "Chainsaw", "SuperShotgun" };
+	return weapon >= 0 && weapon < int(sizeof(names) / sizeof(names[0])) ? names[weapon] : "";
+}
+
+static long long CommandTraceFixed16(double value)
+{
+	if (!std::isfinite(value)) return 0;
+	const double scaled = value * 65536.0;
+	if (scaled > double(LLONG_MAX)) return LLONG_MAX;
+	if (scaled < double(LLONG_MIN)) return LLONG_MIN;
+	return static_cast<long long>(std::llround(scaled));
+}
+
+static std::string CommandTraceHex(const uint8_t* data, int length)
+{
+	static const char digits[] = "0123456789abcdef";
+	std::string result;
+	if (!data || length <= 0) return result;
+	result.reserve(size_t(length) * 2);
+	for (int i = 0; i < length; ++i)
+	{
+		result.push_back(digits[data[i] >> 4]);
+		result.push_back(digits[data[i] & 15]);
+	}
+	return result;
+}
+
+static void CommandTraceStop(bool writeFooter = true)
+{
+	if (!commandTraceActive) return;
+	if (writeFooter)
+		commandTraceFile << "{\"type\":\"end\",\"tics\":" << commandTraceTic << "}\n";
+	commandTraceFile.flush();
+	commandTraceFile.close();
+	commandTraceActive = false;
+	Printf(PRINT_HIGH, "Command trace stopped after %llu tics.\n", static_cast<unsigned long long>(commandTraceTic));
+}
+
+static bool CommandTraceStart(const char* path)
+{
+	if (commandTraceActive)
+	{
+		Printf(PRINT_HIGH, "A command trace is already active.\n");
+		return false;
+	}
+	if (!path || !*path || gamestate != GS_LEVEL || netgame || multiplayer || deathmatch != 0 || ticdup != 1 || !playeringame[0])
+	{
+		Printf(PRINT_HIGH, "Start a trace in a single-player level at normal tic rate with: commandtracestart <new-jsonl-path>\n");
+		return false;
+	}
+	std::ifstream existing(path, std::ios::binary);
+	if (existing.good())
+	{
+		Printf(PRINT_HIGH, "Command trace destination already exists; choose a new path.\n");
+		return false;
+	}
+	commandTraceFile.open(path, std::ios::out | std::ios::trunc);
+	if (!commandTraceFile)
+	{
+		Printf(PRINT_HIGH, "Could not open command trace destination '%s'.\n", path);
+		return false;
+	}
+	commandTraceTic = 0;
+	commandTraceFlushTics = 0;
+	const char* mapName = primaryLevel ? primaryLevel->MapName.GetChars() : "";
+	const int playerCount = int(std::count(playeringame, playeringame + MAXPLAYERS, true));
+	commandTraceFile << "{\"type\":\"header\",\"schema\":\"doom-command-trace\",\"version\":1"
+		<< ",\"engine\":\"" << CommandTraceJsonString(GAMESIG) << "\",\"engineVersion\":\""
+		<< CommandTraceJsonString(GetVersionString()) << "\",\"map\":\"" << CommandTraceJsonString(mapName) << "\""
+		<< ",\"skill\":" << int(gameskill) << ",\"deathmatch\":" << int(deathmatch)
+		<< ",\"respawn\":" << ((dmflags & DF_MONSTERS_RESPAWN) ? "true" : "false")
+		<< ",\"fast\":" << ((dmflags & DF_FAST_MONSTERS) ? "true" : "false")
+		<< ",\"noMonsters\":" << ((dmflags & DF_NO_MONSTERS) ? "true" : "false")
+		<< ",\"playerCount\":" << playerCount << ",\"consolePlayer\":" << consoleplayer
+		<< ",\"ticrate\":" << TICRATE << ",\"ticdup\":" << ticdup << ",\"rngSeed\":" << rngseed
+		<< ",\"startGameTic\":" << gametic << ",\"demoplayback\":" << (demoplayback ? "true" : "false") << "}\n";
+	commandTraceFile.flush();
+	if (!commandTraceFile)
+	{
+		commandTraceFile.close();
+		Printf(PRINT_HIGH, "Could not write command trace header.\n");
+		return false;
+	}
+	commandTraceActive = true;
+	Printf(PRINT_HIGH, "Command trace started: %s\n", path);
+	return true;
+}
+
+bool G_StartCommandTrace(const char* path)
+{
+	return CommandTraceStart(path);
+}
+
+UNSAFE_CCMD(commandtracestart)
+{
+	if (argv.argc() < 2)
+	{
+		Printf(PRINT_HIGH, "Usage: commandtracestart <new-jsonl-path>\n");
+		return;
+	}
+	CommandTraceStart(argv[1]);
+}
+
+CCMD(commandtracestop)
+{
+	if (!commandTraceActive)
+	{
+		Printf(PRINT_HIGH, "No command trace is active.\n");
+		return;
+	}
+	CommandTraceStop();
+}
+
+static void CommandTraceTic(int gameTic, const ticcmd_t& cmd, const std::string& specialCommands, uint32_t rngChecksum)
+{
+	if (!commandTraceActive) return;
+	const auto& player = players[consoleplayer];
+	AActor* actor = player.mo;
+	const char* mapName = primaryLevel ? primaryLevel->MapName.GetChars() : "";
+	commandTraceFile << "{\"type\":\"tic\",\"tic\":" << commandTraceTic++ << ",\"gameTic\":" << gameTic
+		<< ",\"map\":\"" << CommandTraceJsonString(mapName) << "\",\"cmd\":{"
+		<< "\"forwardmove\":" << cmd.ucmd.forwardmove << ",\"sidemove\":" << cmd.ucmd.sidemove
+		<< ",\"upmove\":" << cmd.ucmd.upmove << ",\"yaw\":" << cmd.ucmd.yaw
+		<< ",\"pitch\":" << cmd.ucmd.pitch << ",\"roll\":" << cmd.ucmd.roll
+		<< ",\"buttons\":" << cmd.ucmd.buttons << ",\"consistency\":" << cmd.consistancy
+		<< ",\"classicWeapon\":";
+	if (commandTraceClassicWeapon >= 0) commandTraceFile << commandTraceClassicWeapon;
+	else commandTraceFile << "null";
+	commandTraceFile << ",\"weaponClass\":\"" << CommandTraceJsonString(commandTraceWeaponClass.c_str()) << "\"}"
+		<< ",\"vanillaCmd\":{";
+	const bool exactForward = cmd.ucmd.forwardmove % 256 == 0;
+	const bool exactSide = cmd.ucmd.sidemove % 256 == 0;
+	const int angleTurn = CommandTraceSignedByte(int(uint16_t(cmd.ucmd.yaw) >> 8));
+	uint32_t classicButtons = cmd.ucmd.buttons & 3;
+	if (commandTraceClassicWeapon >= 0 && commandTraceClassicWeapon <= 7)
+		classicButtons |= 4 | (uint32_t(commandTraceClassicWeapon) << 3);
+	else if (commandTraceClassicWeapon == 8)
+		classicButtons |= 4 | (2u << 3) | 0x40;
+	const bool representable = exactForward && exactSide && cmd.ucmd.upmove == 0 && cmd.ucmd.pitch == 0 && cmd.ucmd.roll == 0 &&
+		(cmd.ucmd.buttons & 0xfc) == 0 && (commandTraceWeaponClass.empty() || commandTraceClassicWeapon >= 0);
+	commandTraceFile << "\"forward\":";
+	if (exactForward) commandTraceFile << cmd.ucmd.forwardmove / 256; else commandTraceFile << "null";
+	commandTraceFile << ",\"side\":";
+	if (exactSide) commandTraceFile << cmd.ucmd.sidemove / 256; else commandTraceFile << "null";
+	commandTraceFile << ",\"angleturn\":" << angleTurn << ",\"buttons\":" << classicButtons << ",\"classicWeapon\":";
+	if (commandTraceClassicWeapon >= 0) commandTraceFile << commandTraceClassicWeapon; else commandTraceFile << "null";
+	commandTraceFile << ",\"yawQuantized\":" << ((cmd.ucmd.yaw & 0xff) ? "true" : "false")
+		<< ",\"representable\":" << (representable ? "true" : "false") << "}"
+		<< ",\"specials\":\"" << specialCommands << "\",\"state\":{";
+	if (actor)
+	{
+		const DVector3 pos = actor->Pos();
+		commandTraceFile << "\"position16_16\":[" << CommandTraceFixed16(pos.X) << ',' << CommandTraceFixed16(pos.Y) << ',' << CommandTraceFixed16(pos.Z) << ']'
+			<< ",\"momentum16_16\":[" << CommandTraceFixed16(actor->Vel.X) << ',' << CommandTraceFixed16(actor->Vel.Y) << ',' << CommandTraceFixed16(actor->Vel.Z) << ']'
+			<< ",\"angleBam\":" << actor->Angles.Yaw.BAMs()
+			<< ",\"health\":" << actor->health
+			<< ",\"playerState\":" << int(player.playerstate)
+			<< ",\"kills\":" << player.killcount << ",\"items\":" << player.itemcount << ",\"secrets\":" << player.secretcount;
+		const char* readyWeapon = player.ReadyWeapon ? player.ReadyWeapon->GetClass()->TypeName.GetChars() : "";
+		commandTraceFile << ",\"readyWeapon\":\"" << CommandTraceJsonString(readyWeapon) << "\"";
+	}
+	else
+	{
+		commandTraceFile << "\"position16_16\":null,\"momentum16_16\":null,\"angleBam\":null,\"health\":null,\"playerState\":" << int(player.playerstate)
+			<< ",\"kills\":" << player.killcount << ",\"items\":" << player.itemcount << ",\"secrets\":" << player.secretcount << ",\"readyWeapon\":null";
+	}
+	commandTraceFile << ",\"levelTime\":" << (primaryLevel ? primaryLevel->time : 0)
+		<< ",\"rngChecksum\":" << rngChecksum << "}}\n";
+	if (!commandTraceFile)
+	{
+		CommandTraceStop(false);
+		Printf(PRINT_HIGH, "Command trace write failed; recording was stopped.\n");
+		return;
+	}
+	if (++commandTraceFlushTics >= TICRATE)
+	{
+		commandTraceFile.flush();
+		commandTraceFlushTics = 0;
+	}
+}
 
 static void RestoreClassicInputStartupValues()
 {
@@ -629,6 +899,8 @@ void G_BuildTiccmd (ticcmd_t *cmd)
 	int			fly;
 
 	ticcmd_t	*base;
+	commandTraceClassicWeapon = -1;
+	commandTraceWeaponClass.clear();
 
 	base = G_BaseTiccmd (); 
 	*cmd = *base;
@@ -823,11 +1095,17 @@ void G_BuildTiccmd (ticcmd_t *cmd)
 	}
 	if (SendItemUse == (const AActor *)1)
 	{
+		commandTraceWeaponClass = "INVUSEALL";
 		Net_WriteInt8 (DEM_INVUSEALL);
 		SendItemUse = NULL;
 	}
 	else if (SendItemUse != NULL)
 	{
+		if (commandTraceActive)
+		{
+			commandTraceWeaponClass = SendItemUse->GetClass()->TypeName.GetChars();
+			commandTraceClassicWeapon = CommandTraceClassicWeapon(commandTraceWeaponClass.c_str());
+		}
 		Net_WriteInt8 (DEM_INVUSE);
 		Net_WriteInt32 (SendItemUse->InventoryID);
 		SendItemUse = NULL;
@@ -1169,6 +1447,7 @@ void G_Ticker ()
 {
 	int i;
 	gamestate_t	oldgamestate;
+	std::string commandTraceSpecialCommands;
 
 	// do player reborns if needed
 	for (i = 0; i < MAXPLAYERS; i++)
@@ -1297,6 +1576,12 @@ void G_Ticker ()
 
 			if ((gametic % ticdup) == 0)
 			{
+				if (commandTraceActive && i == consoleplayer)
+				{
+					int specialLength = 0;
+					uint8_t* specialData = NetSpecs[i][buf].GetData(&specialLength);
+					commandTraceSpecialCommands = CommandTraceHex(specialData, specialLength);
+				}
 				RunNetSpecs (i, buf);
 			}
 			if (demorecording)
@@ -1354,6 +1639,8 @@ void G_Ticker ()
 	case GS_LEVEL:
 		P_Ticker ();
 		primaryLevel->automap->Ticker ();
+		if (commandTraceActive && playeringame[consoleplayer])
+			CommandTraceTic(gametic, players[consoleplayer].cmd, commandTraceSpecialCommands, StaticSumSeeds());
 		break;
 
 	case GS_TITLELEVEL:
@@ -2568,7 +2855,7 @@ void G_ReadDemoTiccmd (ticcmd_t *cmd, int player)
 		}
 		ClassicInput::Tic input;
 		std::string error;
-		// Entire stream was validated before initialization; keep the reader bounded too.
+		// The source-format decoder stays separate from current-rule ticcmd policy below.
 		if (player != 0 || demo_p > zdembodyend || size_t(zdembodyend - demo_p) < 4 ||
 			!ClassicInput::DecodeTic(demo_p, size_t(zdembodyend - demo_p), input, error))
 		{
@@ -2582,11 +2869,14 @@ void G_ReadDemoTiccmd (ticcmd_t *cmd, int player)
 		cmd->ucmd.sidemove = input.side;
 		cmd->ucmd.yaw = input.yaw;
 		cmd->ucmd.buttons = input.buttons;
+		commandTraceClassicWeapon = input.weapon;
+		commandTraceWeaponClass = input.weapon >= 0 ? CommandTraceClassicWeaponName(input.weapon) : "";
 		if (input.weapon >= 0 && players[player].mo && players[player].playerstate == PST_LIVE && !paused)
 		{
 			auto mo = players[player].mo;
 			AActor* selected = nullptr;
 			if (input.weapon == 7) selected = mo->FindInventory("Chainsaw");
+			else if (input.weapon == 8) selected = mo->FindInventory("SuperShotgun");
 			else
 			{
 				IFVIRTUALPTRNAME(mo, NAME_PlayerPawn, PickWeapon)
@@ -3018,6 +3308,12 @@ void G_DoPlayDemo (void)
 	if (demolump >= 0)
 	{
 		int demolen = fileSystem.FileLength (demolump);
+		if (importClassic && (demolen <= 0 || size_t(demolen) > ClassicInput::MaxFileSize))
+		{
+			I_Error("Cannot import classic input: file size must be between 1 byte and %llu MiB",
+				static_cast<unsigned long long>(ClassicInput::MaxFileSize / (1024 * 1024)));
+			return;
+		}
 		demoSize = size_t(demolen);
 		demobuffer = (uint8_t *)M_Malloc(demolen);
 		fileSystem.ReadFile (demolump, demobuffer);
@@ -3032,6 +3328,12 @@ void G_DoPlayDemo (void)
 			I_Error("Unable to open demo '%s'", defdemoname.GetChars());
 		}
 		auto len = fr.GetLength();
+		if (importClassic && (len <= 0 || uint64_t(len) > ClassicInput::MaxFileSize))
+		{
+			I_Error("Cannot import classic input: file size must be between 1 byte and %llu MiB",
+				static_cast<unsigned long long>(ClassicInput::MaxFileSize / (1024 * 1024)));
+			return;
+		}
 		demoSize = size_t(len);
 		demobuffer = (uint8_t*)M_Malloc(len);
 		if (fr.Read(demobuffer, len) != len)
@@ -3070,8 +3372,13 @@ void G_DoPlayDemo (void)
 		}
 		C_BackupCVars();
 		classicInputStartupValues.Capture(int(gameskill), int(deathmatch));
+		const bool savedMapPipelinePrecache = gl_precache;
 		try
 		{
+			// Avoid blocking classic input startup on a whole-map Vulkan pipeline warm-up.
+			// Restore the user's setting immediately after level setup; on-demand pipeline
+			// compilation remains available during playback.
+			SetMapPipelinePrecache(false);
 			UCVarValue value;
 			value.Int = int(header.skill); gameskill->ForceSet(value, CVAR_Int);
 			value.Int = 0; deathmatch->ForceSet(value, CVAR_Int);
@@ -3082,10 +3389,18 @@ void G_DoPlayDemo (void)
 			for (int i = 0; i < MAXPLAYERS; ++i) playeringame[i] = i == 0;
 			consoleplayer = 0;
 			netgame = multiplayer = false;
-			Printf(PRINT_HIGH, "CLASSIC INPUT IMPORT: version 109, %llu tics, %s, skill=%u respawn=%d fast=%d nomonsters=%d\n",
-				static_cast<unsigned long long>(header.tics), mapname.GetChars(), header.skill,
+			Printf(PRINT_HIGH, "CLASSIC INPUT IMPORT: Doom v1.9 short-tic, %llu tics, %s, skill=%u (classic byte %u) respawn=%d fast=%d nomonsters=%d\n",
+				static_cast<unsigned long long>(header.tics), mapname.GetChars(), header.skill + 1, header.skill,
 				header.respawn, header.fast, header.noMonsters);
 			Printf(PRINT_HIGH, "CURRENT ShadeDoomVK game rules and RNG policy. NOT faithful vanilla/Crispy/DSDA playback; speedrun sync is NOT supported.\n");
+			if (header.trailer.present)
+			{
+				const auto portName = ClassicInputMetadataForLog(header.trailer.portName);
+				const auto commandLine = ClassicInputMetadataForLog(header.trailer.commandLine);
+				const auto features = ClassicInputMetadataForLog(header.trailer.features);
+				Printf(PRINT_HIGH, "CLASSIC SOURCE METADATA (retained): port=\"%s\" command-line=\"%s\" features=\"%s\"\n",
+					portName.c_str(), commandLine.c_str(), features.c_str());
+			}
 			// Use ordinary current-game initialization, including its existing RNG policy.
 			// No classic compatibility preset, physics patch, seed or state correction is applied.
 			precache = false;
@@ -3094,6 +3409,7 @@ void G_DoPlayDemo (void)
 		}
 		catch (...)
 		{
+			SetMapPipelinePrecache(savedMapPipelinePrecache);
 			C_RestoreCVars();
 			RestoreClassicInputStartupValues();
 			M_Free(demobuffer);
@@ -3102,14 +3418,19 @@ void G_DoPlayDemo (void)
 			precache = true;
 			throw;
 		}
+		SetMapPipelinePrecache(savedMapPipelinePrecache);
 		demonew = false;
 		precache = true;
 		usergame = false;
 		demoplayback = classicInputActive = true;
 		demover = 109;
 		classicInputRemaining = classicInputTotal = header.tics;
-		demo_p = demobuffer + 13;
-		zdembodyend = demobuffer + demoSize - 1;
+		demo_p = demobuffer + ClassicInput::HeaderSize;
+		// The end marker and any recognized trailer remain in the untouched source buffer.
+		zdembodyend = demobuffer + header.endMarkerOffset;
+		const char* commandTracePath = Args->CheckValue("-commandtrace");
+		if (commandTracePath && !G_StartCommandTrace(commandTracePath))
+			I_Error("Unable to start requested command trace '%s'", commandTracePath);
 		C_HideConsole();
 		playedtitlemusic = false;
 		return;
@@ -3160,6 +3481,9 @@ void G_DoPlayDemo (void)
 		usergame = false;
 		demoplayback = true;
 		playedtitlemusic = false;
+		const char* commandTracePath = Args->CheckValue("-commandtrace");
+		if (commandTracePath && !G_StartCommandTrace(commandTracePath))
+			I_Error("Unable to start requested command trace '%s'", commandTracePath);
 	}
 }
 
@@ -3192,6 +3516,7 @@ void G_TimeDemo (const char* name)
 
 bool G_CheckDemoStatus (void)
 {
+	if (commandTraceActive) CommandTraceStop();
 	if (!demorecording)
 	{ // [RH] Restore the player's userinfo settings.
 		D_SetupUserInfo();
