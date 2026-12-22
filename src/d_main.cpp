@@ -40,6 +40,10 @@
 
 #include <math.h>
 #include <assert.h>
+#include <cerrno>
+#include <cstdlib>
+#include <cstdint>
+#include <limits>
 
 #include "engineerrors.h"
 
@@ -3177,9 +3181,16 @@ static int D_InitGame(const FIWADInfo* iwad_info, std::vector<std::string>& allw
 	const char *v = Args->CheckValue("-rngseed");
 	if (v)
 	{
-		rngseed = staticrngseed = atoi(v);
+		char* end = nullptr;
+		errno = 0;
+		const unsigned long long parsedSeed = std::strtoull(v, &end, 10);
+		if (errno == ERANGE || end == v || *end != '\0' || parsedSeed > std::numeric_limits<uint32_t>::max())
+		{
+			I_FatalError("Invalid -rngseed value '%s'; expected an unsigned 32-bit decimal seed", v);
+		}
+		rngseed = staticrngseed = static_cast<uint32_t>(parsedSeed);
 		use_staticrng = true;
-		if (!batchrun && !RunningAsTool) Printf("D_DoomInit: Static RNGseed %d set.\n", rngseed);
+		if (!batchrun && !RunningAsTool) Printf("D_DoomInit: Static RNGseed %u set.\n", static_cast<unsigned>(rngseed));
 	}
 	else
 	{
@@ -3603,10 +3614,17 @@ static int D_InitGame(const FIWADInfo* iwad_info, std::vector<std::string>& allw
 		}
 
 		const auto classicInputFile = Args->CheckValue("-playclassicinput");
+		const auto commandTracePath = Args->CheckValue("-commandtrace");
 		if (classicInputFile && (Args->CheckParm("-playdemo") || Args->CheckParm("-timedemo") ||
 			Args->CheckParm("-record") || Args->CheckParm("-loadgame")))
 		{
 			I_FatalError("-playclassicinput cannot be combined with native demo recording/playback, timedemo or a savegame");
+		}
+		const bool traceDemoPlayback = classicInputFile || Args->CheckValue("-playdemo");
+		if (commandTracePath && ((!autostart && !traceDemoPlayback) || Args->CheckValue("-timedemo") ||
+			Args->CheckValue("-loadgame") || Args->CheckParm("-host") || Args->CheckParm("-join")))
+		{
+			I_FatalError("-commandtrace requires a new single-player map or a demo playback; use -warp, -record, -playdemo, or -playclassicinput");
 		}
 		v = classicInputFile ? classicInputFile : Args->CheckValue("-playdemo");
 		if (v != NULL)
@@ -3636,6 +3654,8 @@ static int D_InitGame(const FIWADInfo* iwad_info, std::vector<std::string>& allw
 						if (demorecording)
 							G_BeginRecording(startmap.GetChars());
 						G_InitNew(startmap.GetChars(), false);
+						if (commandTracePath && !G_StartCommandTrace(commandTracePath))
+							I_FatalError("Unable to start requested command trace '%s'", commandTracePath);
 						if (StoredWarp.IsNotEmpty())
 						{
 							AddCommandString(StoredWarp.GetChars());

@@ -46,6 +46,10 @@ Play with the Doom II WAD in `assets/wads`:
 & .\build\windows\RelWithDebInfo\vkdoom.exe -iwad ".\assets\wads\doom2.wad"
 ```
 
+Vanilla Doom v1.9 version-109 short-tic demos can be replayed as inputs with `-playclassicinput`. The importer supports bounded DSDA metadata trailers and applies the stream through current Doom2OO3 rules; it does not claim vanilla sync or write a native demo. See [classic demo playback](docs/CLASSIC_DEMOS.md) for supported cases and parser tests.
+
+Single-player runs can also write a per-tic command/state trace for replay comparison and vanilla short-tic export. See [command trace and comparison](docs/COMMAND_TRACE.md).
+
 ## Original procedural PBR and flashlight (#190)
 
 Generate opt-in local materials (Python 3.11+, NumPy and Pillow):
